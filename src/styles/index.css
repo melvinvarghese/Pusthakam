@@ -187,6 +187,14 @@ input, textarea { caret-color: var(--ring); }
 .report-simple thead { border-bottom: 2px solid var(--line-strong); }
 .report-simple tfoot { border-top: 2px solid var(--line-strong); background: transparent !important; }
 .report-polished caption { background: var(--band); }
+.report-heading { padding: 1rem; border-bottom: 1px solid var(--line); }
+.report-heading h2 { font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.report-heading p { font-size: .8125rem; }
+.report-polished .report-heading { background: var(--band); border-top: 3px solid var(--primary); }
+.report-polished thead { background: var(--band); }
+.report-polished tbody tr:nth-child(even) { background: var(--band); }
+.report-polished caption { text-align: left; font-weight: 600; }
+.report-polished th, .report-polished td { padding: .45rem .65rem; }
 @page { margin: 10mm; size: auto; }
 @media print {
   body * { visibility: hidden; }
@@ -197,6 +205,9 @@ input, textarea { caret-color: var(--ring); }
   .report-print, .report-print * { visibility: visible; }
   .report-print { display: block; color: #000; color-scheme: light; width: 100%; max-width: 100%; }
   .report-print section { background: #fff; border: 0; padding: 0; }
+  .report-print .report-heading { background: #fff; border-color: #555; break-after: avoid; }
+  .report-print.report-polished thead { background: #eee; }
+  .report-print.report-polished tbody tr:nth-child(even) { background: #f5f5f5; }
   .report-print .overflow-x-auto { overflow: visible !important; }
   .report-print table { width: 100%; border-collapse: collapse; font-size: 11px; table-layout: auto; }
   .report-print thead { display: table-header-group; color: #000; }
@@ -205,7 +216,7 @@ input, textarea { caret-color: var(--ring); }
   .report-print th, .report-print td { padding: 4px 6px; word-break: break-word; }
   .report-print a { color: inherit; text-decoration: none; }
   .report-simple table { border: 1px solid #000; }
-  .report-simple th, .report-simple td { border: 1px solid #666; font-family: monospace; }
+  .report-simple th, .report-simple td { border: 1px solid #666; font-family: var(--font-mono); }
   .report-simple thead { border-bottom: 2px solid #000; background: #fff !important; }
   .report-simple tfoot { border-top: 2px solid #000; background: #fff !important; }
   .report-simple caption { border-bottom: 1px solid #000; text-transform: uppercase; }

@@ -12,7 +12,7 @@ describe("splash quote catalogue", () => {
   afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
 
   it("only ships reviewed entries with distinct text and auditable sources", () => {
-    expect(SPLASH_QUOTES).toHaveLength(100);
+    expect(SPLASH_QUOTES).toHaveLength(86);
     expect(new Set(SPLASH_QUOTES.map((quote) => quote.id)).size).toBe(SPLASH_QUOTES.length);
     expect(new Set(SPLASH_QUOTES.map((quote) => quote.text)).size).toBe(SPLASH_QUOTES.length);
 
@@ -31,8 +31,7 @@ describe("splash quote catalogue", () => {
   });
 
   it("keeps the source audit synchronized without treating matches as image signoff", () => {
-    expect(sourceAudit.entries).toHaveLength(SPLASH_QUOTES.length);
-    expect(new Set(sourceAudit.entries.map(entry => entry.id)).size).toBe(SPLASH_QUOTES.length);
+    expect(new Set(sourceAudit.entries.map(entry => entry.id)).size).toBe(sourceAudit.entries.length);
     for (const quote of SPLASH_QUOTES) {
       const audit = sourceAudit.entries.find(entry => entry.id === quote.id);
       expect(audit).toBeDefined();
@@ -40,6 +39,11 @@ describe("splash quote catalogue", () => {
       expect(audit && ("reviewedSourceUrl" in audit ? audit.reviewedSourceUrl : audit.sourceUrl)).toBe(quote.sourceUrl);
     }
     expect(SPLASH_QUOTES.find(quote => quote.id === "morley-world")?.text).toBe("there\u2019s all heaven and earth in a book, a real book I mean");
+  });
+
+  it("excludes broad study and literary excerpts whose wording does not concern reading, books, or libraries", () => {
+    const excluded = ["bacon-studies", "keats-gold", "adichie-stories", "alcott-words", "whitman-audiences"];
+    expect(SPLASH_QUOTES.filter(quote => excluded.includes(quote.id))).toEqual([]);
   });
 
   it("does not select the immediately previous quote when an alternative exists", () => {

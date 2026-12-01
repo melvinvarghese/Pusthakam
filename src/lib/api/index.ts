@@ -257,6 +257,8 @@ export const acquisitionsApi = {
   saveBudget: (input: BudgetInput) => call<number>("acquisitions_save_budget", { input }),
   archiveBudget: (id: number, archive: boolean) => call<void>("acquisitions_archive_budget", { id, archive }),
   listRequests: (status?: string | null) => call<AcquisitionRequest[]>("acquisitions_list_requests", { status: status ?? null }),
+  requesterSuggestions: (prefix: string) =>
+    call<{ name: string; memberNumber: string | null }[]>("acquisitions_requester_suggestions", { prefix }),
   createRequest: (input: CreateRequestInput) => call<number>("acquisitions_create_request", { input }),
   approveRequest: (id: number, budgetId?: number | null) => call<void>("acquisitions_approve_request", { id, budgetId: budgetId ?? null }),
   rejectRequest: (id: number, reason?: string | null) => call<void>("acquisitions_reject_request", { id, reason: reason ?? null }),

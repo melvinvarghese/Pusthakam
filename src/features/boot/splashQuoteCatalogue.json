@@ -24,18 +24,6 @@
     "rightsBasis": "Original English work published before 1900; no modern translation or editorial commentary reproduced. Historical wording only; final edition review remains part of catalogue signoff."
   },
   {
-    "id": "lamb-books",
-    "text": "I love to lose myself in other men’s minds.",
-    "author": "Charles Lamb",
-    "work": "Detached Thoughts on Books and Reading",
-    "sourceUrl": "https://www.gutenberg.org/cache/epub/10343/pg10343-images.html",
-    "locator": "Detached Thoughts on Books and Reading, opening paragraph",
-    "edition": "Original English essay, 1822; Works volume 2, edited by E. V. Lucas (1903).",
-    "reviewNote": "Indexed primary-text excerpt checked; full-page request returned HTTP 503. Typographic apostrophe normalized.",
-    "reviewedAt": "2026-11-23",
-    "rightsBasis": "Original English work published before 1900; no modern translation or editorial commentary reproduced. Historical wording only; final edition review remains part of catalogue signoff."
-  },
-  {
     "id": "dickinson-books",
     "text": "There is no frigate like a book To take us lands away,",
     "author": "Emily Dickinson",
@@ -232,18 +220,6 @@
     "speaker": "Mr Brownlow"
   },
   {
-    "id": "bacon-studies",
-    "text": "Studies serve for delight, for ornament, and for ability.",
-    "author": "Francis Bacon",
-    "work": "Of Studies",
-    "sourceUrl": "https://en.wikisource.org/wiki/The_Essays_of_Francis_Bacon/L_Of_Studies",
-    "locator": "Essay L: Of Studies, first sentence",
-    "edition": "Original English essay, final version 1625; primary transcription",
-    "reviewNote": "Opened complete essay and checked first sentence. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Historical original English text; no modern translation, editorial notes or website branding reproduced. Edition and review limits recorded above."
-  },
-  {
     "id": "lang-changing-face",
     "text": "A book is a friend whose face is constantly changing.",
     "author": "Andrew Lang",
@@ -400,18 +376,6 @@
     "rightsBasis": "Brief attributed excerpt; historical text or identified edition. No modern translation silently substituted; no claim of worldwide legal clearance."
   },
   {
-    "id": "smiles-sympathy",
-    "text": "Men can think, feel, and sympathise with each other through their favourite author.",
-    "author": "Samuel Smiles",
-    "work": "Character",
-    "sourceUrl": "https://www.gutenberg.org/cache/epub/2541/pg2541-images.html",
-    "locator": "Companionship of Books, shared reading passage",
-    "edition": "Original English, first published 1871; Gutenberg 2541.",
-    "reviewNote": "Indexed primary-text sentences checked, in the discussion of books and companionship.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt; historical text or identified edition. No modern translation silently substituted; no claim of worldwide legal clearance."
-  },
-  {
     "id": "schopenhauer-thought",
     "text": "When we read, another person thinks for us: we merely repeat his mental process.",
     "author": "Arthur Schopenhauer",
@@ -420,18 +384,6 @@
     "locator": "On Reading and Books, second paragraph",
     "edition": "Sara Hay Goddard Dircks translation, historical edition in Gutenberg 11945; translator confirmed by catalogue.",
     "reviewNote": "Indexed translated primary-text excerpt checked; translation is identified rather than silently presenting English as the original German.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt; historical text or identified edition. No modern translation silently substituted; no claim of worldwide legal clearance."
-  },
-  {
-    "id": "schopenhauer-mind",
-    "text": "Works are the quintessence of a mind",
-    "author": "Arthur Schopenhauer",
-    "work": "On Reading and Books",
-    "sourceUrl": "https://www.gutenberg.org/files/11945/11945-h/11945-h.htm",
-    "locator": "On Reading and Books, paragraph beginning Works are; opening clause",
-    "edition": "Sara Hay Goddard Dircks translation, historical edition in Gutenberg 11945; translator confirmed by catalogue.",
-    "reviewNote": "Indexed translated primary-text excerpt checked; translation is identified rather than silently presenting English as the original German. Exact opening clause, stopping before comma; no invented full stop.",
     "reviewedAt": "2026-11-24",
     "rightsBasis": "Brief attributed excerpt; historical text or identified edition. No modern translation silently substituted; no claim of worldwide legal clearance."
   },
@@ -532,18 +484,6 @@
     "rightsBasis": "Brief attributed excerpt expressly quoted in publisher description; not asserted to be public domain."
   },
   {
-    "id": "dubois-shakespeare",
-    "text": "I sit with Shakespeare and he winces not.",
-    "author": "W. E. B. Du Bois",
-    "work": "The Souls of Black Folk",
-    "sourceUrl": "https://en.wikisource.org/wiki/The_Souls_of_Black_Folk_(2nd_ed)/Chapter_6",
-    "locator": "Second edition (1903), VI: Of the Training of Black Men, closing paragraph",
-    "edition": "Original English, second edition, 1903.",
-    "reviewNote": "Opened chapter transcription and checked the exact sentence in the closing argument for cultural and educational equality across the color line.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
-  },
-  {
     "id": "stevenson-fiction",
     "text": "Fiction is to the grown man what play is to the child",
     "author": "Robert Louis Stevenson",
@@ -592,18 +532,6 @@
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
   },
   {
-    "id": "keats-gold",
-    "text": "Much have I travell'd in the realms of gold",
-    "author": "John Keats",
-    "work": "On First Looking into Chapman’s Homer",
-    "sourceUrl": "https://www.gutenberg.org/files/19221/19221-h/19221-h.htm",
-    "locator": "The Golden Treasury, poem 166, opening line",
-    "edition": "Original English sonnet, 1816; Palgrave anthology transcription, Gutenberg 19221.",
-    "reviewNote": "Indexed primary-text passage checked. Full-page access is intermittent; no claim of a completed full-source audit. Exact first line, not represented as a complete prose sentence.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
-  },
-  {
     "id": "wordsworth-world",
     "text": "Dreams, books, are each a world",
     "author": "William Wordsworth",
@@ -614,19 +542,6 @@
     "reviewNote": "Opened poem and checked exact clause before semicolon. Later title Personal Talk identified; no invented full stop. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
     "reviewedAt": "2026-11-24",
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
-  },
-  {
-    "id": "shakespeare-study",
-    "text": "No profit grows where is no pleasure ta’en. In brief, sir, study what you most affect.",
-    "author": "William Shakespeare",
-    "work": "The Taming of the Shrew",
-    "sourceUrl": "https://www.folger.edu/explore/shakespeares-works/the-taming-of-the-shrew/read/1/1/",
-    "locator": "Act I, scene i, FTLN 0330–0331",
-    "edition": "Original English; Folger edited text.",
-    "reviewNote": "Opened scene and checked Tranio advising Lucentio. Verse line break replaced with a space. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance.",
-    "speaker": "Tranio"
   },
   {
     "id": "shakespeare-reading-reason",
@@ -663,18 +578,6 @@
     "locator": "Nobel lecture, 7 December 2017, penultimate paragraph",
     "edition": "Original English; Nobel Foundation published transcript.",
     "reviewNote": "Indexed primary-text passage checked. Full-page access is intermittent; no claim of a completed full-source audit. Indexed official transcript checked; full text/PDF requests returned HTTP 403. Recent text, not asserted public domain.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
-  },
-  {
-    "id": "adichie-stories",
-    "text": "Stories matter. Many stories matter.",
-    "author": "Chimamanda Ngozi Adichie",
-    "work": "The danger of a single story",
-    "sourceUrl": "https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story?view=transcript",
-    "locator": "Closing discussion following Farafina Trust, around 17 minutes",
-    "edition": "Original English, TEDGlobal, July 2009; official transcript.",
-    "reviewNote": "Official transcript passage checked with surrounding discussion of libraries and stories. Brief quotation, not a reproduction of the talk or a claim of public-domain status.",
     "reviewedAt": "2026-11-24",
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
   },
@@ -764,18 +667,6 @@
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
   },
   {
-    "id": "southey-friends",
-    "text": "My never-failing friends are they, With whom I converse day by day.",
-    "author": "Robert Southey",
-    "work": "The Scholar",
-    "sourceUrl": "https://www.gutenberg.org/cache/epub/32373/pg32373-images.html",
-    "locator": "The Golden Treasury, CCLXXI, first stanza, lines 5–6",
-    "edition": "Original English poem; Palgrave anthology, Gutenberg 32373.",
-    "reviewNote": "Indexed primary-text passage checked. Full-page access is intermittent; no claim of a completed full-source audit. Prior lines identify the friends as mighty minds of old. Verse line break replaced by a space.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
-  },
-  {
     "id": "washington-reading",
     "text": "I had an intense longing to learn to read",
     "author": "Booker T. Washington",
@@ -786,19 +677,6 @@
     "reviewNote": "Indexed primary-text passage checked. Full-page access is intermittent; no claim of a completed full-source audit. Exact contiguous clause within a longer autobiographical sentence; no invented full stop.",
     "reviewedAt": "2026-11-24",
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
-  },
-  {
-    "id": "alcott-words",
-    "text": "I like good, strong words, that mean something",
-    "author": "Louisa May Alcott",
-    "work": "Little Women",
-    "sourceUrl": "https://en.wikisource.org/wiki/Little_Women/Part_1/Chapter_4",
-    "locator": "Part I, chapter IV, Burdens; Jo responds to Meg",
-    "edition": "Original English, Part I, 1868; scan-backed Wikisource transcription.",
-    "reviewNote": "Opened chapter and checked dialogue. Edition commas retained; quotation ends before narrative attribution, without invented full stop. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance.",
-    "speaker": "Jo March"
   },
   {
     "id": "carroll-pictures",
@@ -923,18 +801,6 @@
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
   },
   {
-    "id": "pennac-right-2",
-    "text": "The right to skip.",
-    "author": "Daniel Pennac",
-    "work": "The Rights of the Reader",
-    "sourceUrl": "https://cdn.literacytrust.org.uk/media/documents/HO4_Rights_of_the_reader.pdf",
-    "locator": "Right 2, single-page Walker Books poster",
-    "edition": "Sarah Adams English translation, Walker Books, 2006; illustrated by Quentin Blake. French original Comme un roman, 1992.",
-    "reviewNote": "Opened and visually inspected publisher poster reproduced by National Literacy Trust. Translator/year corroborated by illustrator’s official catalogue. Four named rights quoted, not the complete list; illustrations not reproduced.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
-  },
-  {
     "id": "pennac-right-3",
     "text": "The right not to finish a book.",
     "author": "Daniel Pennac",
@@ -955,18 +821,6 @@
     "locator": "Right 4, single-page Walker Books poster",
     "edition": "Sarah Adams English translation, Walker Books, 2006; illustrated by Quentin Blake. French original Comme un roman, 1992.",
     "reviewNote": "Opened and visually inspected publisher poster reproduced by National Literacy Trust. Translator/year corroborated by illustrator’s official catalogue. Four named rights quoted, not the complete list; illustrations not reproduced.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
-  },
-  {
-    "id": "dickinson-spirit",
-    "text": "He ate and drank the precious words, His spirit grew robust",
-    "author": "Emily Dickinson",
-    "work": "A Book (He ate and drank the precious words)",
-    "sourceUrl": "https://en.wikisource.org/wiki/Poems_(Dickinson)/A_Book",
-    "locator": "Poems (1890), Life, XXI, A Book, first two lines",
-    "edition": "Original English; early Todd/Higginson edited text, 1890; Gutenberg collected three series.",
-    "reviewNote": "Opened the 1890 edited primary-poem transcription and checked both lines. Drop-cap display splits the initial H; ordinary text restores He. Line break replaced by space; excerpt stops before the semicolon.",
     "reviewedAt": "2026-11-24",
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
   },
@@ -1007,19 +861,6 @@
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
   },
   {
-    "id": "bronte-bewick",
-    "text": "With Bewick on my knee, I was then happy: happy at least in my way.",
-    "author": "Charlotte Brontë",
-    "work": "Jane Eyre",
-    "sourceUrl": "https://en.wikisource.org/wiki/Jane_Eyre_(c._1900_W._Nicholson_%26_Sons_edition)/Chapter_I",
-    "locator": "Chapter I, Jane reading Bewick in the window-seat; paragraph beginning With Bewick",
-    "edition": "Original English novel, 1847; c. 1900 W. Nicholson & Sons edition reproducing the second edition.",
-    "reviewNote": "Opened the identified edition's chapter transcription and checked the complete sentence and following interruption. Jane is the fictional narrator. Scan image not independently inspected.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced.",
-    "speaker": "Jane Eyre"
-  },
-  {
     "id": "montaigne-book",
     "text": "I have no more made my book than my book has made me",
     "author": "Michel de Montaigne",
@@ -1040,18 +881,6 @@
     "locator": "Stanza beginning Camerado, this is no book, first two lines",
     "edition": "Original English; Leaves of Grass, late text displayed by Academy of American Poets, dated 1891.",
     "reviewNote": "Indexed primary-text passage checked; full original-page access remains a follow-up. Two lines with line break replaced by space; excerpt ends before comma. Earlier 1860 edition has different punctuation. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
-  },
-  {
-    "id": "whitman-audiences",
-    "text": "To have great poets, there must be great audiences, too.",
-    "author": "Walt Whitman",
-    "work": "Ventures, on an Old Theme",
-    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Selections_from_the_prose_and_poetry_of_Walt_Whitman_%28IA_cu31924022321453%29.pdf",
-    "locator": "Closing paragraph, Ventures, on an Old Theme",
-    "edition": "Original English; historical Selections from the Prose and Poetry of Walt Whitman.",
-    "reviewNote": "Indexed primary scan quotation checked; essay title corroborated by Complete Prose Works contents and reproduced complete essay. Not attributed to the 1855 Leaves of Grass preface. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
     "reviewedAt": "2026-11-24",
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
   },

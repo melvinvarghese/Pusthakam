@@ -136,8 +136,93 @@ pub fn clear_session(head: &Head) -> String {
     )
 }
 
+pub fn revoke_member_sessions(member_id: i64) {
+    if let Ok(mut sessions) = store().sessions.lock() {
+        sessions.retain(|_, session| session.member_id != member_id);
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatronPasswordInput {
+    current_password: String,
+    new_password: String,
+}
+
+pub(super) fn hash_patron_password(password: &str) -> AppResult<String> {
+    let password = password.trim();
+    if !(4..=128).contains(&password.len()) {
+        return Err(AppError::Validation(
+            "OPAC password or PIN must be 4 to 128 characters.".into(),
+        ));
+    }
+    auth::hash_password(password)
+}
+
+pub fn change_password(
+    conn: &mut Connection,
+    member_id: i64,
+    input: PatronPasswordInput,
+) -> AppResult<()> {
+    let current = input.current_password.trim();
+    if current.is_empty() || current.len() > 320 {
+        return Err(AppError::Permission(
+            "Current credential did not match.".into(),
+        ));
+    }
+    let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+    let member = tx.query_row(
+        "SELECT email, phone, opac_password_hash FROM members WHERE id = ?1 AND archived_at IS NULL",
+        [member_id],
+        |row| Ok((row.get::<_, Option<String>>(0)?, row.get::<_, Option<String>>(1)?, row.get::<_, Option<String>>(2)?)),
+    ).optional()?;
+    let Some((email, phone, password_hash)) = member else {
+        return Err(AppError::Permission(
+            "Current credential did not match.".into(),
+        ));
+    };
+    if !credential_matches(
+        email.as_deref(),
+        phone.as_deref(),
+        password_hash.as_deref(),
+        current,
+    ) {
+        return Err(AppError::Permission(
+            "Current credential did not match.".into(),
+        ));
+    }
+    let new_hash = hash_patron_password(&input.new_password)?;
+    tx.execute(
+        "UPDATE members SET opac_password_hash = ?1 WHERE id = ?2",
+        rusqlite::params![new_hash, member_id],
+    )?;
+    crate::services::audit::record(
+        &tx,
+        None,
+        "member.opac_password_change",
+        "member",
+        Some(member_id),
+        "Member changed OPAC password",
+    )?;
+    tx.commit()?;
+    revoke_member_sessions(member_id);
+    Ok(())
+}
+
 fn digits_only(s: &str) -> String {
     s.chars().filter(|c| c.is_ascii_digit()).collect()
+}
+
+fn credential_matches(
+    email: Option<&str>,
+    phone: Option<&str>,
+    hash: Option<&str>,
+    credential: &str,
+) -> bool {
+    match hash {
+        Some(hash) => auth::verify_password(hash, credential.trim()),
+        None => verification_matches(email, phone, credential),
+    }
 }
 
 fn verification_matches(
@@ -261,15 +346,12 @@ pub fn authenticate(conn: &Connection, input: &PatronLoginInput) -> AppResult<i6
             "Credentials did not match an active library account.".into(),
         ));
     };
-    if let Some(hash) = password_hash.as_deref() {
-        if auth::verify_password(hash, input.verification.trim()) {
-            return Ok(member_id);
-        }
-        return Err(AppError::Permission(
-            "Credentials did not match an active library account.".into(),
-        ));
-    }
-    if !verification_matches(email.as_deref(), phone.as_deref(), &input.verification) {
+    if !credential_matches(
+        email.as_deref(),
+        phone.as_deref(),
+        password_hash.as_deref(),
+        &input.verification,
+    ) {
         return Err(AppError::Permission(
             "Credentials did not match an active library account.".into(),
         ));

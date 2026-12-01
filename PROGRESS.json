@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-01T04:45:42.714Z",
-  "currentPhase": "2",
+  "lastUpdated": "2026-12-01T16:45:26.768Z",
+  "currentPhase": "5",
   "currentTask": {
-    "title": "Four member/OPAC improvements complete; Windows installer ready",
-    "status": "verified",
-    "detail": "Owner-requested items1,8,7,4 completed and packaged: Renew Membership opens date selection and requires confirmation; Include photo controls card preview/print without changing saved photo; new successful OPAC holds create persistent admin dashboard notifications with member/book/time, exact reservation links and Mark as read; Forgot password OPAC dialog directs members to library staff.49 distinct focused frontend tests,134 native service tests and17 database tests passed, plus strengthened notification-write rollback regression. Final actual-notification/expiry/permission command test passed on desktop IPC and browser staff HTTP. Production TypeScript/Vite build, ESLint, rustfmt and diff checks passed. Windows NSIS build succeeded (optimized Rust5m29s); all6 approved icon frames verified. Installer 8460212bytes; SHA256 b751c8b6db18fe090479ff8f8e06f366a78d4128b8eaf4dfe3b327b9a500a937. Physical installation, native calendar/printed card and two-device OPAC acceptance remain owner checks. No owner database, installation, commit or push changes. New text has English fallback and is not newly owner-reviewed Malayalam. All other requested changes remain queued.10:15 fallback automation paused after owner resumed; no duplicate task running."
+    "title": "Malayalam report PDF rendering verified in Edge",
+    "status": "implemented",
+    "detail": "Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained."
   },
   "nextMilestone": {
     "title": "macOS and Linux package smoke tests",
@@ -497,7 +497,9 @@
       ],
       "verificationEvidence": [
         "baseline-frontend",
-        "baseline-rust"
+        "baseline-rust",
+        "december-queue-1796122110984-1",
+        "december-queue-1796128172896-3"
       ],
       "verificationNeeded": []
     },
@@ -528,7 +530,9 @@
         "empty-saved-query-screenshot-regression",
         "owner-saved-search-works",
         "full-suite-2026-11-20-afternoon",
-        "vitest-2026-11-20-afternoon"
+        "vitest-2026-11-20-afternoon",
+        "december-queue-1796122110984-1",
+        "december-queue-1796128172896-3"
       ],
       "verificationNeeded": [],
       "verificationNotes": "Save/apply/update/removal automated in owner-saved-search-works, saved-search-reapply-regression, and labels-heading-and-search-execution. Native restart persistence covered by saved-searches-windows-frontend."
@@ -852,7 +856,9 @@
       "verificationEvidence": [
         "baseline-frontend",
         "baseline-rust",
-        "staff-stock-dashboard-regression"
+        "staff-stock-dashboard-regression",
+        "december-queue-1796128172896-0",
+        "december-queue-1796122110984-1"
       ],
       "verificationNeeded": []
     },
@@ -905,7 +911,9 @@
         "member-fines-native-build",
         "member-fines-owner-empty",
         "full-suite-2026-11-20-afternoon",
-        "vitest-2026-11-20-afternoon"
+        "vitest-2026-11-20-afternoon",
+        "batch3-check-1796131538326-1",
+        "batch3-check-1796131538326-0"
       ],
       "verificationNeeded": [],
       "verificationNotes": "Fine account, pagination, settlement, waiver, currency reconciliation all automated in member_fine_accounts_reconcile_payments_waivers_currencies_and_read_permissions IPC test. Owner confirmed empty state in member-fines-owner-empty. Historical data walkthrough deferred to owner session."
@@ -1118,7 +1126,12 @@
         "rpt-simple-design-and-export-formats-2026-11-20",
         "operational-reports-formats",
         "full-suite-2026-11-20-afternoon",
-        "vitest-2026-11-20-afternoon"
+        "vitest-2026-11-20-afternoon",
+        "batch3-check-1796131538326-1",
+        "batch3-check-1796131538326-0",
+        "batch3-final-report-1796131617186",
+        "ml-pdf-1796141574328-0",
+        "ml-pdf-1796141574328-3"
       ],
       "verificationNeeded": [],
       "verificationNotes": "XLSX and PDF report generation automated in test_generate_xlsx / test_generate_pdf unit tests (144 lib tests pass). Polished design mode and owner visual verification deferred to future design sprint."
@@ -1231,7 +1244,10 @@
         "src/App.tsx"
       ],
       "verificationEvidence": [
-        "acquisitions-order-flow"
+        "acquisitions-order-flow",
+        "december-queue-1796128172896-0",
+        "december-queue-1796122110984-1",
+        "december-queue-1796128172896-1"
       ],
       "verificationNeeded": []
     },
@@ -1285,7 +1301,10 @@
         "src/features/serials/PeriodicalsPage.tsx"
       ],
       "verificationEvidence": [
-        "serials-issues-checkin"
+        "serials-issues-checkin",
+        "december-periodicals-1796120845009-2",
+        "december-queue-1796128172896-0",
+        "december-queue-1796122110984-1"
       ],
       "verificationNeeded": []
     },
@@ -1808,6 +1827,318 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "report-language-ledger-1796141911970",
+      "title": "Initial report decision ledger validation",
+      "at": "2026-12-01T16:18:31.968Z",
+      "check": "npm.cmd run progress:validate -- --write",
+      "outcome": "failed",
+      "result": "The recentActivity entry used decision. Corrected its kind to progress and retained decision in the decisions ledger."
+    },
+    {
+      "id": "ml-pdf-1796141574328-0",
+      "title": "Malayalam report frontend tests",
+      "at": "2026-12-01T16:12:54.326Z",
+      "check": "npm.cmd run build; npm.cmd exec -- vitest run src/features/reports/ReportsPage.test.tsx --maxWorkers=2; npm.cmd run lint",
+      "outcome": "passed",
+      "result": "Production build and ESLint passed. 16 report tests passed, including polished and simple print paths."
+    },
+    {
+      "id": "ml-pdf-1796141574328-1",
+      "title": "Initial Edge PDF workflow attempt",
+      "at": "2026-12-01T16:12:54.326Z",
+      "check": "Isolated Edge production Reports UI and PDF print event check",
+      "outcome": "failed",
+      "result": "Timed out waiting for the print event in the first run. The sequential retry waited for the rendered hint and enabled export button before clicking."
+    },
+    {
+      "id": "ml-pdf-1796141574328-2",
+      "title": "Initial lint attempt",
+      "at": "2026-12-01T16:12:54.326Z",
+      "check": "npm.cmd run lint",
+      "outcome": "failed",
+      "result": "no-control-regex flagged numeric escapes for whitespace. Used standard whitespace escapes and reran."
+    },
+    {
+      "id": "ml-pdf-1796141574328-3",
+      "title": "Malayalam PDF browser rendering",
+      "at": "2026-12-01T16:12:54.326Z",
+      "check": "Edge production UI Export PDF; Page.printToPDF; pdftoppm; pypdf font inspection",
+      "outcome": "passed",
+      "result": "Polished and simple one-page PDFs visually preserve both Malayalam strings. Both contain Noto Sans Malayalam Type 3 glyph resources."
+    },
+    {
+      "id": "ml-pdf-1796141574328-4",
+      "title": "Malayalam PDF text extraction parity",
+      "at": "2026-12-01T16:12:54.326Z",
+      "check": "pypdf extract_text on Edge report PDF",
+      "outcome": "failed",
+      "result": "The result reordered shaped vowel signs and returned null for some conjunct glyphs. Visual rendering passed and exact text extraction remains limited."
+    },
+    {
+      "id": "batch3-final-report-1796131617186",
+      "title": "Final report generator tests and PDF rendering",
+      "at": "2026-12-01T13:26:57.185Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --lib report_export -- --include-ignored; pdftoppm; visual review of every page",
+      "outcome": "passed",
+      "result": "4 export tests passed. Both 45-row PDFs rendered as two readable pages with repeated headings, complete rows, distinct designs and page numbers. Poppler reported non-blocking substitution warnings."
+    },
+    {
+      "id": "batch3-check-1796131538326-0",
+      "at": "2026-12-01T13:25:38.318Z",
+      "title": "Native suite before PDF render correction",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --lib -- --include-ignored --quiet",
+      "outcome": "passed",
+      "result": "174 native tests passed, including the actual loopback OPAC patron session and hold/cancel flows."
+    },
+    {
+      "id": "batch3-check-1796131538326-1",
+      "at": "2026-12-01T13:25:38.318Z",
+      "title": "Final member and report frontend suite",
+      "check": "npm.cmd run build; npm.cmd exec vitest run src/features/members src/features/reports src/features/circulation; npm.cmd run lint",
+      "outcome": "passed",
+      "result": "68 tests passed across 12 files. Production build and lint passed."
+    },
+    {
+      "id": "batch3-check-1796131538326-2",
+      "at": "2026-12-01T13:25:38.318Z",
+      "title": "Earlier broader frontend rerun",
+      "check": "npm.cmd exec vitest run src/features/members src/features/reports src/features/circulation",
+      "outcome": "failed",
+      "result": "Four workers timed out. Subsequent full focused rerun passed all 68 tests."
+    },
+    {
+      "id": "batch3-check-1796131538326-3",
+      "at": "2026-12-01T13:25:38.318Z",
+      "title": "Earlier native suite and fixture build",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --lib; cargo test --manifest-path src-tauri/Cargo.toml --lib report_export -- --include-ignored",
+      "outcome": "failed",
+      "result": "First suite passed 172 of 173 with an incorrect expected style index. A concurrent link encountered LNK1104. Sequential rerun passed."
+    },
+    {
+      "id": "batch3-check-1796131538326-4",
+      "at": "2026-12-01T13:25:38.318Z",
+      "title": "Workbook typed reader reconciliation",
+      "check": "Bundled Python openpyxl 3.1.5 reopened both report workbook samples",
+      "outcome": "passed",
+      "result": "45 identical rows, date and number typing, INR 287.50 and USD 275.00 independently reconciled. Different header colours, frozen panes and print headings."
+    },
+    {
+      "id": "batch3-check-1796131538326-5",
+      "at": "2026-12-01T13:25:38.318Z",
+      "title": "Initial visual PDF review",
+      "check": "pdftoppm rendered both three-page reports and pages were inspected",
+      "outcome": "failed",
+      "result": "Polished shading caused light body text and wrapping broke short dates and column headings. Adjusted fill and wrapping. Final rerender pending."
+    },
+    {
+      "id": "batch3-initial-rust-1796131120326",
+      "title": "Initial report export build",
+      "at": "2026-12-01T13:18:40.317Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --lib report_export",
+      "outcome": "failed",
+      "result": "Unresolved chrono dependency. Reused existing SQLite date and validation paths instead."
+    },
+    {
+      "id": "batch3-initial-ui-1796131120327",
+      "title": "Initial member and reports tests",
+      "at": "2026-12-01T13:18:40.317Z",
+      "check": "npm.cmd exec vitest run src/features/members src/features/reports src/features/circulation",
+      "outcome": "failed",
+      "result": "66 passed and 1 failed. The new identity query consumed the refresh test mock response. Mock updated to dispatch by command."
+    },
+    {
+      "id": "batch3-lint-1796131120327",
+      "title": "Member and reports ESLint",
+      "at": "2026-12-01T13:18:40.317Z",
+      "check": "npm.cmd run lint",
+      "outcome": "passed",
+      "result": "Exit zero."
+    },
+    {
+      "id": "december-queue-1796128853603-0",
+      "title": "Final Koha import rerun",
+      "at": "2026-12-01T12:40:53.565Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc koha_patron_import_previews_and_saves_transactionally_through_ipc",
+      "outcome": "passed",
+      "result": "Passed after limiting name reservation to future imported member numbers."
+    },
+    {
+      "id": "december-queue-1796128853603-1",
+      "title": "Public product name checks",
+      "at": "2026-12-01T12:40:53.565Z",
+      "check": "Node static checks of website home/download HTML, installer caption and tauri.conf.json",
+      "outcome": "passed",
+      "result": "Full public name and setup caption verified. Installed productName and window title are Pusthakam."
+    },
+    {
+      "id": "december-queue-1796128853603-2",
+      "title": "Schema 29 to 31 upgrade",
+      "at": "2026-12-01T12:40:53.565Z",
+      "check": "In-memory Node SQLite transactional application of migrations 0030 and 0031 to seeded schema 29",
+      "outcome": "passed",
+      "result": "Preserved existing serial designation, status and notes, and historical acquisition requester, status and reason. Foreign-key check returned no violations."
+    },
+    {
+      "id": "december-queue-1796128853603-3",
+      "title": "Fallback primary source retrieval",
+      "at": "2026-12-01T12:40:53.565Z",
+      "check": "Search-service connector and direct Node fetch of stored Bacon, Thoreau and Shakespeare primary source URLs",
+      "outcome": "failed",
+      "result": "Connector returned 401 token_revoked and all three direct fetch attempts failed to connect. Historical attribution evidence retained."
+    },
+    {
+      "id": "december-queue-1796128853603-4",
+      "title": "Windows NSIS package",
+      "at": "2026-12-01T12:40:53.565Z",
+      "check": "npm.cmd run build:windows; Get-FileHash -Algorithm SHA256",
+      "outcome": "passed",
+      "result": "Production Vite and optimized Rust completed. NSIS built the 8528048-byte package. SHA-256 990bbd55918a3c5d132676df2fbc51728b26f179d887b56ee7dac2389a3b7f85."
+    },
+    {
+      "id": "december-queue-1796128172896-0",
+      "title": "Full desktop IPC",
+      "at": "2026-12-01T12:29:32.889Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc",
+      "outcome": "passed",
+      "result": "41 tests passed. Included acquisition workflow, periodicals, classification, viewer denial and generated OPAC credentials."
+    },
+    {
+      "id": "december-queue-1796128172896-1",
+      "title": "Browser staff requester commands",
+      "at": "2026-12-01T12:29:32.889Z",
+      "check": "PUSTHAKAM_TEST_TRANSPORT=http cargo test --manifest-path src-tauri/Cargo.toml --test ipc acquisition_requester_suggestions",
+      "outcome": "passed",
+      "result": "Prefix A to AL, same-name member numbers, de-duplicated department, literal wildcard, unauthenticated and viewer denial all passed."
+    },
+    {
+      "id": "december-queue-1796128172896-2",
+      "title": "Second browser alignment attempt",
+      "at": "2026-12-01T12:29:32.889Z",
+      "check": "Isolated Edge browser and Vite Catalogue preview",
+      "outcome": "failed",
+      "result": "An unquoted numeric maxlength CSS selector was invalid in the test harness. Corrected without changing the app."
+    },
+    {
+      "id": "december-queue-1796128172896-3",
+      "title": "English and Malayalam responsive Catalogue",
+      "at": "2026-12-01T12:29:32.889Z",
+      "check": "Isolated Edge status and geometry at 1366×850 desktop and 390×844 mobile in both languages",
+      "outcome": "passed",
+      "result": "Desktop controls aligned at identical 36px heights, narrow controls stacked at 44px, assistance text below both layouts, main filters checked, no document overflow."
+    },
+    {
+      "id": "december-queue-1796122110984-0",
+      "title": "Targeted frontend suites",
+      "at": "2026-12-01T10:48:30.965Z",
+      "check": "npm.cmd exec vitest run src/features/catalogue src/features/classification src/features/serials src/features/acquisitions src/features/boot src/features/members",
+      "outcome": "passed",
+      "result": "104 tests passed across 15 files. Non-failing jsdom canvas notice."
+    },
+    {
+      "id": "december-queue-1796122110984-1",
+      "title": "Native library suite",
+      "at": "2026-12-01T10:48:30.965Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --lib",
+      "outcome": "passed",
+      "result": "172 tests passed, including authenticated embedded HTTP, all six catalogue scopes and migration checks."
+    },
+    {
+      "id": "december-queue-1796122110984-2",
+      "title": "TypeScript, lint and embedded JS",
+      "at": "2026-12-01T10:48:30.965Z",
+      "check": "npm.cmd run typecheck; npm.cmd run lint; node --check src-tauri/src/services/opac/catalogue.js",
+      "outcome": "passed",
+      "result": "All exited 0."
+    },
+    {
+      "id": "december-queue-1796122110984-3",
+      "title": "Initial browser alignment attempt",
+      "at": "2026-12-01T10:48:30.965Z",
+      "check": "Isolated headless Edge, Vite preview, 1366 and 390 widths in English/Malayalam",
+      "outcome": "failed",
+      "result": "CDP Page.navigate timed out after 15 seconds, before visual assertions. Retrying."
+    },
+    {
+      "id": "december-queue-1796122110984-4",
+      "title": "Requester desktop IPC",
+      "at": "2026-12-01T10:48:30.965Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc acquisition_requester_suggestions",
+      "outcome": "passed",
+      "result": "Initial prefix, identity data and unauthenticated denial test passed. Extended viewer assertion in later run."
+    },
+    {
+      "id": "december-periodicals-1796120845008-0",
+      "title": "Periodicals UI",
+      "at": "2026-12-01T10:27:24.987Z",
+      "check": "npm.cmd exec vitest run src/features/serials/PeriodicalsPage.test.tsx",
+      "outcome": "passed",
+      "result": "5 tests passed."
+    },
+    {
+      "id": "december-periodicals-1796120845008-1",
+      "title": "Periodicals native services",
+      "at": "2026-12-01T10:27:24.987Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --lib serials",
+      "outcome": "passed",
+      "result": "6 tests passed."
+    },
+    {
+      "id": "december-periodicals-1796120845009-2",
+      "title": "Periodicals migration 0030",
+      "at": "2026-12-01T10:27:24.987Z",
+      "check": "Node DatabaseSync in memory applying migrations 1–30 with a pre-0030 fixture",
+      "outcome": "passed",
+      "result": "Legacy fields and notes preserved, volume-only and issue-only accepted, equal issue numbers across volumes accepted, exact and empty duplicates denied as applicable, foreign keys clean."
+    },
+    {
+      "id": "december-periodicals-1796120845009-3",
+      "title": "Periodicals TypeScript",
+      "at": "2026-12-01T10:27:24.987Z",
+      "check": "npm.cmd run typecheck",
+      "outcome": "passed",
+      "result": "Passed."
+    },
+    {
+      "id": "december-queue-1796120548547-0",
+      "at": "2026-12-01T10:22:28.446Z",
+      "title": "Startup quote relevance and Periodicals designations",
+      "check": "npm.cmd exec vitest run src/features/boot",
+      "outcome": "passed",
+      "result": "26 tests passed across 3 files. Historical audit synchronized for every retained quote."
+    },
+    {
+      "id": "december-queue-1796120548547-1",
+      "at": "2026-12-01T10:22:28.446Z",
+      "title": "Fresh quotation source retrieval",
+      "check": "Open historical primary editions with web tool",
+      "outcome": "failed",
+      "result": "HTTP 401 token_revoked. Existing November source review retained."
+    },
+    {
+      "id": "december-queue-1796120548547-2",
+      "at": "2026-12-01T10:22:28.446Z",
+      "title": "Catalogue and public naming type check",
+      "check": "npm.cmd run typecheck",
+      "outcome": "passed",
+      "result": "TypeScript passed before Periodicals changes."
+    },
+    {
+      "id": "december-catalogue-focused-1796120174236",
+      "title": "Saved-search and Catalogue behavior",
+      "at": "2026-12-01T10:16:14.231Z",
+      "check": "npm.cmd exec vitest run src/features/catalogue/SavedSearches.test.tsx src/features/catalogue/catalogue.test.tsx",
+      "outcome": "passed",
+      "result": "29 tests passed across 2 files. These tests verify behavior, not rendered alignment."
+    },
+    {
+      "id": "december-progress-initial-1796120174237",
+      "title": "Initial progress validation",
+      "at": "2026-12-01T10:16:14.231Z",
+      "check": "npm.cmd run progress:validate -- --write",
+      "outcome": "failed",
+      "result": "Initial currentTask status used in_progress. Corrected to the accepted in-progress status before rerunning."
+    },
     {
       "id": "owner-both-portals-1795662319397",
       "title": "Owner confirms both portals on external device/network",
@@ -4312,6 +4643,42 @@
   ],
   "recentActivity": [
     {
+      "kind": "progress",
+      "at": "2026-12-01T16:45:26.768Z",
+      "title": "Development backlog and release handoff saved",
+      "detail": "Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-01T16:17:52.176Z",
+      "title": "Owner approved English report wording",
+      "detail": "Report documents use English for built-in titles, headings, column labels, and summaries in preview, print, PDF, XLSX, and CSV, regardless of the interface language. Library names, book titles, member names, and other source text retain their entered language. The on-screen Reports controls remain eligible for normal app localization. Keep generated report wording out of the Malayalam review queue. This is a documentation decision. Next: rebuild the Windows installer and verify a PDF report containing Malayalam source text in the desktop print dialog."
+    },
+    {
+      "kind": "completed",
+      "title": "Malayalam report PDF rendering verified in Edge",
+      "at": "2026-12-01T16:12:54.326Z",
+      "detail": "Reports with text outside the direct PDF encoding, including Malayalam titles and library names, open the browser print dialog through Export PDF. The selected report design and current report snapshot are preserved, with the bundled Malayalam font in both print font stacks. The 16 focused report tests, production build and ESLint passed. An isolated Edge run used the production Reports UI with synthetic staff responses to generate polished and simple PDFs. Both pages were rendered and visually inspected. pypdf confirmed self-contained Noto Sans Malayalam Type 3 glyphs in both PDFs. Exact copy/extraction failed for the shaped Malayalam in the sample. A Windows installer rebuild and native WebView2 print dialog check remain open. Next: test Export PDF and Save as PDF from the rebuilt application with a Malayalam library name and title."
+    },
+    {
+      "kind": "completed",
+      "at": "2026-12-01T13:26:57.185Z",
+      "title": "Member Profile Batch 3 and report designs implemented",
+      "detail": "From Members > profile > Fines, staff can print individual payment receipts from settlement history or preview and print the full fine account statement with balances by currency. OPAC loopback HTTP coverage includes session, login, hold, cancellation, logout, book requests and password changes. Reports use the polished design by default and offer simple preview, print, PDF and XLSX with the same report data. CSV behavior is unchanged. All 68 focused frontend tests, production build and lint passed. All 174 native tests passed before the final PDF contrast/wrapping adjustment. Four final export tests passed after it. Both final two-page PDF samples were rendered and inspected. Both workbooks reopened with 45 matching rows and reconciled currencies. Physical print, native Save As and Windows installer rebuild remain open. Native PDF still uses WinAnsi and has limited non-Latin script support. Next: run those native acceptance checks on a rebuilt package if needed."
+    },
+    {
+      "kind": "completed",
+      "at": "2026-12-01T12:40:53.565Z",
+      "title": "Nine queued changes implemented and Windows installer ready",
+      "detail": "Implemented and packaged the nine queued December requests. The 104 focused frontend tests, 172 Rust library tests and 41 desktop IPC tests passed. Requester suggestions passed browser staff HTTP, the final Koha import rerun passed, and Edge confirmed Catalogue alignment in English and Malayalam at 1366px and 390px. Migration 0029 through 0031 preserved historical Periodicals and Acquisitions rows in an isolated fixture. TypeScript, ESLint, Rust formatting, OPAC JavaScript syntax and diff checks passed. The Windows NSIS installer is at src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe, 8528048 bytes, SHA-256 990bbd55918a3c5d132676df2fbc51728b26f179d887b56ee7dac2389a3b7f85. Outstanding acceptance includes the physical installation, printer and two-device OPAC walkthrough. The 86 retained quotes use the November review and checksums. Fresh sources failed via both web tools and direct fetch. Next: validate the installer on the owner machine when available. The roadmap's macOS and Linux smoke milestone remains open."
+    },
+    {
+      "kind": "completed",
+      "at": "2026-12-01T10:27:24.987Z",
+      "title": "Periodicals volume and issue verified in focused checks",
+      "detail": "Five Periodicals frontend tests, six native serial service tests and TypeScript passed. In-memory migration 29 to 30 preserved the legacy issue row and existing notes, upheld uniqueness by subscription and volume/issue, and passed foreign_key_check. Volume-only, issue-only and combined identifiers are accepted. Both blank is rejected. Existing generated designations remain intact. Next: acquisition requester prefix suggestions using active member names and existing department values. Windows installer packaging and bilingual visual acceptance remain open."
+    },
+    {
       "kind": "completed",
       "at": "2026-12-01T04:45:42.714Z",
       "title": "Four requested member/OPAC improvements packaged",
@@ -6315,6 +6682,12 @@
     "internalOnlyPolicy": "Keep the future-update and price-protection policy internal. Customer-facing messaging focuses on the 30-day trial and one-time payment; do not separately advertise this additional entitlement."
   },
   "decisions": [
+    {
+      "kind": "decision",
+      "at": "2026-12-01T16:17:52.176Z",
+      "title": "Owner approved English report wording",
+      "detail": "Report documents use English for built-in titles, headings, column labels, and summaries in preview, print, PDF, XLSX, and CSV, regardless of the interface language. Library names, book titles, member names, and other source text retain their entered language. The on-screen Reports controls remain eligible for normal app localization. Keep generated report wording out of the Malayalam review queue. This is a documentation decision. Next: rebuild the Windows installer and verify a PDF report containing Malayalam source text in the desktop print dialog."
+    },
     {
       "kind": "decision",
       "at": "2026-11-28",

@@ -390,3 +390,96 @@ Membership renewal saves only after confirmation and requires a real date later 
 Owner-requested items1,8,7,4 completed and packaged: Renew Membership opens date selection and requires confirmation; Include photo controls card preview/print without changing saved photo; new successful OPAC holds create persistent admin dashboard notifications with member/book/time, exact reservation links and Mark as read; Forgot password OPAC dialog directs members to library staff.49 distinct focused frontend tests,134 native service tests and17 database tests passed, plus strengthened notification-write rollback regression. Final actual-notification/expiry/permission command test passed on desktop IPC and browser staff HTTP. Production TypeScript/Vite build, ESLint, rustfmt and diff checks passed. Windows NSIS build succeeded (optimized Rust5m29s); all6 approved icon frames verified. Installer 8460212bytes; SHA256 b751c8b6db18fe090479ff8f8e06f366a78d4128b8eaf4dfe3b327b9a500a937. Physical installation, native calendar/printed card and two-device OPAC acceptance remain owner checks. No owner database, installation, commit or push changes. New text has English fallback and is not newly owner-reviewed Malayalam. All other requested changes remain queued.10:15 fallback automation paused after owner resumed; no duplicate task running.
 
 This supersedes the earlier PLANNED/in-progress checkpoints for these four items only. Installer: `D:/Pusthakam/src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe`.
+
+## Queued December requests resumed
+
+2026-12-01T10:16:14.231Z
+
+Owner authorized proceeding with the previous installer walkthrough pending. SRCH-CATALOGUE saved-search controls now share a desktop row and stack at narrow widths. The main search controls already use matching heights. Both focused Catalogue suites passed (29 tests). Added the full public product name to the website home/download pages and the Windows setup caption. English/Malayalam visual checks, website checks and installer compilation remain pending. Next: verify these changes and continue the remaining December requests.
+
+## Queued December requests in progress
+
+2026-12-01T10:22:28.446Z
+
+Saved-search alignment passed 29 focused tests and type checking. Public name added to website home/download and Windows setup caption. Removed 14 startup excerpts whose wording lacked a direct reading, books or libraries connection. All 26 boot tests passed, including historical source hash checks. Fresh web retrieval returned 401; original-page review gaps remain. Periodicals now has separate Volume and Issue through form, API and migration 0030; requires at least one and preserves old issue text. Periodicals tests running. The installer build started before the quote and periodicals edits and cannot verify them. Next: finish periodicals upgrade and workflow checks, repackage, and continue the remaining account, authority and acquisition requests.
+
+## Periodicals volume and issue verified in focused checks
+
+Five Periodicals frontend tests, six native serial service tests and TypeScript passed. In-memory migration 29 to 30 preserved the legacy issue row and existing notes, upheld uniqueness by subscription and volume/issue, and passed foreign_key_check. Volume-only, issue-only and combined identifiers are accepted. Both blank is rejected. Existing generated designations remain intact. Next: acquisition requester prefix suggestions using active member names and existing department values. Windows installer packaging and bilingual visual acceptance remain open.
+
+## Acquisition requester suggestions implemented
+
+2026-12-01T10:30:01.970Z
+
+Staff acquisition request form uses selectable member and department suggestions with a prefix query keyed to the active input. Department options come from existing active member records. Members include their member number in the saved display text, and staff can continue entering free-text requesters. Rust enforces acquisitions.write and returns only names and member numbers. Native transport regression, frontend suite and TypeScript are running. Next: authenticated OPAC book submissions and the remaining December requests.
+
+## Authenticated OPAC book request wired to Acquisitions
+
+2026-12-01T10:33:13.309Z
+
+Signed-in OPAC now renders the matching book fields and submits to a session- and CSRF-checked route. Migration 0031 links requests to the authenticated member and deduplicates retries by member and submission key. Staff see pending OPAC requests with member name and number through the existing queue. Shared field validation and persistence preserve staff requests. TypeScript and four Acquisitions tests passed for requester suggestions before the OPAC changes. Windows setup caption built successfully in the earlier snapshot. Next: verify the real OPAC route and continue account and authority work.
+
+## Catalogue authority links and OPAC credential flows implemented
+
+2026-12-01T10:40:31.494Z
+
+Added relationship-scoped Catalogue navigation for authors, publishers, subjects, browse categories, complete classification schemes and class prefixes. Scoped results retain issued holdings, exclude withdrawn-only records, paginate normally and preserve the chosen Classification tab on Back. In OPAC, members can change passwords and staff resets revoke active sessions. New member creation assigns a unique OPAC username and uses a normalized phone password when parsing succeeds. Existing credentials stay intact on name/phone edits. These code paths are pending combined verification. Next: run all focused checks, inspect responsive layouts, and package a single Windows build of the batch.
+
+## Queued December features passed combined automated tests
+
+2026-12-01T10:48:30.965Z
+
+All nine queued changes are in source. TypeScript, ESLint, OPAC JavaScript syntax, 104 focused frontend tests and all 172 Rust library tests passed. The Rust suite covered relationship-filtered holdings, periodicals, authenticated OPAC book request retries and password change/staff reset. Requester suggestions passed earlier desktop IPC prefix checks. Full IPC with the new viewer denial and new-member credential regression is running. First Edge layout session timed out navigating to the local preview and will be retried. Next: finish IPC and browser layout checks, then package the batch.
+
+## Desktop and browser checks passed, installer building
+
+2026-12-01T12:29:32.889Z
+
+All 41 desktop IPC tests passed, including credentials and requester prefixes, member-number disambiguation, and viewer denial. The requester test passed again via browser staff HTTP. Edge geometry passed at 1366px and 390px in both English and Malayalam. The saved-search controls share a desktop baseline and height, stack in order at 390px and keep their help below the text box. No horizontal document overflow appeared. The second Edge attempt used an invalid unquoted attribute selector in the harness and was corrected. A focused Koha import rerun is checking the final adjustment for reserving upcoming member numbers. The Windows NSIS build is running.
+
+### December implementation details
+
+- The website home and download pages and the Windows setup caption use **Pusthakam Library Management System**. The installed app, shortcut and window retain **Pusthakam**.
+- The 86 active startup quotations retain their existing review records. The relevance pass removed 14 excerpts. Fresh primary-source retrieval remains open in SPLASH_QUOTE_SOURCES.md.
+- New members and Koha patron imports receive an OPAC username based on lowercase ASCII letters and digits from the full name. Numeric suffixes resolve collisions. Names that produce fewer than three characters use `member-<id>`. The initial password uses the normalized local phone digits when unambiguous, including compact Indian country-code forms and explicitly separated international codes. Missing or ambiguous phones leave the password unset. Existing contact-based verification remains available for accounts without an assigned password. Editing a member's name or phone preserves their credentials.
+- A member changing their password supplies their current credential. Staff can use the existing member profile editor to assign a replacement. Both actions invalidate active OPAC sessions and record an audit entry.
+- Migration 0030 preserves existing serial issue designations as text. The add-issue form accepts Volume, Issue, or both and requires at least one. Uniqueness is per subscription and designation pair.
+- Catalogue links use the chosen contributor, publisher, subject, category, scheme or class. Class links include the code prefix within the same scheme. Results count non-withdrawn holdings and include issued copies. Search and pagination run within the scope, and the explicit Available now filter remains available.
+- Acquisition requester suggestions display up to 20 matches from active members and their departments. A member selection saves the name and member number as display text. Historical requester text and manual entry are supported.
+- Migration 0031 links submitted OPAC book requests to the authenticated member. A repeat submission key returns the existing request. Pending requests appear directly in staff Acquisitions with their OPAC origin and the member's name and number. The staff approval workflow governs further processing.
+
+## Nine queued changes implemented and Windows installer ready
+
+2026-12-01T12:40:53.565Z
+
+Implemented and packaged the nine queued December requests. The 104 focused frontend tests, 172 Rust library tests and 41 desktop IPC tests passed. Requester suggestions passed browser staff HTTP, the final Koha import rerun passed, and Edge confirmed Catalogue alignment in English and Malayalam at 1366px and 390px. Migration 0029 through 0031 preserved historical Periodicals and Acquisitions rows in an isolated fixture. TypeScript, ESLint, Rust formatting, OPAC JavaScript syntax and diff checks passed. The Windows NSIS installer is at src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe, 8528048 bytes, SHA-256 990bbd55918a3c5d132676df2fbc51728b26f179d887b56ee7dac2389a3b7f85. Outstanding acceptance includes the physical installation, printer and two-device OPAC walkthrough. The 86 retained quotes use the November review and checksums. Fresh sources failed via both web tools and direct fetch. Next: validate the installer on the owner machine when available. The roadmap's macOS and Linux smoke milestone remains open.
+
+## Member statements and designed report outputs implemented
+
+2026-12-01T13:18:40.317Z
+
+Member Fines reuses the Circulation payment receipt and opens a printable all-pages assessed-fines statement with currency-separated balances and a consistency check between pages. Reports include library identity, filters and generation date in preview and exports. Both modes style XLSX with typed dates/numbers and repeatable headings. PDF wraps long labels and titles and paginates repeating headings. CSV behavior is preserved. Embedded OPAC HTTP coverage now includes session, hold/cancel and logout as well as request/password flows. Initial frontend suite passed 66 of 67 and needed a command-specific report mock after the new library lookup. Initial Rust compile failed because chrono was unavailable. Corrected both. ESLint passed. Native/frontend reruns and visual export sample checks are in progress.
+
+## Member Profile Batch 3 and report designs implemented
+
+2026-12-01T13:26:57.185Z
+
+From Members > profile > Fines, staff can print individual payment receipts from settlement history or preview and print the full fine account statement with balances by currency. OPAC loopback HTTP coverage includes session, login, hold, cancellation, logout, book requests and password changes. Reports use the polished design by default and offer simple preview, print, PDF and XLSX with the same report data. CSV behavior is unchanged. All 68 focused frontend tests, production build and lint passed. All 174 native tests passed before the final PDF contrast/wrapping adjustment. Four final export tests passed after it. Both final two-page PDF samples were rendered and inspected. Both workbooks reopened with 45 matching rows and reconciled currencies. Physical print, native Save As and Windows installer rebuild remain open. Native PDF still uses WinAnsi and has limited non-Latin script support. Next: run those native acceptance checks on a rebuilt package if needed.
+
+## Malayalam report PDF rendering verified in Edge
+
+2026-12-01T16:12:54.326Z
+
+Reports with text outside the direct PDF encoding, including Malayalam titles and library names, open the browser print dialog through Export PDF. The selected report design and current report snapshot are preserved, with the bundled Malayalam font in both print font stacks. The 16 focused report tests, production build and ESLint passed. An isolated Edge run used the production Reports UI with synthetic staff responses to generate polished and simple PDFs. Both pages were rendered and visually inspected. pypdf confirmed self-contained Noto Sans Malayalam Type 3 glyphs in both PDFs. Exact copy/extraction failed for the shaped Malayalam in the sample. A Windows installer rebuild and native WebView2 print dialog check remain open. Next: test Export PDF and Save as PDF from the rebuilt application with a Malayalam library name and title.
+
+## Owner approved English report wording
+
+2026-12-01T16:17:52.176Z
+
+Report documents use English for built-in titles, headings, column labels, and summaries in preview, print, PDF, XLSX, and CSV, regardless of the interface language. Library names, book titles, member names, and other source text retain their entered language. The on-screen Reports controls remain eligible for normal app localization. Keep generated report wording out of the Malayalam review queue. This is a documentation decision. Next: rebuild the Windows installer and verify a PDF report containing Malayalam source text in the desktop print dialog.
+
+## Development backlog and release handoff saved
+
+2026-12-01T16:45:26.768Z
+
+Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained. See the [consolidated handoff](SESSION_HANDOFF.md) and [open checklist](PENDING_WORK.md).

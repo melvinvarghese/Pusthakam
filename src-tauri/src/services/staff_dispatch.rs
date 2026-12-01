@@ -328,6 +328,9 @@ pub fn dispatch(
         "acquisitions_list_requests" => {
             crate::commands::acquisitions::acquisitions_list_requests::dispatch(state, args)
         }
+        "acquisitions_requester_suggestions" => {
+            crate::commands::acquisitions::acquisitions_requester_suggestions::dispatch(state, args)
+        }
         "acquisitions_create_request" => {
             crate::commands::acquisitions::acquisitions_create_request::dispatch(state, args)
         }

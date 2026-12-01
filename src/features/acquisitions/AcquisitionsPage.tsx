@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/Button";
@@ -160,6 +160,7 @@ function RequestsTab({ writable, currency }: { writable: boolean; currency: stri
                     </td>
                     <td className="px-4 py-2.5">
                       <div>{r.requestedBy}</div>
+                      {r.requestingMemberId != null && <div className="text-xs text-muted">OPAC</div>}
                       {r.requestReason && <div className="text-muted italic">{r.requestReason}</div>}
                     </td>
                     <td className="px-4 py-2.5">
@@ -226,6 +227,13 @@ function NewRequestModal({ onClose, currency }: { onClose: () => void; currency:
   const [copies, setCopies] = useState("1");
   const [requestedBy, setRequestedBy] = useState("");
   const [reason, setReason] = useState("");
+  const requesterListId = useId();
+  const requesterPrefix = requestedBy.trim();
+  const requesterSuggestions = useQuery({
+    queryKey: ["acquisitions-requester-suggestions", requesterPrefix],
+    queryFn: () => acquisitionsApi.requesterSuggestions(requesterPrefix),
+    enabled: requesterPrefix.length > 0,
+  });
 
   const create = useMutation({
     mutationFn: (input: CreateRequestInput) => acquisitionsApi.createRequest(input),
@@ -278,9 +286,19 @@ function NewRequestModal({ onClose, currency }: { onClose: () => void; currency:
         <TextField
           label="Requested By (Patron / Department)"
           value={requestedBy}
+          list={requesterListId}
+          autoComplete="off"
+          maxLength={230}
           onChange={(e) => setRequestedBy(e.target.value)}
           required
         />
+        <datalist id={requesterListId}>
+          {requesterSuggestions.data?.map(({ name, memberNumber }) => (
+            <option key={memberNumber ?? name}
+              value={memberNumber ? `${name} (${memberNumber})` : name}
+              label={memberNumber ? "Member" : "Department"} />
+          ))}
+        </datalist>
         <div>
           <label className="block text-[13px] font-medium mb-1">Reason / Notes</label>
           <textarea

@@ -24,9 +24,11 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 
 ## 2. Features not built yet
 
-- [ ] Polished report designs by default plus an unchecked "Use simple report design" option (preview, PDF, print, styled XLSX; CSV stays data-only). Source: DEVELOPMENT_ROADMAP "Planned report presentation enhancement", REPORT_DESIGN_PLAN.md.
+- [x] Polished and simple report designs implemented 1 December 2026. Preview, print, PDF and styled XLSX share the same report records. Both sample PDFs rendered and both XLSX samples reopened. Physical printing and native Save As remain listed in real-world testing. Source: REPORT_DESIGN_PLAN.md.
+
+- [x] Member Profile Batch 3 implemented 1 December 2026. Member Fines now prints payment receipts and a full fine account statement. Member UI tests and the expanded loopback OPAC HTTP test passed. Source: SESSION_HANDOFF.md.
 - [ ] **Post-release Koha parity 1:** Author, publisher and subject authority records; subject hierarchies; merge/rename; and permissioned bulk edit/archive (never hard delete). Keep routine catalogue workflows simple. Source: DEVELOPMENT_ROADMAP "Deferred Koha-parity additions", KI-017.
-- [ ] **Patron book requests (expanded 1 December 2026):** Signed-in OPAC members can recommend/request a book using the same book-detail fields as admin acquisition requests; submitted requests appear directly in staff Acquisitions as pending, linked to the authenticated member. Source: DEVELOPMENT_ROADMAP "Signed-in OPAC book requests into Acquisitions - 1 December 2026"; supersedes the earlier separate suggestion-intake wording. Planned; implementation/verification pending.
+- [x] **Patron book requests:** Done 1 December 2026. Signed-in OPAC members submit the same book details used by staff. Acquisitions shows the pending request and the authenticated member. Embedded HTTP test `patron_book_request_and_password_change_use_authenticated_http_session` verified authentication, CSRF, saved fields, session identity and repeat submission. Source: DEVELOPMENT_ROADMAP.
 - [ ] **Post-release Koha parity 3:** Explicit, optional online Z39.50/SRU copy cataloguing in Add Record; import a selected external bibliographic record into the local catalogue without making daily use network-dependent. Source: DEVELOPMENT_ROADMAP "Deferred Koha-parity additions".
 - [ ] **Post-release Koha parity 4:** Richer serials operations: configurable issue-number patterns, routing lists, renewal reminders and vendor claim notices. Source: DEVELOPMENT_ROADMAP "Deferred Koha-parity additions".
 - [x] OPAC browse categories instead of DDC class buttons (owner decision 27 Nov 2026, DECISIONS "OPAC browse categories"). Done 27 Nov 2026 on branch `opac-browse-categories`: migration 0025, Rust tests `services::browse_categories::tests::*`, `services::lan::tests` OPAC filter test, IPC tests `browse_categories_drive_record_categories_and_need_permission` and the `/api/opac/categories` route check; Vitest `browseCategories.test.ts`.
@@ -53,6 +55,8 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [x] Simplify first-run language selection (owner request 28 Nov 2026): show it only on setup step 1; retain the choice silently for every later step; change the control label from `Language / ഭാഷ` to `Language`; keep `English` and `മലയാളം` as the dropdown choices. Preserve the per-device setting, immediate translation behaviour, entered setup data and accessibility label association. Tests: update `SetupWizard` language tests for step-one-only visibility, English/Malayalam selection and preserved submission data. Source: DEVELOPMENT_ROADMAP "Setup-wizard language selection simplification". Done 30 November 2026: first-step-only control labelled Language; source state persists across later steps. SetupWizard and translation tests passed in the 58-test focused run; TypeScript/Vite build passed.
 
 ## 3. Real-world testing
+
+- [ ] Rebuild the Windows installer to include Member Profile Batch 3 and the latest report work. Verify native **Export PDF → Save as PDF** in both designs with a Malayalam title and English report labels, plus receipt and full account statement printing. Source: REPORT_DESIGN_PLAN and SESSION_HANDOFF.
 
 - [ ] **[owner]** Install from the NSIS installer on a clean Windows PC; click through setup, catalogue, circulation, fines, reports; uninstall and reinstall and confirm data survives. Source: DEVELOPMENT_ROADMAP phases 2-4, S-R05.
 - [ ] **[owner]** Import a real Koha export and reconcile record counts. Source: KI-015.
@@ -105,24 +109,24 @@ Source: owner decisions recorded 27 November 2026 in PROGRESS.md, PROGRESS.json,
 ## Owner requirements - 1 December 2026
 
 - [x] Replace fixed membership renewal with **Renew Membership** and a calendar for selecting/confirming the new expiry. Done1December2026: UI confirmation/cancellation regression, backend date/extension validation and desktop/browser-staff command tests passed. Source: DEVELOPMENT_ROADMAP four-improvement implementation checkpoint. Windows installer built1December2026; physical acceptance pending.
-- [ ] Use **Pusthakam Library Management System** publicly and before installation; retain **Pusthakam** as the installed app name. Source: same roadmap section.
-- [ ] Review active startup quotations for direct relevance to books, reading or libraries and verified wording/attribution; remove unrelated quotes. Source: same roadmap section and SPLASH_QUOTE_SOURCES.md.
+- [x] Public product naming. Done 1 December 2026. The home and download page metadata and the compiled Windows setup caption use **Pusthakam Library Management System**. The installed app continues to display **Pusthakam**. Windows NSIS built successfully.
+- [ ] Finish original-source wording and attribution checks for the startup quotations. The 1 December 2026 relevance pass removed 14 excerpts and all 26 boot tests passed. Fresh primary-source retrieval returned HTTP 401. Remaining access and edition gaps are listed in SPLASH_QUOTE_SOURCES.md.
 
 ## OPAC account and notification requirements - 1 December 2026
 
 - [x] OPAC **Forgot password?** opens a staff-contact popup. Done1December2026: actual OPAC script test opens/closes dialog without submitting credentials. Windows installer built1December2026; physical acceptance pending.
-- [ ] Automatic lowercase full-name usernames with numeric collision suffixes and phone-without-country-code initial passwords; define missing phone/non-Latin/import edge cases.
-- [ ] Member password change and admin password reassignment; review existing credential editor and complete end-to-end workflow.
+- [x] Automatic OPAC usernames and initial phone-derived passwords. Done 1 December 2026. `new_members_receive_unique_opac_credentials_without_overwriting_on_edit` verified numeric suffixes, Argon2id hashing, unset passwords for missing phones and preservation after name and phone edits. See DEVELOPMENT_ROADMAP for username and phone rules.
+- [x] Member password change and staff password reassignment. Done 1 December 2026. `patron_book_request_and_password_change_use_authenticated_http_session` verified current credential checks, session revocation, new password sign-in and staff reassignment.
 - [x] Persistent admin dashboard notification for new successful OPAC holds. Done1December2026: migration0029; atomic rollback/durability/duplicate regression and actual notification payload/read acknowledgement through desktop IPC and browser staff HTTP passed.30-second polling, shared admin acknowledgement, exact hold link. Windows installer built1December2026; two-device acceptance pending.
 
-Source for all four: DEVELOPMENT_ROADMAP "OPAC member accounts and hold notifications - 1 December 2026". Planned only; implementation and acceptance checks pending.
+Source for all four: DEVELOPMENT_ROADMAP "OPAC member accounts and hold notifications - 1 December 2026" and the December implementation checkpoints. Physical and two-device acceptance remain open.
 
 - [x] **Include photo** checkbox on member card/label printing. Done1December2026: preview/print omission leaves saved profile photo intact, default included; photo/no-photo regression and hardware printing checks passed. Owner previously confirmed upload works. Windows installer built1December2026; physical print acceptance pending.
 
-- [ ] Separate optional **Volume** and **Issue** fields for periodicals; allow either or both, preserve existing identifiers, and permit repeated issue numbers in different volumes. Source: DEVELOPMENT_ROADMAP "Separate periodical Volume and Issue - 1 December 2026". Planned; implementation/upgrade tests pending.
+- [x] Separate **Volume** and **Issue** fields for periodicals. Done 1 December 2026. Either field or both is accepted. Six Rust service tests, five frontend tests and the in-memory 0029-to-0030 upgrade verified legacy identifier preservation and repeated issue numbers across volumes.
 
-- [ ] Fix Catalogue search-control alignment reported in owner screenshot, especially saved-search dropdown, Search name and Save search; check main filter row and responsive/bilingual layout. Source: DEVELOPMENT_ROADMAP "Catalogue search control alignment - 1 December 2026". Planned; visual acceptance pending.
+- [x] Align Catalogue saved-search and main filter controls. Done 1 December 2026. Twenty-nine focused tests passed and Edge confirmed equal control heights, correct stacking and no overflow at desktop and narrow widths in English and Malayalam.
 
-- [ ] Classification & Authorities: clickable author, classification schedule, category, publisher and subject entries opening their matching library books in a filtered catalogue view. Source: DEVELOPMENT_ROADMAP "Classification and Authorities catalogue links - 1 December 2026". All five requested paths remain planned; implementation and verification pending.
+- [x] Classification & Authorities links for author, classification schedule, category, publisher and subject. Done 1 December 2026. `authority_scopes_search_linked_holdings_and_paginate` tested relationship matching, issued holdings, descendant class prefixes, withdrawn copies, availability and pagination.
 
-- [ ] Acquisition-request requester autocomplete for members and departments: narrow by typed name prefix, click to select, show member number alongside each member name. Preserve historical requests. Source: DEVELOPMENT_ROADMAP "Acquisition requester autocomplete - 1 December 2026". Planned; implementation/verification pending.
+- [x] Acquisition requester autocomplete. Done 1 December 2026. Desktop IPC and browser staff HTTP checked prefix narrowing, same-name member numbers, department deduplication and permission denial. Manual requester entry and historical values are supported.

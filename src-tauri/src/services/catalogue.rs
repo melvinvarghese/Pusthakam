@@ -142,10 +142,22 @@ pub struct SearchQuery {
     pub collection_id: Option<i64>,
     pub only_available: bool,
     pub include_archived: bool,
+    pub scope: Option<CatalogueScope>,
     /// "relevance" (default with text), "title" (default without), "year", "recent".
     pub sort: Option<String>,
     pub page: i64,
     pub page_size: i64,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(tag = "kind", content = "id", rename_all = "camelCase")]
+pub enum CatalogueScope {
+    Author(i64),
+    Publisher(i64),
+    Subject(i64),
+    Category(i64),
+    Scheme(i64),
+    Class(i64),
 }
 
 #[derive(Debug, Serialize)]
@@ -812,8 +824,19 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
         ""
     };
     let nothing_clause = if nothing { "AND 0" } else { "" };
+    let scope = q.scope.as_ref().map(|scope| match scope {
+        CatalogueScope::Author(id) => (id, "EXISTS (SELECT 1 FROM record_contributors c WHERE c.record_id = r.id AND c.contributor_id = :scope_id AND c.role = 'author')"),
+        CatalogueScope::Publisher(id) => (id, "(r.publisher_id = :scope_id OR (r.publisher_id IS NULL AND r.publisher = (SELECT name FROM publishers WHERE id = :scope_id) COLLATE NOCASE))"),
+        CatalogueScope::Subject(id) => (id, "EXISTS (SELECT 1 FROM record_subjects s WHERE s.record_id = r.id AND s.subject_id = :scope_id)"),
+        CatalogueScope::Category(id) => (id, "EXISTS (SELECT 1 FROM record_categories c WHERE c.record_id = r.id AND c.category_id = :scope_id AND c.source <> 'excluded')"),
+        CatalogueScope::Scheme(id) => (id, "r.classification_scheme_id = :scope_id"),
+        CatalogueScope::Class(id) => (id, "EXISTS (SELECT 1 FROM classification_entries e WHERE e.id = :scope_id AND e.scheme_id = r.classification_scheme_id AND substr(r.classification_number, 1, length(e.code)) = e.code COLLATE NOCASE)"),
+    });
+    let scope_clause = scope.map(|(_, relation)| format!(
+        "AND {relation} AND EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.status <> 'withdrawn')"
+    )).unwrap_or_default();
     let where_sql = format!(
-        "WHERE (:archived = 1 OR r.archived_at IS NULL) {filter_fts} {filter_ids} {nothing_clause}
+        "WHERE (:archived = 1 OR r.archived_at IS NULL) {filter_fts} {filter_ids} {nothing_clause} {scope_clause}
          AND (:collection IS NULL OR EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.collection_id = :collection))
          AND (:only_available = 0 OR EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.status = 'available'))"
     );
@@ -853,6 +876,9 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
     }
     if let Some(j) = &ids_json {
         base.push((":ids", j));
+    }
+    if let Some((id, _)) = scope {
+        base.push((":scope_id", id));
     }
 
     let total: i64 = conn.query_row(&sql_count, base.as_slice(), |r| r.get(0))?;
@@ -1455,6 +1481,98 @@ mod tests {
 
     fn titles(r: &SearchResult) -> Vec<&str> {
         r.rows.iter().map(|x| x.title.as_str()).collect()
+    }
+
+    #[test]
+    fn authority_scopes_search_linked_holdings_and_paginate() {
+        let f = fx();
+        f.c.execute_batch(
+            "INSERT INTO publishers (id, name) VALUES (900, 'Example Press');
+             INSERT INTO browse_categories (id, name) VALUES (900, 'Reading Group');
+             INSERT INTO classification_entries (id, scheme_id, code, title) VALUES (900, 1, '899.77', 'Test range');",
+        ).unwrap();
+        let mut linked = rec("First linked title");
+        linked.contributors = vec![author("Linked Author")];
+        linked.publisher = Some("Example Press".into());
+        linked.subjects = vec!["Linked Subject".into()];
+        linked.classification_scheme_id = Some(1);
+        linked.classification_number = Some("899.771".into());
+        linked.categories = Some(vec![900]);
+        let first = save_record(&f.c, None, &linked).unwrap();
+        add_copies(&f.c, None, first, &batch(&f, 1)).unwrap();
+        f.c.execute(
+            "UPDATE physical_items SET status = 'on_loan' WHERE record_id = ?1",
+            [first],
+        )
+        .unwrap();
+        linked.title = "Second linked title".into();
+        let second = save_record(&f.c, None, &linked).unwrap();
+        add_copies(&f.c, None, second, &batch(&f, 1)).unwrap();
+        linked.title = "Withdrawn title".into();
+        let withdrawn = save_record(&f.c, None, &linked).unwrap();
+        add_copies(&f.c, None, withdrawn, &batch(&f, 1)).unwrap();
+        f.c.execute(
+            "UPDATE physical_items SET status = 'withdrawn' WHERE record_id = ?1",
+            [withdrawn],
+        )
+        .unwrap();
+        let unrelated = save_record(
+            &f.c,
+            None,
+            &rec("Linked Author Linked Subject Example Press"),
+        )
+        .unwrap();
+        add_copies(&f.c, None, unrelated, &batch(&f, 1)).unwrap();
+        f.c.execute("INSERT INTO record_categories (record_id, category_id, source) VALUES (?1, 900, 'excluded')", [unrelated]).unwrap();
+        let author_id =
+            f.c.query_row(
+                "SELECT id FROM contributors WHERE name = 'Linked Author'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        let subject_id =
+            f.c.query_row(
+                "SELECT id FROM subjects WHERE heading = 'Linked Subject'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        for scope in [
+            CatalogueScope::Author(author_id),
+            CatalogueScope::Subject(subject_id),
+            CatalogueScope::Publisher(900),
+            CatalogueScope::Category(900),
+            CatalogueScope::Scheme(1),
+            CatalogueScope::Class(900),
+        ] {
+            let mut query = SearchQuery {
+                scope: Some(scope),
+                page_size: 1,
+                ..Default::default()
+            };
+            let results = search(&f.c, &query).unwrap();
+            assert_eq!(results.total, 2);
+            assert_eq!(results.rows[0].id, first);
+            assert_eq!(results.rows[0].available_copies, 0);
+            query.page = 2;
+            assert_eq!(search(&f.c, &query).unwrap().rows[0].id, second);
+            query.page = 1;
+            query.only_available = true;
+            assert_eq!(search(&f.c, &query).unwrap().total, 1);
+        }
+        assert_eq!(
+            search(
+                &f.c,
+                &SearchQuery {
+                    scope: Some(CatalogueScope::Subject(-1)),
+                    ..Default::default()
+                }
+            )
+            .unwrap()
+            .total,
+            0
+        );
     }
 
     #[test]

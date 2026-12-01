@@ -1128,6 +1128,82 @@ fn handle_http_connection(
                 );
             }
 
+            if uri == "/api/opac/patron/change-password" {
+                let Ok(input) = serde_json::from_str(body_str) else {
+                    return send_patron_json(
+                        &mut stream,
+                        400,
+                        r#"{"error":"Invalid password change request."}"#,
+                        None,
+                    );
+                };
+                return match crate::services::opac_patron::change_password(
+                    &mut conn, member_id, input,
+                ) {
+                    Ok(()) => {
+                        let cookie = crate::services::opac_patron::clear_session(&head);
+                        send_patron_json(&mut stream, 200, r#"{"changed":true}"#, Some(&cookie))
+                    }
+                    Err(AppError::Validation(message)) => send_patron_json(
+                        &mut stream,
+                        400,
+                        &serde_json::json!({"error": message}).to_string(),
+                        None,
+                    ),
+                    Err(AppError::Permission(message)) => send_patron_json(
+                        &mut stream,
+                        403,
+                        &serde_json::json!({"error": message}).to_string(),
+                        None,
+                    ),
+                    Err(_) => send_patron_json(
+                        &mut stream,
+                        500,
+                        r#"{"error":"Could not change the password. Please try again."}"#,
+                        None,
+                    ),
+                };
+            }
+
+            if uri == "/api/opac/patron/book-request" {
+                let Ok(input) = serde_json::from_str(body_str) else {
+                    return send_patron_json(
+                        &mut stream,
+                        400,
+                        r#"{"error":"Invalid book request."}"#,
+                        None,
+                    );
+                };
+                return match crate::services::acquisitions::create_patron_request(
+                    &mut conn, member_id, input,
+                ) {
+                    Ok(id) => send_patron_json(
+                        &mut stream,
+                        200,
+                        &serde_json::json!({"id": id}).to_string(),
+                        None,
+                    ),
+                    Err(AppError::Validation(message)) => send_patron_json(
+                        &mut stream,
+                        400,
+                        &serde_json::json!({"error": message}).to_string(),
+                        None,
+                    ),
+                    Err(AppError::NotFound(_)) => send_patron_json(
+                        &mut stream,
+                        404,
+                        r#"{"error":"Member account unavailable."}"#,
+                        None,
+                    ),
+                    Err(_) => send_patron_json(
+                        &mut stream,
+                        500,
+                        r#"{"error":"Could not submit the book request. Please try again."}"#,
+                        None,
+                    ),
+                };
+            }
+
             if uri == "/api/opac/patron/hold" {
                 let input: crate::services::opac_patron::PatronHoldInput =
                     match serde_json::from_str(body_str) {
@@ -1864,6 +1940,182 @@ mod tests {
             .contains("\"onlineCoversEnabled\":true"));
 
         // Clean shutdown
+        handle.stop();
+    }
+
+    #[test]
+    fn patron_book_request_and_password_change_use_authenticated_http_session() {
+        let (dir, mut conn) = test_db();
+        let probe = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = probe.local_addr().unwrap().port();
+        drop(probe);
+        let admin = admin_session();
+        update_config(
+            &conn,
+            &admin,
+            &UpdateLanConfigInput {
+                enabled: true,
+                bind_address: "127.0.0.1".into(),
+                port,
+                server_name: "Test Library".into(),
+                opac_enabled: true,
+                browser_staff_enabled: false,
+                public_base_url: None,
+            },
+        )
+        .unwrap();
+        conn.execute_batch(
+            "INSERT INTO member_categories (id, name) VALUES (1, 'Reader');
+             INSERT INTO members (id, member_number, name, category_id, email, expires_on)
+             VALUES (34321, 'P-42', 'Patron Test', 1, 'reader@example.test', date('now','+365 days'));
+             INSERT INTO item_categories (id, name) VALUES (1, 'General');
+             INSERT INTO circulation_policies (member_category_id, item_category_id, loan_days, max_loans, max_renewals, renewal_days, fine_per_day_minor, fine_grace_days, reservation_hold_days)
+             VALUES (1, 1, 14, 5, 2, 7, 100, 0, 3);
+             INSERT INTO bibliographic_records (id, title) VALUES (1, 'Hold test title');
+             INSERT INTO physical_items (id, record_id, accession_no, barcode, item_category_id, status)
+             VALUES (1, 1, 'ACC-1', 'BK-001', 1, 'available');",
+        ).unwrap();
+        let mut handle =
+            start_lan_listener(dir.path().join("test.sqlite3"), "127.0.0.1", port).unwrap();
+        let send = |path: &str, cookie: &str, csrf: &str, data: &serde_json::Value| {
+            let body = data.to_string();
+            let mut stream = TcpStream::connect(("127.0.0.1", port)).unwrap();
+            stream
+                .set_read_timeout(Some(Duration::from_secs(10)))
+                .unwrap();
+            write!(stream, "POST /api/opac/patron/{path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\nCookie: {cookie}\r\nX-CSRF-Token: {csrf}\r\nContent-Length: {}\r\n\r\n{body}", body.len()).unwrap();
+            let mut response = String::new();
+            stream.read_to_string(&mut response).unwrap();
+            response
+        };
+        let request = serde_json::json!({
+            "title": "Requested from OPAC", "author": "Author", "isbn": "9788126419999",
+            "publisher": "Publisher", "publicationYear": 2008, "estimatedPriceMinor": 25000,
+            "copies": 2, "requestReason": "Library reading list", "submissionKey": "retry-001",
+            "requestingMemberId": 999, "requestedBy": "Forged requester"
+        });
+        assert!(send("book-request", "", "", &request).starts_with("HTTP/1.1 401"));
+        let login = |credential: &str| {
+            send(
+                "login",
+                "",
+                "",
+                &serde_json::json!({
+                    "memberNumber": "P-42", "verification": credential
+                }),
+            )
+        };
+        let account = login("reader@example.test");
+        assert!(account.starts_with("HTTP/1.1 200"), "{account}");
+        let (headers, body) = account.split_once("\r\n\r\n").unwrap();
+        let cookie = headers
+            .lines()
+            .find_map(|line| {
+                let (name, value) = line.split_once(':')?;
+                name.eq_ignore_ascii_case("set-cookie")
+                    .then(|| value.trim().split(';').next().unwrap())
+            })
+            .unwrap();
+        let account: serde_json::Value = serde_json::from_str(body).unwrap();
+        let csrf = account["csrfToken"].as_str().unwrap();
+        let session = |cookie: &str| {
+            let mut stream = TcpStream::connect(("127.0.0.1", port)).unwrap();
+            stream
+                .set_read_timeout(Some(Duration::from_secs(10)))
+                .unwrap();
+            write!(stream, "GET /api/opac/patron/session HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nCookie: {cookie}\r\n\r\n").unwrap();
+            let mut response = String::new();
+            stream.read_to_string(&mut response).unwrap();
+            serde_json::from_str::<serde_json::Value>(response.split_once("\r\n\r\n").unwrap().1)
+                .unwrap()
+        };
+        assert_eq!(session("")["signedIn"], false);
+        assert_eq!(session(cookie)["member"]["memberNumber"], "P-42");
+        let hold = serde_json::json!({"recordId": 1});
+        assert!(send("hold", cookie, "wrong", &hold).starts_with("HTTP/1.1 403"));
+        assert!(send("hold", cookie, csrf, &hold).starts_with("HTTP/1.1 200"));
+        let account = session(cookie);
+        let reservation_id = account["reservations"][0]["id"].as_i64().unwrap();
+        assert!(send(
+            "cancel-hold",
+            cookie,
+            csrf,
+            &serde_json::json!({"reservationId": reservation_id})
+        )
+        .starts_with("HTTP/1.1 200"));
+        assert_eq!(session(cookie)["reservations"], serde_json::json!([]));
+        assert!(send("book-request", cookie, "wrong", &request).starts_with("HTTP/1.1 403"));
+        let receipt = send("book-request", cookie, csrf, &request);
+        assert!(receipt.starts_with("HTTP/1.1 200"), "{receipt}");
+        assert_eq!(
+            send("book-request", cookie, csrf, &request)
+                .split_once("\r\n\r\n")
+                .unwrap()
+                .1,
+            receipt.split_once("\r\n\r\n").unwrap().1
+        );
+        let rows = crate::services::acquisitions::list_requests(&conn, None).unwrap();
+        assert_eq!(rows.len(), 1);
+        let row = &rows[0];
+        assert_eq!(row.requested_by, "Patron Test (P-42)");
+        assert_eq!(row.requesting_member_id, Some(34321));
+        assert_eq!(row.status, "pending");
+        assert_eq!(row.title, "Requested from OPAC");
+        assert_eq!(row.author.as_deref(), Some("Author"));
+        assert_eq!(row.isbn.as_deref(), Some("9788126419999"));
+        assert_eq!(row.publisher.as_deref(), Some("Publisher"));
+        assert_eq!(row.publication_year, Some(2008));
+        assert_eq!(row.estimated_price_minor, Some(25000));
+        assert_eq!(row.copies, 2);
+        assert_eq!(row.request_reason.as_deref(), Some("Library reading list"));
+        assert!(send(
+            "change-password",
+            cookie,
+            csrf,
+            &serde_json::json!({
+                "currentPassword": "wrong", "newPassword": "new test password"
+            })
+        )
+        .starts_with("HTTP/1.1 403"));
+        assert!(send(
+            "change-password",
+            cookie,
+            csrf,
+            &serde_json::json!({
+                "currentPassword": "reader@example.test", "newPassword": "new test password"
+            })
+        )
+        .starts_with("HTTP/1.1 200"));
+        assert!(send("book-request", cookie, csrf, &request).starts_with("HTTP/1.1 401"));
+        assert!(login("new test password").starts_with("HTTP/1.1 200"));
+        crate::services::members::set_opac_credentials(
+            &mut conn,
+            &admin,
+            34321,
+            None,
+            Some("staff test reset"),
+            false,
+        )
+        .unwrap();
+        assert!(login("new test password").starts_with("HTTP/1.1 401"));
+        let reset_login = login("staff test reset");
+        assert!(reset_login.starts_with("HTTP/1.1 200"));
+        let (reset_headers, reset_body) = reset_login.split_once("\r\n\r\n").unwrap();
+        let reset_cookie = reset_headers
+            .lines()
+            .find_map(|line| {
+                let (name, value) = line.split_once(':')?;
+                name.eq_ignore_ascii_case("set-cookie")
+                    .then(|| value.trim().split(';').next().unwrap())
+            })
+            .unwrap();
+        let reset_account: serde_json::Value = serde_json::from_str(reset_body).unwrap();
+        let reset_csrf = reset_account["csrfToken"].as_str().unwrap();
+        assert!(
+            send("logout", reset_cookie, reset_csrf, &serde_json::json!({}))
+                .starts_with("HTTP/1.1 200")
+        );
+        assert_eq!(session(reset_cookie)["signedIn"], false);
         handle.stop();
     }
 

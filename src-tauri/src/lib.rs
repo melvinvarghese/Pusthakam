@@ -143,6 +143,7 @@ macro_rules! app_handlers {
             $crate::commands::acquisitions::acquisitions_save_budget,
             $crate::commands::acquisitions::acquisitions_archive_budget,
             $crate::commands::acquisitions::acquisitions_list_requests,
+            $crate::commands::acquisitions::acquisitions_requester_suggestions,
             $crate::commands::acquisitions::acquisitions_create_request,
             $crate::commands::acquisitions::acquisitions_approve_request,
             $crate::commands::acquisitions::acquisitions_reject_request,

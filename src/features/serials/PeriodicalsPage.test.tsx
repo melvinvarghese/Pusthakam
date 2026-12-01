@@ -135,6 +135,7 @@ it("views issues and handles check-in workflow", async () => {
       subscriptionId: 1,
       subscriptionTitle: "National Geographic",
       issueNumber: "Vol 249 No 1",
+      volume: null,
       expectedDate: "2026-01-01",
       receivedDate: null,
       status: "expected",
@@ -178,7 +179,7 @@ it("views issues and handles check-in workflow", async () => {
   const issuesTab = screen.getByRole("tab", { name: "Issue Check-In" });
   await user.click(issuesTab);
 
-  expect(await screen.findByText("Vol 249 No 1")).toBeInTheDocument();
+  expect(await screen.findByText("Issue Vol 249 No 1")).toBeInTheDocument();
   expect(screen.getByText("National Geographic")).toBeInTheDocument();
 
   // Click Check In button
@@ -186,7 +187,7 @@ it("views issues and handles check-in workflow", async () => {
   await user.click(checkInBtn);
 
   expect(await screen.findByRole("dialog")).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Check In Issue: Vol 249 No 1" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Check In: Issue Vol 249 No 1" })).toBeInTheDocument();
 
   // Check accession copy
   const accessionCheckbox = screen.getByLabelText(/Add copy to Accession Register/);
@@ -216,6 +217,7 @@ it("navigates to missing and claims tab and records a claim", async () => {
       subscriptionId: 1,
       subscriptionTitle: "The Hindu",
       issueNumber: "Vol. 148 No. 270",
+      volume: null,
       expectedDate: "2026-11-18",
       receivedDate: null,
       status: "missing",
@@ -245,7 +247,7 @@ it("navigates to missing and claims tab and records a claim", async () => {
   await user.click(missingTab);
 
   expect(await screen.findByText("The Hindu")).toBeInTheDocument();
-  expect(screen.getByText("Vol. 148 No. 270")).toBeInTheDocument();
+  expect(screen.getByText("Issue Vol. 148 No. 270")).toBeInTheDocument();
   expect(screen.getByText("2026-11-18")).toBeInTheDocument();
   expect(screen.getByText("None")).toBeInTheDocument();
 

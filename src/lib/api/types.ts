@@ -159,6 +159,7 @@ export interface AcquisitionRequest {
   currency: string;
   copies: number;
   requestedBy: string;
+  requestingMemberId?: number | null;
   requestReason: string | null;
   status: "pending" | "approved" | "rejected" | "ordered" | "received";
   rejectionReason: string | null;
@@ -320,6 +321,7 @@ export interface SerialIssue {
   subscriptionId: number;
   subscriptionTitle: string;
   issueNumber: string;
+  volume: string | null;
   expectedDate: string;
   receivedDate: string | null;
   status: "expected" | "received" | "missing" | "claimed" | "cancelled";
@@ -336,6 +338,7 @@ export interface SerialIssue {
 export interface AddIssueInput {
   subscriptionId: number;
   issueNumber: string;
+  volume?: string | null;
   expectedDate: string;
   notes?: string | null;
 }
@@ -754,11 +757,15 @@ export interface RecordSummary {
   archived: boolean;
 }
 
+export const catalogueScopeKinds = ["author", "publisher", "subject", "category", "scheme", "class"] as const;
+export interface CatalogueScope { kind: typeof catalogueScopeKinds[number]; id: number }
+
 export interface SearchQuery {
   text?: string | null;
   collectionId?: number | null;
   onlyAvailable?: boolean;
   includeArchived?: boolean;
+  scope?: CatalogueScope;
   sort?: "relevance" | "title" | "year" | "recent";
   page: number;
   pageSize: number;

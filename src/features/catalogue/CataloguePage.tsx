@@ -2,7 +2,7 @@ import { useTranslation } from "@/lib/translations";
 import { useEffect, useState } from "react";
 import { SavedSearches } from "./SavedSearches";
 import { BookCover } from "./BookCover";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CallNumberLabel } from "@/components/CallNumberLabel";
 import { PageHeader } from "@/components/PageHeader";
@@ -12,7 +12,7 @@ import { Chip } from "@/components/ui/Chip";
 import { Panel } from "@/components/ui/Panel";
 import { Modal } from "@/components/ui/Modal";
 import { ApiError, catalogueApi, toApiError } from "@/lib/api";
-import type { SearchQuery } from "@/lib/api/types";
+import { catalogueScopeKinds, type SearchQuery } from "@/lib/api/types";
 import { announce } from "@/lib/announcer";
 import { can, useSession } from "@/lib/session";
 import { ExportDialog } from "./ExportDialog";
@@ -21,12 +21,21 @@ import { RecordFormDialog } from "./RecordFormDialog";
 import { useConfig } from "./shared";
 
 const PAGE_SIZE = 25;
+const SCOPE_LABELS = {
+  author: "Author", publisher: "Publisher", subject: "Subject", category: "Category",
+  scheme: "Classification scheme", class: "Class and narrower numbers",
+};
 
 export function CataloguePage() {
   const { t } = useTranslation();
   const { session } = useSession();
   const canWrite = can(session, "catalogue.write");
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const scopeKind = catalogueScopeKinds.find(kind => kind === params.get("scope"));
+  const scopeId = Number(params.get("scopeId"));
+  const scope = scopeKind && Number.isSafeInteger(scopeId) && scopeId > 0 ? { kind: scopeKind, id: scopeId } : null;
+  const scopeName = params.get("scopeName")?.trim() || String(scopeId);
   const config = useConfig();
   const [text, setText] = useState("");
   const [debounced, setDebounced] = useState("");
@@ -55,9 +64,10 @@ export function CataloguePage() {
     },
   });
 
-  useEffect(() => setPage(1), [debounced, collectionId, onlyAvailable, includeArchived, sort]);
+  useEffect(() => setPage(1), [debounced, collectionId, onlyAvailable, includeArchived, sort, scopeKind, scopeId]);
 
-  const query: SearchQuery = { text: debounced, collectionId, onlyAvailable, includeArchived, sort, page, pageSize: PAGE_SIZE };
+  const query: SearchQuery = { text: debounced, collectionId, onlyAvailable, includeArchived, sort, page, pageSize: PAGE_SIZE,
+    ...(scope ? { scope } : {}) };
   const result = useQuery({
     queryKey: ["catalogue", "search", query, searchRun],
     queryFn: () => catalogueApi.search(query),
@@ -88,6 +98,11 @@ export function CataloguePage() {
         )}
       />
 
+      {scope && <div className="flex flex-wrap items-center gap-3 text-sm">
+        <p className="min-w-0 break-words"><strong>{t(SCOPE_LABELS[scope.kind])}</strong> · {scopeName}</p>
+        <Link to="/catalogue" className="text-primary underline">{t("Clear catalogue filter")}</Link>
+      </div>}
+
       <Panel aria-label={t("Catalogue search")}>
 
         <div className="flex flex-wrap items-center gap-3 border-b border-line p-3">
@@ -110,7 +125,7 @@ export function CataloguePage() {
             aria-label={t("Collection")}
             value={collectionId ?? ""}
             onChange={(e) => setCollectionId(e.target.value ? Number(e.target.value) : null)}
-            className="h-9 rounded-md border border-line-strong bg-surface px-2 text-[13px]"
+            className="h-9 max-w-full min-w-0 rounded-md border border-line-strong bg-surface px-2 text-[13px]"
           >
             <option value="">{t("All collections")}</option>
             {collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -119,7 +134,7 @@ export function CataloguePage() {
             aria-label={t("Sort by")}
             value={sort}
             onChange={(e) => setSort(e.target.value as typeof sort)}
-            className="h-9 rounded-md border border-line-strong bg-surface px-2 text-[13px]"
+            className="h-9 max-w-full min-w-0 rounded-md border border-line-strong bg-surface px-2 text-[13px]"
           >
             <option value="relevance">{t("Best match")}</option>
             <option value="title">{t("Title")}</option>
@@ -134,7 +149,7 @@ export function CataloguePage() {
             {t("Include archived")}</label>
         </div>
 
-        <SavedSearches key={session.userId} userId={session.userId}
+        {!scope && <SavedSearches key={session.userId} userId={session.userId}
           filter={{ text, collectionId, onlyAvailable, includeArchived, sort }}
           onApply={(filter) => {
             setText(filter.text ?? "");
@@ -145,7 +160,7 @@ export function CataloguePage() {
             setSort(filter.sort ?? "relevance");
             setPage(1);
             setSearchRun((run) => run + 1);
-          }} />
+          }} />}
 
         {result.isError && (
           <p role="alert" className="px-4 py-6 text-danger">

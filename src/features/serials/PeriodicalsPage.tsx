@@ -19,6 +19,11 @@ import { cn } from "@/lib/utils";
 
 type Tab = "subscriptions" | "issues" | "missing" | "expenditure";
 
+function issueDesignation(issue: Pick<SerialIssue, "volume" | "issueNumber">) {
+  return [issue.volume && `Volume ${issue.volume}`, issue.issueNumber && `Issue ${issue.issueNumber}`]
+    .filter(Boolean).join(" · ");
+}
+
 export default function PeriodicalsPage() {
   const [tab, setTab] = useState<Tab>("subscriptions");
   const [selectedSubId, setSelectedSubId] = useState<number | null>(null);
@@ -430,7 +435,7 @@ function IssuesTab({
               <tbody className="divide-y divide-line">
                 {issuesQuery.data.map((issue) => (
                   <tr key={issue.id} className="hover:bg-surface-alt/50">
-                    <td className="px-4 py-2.5 font-semibold text-fg">{issue.issueNumber}</td>
+                    <td className="px-4 py-2.5 font-semibold text-fg">{issueDesignation(issue)}</td>
                     <td className="px-4 py-2.5">{issue.subscriptionTitle}</td>
                     <td className="px-4 py-2.5">{issue.expectedDate}</td>
                     <td className="px-4 py-2.5">{issue.receivedDate || "—"}</td>
@@ -556,7 +561,7 @@ function MissingTab({ writable }: { writable: boolean }) {
                 {query.data.map((issue) => (
                   <tr key={issue.id} className="hover:bg-surface-alt/50">
                     <td className="px-4 py-2.5 font-semibold text-fg">{issue.subscriptionTitle}</td>
-                    <td className="px-4 py-2.5 font-medium">{issue.issueNumber}</td>
+                    <td className="px-4 py-2.5 font-medium">{issueDesignation(issue)}</td>
                     <td className="px-4 py-2.5 text-danger font-medium">{issue.expectedDate}</td>
                     <td className="px-4 py-2.5">
                       <IssueStatusBadge status={issue.status} />
@@ -817,13 +822,13 @@ function CheckInModal({
   };
 
   return (
-    <Modal title={`Check In Issue: ${issue.issueNumber}`} onClose={onClose}>
+    <Modal title={`Check In: ${issueDesignation(issue)}`} onClose={onClose}>
       {result ? (
         <div className="space-y-4 text-xs">
           <div className="p-3 bg-emerald-50 text-emerald-900 border border-emerald-200 rounded">
             <p className="font-semibold text-sm">Issue checked in successfully!</p>
             <p className="mt-1">
-              {issue.subscriptionTitle} · {issue.issueNumber} marked as received on {result.receivedDate}.
+              {issue.subscriptionTitle} · {issueDesignation(issue)} marked as received on {result.receivedDate}.
             </p>
           </div>
 
@@ -850,7 +855,7 @@ function CheckInModal({
           <div className="p-2.5 bg-surface-alt rounded text-xs">
             <span className="font-semibold block text-fg">{issue.subscriptionTitle}</span>
             <span className="text-muted block">
-              Issue: {issue.issueNumber} · Expected Delivery: {issue.expectedDate}
+              {issueDesignation(issue)} · Expected Delivery: {issue.expectedDate}
             </span>
           </div>
 
@@ -936,6 +941,7 @@ function AddIssueModal({
 }) {
   const qc = useQueryClient();
   const [issueNumber, setIssueNumber] = useState("");
+  const [volume, setVolume] = useState("");
   const [expectedDate, setExpectedDate] = useState(new Date().toISOString().slice(0, 10));
   const [notes, setNotes] = useState("");
 
@@ -950,10 +956,11 @@ function AddIssueModal({
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!issueNumber.trim() || !expectedDate) return;
+    if ((!volume.trim() && !issueNumber.trim()) || !expectedDate) return;
     addMutation.mutate({
       subscriptionId,
       issueNumber: issueNumber.trim(),
+      volume: volume.trim() || null,
       expectedDate,
       notes: notes.trim() || null,
     });
@@ -962,13 +969,15 @@ function AddIssueModal({
   return (
     <Modal title="Add Ad-hoc Periodical Issue" onClose={onClose}>
       <form onSubmit={onSubmit} className="space-y-4">
+        <TextField label="Volume" value={volume} maxLength={50}
+          onChange={(e) => setVolume(e.target.value)} autoFocus />
         <TextField
-          label="Issue Number or Designation"
+          label="Issue"
+          hint="Enter a volume, an issue, or both."
           value={issueNumber}
+          maxLength={50}
           onChange={(e) => setIssueNumber(e.target.value)}
           placeholder="e.g. Special Edition No. 1, Supplement 2026"
-          required
-          autoFocus
         />
         <TextField
           label="Expected Delivery Date"
@@ -991,7 +1000,7 @@ function AddIssueModal({
           <Button onClick={onClose} disabled={addMutation.isPending}>
             Cancel
           </Button>
-          <Button type="submit" variant="primary" disabled={addMutation.isPending}>
+          <Button type="submit" variant="primary" disabled={addMutation.isPending || (!volume.trim() && !issueNumber.trim())}>
             {addMutation.isPending ? "Adding…" : "Add Issue"}
           </Button>
         </div>

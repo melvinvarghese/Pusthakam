@@ -5,6 +5,7 @@ import { TextField } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { classificationApi, toApiError } from "@/lib/api";
 import type { BrowseCategory } from "@/lib/api/types";
+import { CatalogueScopeLink } from "./CatalogueScopeLink";
 
 /**
  * Member-facing browse categories ("Malayalam Fiction", "Physics") shown as buttons in the public
@@ -64,7 +65,7 @@ export function BrowseCategoriesTab({ writable }: { writable: boolean }) {
               query.data.map((c) => (
                 <tr key={c.id} className="hover:bg-surface-hover">
                   <td className="px-4 py-2.5 font-medium">
-                    {c.name}
+                    <CatalogueScopeLink kind="category" id={c.id} name={c.name} />
                     {c.archived && <span className="ml-2 text-xs font-normal text-muted">(archived)</span>}
                   </td>
                   <td className="px-4 py-2.5 font-mono text-xs text-muted">

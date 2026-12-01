@@ -11,6 +11,8 @@
 !define PUSTHAKAM_RUN_KEY "Software\Microsoft\Windows\CurrentVersion\Run"
 !define PUSTHAKAM_APPROVED_KEY "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run"
 
+Caption "Pusthakam Library Management System Setup"
+
 ; Owner decision (28 November 2026): offer C:\Program Files (x86)\Pusthakam as the install folder.
 ; Tauri's template defaults a 64-bit build to C:\Program Files; this runs before the first page
 ; and changes only that untouched default, so an earlier install location or /D= still wins.

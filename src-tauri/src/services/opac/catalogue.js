@@ -205,6 +205,119 @@
       ? `${patron.member.name} (${patron.loans.length} loans)`
       : 'My account';
   }
+  function renderPasswordChange() {
+    const section = element('details', undefined, 'account-section');
+    const summary = element('summary', 'Change password');
+    const form = element('form', undefined, 'account-form');
+    const passwordInput = (labelText, autocomplete) => {
+      const label = element('label', labelText);
+      const input = Object.assign(document.createElement('input'), {
+        type: 'password', required: true, autocomplete,
+        maxLength: autocomplete === 'current-password' ? 320 : 128,
+      });
+      label.append(input);
+      form.append(label);
+      return input;
+    };
+    const current = passwordInput('Current password or sign-in credential', 'current-password');
+    const next = passwordInput('New password', 'new-password');
+    const confirm = passwordInput('Confirm new password', 'new-password');
+    next.minLength = confirm.minLength = 4;
+    const submit = element('button', 'Save new password'); submit.type = 'submit';
+    const message = element('p', undefined, 'danger-note');
+    message.setAttribute('role', 'alert');
+    form.append(submit, message);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      if (next.value.trim() !== confirm.value.trim()) {
+        message.textContent = 'Enter the same new password in both fields.';
+        confirm.focus();
+        return;
+      }
+      submit.disabled = true;
+      message.textContent = '';
+      try {
+        const response = await fetch('/api/opac/patron/change-password', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': patron.csrfToken || '' },
+          body: JSON.stringify({ currentPassword: current.value, newPassword: next.value })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not change the password.');
+        patron = { signedIn: false, csrfToken: null, member: null, unpaidFineMinor: 0, loans: [], reservations: [] };
+        updateAccountButton();
+        renderAccount();
+        const notice = element('p', 'Password changed. Sign in with your new password.');
+        notice.setAttribute('role', 'status');
+        $('#account-content')?.prepend(notice);
+        $('#account-content input')?.focus();
+      } catch (error) {
+        message.textContent = error.message || 'Could not change the password.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    section.append(summary, form);
+    return section;
+  }
+  function renderBookRequest(currency) {
+    const section = element('details', undefined, 'account-section');
+    const summary = element('summary', 'Recommend / Request a book');
+    const form = element('form', undefined, 'account-form');
+    const message = element('p');
+    message.setAttribute('role', 'status');
+    const fields = [
+      ['title', 'Title', { required: true, maxLength: 300 }],
+      ['author', 'Author', { maxLength: 200 }],
+      ['isbn', 'ISBN', { maxLength: 40 }],
+      ['publisher', 'Publisher', { maxLength: 200 }],
+      ['publicationYear', 'Publication Year', { type: 'number' }],
+      ['estimatedPriceMinor', `Estimated Unit Price (${currency})`, { type: 'number', step: '0.01', min: '0' }],
+      ['copies', 'Copies', { type: 'number', min: '1', required: true, defaultValue: '1' }],
+      ['requestReason', 'Reason / Notes', { maxLength: 500 }],
+    ];
+    for (const [name, label, attributes] of fields) {
+      const wrapper = element('label', label);
+      wrapper.append(Object.assign(document.createElement(name === 'requestReason' ? 'textarea' : 'input'), { name, ...attributes }));
+      form.append(wrapper);
+    }
+    const submit = element('button', 'Submit book request'); submit.type = 'submit';
+    let submissionKey;
+    form.append(submit, message);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const details = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+      details.publicationYear = details.publicationYear ? Number(details.publicationYear) : null;
+      details.estimatedPriceMinor = details.estimatedPriceMinor ? Math.round(Number(details.estimatedPriceMinor) * 100) : null;
+      details.copies = Number(details.copies);
+      submissionKey ??= Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, '0')).join('');
+      submit.disabled = true;
+      message.textContent = '';
+      try {
+        const response = await fetch('/api/opac/patron/book-request', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': patron.csrfToken || '' },
+          body: JSON.stringify({ ...details, submissionKey })
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          if (response.status === 400) submissionKey = undefined;
+          throw new Error(result.error || 'Could not submit the book request.');
+        }
+        form.reset();
+        submissionKey = undefined;
+        message.textContent = 'Book request submitted for library staff to review.';
+      } catch (error) {
+        message.textContent = error.message || 'Could not submit the book request.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    section.append(summary, form);
+    return section;
+  }
   function renderAccount() {
     const box = $('#account-content');
     if (!box) return;
@@ -262,6 +375,8 @@
     });
     head.append(info, outBtn);
     box.append(head);
+    box.append(renderBookRequest(m.currency));
+    box.append(renderPasswordChange());
 
     const loanSec = element('section', undefined, 'account-section');
     loanSec.append(element('h3', `Active loans (${patron.loans.length})`));

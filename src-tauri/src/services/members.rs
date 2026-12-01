@@ -184,7 +184,7 @@ pub fn list(conn: &Connection, search: &str, page: i64, archived: bool) -> AppRe
 
 pub fn save(conn: &mut Connection, actor: &Session, input: MemberInput) -> AppResult<i64> {
     let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-    let id = save_in_transaction(&tx, actor, input)?;
+    let id = save_in_transaction(&tx, actor, input, &std::collections::HashSet::new())?;
     tx.commit()?;
     Ok(id)
 }
@@ -193,6 +193,7 @@ pub(super) fn save_in_transaction(
     tx: &rusqlite::Transaction<'_>,
     actor: &Session,
     input: MemberInput,
+    reserved_member_numbers: &std::collections::HashSet<String>,
 ) -> AppResult<i64> {
     let number = validate::required("Member number", &input.member_number, 64)?;
     let name = validate::required("Name", &input.name, 160)?;
@@ -248,7 +249,11 @@ pub(super) fn save_in_transaction(
         ),
     };
     let duplicate: bool = tx.query_row(
-        "SELECT EXISTS(SELECT 1 FROM members WHERE member_number = ?1 AND id IS NOT ?2)",
+        "SELECT EXISTS(SELECT 1 FROM members
+         WHERE id IS NOT ?2 AND (member_number = ?1 COLLATE NOCASE OR
+           (opac_username = ?1 COLLATE NOCASE AND NOT EXISTS (
+             SELECT 1 FROM members current WHERE current.id = ?2 AND current.member_number = ?1 COLLATE NOCASE
+           ))))",
         params![number, input.id],
         |r| r.get(0),
     )?;
@@ -283,7 +288,9 @@ pub(super) fn save_in_transaction(
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
             params![number, name, input.category_id, email, phone, expires_on, address, department, joined_on, notes],
         )?;
-        (tx.last_insert_rowid(), "member.create")
+        let id = tx.last_insert_rowid();
+        assign_new_opac_credentials(tx, id, &name, phone.as_deref(), reserved_member_numbers)?;
+        (id, "member.create")
     };
     audit::record(
         tx,
@@ -294,6 +301,90 @@ pub(super) fn save_in_transaction(
         "Saved member profile",
     )?;
     Ok(id)
+}
+
+fn assign_new_opac_credentials(
+    tx: &rusqlite::Transaction<'_>,
+    id: i64,
+    name: &str,
+    phone: Option<&str>,
+    reserved_member_numbers: &std::collections::HashSet<String>,
+) -> AppResult<()> {
+    let mut base = name
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .map(|c| c.to_ascii_lowercase())
+        .take(40)
+        .collect::<String>();
+    if base.len() < 3 {
+        base = format!("member-{id}");
+    }
+    let mut probe = tx.prepare(
+        "SELECT EXISTS(SELECT 1 FROM members WHERE id <> ?2
+         AND (opac_username = ?1 COLLATE NOCASE OR member_number = ?1 COLLATE NOCASE))",
+    )?;
+    let username = (0u64..)
+        .find_map(|index| {
+            let suffix = if index == 0 {
+                String::new()
+            } else {
+                index.to_string()
+            };
+            let prefix = &base[..base.len().min(40 - suffix.len())];
+            let candidate = format!("{prefix}{suffix}");
+            if reserved_member_numbers.contains(&candidate) {
+                return None;
+            }
+            match probe.query_row(params![candidate, id], |row| row.get::<_, bool>(0)) {
+                Ok(true) => None,
+                Ok(false) => Some(Ok(candidate)),
+                Err(error) => Some(Err(error)),
+            }
+        })
+        .ok_or_else(|| AppError::Internal("Could not allocate an OPAC username.".into()))??;
+    let hash = phone
+        .and_then(initial_opac_password)
+        .map(|password| crate::services::opac_patron::hash_patron_password(&password))
+        .transpose()?;
+    tx.execute(
+        "UPDATE members SET opac_username = ?1, opac_password_hash = ?2 WHERE id = ?3",
+        params![username, hash, id],
+    )?;
+    Ok(())
+}
+
+fn initial_opac_password(phone: &str) -> Option<String> {
+    let phone = phone.trim();
+    let international = phone.strip_prefix('+').or_else(|| phone.strip_prefix("00"));
+    let digits = |text: &str| {
+        text.chars()
+            .filter(char::is_ascii_digit)
+            .collect::<String>()
+    };
+    let valid_char =
+        |c: char| c.is_ascii_digit() || matches!(c, ' ' | '\t' | '-' | '(' | ')' | '.');
+    let phone = international.unwrap_or(phone);
+    if !phone.chars().all(valid_char) {
+        return None;
+    }
+    let all_digits = digits(phone);
+    if all_digits.len() > 15 {
+        return None;
+    }
+    let local = match international {
+        None => all_digits,
+        Some(_) if all_digits.len() == 12 && all_digits.starts_with("91") => {
+            all_digits[2..].to_owned()
+        }
+        Some(_) => {
+            let split = phone.find(|c: char| !c.is_ascii_digit())?;
+            if !(1..=3).contains(&split) || phone.starts_with('0') {
+                return None;
+            }
+            digits(&phone[split..])
+        }
+    };
+    (local.len() >= 6).then_some(local)
 }
 
 pub fn archive(conn: &mut Connection, actor: &Session, id: i64, archived: bool) -> AppResult<()> {
@@ -372,15 +463,9 @@ pub fn set_opac_credentials(
     let clean_pass = password
         .map(str::trim)
         .filter(|s| !s.is_empty())
-        .map(|p| {
-            if p.len() < 4 || p.len() > 128 {
-                return Err(AppError::Validation(
-                    "OPAC password or PIN must be at least 4 characters.".into(),
-                ));
-            }
-            crate::services::auth::hash_password(p)
-        })
+        .map(crate::services::opac_patron::hash_patron_password)
         .transpose()?;
+    let revoke_sessions = clean_pass.is_some() || clear_password;
 
     let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
     let exists: bool = tx.query_row(
@@ -390,6 +475,19 @@ pub fn set_opac_credentials(
     )?;
     if !exists {
         return Err(AppError::NotFound("Member not found.".into()));
+    }
+    if let Some(username) = &clean_user {
+        let overlaps_member_number: bool = tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM members WHERE id <> ?2 AND member_number = ?1 COLLATE NOCASE
+             AND NOT EXISTS (SELECT 1 FROM members current WHERE current.id = ?2 AND current.opac_username = ?1 COLLATE NOCASE))",
+            params![username, id],
+            |row| row.get(0),
+        )?;
+        if overlaps_member_number {
+            return Err(AppError::Conflict(
+                "That OPAC username is another member's number.".into(),
+            ));
+        }
     }
 
     let update_res = if clear_password {
@@ -429,6 +527,9 @@ pub fn set_opac_credentials(
         "Updated member OPAC login credentials",
     )?;
     tx.commit()?;
+    if revoke_sessions {
+        crate::services::opac_patron::revoke_member_sessions(id);
+    }
     Ok(())
 }
 

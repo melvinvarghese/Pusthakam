@@ -132,9 +132,10 @@ pub fn reports_export_file(
 ) -> AppResult<ReportExportFile> {
     state.require("reports.read")?;
     let simple = simple_design.unwrap_or(false);
+    let subtitle = state.with_conn(|conn| report_export::export_subtitle(conn, &subtitle))?;
     match format.as_str() {
         "xlsx" => {
-            let bytes = report_export::generate_xlsx(&title, &headers, &rows)?;
+            let bytes = report_export::generate_xlsx(&title, &subtitle, &headers, &rows, &alignments, simple)?;
             Ok(ReportExportFile {
                 file_name,
                 mime_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

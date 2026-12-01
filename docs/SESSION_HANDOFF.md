@@ -1,5 +1,123 @@
 # Development handoff
 
+## Development backlog and release handoff saved
+
+2026-12-01T16:45:26.768Z
+
+Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained.
+
+### Build and verification
+
+- Rebuild with `npm.cmd run build:windows`. On Windows, confirm the existing library opens and use **Reports → Export PDF → Save as PDF** on a report with a Malayalam title or library name. Verify both report designs, native Save As, physical printing, and **Members → Profile → Fines** payment receipts and the full account statement. Backup and tray startup, real Koha import, barcode scanning, real-phone and two-device OPAC, offline operation, and concurrent staff recovery remain in the acceptance checklist.
+- Run native macOS DMG and Ubuntu Debian/AppImage smoke tests. Confirm a current full hosted CI run and artifact enforcement, review dependency audits, sign the Windows installer, and prepare versioned releases with checksums and notes.
+
+### Development and owner decisions
+
+- **Malayalam interface.** Finish using the existing 519-phrase review and approved glossary. Cover remaining screens, application messages, and the public OPAC. Reports controls are in scope for interface localization. Generated report wording is English, with source text preserved.
+- **Imports.** Use representative CSV, XLSX, MARC, and Koha exports to establish missing fields, code mappings, duplicates, correction and retry, and history reconciliation. MARC-8 support remains open.
+- **Demo and hosting.** Decide demo URLs, sign-ins, and whether sample data is editable and resettable. Build the sample-data staff portal and OPAC. Decide how to protect staff sign-in on Wi-Fi, then complete the chosen HTTPS/hosting setup and host recovery guidance.
+- **Commercial release.** Decide price, licence scope, trial start and expiry rules, offline clock and activation, and transfer rules before implementing and testing the trial and activation flows.
+- **Documentation and pilot.** Finish the librarian manual, quick start, and recovery guide. Run a real-library pilot and finish startup quote source checks.
+- **Later enhancements.** Subject hierarchies, safe bulk catalogue edits, optional Z39.50/SRU copy cataloguing, and richer serials workflows remain on the roadmap.
+
+See [Pending Work](PENDING_WORK.md), [Development Roadmap](DEVELOPMENT_ROADMAP.md), [Report Design Plan](REPORT_DESIGN_PLAN.md), and [Malayalam coverage](translations/README.md) for details.
+
+## Owner approved English report wording
+
+2026-12-01T16:17:52.176Z
+
+Report documents use English for built-in titles, headings, column labels, and summaries in preview, print, PDF, XLSX, and CSV, regardless of the interface language. Library names, book titles, member names, and other source text retain their entered language. The on-screen Reports controls remain eligible for normal app localization. Keep generated report wording out of the Malayalam review queue. This is a documentation decision. Next: rebuild the Windows installer and verify a PDF report containing Malayalam source text in the desktop print dialog.
+
+## Malayalam report PDF rendering verified in Edge
+
+2026-12-01T16:12:54.326Z
+
+Reports with text outside the direct PDF encoding, including Malayalam titles and library names, open the browser print dialog through Export PDF. The selected report design and current report snapshot are preserved, with the bundled Malayalam font in both print font stacks. The 16 focused report tests, production build and ESLint passed. An isolated Edge run used the production Reports UI with synthetic staff responses to generate polished and simple PDFs. Both pages were rendered and visually inspected. pypdf confirmed self-contained Noto Sans Malayalam Type 3 glyphs in both PDFs. Exact copy/extraction failed for the shaped Malayalam in the sample. A Windows installer rebuild and native WebView2 print dialog check remain open. Next: test Export PDF and Save as PDF from the rebuilt application with a Malayalam library name and title.
+
+## Malayalam report PDF print path in progress
+
+2026-12-01T16:07:33.059Z
+
+RPT-FORMATS follow-up. Export PDF detects report text outside the direct PDF encoding, including Malayalam titles and library names, then opens the existing browser print layout in the selected design. Print uses the bundled font stack in both designs. Direct PDF Save As remains available for supported text. Added two UI regression cases. Next: verify browser PDF generation and inspect font embedding and rendered Malayalam.
+
+## Member Profile Batch 3 and report designs implemented
+
+2026-12-01T13:26:57.185Z
+
+From Members > profile > Fines, staff can print individual payment receipts from settlement history or preview and print the full fine account statement with balances by currency. OPAC loopback HTTP coverage includes session, login, hold, cancellation, logout, book requests and password changes. Reports use the polished design by default and offer simple preview, print, PDF and XLSX with the same report data. CSV behavior is unchanged. All 68 focused frontend tests, production build and lint passed. All 174 native tests passed before the final PDF contrast/wrapping adjustment. Four final export tests passed after it. Both final two-page PDF samples were rendered and inspected. Both workbooks reopened with 45 matching rows and reconciled currencies. Physical print, native Save As and Windows installer rebuild remain open. Native PDF still uses WinAnsi and has limited non-Latin script support. Next: run those native acceptance checks on a rebuilt package if needed.
+
+## Member Batch 3 and report checks passed, PDF render correction under review
+
+2026-12-01T13:25:38.318Z
+
+The 68 focused frontend tests, Vite build and ESLint passed. All 174 native tests passed before the final PDF change, including OPAC HTTP and report sample generation. Both XLSX samples reopened with identical 45-row datasets, native dates and amounts, separate currency subtotals, and distinct styles. Poppler visual review exposed nearly invisible polished PDF row text and over-eager line breaks. Fixed the text fill colour and wrapping and started a targeted export rerun with fresh renders. Physical print and new Windows packaging remain open.
+
+## Member statements and designed report outputs implemented
+
+2026-12-01T13:18:40.317Z
+
+Member Fines reuses the Circulation payment receipt and opens a printable all-pages assessed-fines statement with currency-separated balances and a consistency check between pages. Reports include library identity, filters and generation date in preview and exports. Both modes style XLSX with typed dates/numbers and repeatable headings. PDF wraps long labels and titles and paginates repeating headings. CSV behavior is preserved. Embedded OPAC HTTP coverage now includes session, hold/cancel and logout as well as request/password flows. Initial frontend suite passed 66 of 67 and needed a command-specific report mock after the new library lookup. Initial Rust compile failed because chrono was unavailable. Corrected both. ESLint passed. Native/frontend reruns and visual export sample checks are in progress.
+
+## Member Profile Batch 3 and report design in progress
+
+2026-12-01T13:09:54.111Z
+
+Added member payment receipt access and an all-pages fine account statement preview and print path. Reports now include preview identity and generation details, styled typed XLSX in both modes, and shared export metadata. Existing PDF layout and OPAC HTTP coverage are under review. Focused frontend and Rust checks started. Next: finish PDF pagination and exercise the member and report workflows.
+
+## Nine queued changes implemented and Windows installer ready
+
+2026-12-01T12:40:53.565Z
+
+Implemented and packaged the nine queued December requests. The 104 focused frontend tests, 172 Rust library tests and 41 desktop IPC tests passed. Requester suggestions passed browser staff HTTP, the final Koha import rerun passed, and Edge confirmed Catalogue alignment in English and Malayalam at 1366px and 390px. Migration 0029 through 0031 preserved historical Periodicals and Acquisitions rows in an isolated fixture. TypeScript, ESLint, Rust formatting, OPAC JavaScript syntax and diff checks passed. The Windows NSIS installer is at src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe, 8528048 bytes, SHA-256 990bbd55918a3c5d132676df2fbc51728b26f179d887b56ee7dac2389a3b7f85. Outstanding acceptance includes the physical installation, printer and two-device OPAC walkthrough. The 86 retained quotes use the November review and checksums. Fresh sources failed via both web tools and direct fetch. Next: validate the installer on the owner machine when available. The roadmap's macOS and Linux smoke milestone remains open.
+
+## Desktop and browser checks passed, installer building
+
+2026-12-01T12:29:32.889Z
+
+All 41 desktop IPC tests passed, including credentials and requester prefixes, member-number disambiguation, and viewer denial. The requester test passed again via browser staff HTTP. Edge geometry passed at 1366px and 390px in both English and Malayalam. The saved-search controls share a desktop baseline and height, stack in order at 390px and keep their help below the text box. No horizontal document overflow appeared. The second Edge attempt used an invalid unquoted attribute selector in the harness and was corrected. A focused Koha import rerun is checking the final adjustment for reserving upcoming member numbers. The Windows NSIS build is running.
+
+## Queued December features passed combined automated tests
+
+2026-12-01T10:48:30.965Z
+
+All nine queued changes are in source. TypeScript, ESLint, OPAC JavaScript syntax, 104 focused frontend tests and all 172 Rust library tests passed. The Rust suite covered relationship-filtered holdings, periodicals, authenticated OPAC book request retries and password change/staff reset. Requester suggestions passed earlier desktop IPC prefix checks. Full IPC with the new viewer denial and new-member credential regression is running. First Edge layout session timed out navigating to the local preview and will be retried. Next: finish IPC and browser layout checks, then package the batch.
+
+## Catalogue authority links and OPAC credential flows implemented
+
+2026-12-01T10:40:31.494Z
+
+Added relationship-scoped Catalogue navigation for authors, publishers, subjects, browse categories, complete classification schemes and class prefixes. Scoped results retain issued holdings, exclude withdrawn-only records, paginate normally and preserve the chosen Classification tab on Back. In OPAC, members can change passwords and staff resets revoke active sessions. New member creation assigns a unique OPAC username and uses a normalized phone password when parsing succeeds. Existing credentials stay intact on name/phone edits. These code paths are pending combined verification. Next: run all focused checks, inspect responsive layouts, and package a single Windows build of the batch.
+
+## Authenticated OPAC book request wired to Acquisitions
+
+2026-12-01T10:33:13.309Z
+
+Signed-in OPAC now renders the matching book fields and submits to a session- and CSRF-checked route. Migration 0031 links requests to the authenticated member and deduplicates retries by member and submission key. Staff see pending OPAC requests with member name and number through the existing queue. Shared field validation and persistence preserve staff requests. TypeScript and four Acquisitions tests passed for requester suggestions before the OPAC changes. Windows setup caption built successfully in the earlier snapshot. Next: verify the real OPAC route and continue account and authority work.
+
+## Acquisition requester suggestions implemented
+
+2026-12-01T10:30:01.970Z
+
+Staff acquisition request form uses selectable member and department suggestions with a prefix query keyed to the active input. Department options come from existing active member records. Members include their member number in the saved display text, and staff can continue entering free-text requesters. Rust enforces acquisitions.write and returns only names and member numbers. Native transport regression, frontend suite and TypeScript are running. Next: authenticated OPAC book submissions and the remaining December requests.
+
+## Periodicals volume and issue verified in focused checks
+
+2026-12-01T10:27:24.987Z
+
+Five Periodicals frontend tests, six native serial service tests and TypeScript passed. In-memory migration 29 to 30 preserved the legacy issue row and existing notes, upheld uniqueness by subscription and volume/issue, and passed foreign_key_check. Volume-only, issue-only and combined identifiers are accepted. Both blank is rejected. Existing generated designations remain intact. Next: acquisition requester prefix suggestions using active member names and existing department values. Windows installer packaging and bilingual visual acceptance remain open.
+
+## Queued December requests in progress
+
+2026-12-01T10:22:28.446Z
+
+Saved-search alignment passed 29 focused tests and type checking. Public name added to website home/download and Windows setup caption. Removed 14 startup excerpts whose wording lacked a direct reading, books or libraries connection. All 26 boot tests passed, including historical source hash checks. Fresh web retrieval returned 401; original-page review gaps remain. Periodicals now has separate Volume and Issue through form, API and migration 0030; requires at least one and preserves old issue text. Periodicals tests running. The installer build started before the quote and periodicals edits and cannot verify them. Next: finish periodicals upgrade and workflow checks, repackage, and continue the remaining account, authority and acquisition requests.
+
+## Queued December requests resumed
+
+2026-12-01T10:16:14.231Z
+
+Owner authorized proceeding with the previous installer walkthrough pending. SRCH-CATALOGUE saved-search controls now share a desktop row and stack at narrow widths. The main search controls already use matching heights. Both focused Catalogue suites passed (29 tests). Added the full public product name to the website home/download pages and the Windows setup caption. English/Malayalam visual checks, website checks and installer compilation remain pending. Next: verify these changes and continue the remaining December requests.
+
 ## Four requested improvements finished; Windows installer ready
 
 2026-12-01T04:45:42.714Z

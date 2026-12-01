@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { SelectField, TextField } from "@/components/ui/Field";
 import { Panel } from "@/components/ui/Panel";
-import { reportsApi, toApiError } from "@/lib/api";
+import { configApi, reportsApi, toApiError } from "@/lib/api";
 import type { AccessionRow, CatalogueGrowthDay, CirculationDay, ExpenditureRow, FineSummary, LossDamageRow, MemberSummary, OverdueRow, PopularTitle, StockRow } from "@/lib/api/types";
 import { localDate } from "@/lib/dates";
 import { downloadBase64File, downloadCsvFile } from "@/lib/files";
@@ -62,6 +62,10 @@ interface ReportData {
   rows: string[][];
   alignments: string[];
   baseFilename: string;
+}
+
+function needsPdfShaping(value: string) {
+  return /[^\t\n\r -~\u00A0-\u00FF–—’]/u.test(value);
 }
 
 function formatReportData(report: Report, from: string, to: string): ReportData {
@@ -340,13 +344,19 @@ export default function ReportsPage() {
     enabled: allowed,
     retry: false,
   });
+  const library = useQuery({ queryKey: ["config"], queryFn: configApi.overview, enabled: allowed, retry: false });
+  const preview = useMemo(() => result.data ? formatReportData(result.data, range.from, range.to) : null, [result.data, range.from, range.to]);
+  const libraryName = library.data?.library?.name ?? "Library";
+  // The direct PDF writer substitutes characters outside its supported encoding.
+  const needsBrowserPdf = preview && [libraryName, preview.title, preview.subtitle, ...preview.headers].some(needsPdfShaping)
+    || preview?.rows.some(row => row.some(needsPdfShaping));
   const activity = result.data?.kind === "activity" ? result.data.rows : null;
   const stock = result.data?.kind === "stock" ? result.data.rows : null;
   const members = result.data?.kind === "members" ? result.data.rows : null;
-  const canOutput = result.isSuccess && !result.isFetching && result.data.rows.length > 0;
+  const canOutput = result.isSuccess && !result.isFetching;
 
   if (!allowed) return <p role="alert" className="p-6">You do not have permission to view reports.</p>;
-  function printReport() {
+  async function printReport(waitForFonts = false) {
     if (!reportTables.current) return;
     printCleanup.current?.();
     const copy = reportTables.current.cloneNode(true) as HTMLDivElement;
@@ -359,16 +369,23 @@ export default function ReportsPage() {
     printCleanup.current = cleanup;
     document.body.append(copy);
     window.addEventListener("afterprint", cleanup, { once: true });
+    if (waitForFonts) await document.fonts?.ready;
+    if (!copy.isConnected) return;
     window.print();
   }
 
   async function exportDocument(format: "xlsx" | "pdf") {
-    if (!result.data) return;
+    if (!preview) return;
     setExporting(format);
     setSaveMessage(null);
     setExportError(null);
     try {
-      const data = formatReportData(result.data, range.from, range.to);
+      const data = preview;
+      if (format === "pdf" && needsBrowserPdf) {
+        setSaveMessage("Choose Save as PDF in the print dialog.");
+        await printReport(true);
+        return;
+      }
       const file = await reportsApi.exportReport(
         format,
         `${data.baseFilename}.${format}`,
@@ -425,13 +442,13 @@ export default function ReportsPage() {
           <TextField label="End date" name="to" type="date" defaultValue={range.to} required />
         </>}
         <Button type="submit" disabled={result.isFetching}>Run report</Button>
-        <Button className="ml-auto" disabled={!canOutput || !!exporting}
+        <Button className="ml-auto" disabled={!canOutput || !result.data?.rows.length || !!exporting}
           onClick={() => { if (result.data) downloadCsv(result.data, range.from, range.to); }}>Export CSV</Button>
         <Button disabled={!canOutput || !!exporting}
           onClick={() => void exportDocument("xlsx")}>{exporting === "xlsx" ? "Exporting XLSX…" : "Export XLSX"}</Button>
-        <Button disabled={!canOutput || !!exporting}
+        <Button aria-describedby={needsBrowserPdf ? "report-pdf-help" : undefined} disabled={!canOutput || library.isFetching || !!exporting}
           onClick={() => void exportDocument("pdf")}>{exporting === "pdf" ? "Exporting PDF…" : "Export PDF"}</Button>
-        <Button disabled={!canOutput || !!exporting} onClick={printReport}>Print report</Button>
+        <Button disabled={!canOutput || !!exporting} onClick={() => void printReport()}>Print report</Button>
         <label className="flex cursor-pointer items-center gap-2 text-sm select-none">
           <input
             type="checkbox"
@@ -442,11 +459,17 @@ export default function ReportsPage() {
           Use simple report design
         </label>
       </form>
+      {needsBrowserPdf && <p id="report-pdf-help" className="text-sm text-muted">Export PDF opens the print dialog. Choose Save as PDF to preserve the report’s text.</p>}
       {result.isPending && <p role="status" className="text-muted">Loading report.</p>}
       {result.isError && <p role="alert" className="text-danger">{toApiError(result.error).message}</p>}
       {saveMessage && <p role="status">{saveMessage}</p>}
       {exportError && <p role="alert" className="text-danger">{exportError}</p>}
       <div ref={reportTables} className={simpleDesign ? "report-simple space-y-4" : "report-polished space-y-4"}>
+      {preview && <header className="report-heading">
+        <p>{libraryName}</p>
+        <h2>{preview.title}</h2>
+        <p>{preview.subtitle} · Generated {localDate()}</p>
+      </header>}
       {activity && (
         <Panel>
           <div className="overflow-x-auto">

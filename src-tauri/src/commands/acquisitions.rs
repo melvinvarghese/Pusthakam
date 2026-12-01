@@ -1,11 +1,22 @@
 use crate::error::AppResult;
 use crate::services::acquisitions::{
     self, AcquisitionBudget, AcquisitionRequest, BudgetInput, CreateOrderInput, CreateRequestInput,
-    PurchaseOrderDetail, PurchaseOrderSummary, ReceiveItemInput, ReceiveResult, Vendor,
-    VendorInput,
+    PurchaseOrderDetail, PurchaseOrderSummary, ReceiveItemInput, ReceiveResult,
+    RequesterSuggestion, Vendor, VendorInput,
 };
 use crate::state::AppState;
 use tauri::State;
+
+crate::shared_command! {
+
+pub fn acquisitions_requester_suggestions(
+    state: State<'_, AppState>,
+    prefix: String,
+) -> AppResult<Vec<RequesterSuggestion>> {
+    state.require("acquisitions.write")?;
+    state.with_conn(|conn| acquisitions::requester_suggestions(conn, &prefix))
+}
+}
 
 crate::shared_command! {
 

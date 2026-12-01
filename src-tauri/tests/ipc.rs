@@ -109,6 +109,113 @@ fn setup_body() -> Value {
 }
 
 #[test]
+fn new_members_receive_unique_opac_credentials_without_overwriting_on_edit() {
+    let h = Harness::new();
+    h.ok("complete_setup", setup_body());
+    let config = h.ok("config_overview", json!({}));
+    let mut ids = Vec::new();
+    for (number, phone) in [
+        ("P-01", Some("+91 98765 43210")),
+        ("P-02", None),
+        ("P-03", None),
+    ] {
+        ids.push(
+            h.ok(
+                "members_save",
+                json!({"input": {
+                    "memberNumber": number, "name": "Alan James",
+                    "categoryId": config["memberCategories"][0]["id"], "phone": phone
+                }}),
+            )
+            .as_i64()
+            .unwrap(),
+        );
+    }
+    h.ok(
+        "members_save",
+        json!({"input": {
+            "id": ids[0], "memberNumber": "P-01", "name": "Alan J.",
+            "categoryId": config["memberCategories"][0]["id"], "phone": "1111111111"
+        }}),
+    );
+    let state = h.webview.state::<AppState>();
+    let conn = state.conn().unwrap();
+    for (id, expected) in ids.iter().zip(["alanjames", "alanjames1", "alanjames2"]) {
+        let (username, hash): (String, Option<String>) = conn
+            .query_row(
+                "SELECT opac_username, opac_password_hash FROM members WHERE id = ?1",
+                [id],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(username, expected);
+        if *id == ids[0] {
+            let hash = hash.unwrap();
+            assert!(hash.starts_with("$argon2id$"));
+            assert!(auth::verify_password(&hash, "9876543210"));
+            assert!(!auth::verify_password(&hash, "1111111111"));
+        } else {
+            assert!(hash.is_none());
+        }
+    }
+}
+
+#[test]
+fn acquisition_requester_suggestions_match_name_prefix_and_deduplicate_departments() {
+    let h = Harness::new();
+    let command = "acquisitions_requester_suggestions";
+    assert_eq!(h.code(command, json!({"prefix": "al"})), "AUTH_FAILED");
+    h.ok("complete_setup", setup_body());
+    let config = h.ok("config_overview", json!({}));
+    for (number, name, department) in [
+        ("A-01", "Alan James", "Algebra"),
+        ("A-02", "Alan James", "Algebra"),
+        ("A-03", "Anita Shah", "Arts"),
+        ("A-04", "Jo Allan", "History"),
+    ] {
+        h.ok(
+            "members_save",
+            json!({"input": {
+                "memberNumber": number, "name": name,
+                "categoryId": config["memberCategories"][0]["id"], "department": department
+            }}),
+        );
+    }
+    assert_eq!(
+        h.ok(command, json!({"prefix": "A"}))
+            .as_array()
+            .unwrap()
+            .len(),
+        5
+    );
+    assert_eq!(
+        h.ok(command, json!({"prefix": "al"})),
+        json!([
+            {"name": "Alan James", "memberNumber": "A-01"},
+            {"name": "Alan James", "memberNumber": "A-02"},
+            {"name": "Algebra", "memberNumber": null}
+        ])
+    );
+    assert_eq!(h.ok(command, json!({"prefix": "%"})), json!([]));
+    h.ok(
+        "staff_create",
+        json!({"input": {
+            "username": "requestviewer", "displayName": "Request Viewer",
+            "role": "viewer", "password": "viewer test password"
+        }}),
+    );
+    h.ok("logout", json!({}));
+    h.ok(
+        "login",
+        json!({"username": "requestviewer", "password": "viewer test password"}),
+    );
+    assert_eq!(
+        h.code(command, json!({"prefix": "al"})),
+        "PERMISSION_DENIED"
+    );
+}
+
+#[test]
 fn member_renewal_dates_and_hold_notifications_enforce_permissions() {
     let h = Harness::new();
     assert_eq!(

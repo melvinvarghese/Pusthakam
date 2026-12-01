@@ -161,6 +161,16 @@ pub const MIGRATIONS: &[Migration] = &[
         name: "opac_hold_notifications",
         sql: include_str!("../../migrations/0029_opac_hold_notifications.sql"),
     },
+    Migration {
+        version: 30,
+        name: "serial_issue_volume",
+        sql: include_str!("../../migrations/0030_serial_issue_volume.sql"),
+    },
+    Migration {
+        version: 31,
+        name: "opac_acquisition_requests",
+        sql: include_str!("../../migrations/0031_opac_acquisition_requests.sql"),
+    },
 ];
 
 pub fn checksum(sql: &str) -> String {

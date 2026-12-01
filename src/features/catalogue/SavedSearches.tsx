@@ -1,7 +1,7 @@
 import { useTranslation } from "@/lib/translations";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { TextField } from "@/components/ui/Field";
+import { SelectField, TextField } from "@/components/ui/Field";
 import type { SearchQuery } from "@/lib/api/types";
 
 type Filter = Pick<SearchQuery, "text" | "collectionId" | "onlyAvailable" | "includeArchived" | "sort">;
@@ -31,6 +31,7 @@ export function SavedSearches({ userId, filter, onApply }: {
   userId: number; filter: Filter; onApply: (value: Filter) => void;
 }) {
   const { t } = useTranslation();
+  const nameHintId = useId();
   const key = `pusthakam.saved-searches.${userId}`;
   const [items, setItems] = useState(() => read(key));
   const [name, setName] = useState("");
@@ -56,24 +57,24 @@ export function SavedSearches({ userId, filter, onApply }: {
     persist([...items.filter((item) => item !== existing), { name: label, filter }]);
   }
   return <div className="space-y-2 border-b border-line p-3">
-    <div className="flex flex-wrap items-end gap-2">
-      <label>{t("Saved searches")}<select aria-label={t("Saved searches")} className="ml-2 h-9 rounded border border-field-line bg-surface px-2" value={selected?.name ?? ""}
+    <div className="grid items-end gap-x-2 gap-y-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+      <SelectField label={t("Saved searches")} value={selected?.name ?? ""}
           onChange={(event) => {
             const item = items.find((item) => item.name === event.target.value);
             if (item) { setName(item.name); onApply(item.filter); setError(""); }
           }}>
           <option value="">{t("Choose a saved search")}</option>
           {items.map((item) => <option key={item.name}>{item.name}</option>)}
-        </select>
-      </label>
-      <TextField label={t("Search name")} hint={t("A label for the search above, not search words.")} value={name} maxLength={80} onChange={(event) => setName(event.target.value)} />
-      <Button onClick={() => save(false)}>{t("Save search")}</Button>
-      {selected && <>
+      </SelectField>
+      <TextField label={t("Search name")} aria-describedby={nameHintId} value={name} maxLength={80} onChange={(event) => setName(event.target.value)} />
+      <p id={nameHintId} className="text-xs text-muted md:col-start-2 md:row-start-2">{t("A label for the search above, not search words.")}</p>
+      <Button size="lg" className="justify-self-start md:col-start-3 md:row-start-1" onClick={() => save(false)}>{t("Save search")}</Button>
+    </div>
+    {selected && <div className="flex flex-wrap gap-2">
         <Button onClick={() => { onApply(selected.filter); setError(""); }}>{t("Run saved search")}</Button>
         <Button onClick={() => save(true)}>{t("Update saved search")}</Button>
         <Button onClick={() => { persist(items.filter((item) => item !== selected)); setName(""); }}>{t("Remove saved search")}</Button>
-      </>}
-    </div>
+    </div>}
     {selected && !hasCriteria(selected.filter) && <div className="space-y-2">
       <p className="text-sm">{t("This entry saved all titles, without search words or filters.")}</p>
       <Button onClick={() => {

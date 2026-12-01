@@ -72,6 +72,7 @@ pub struct AcquisitionRequest {
     pub currency: String,
     pub copies: i64,
     pub requested_by: String,
+    pub requesting_member_id: Option<i64>,
     pub request_reason: Option<String>,
     pub status: String,
     pub rejection_reason: Option<String>,
@@ -82,17 +83,32 @@ pub struct AcquisitionRequest {
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CreateRequestInput {
+pub struct BookRequestDetails {
     pub title: String,
     pub author: Option<String>,
     pub isbn: Option<String>,
     pub publisher: Option<String>,
     pub publication_year: Option<i64>,
     pub estimated_price_minor: Option<i64>,
-    pub currency: Option<String>,
     pub copies: Option<i64>,
-    pub requested_by: String,
     pub request_reason: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateRequestInput {
+    #[serde(flatten)]
+    pub details: BookRequestDetails,
+    pub currency: Option<String>,
+    pub requested_by: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatronRequestInput {
+    #[serde(flatten)]
+    pub details: BookRequestDetails,
+    pub submission_key: String,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -454,6 +470,39 @@ pub fn archive_budget(
 
 // ----- Requests -----
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RequesterSuggestion {
+    name: String,
+    member_number: Option<String>,
+}
+
+pub fn requester_suggestions(
+    conn: &Connection,
+    prefix: &str,
+) -> AppResult<Vec<RequesterSuggestion>> {
+    let Some(prefix) = validate::optional("Requester prefix", Some(prefix), 230)? else {
+        return Ok(Vec::new());
+    };
+    let mut stmt = conn.prepare(
+        "SELECT name, member_number FROM (
+           SELECT name, member_number FROM members
+             WHERE archived_at IS NULL AND substr(name, 1, length(?1)) = ?1 COLLATE NOCASE
+           UNION ALL
+           SELECT MIN(trim(department)), NULL FROM members
+             WHERE archived_at IS NULL AND substr(trim(department), 1, length(?1)) = ?1 COLLATE NOCASE
+             GROUP BY trim(department) COLLATE NOCASE
+         ) ORDER BY name COLLATE NOCASE, member_number LIMIT 20",
+    )?;
+    let rows = stmt.query_map([prefix], |row| {
+        Ok(RequesterSuggestion {
+            name: row.get(0)?,
+            member_number: row.get(1)?,
+        })
+    })?;
+    Ok(rows.collect::<Result<_, _>>()?)
+}
+
 pub fn list_requests(
     conn: &Connection,
     status: Option<String>,
@@ -462,7 +511,7 @@ pub fn list_requests(
         "SELECT r.id, r.title, r.author, r.isbn, r.publisher, r.publication_year,
                 r.estimated_price_minor, r.currency, r.copies, r.requested_by,
                 r.request_reason, r.status, r.rejection_reason, r.budget_id,
-                b.name, r.created_at
+                b.name, r.created_at, r.requesting_member_id
          FROM acquisition_requests r
          LEFT JOIN acquisition_budgets b ON b.id = r.budget_id
          WHERE ?1 IS NULL OR r.status = ?1
@@ -487,6 +536,7 @@ pub fn list_requests(
                 budget_id: row.get(13)?,
                 budget_name: row.get(14)?,
                 created_at: row.get(15)?,
+                requesting_member_id: row.get(16)?,
             })
         })?
         .collect::<Result<_, _>>()?;
@@ -498,22 +548,17 @@ pub fn create_request(
     input: CreateRequestInput,
     actor: &Session,
 ) -> AppResult<i64> {
-    let title = validate::required("Title", &input.title, 300)?;
-    let author = validate::optional("Author", input.author.as_deref(), 200)?;
-    let isbn = validate::optional("ISBN", input.isbn.as_deref(), 40)?;
-    let publisher = validate::optional("Publisher", input.publisher.as_deref(), 200)?;
-    let requested_by = validate::required("Requested by", &input.requested_by, 120)?;
-    let reason = validate::optional("Request reason", input.request_reason.as_deref(), 500)?;
+    let requested_by = validate::required("Requested by", &input.requested_by, 230)?;
     let currency = input.currency.unwrap_or_else(|| "INR".into());
-    let copies = input.copies.unwrap_or(1).max(1);
-
     let tx = conn.transaction()?;
-    tx.execute(
-        "INSERT INTO acquisition_requests (title, author, isbn, publisher, publication_year, estimated_price_minor, currency, copies, requested_by, request_reason, created_by)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
-        params![title, author, isbn, publisher, input.publication_year, input.estimated_price_minor, currency, copies, requested_by, reason, actor.user_id],
+    let (id, title) = insert_request(
+        &tx,
+        input.details,
+        &requested_by,
+        &currency,
+        Some(actor.user_id),
+        None,
     )?;
-    let id = tx.last_insert_rowid();
     audit::record(
         &tx,
         Some(actor),
@@ -524,6 +569,83 @@ pub fn create_request(
     )?;
     tx.commit()?;
     Ok(id)
+}
+
+pub fn create_patron_request(
+    conn: &mut Connection,
+    member_id: i64,
+    input: PatronRequestInput,
+) -> AppResult<i64> {
+    let key = validate::required("Submission key", &input.submission_key, 64)?;
+    let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+    let (name, number, currency): (String, String, String) = tx.query_row(
+        "SELECT name, member_number, COALESCE((SELECT currency FROM libraries WHERE id = 1), 'INR')
+         FROM members WHERE id = ?1 AND archived_at IS NULL",
+        [member_id],
+        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+    ).optional()?.ok_or_else(|| AppError::NotFound("Member account unavailable.".into()))?;
+    let existing = tx.query_row(
+        "SELECT id FROM acquisition_requests WHERE requesting_member_id = ?1 AND patron_submission_key = ?2",
+        params![member_id, key],
+        |row| row.get(0),
+    ).optional()?;
+    if let Some(id) = existing {
+        return Ok(id);
+    }
+    let (id, title) = insert_request(
+        &tx,
+        input.details,
+        &format!("{name} ({number})"),
+        &currency,
+        None,
+        Some((member_id, &key)),
+    )?;
+    audit::record(
+        &tx,
+        None,
+        "request.create",
+        "acquisition_request",
+        Some(id),
+        &format!("OPAC member {member_id} requested book {title}"),
+    )?;
+    tx.commit()?;
+    Ok(id)
+}
+
+fn insert_request(
+    tx: &rusqlite::Transaction<'_>,
+    input: BookRequestDetails,
+    requested_by: &str,
+    currency: &str,
+    staff_id: Option<i64>,
+    patron: Option<(i64, &str)>,
+) -> AppResult<(i64, String)> {
+    let title = validate::required("Title", &input.title, 300)?;
+    let author = validate::optional("Author", input.author.as_deref(), 200)?;
+    let isbn = validate::optional("ISBN", input.isbn.as_deref(), 40)?;
+    let publisher = validate::optional("Publisher", input.publisher.as_deref(), 200)?;
+    let reason = validate::optional("Request reason", input.request_reason.as_deref(), 500)?;
+    if input
+        .publication_year
+        .is_some_and(|year| !(1..=2200).contains(&year))
+    {
+        return Err(AppError::Validation(
+            "Publication year must be between 1 and 2200.".into(),
+        ));
+    }
+    if input.estimated_price_minor.is_some_and(|price| price < 0) {
+        return Err(AppError::Validation(
+            "Estimated unit price cannot be negative.".into(),
+        ));
+    }
+    let copies = input.copies.unwrap_or(1).max(1);
+
+    tx.execute(
+        "INSERT INTO acquisition_requests (title, author, isbn, publisher, publication_year, estimated_price_minor, currency, copies, requested_by, request_reason, created_by, requesting_member_id, patron_submission_key)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
+        params![title, author, isbn, publisher, input.publication_year, input.estimated_price_minor, currency, copies, requested_by, reason, staff_id, patron.map(|v| v.0), patron.map(|v| v.1)],
+    )?;
+    Ok((tx.last_insert_rowid(), title))
 }
 
 pub fn approve_request(
@@ -1246,16 +1368,18 @@ mod tests {
         let req_id = create_request(
             &mut conn,
             CreateRequestInput {
-                title: "Aadujeevitham".into(),
-                author: Some("Benyamin".into()),
-                isbn: Some("9788126419999".into()),
-                publisher: Some("Green Books".into()),
-                publication_year: Some(2008),
-                estimated_price_minor: Some(25000),
+                details: BookRequestDetails {
+                    title: "Aadujeevitham".into(),
+                    author: Some("Benyamin".into()),
+                    isbn: Some("9788126419999".into()),
+                    publisher: Some("Green Books".into()),
+                    publication_year: Some(2008),
+                    estimated_price_minor: Some(25000),
+                    copies: Some(2),
+                    request_reason: Some("Recommended for Malayalam department".into()),
+                },
                 currency: Some("INR".into()),
-                copies: Some(2),
                 requested_by: "Prof. Krishnan".into(),
-                request_reason: Some("Recommended for Malayalam department".into()),
             },
             &actor,
         )

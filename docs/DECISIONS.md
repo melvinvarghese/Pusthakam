@@ -58,3 +58,9 @@ Melvin: members "don't wanna know the numbers. they just want to know the classi
 ## Online web demo on GitHub Pages — owner request, 28 November 2026
 
 Melvin asked for a demo staff account and an OPAC with a demo member login, so people can try Pusthakam before downloading it, as a web demo on GitHub Pages for now. Proposed approach (not yet confirmed by the owner): static demo build of the real frontend and OPAC with an in-browser stand-in backend and sample data, kept out of desktop builds the same way as the D-023 preview. See WEB_DEMO_PLAN.md. Not started.
+
+## Owner approved English report wording
+
+2026-12-01T16:17:52.176Z
+
+Report documents use English for built-in titles, headings, column labels, and summaries in preview, print, PDF, XLSX, and CSV, regardless of the interface language. Library names, book titles, member names, and other source text retain their entered language. The on-screen Reports controls remain eligible for normal app localization. Keep generated report wording out of the Malayalam review queue. This is a documentation decision. Next: rebuild the Windows installer and verify a PDF report containing Malayalam source text in the desktop print dialog.

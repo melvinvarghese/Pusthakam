@@ -1,5 +1,10 @@
 # Splash quotation sources
 
+## Startup relevance pass - 1 December 2026
+
+The active pool now contains 86 entries. Removed lamb-books, bacon-studies, smiles-sympathy, schopenhauer-mind, dubois-shakespeare, keats-gold, shakespeare-study, adichie-stories, southey-friends, alcott-words, pennac-right-2, dickinson-spirit, bronte-bewick and whitman-audiences because the displayed wording does not directly concern reading, books or libraries. The 24 November audit is a historical record of all 100 candidates. All 26 boot tests passed, including hash and URL checks for retained entries. Fresh source access returned HTTP 401 and original-page signoff gaps remain.
+
+
 ## Latest source audit - 24 November 2026
 
 This checkpoint supersedes the historical access/follow-up notes below where a record has a newer review. All **100 enabled records** were inventoried and all **81 stored source URLs** attempted. **46 stored URLs opened; 35 were unavailable**, mostly Gutenberg 503, institutional 403, timeout or PDF size limits. Alternative primary editions were then researched. **63 entries have wording located in this retrieval/review pass; 37 remain without a newly located passage**. These counts are retrieval/wording evidence, not a claim that all original scans, attributions, translations or reuse questions are signed off.

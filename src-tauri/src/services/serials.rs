@@ -62,6 +62,7 @@ pub struct SerialIssue {
     pub subscription_id: i64,
     pub subscription_title: String,
     pub issue_number: String,
+    pub volume: Option<String>,
     pub expected_date: String,
     pub received_date: Option<String>,
     pub status: String,
@@ -80,6 +81,7 @@ pub struct SerialIssue {
 pub struct AddIssueInput {
     pub subscription_id: i64,
     pub issue_number: String,
+    pub volume: Option<String>,
     pub expected_date: String,
     pub notes: Option<String>,
 }
@@ -649,7 +651,7 @@ pub fn list_issues(conn: &Connection, filter: IssueFilter) -> AppResult<Vec<Seri
         "SELECT i.id, i.subscription_id, s.title AS subscription_title,
                 i.issue_number, i.expected_date, i.received_date, i.status,
                 i.barcode, i.accession_no, i.physical_item_id,
-                i.claim_count, i.claim_date, i.notes, i.created_at, i.received_by
+                i.claim_count, i.claim_date, i.notes, i.created_at, i.received_by, i.volume
          FROM serial_issues i
          JOIN serial_subscriptions s ON i.subscription_id = s.id
          WHERE 1=1 ",
@@ -705,6 +707,7 @@ pub fn list_issues(conn: &Connection, filter: IssueFilter) -> AppResult<Vec<Seri
                 notes: r.get(12)?,
                 created_at: r.get(13)?,
                 received_by: r.get(14)?,
+                volume: r.get(15)?,
             })
         })?
         .collect::<Result<_, _>>()?;
@@ -717,7 +720,7 @@ pub fn list_missing_issues(conn: &Connection) -> AppResult<Vec<SerialIssue>> {
         "SELECT i.id, i.subscription_id, s.title AS subscription_title,
                 i.issue_number, i.expected_date, i.received_date, i.status,
                 i.barcode, i.accession_no, i.physical_item_id,
-                i.claim_count, i.claim_date, i.notes, i.created_at, i.received_by
+                i.claim_count, i.claim_date, i.notes, i.created_at, i.received_by, i.volume
          FROM serial_issues i
          JOIN serial_subscriptions s ON i.subscription_id = s.id
          WHERE i.status IN ('missing', 'claimed')
@@ -742,6 +745,7 @@ pub fn list_missing_issues(conn: &Connection) -> AppResult<Vec<SerialIssue>> {
                 notes: r.get(12)?,
                 created_at: r.get(13)?,
                 received_by: r.get(14)?,
+                volume: r.get(15)?,
             })
         })?
         .collect::<Result<_, _>>()?;
@@ -750,7 +754,12 @@ pub fn list_missing_issues(conn: &Connection) -> AppResult<Vec<SerialIssue>> {
 }
 
 pub fn add_issue(conn: &mut Connection, actor: &Session, input: AddIssueInput) -> AppResult<i64> {
-    let issue_number = validate::required("Issue number", &input.issue_number, 50)?;
+    let issue_number =
+        validate::optional("Issue", Some(&input.issue_number), 50)?.unwrap_or_default();
+    let volume = validate::optional("Volume", input.volume.as_deref(), 50)?;
+    if volume.is_none() && issue_number.is_empty() {
+        return Err(AppError::Validation("Enter a volume or an issue.".into()));
+    }
     if parse_date(&input.expected_date).is_none() {
         return Err(AppError::Validation(
             "Expected date must be in YYYY-MM-DD format".into(),
@@ -774,31 +783,23 @@ pub fn add_issue(conn: &mut Connection, actor: &Session, input: AddIssueInput) -
         )));
     }
 
-    let existing: Option<i64> = conn
-        .query_row(
-            "SELECT id FROM serial_issues WHERE subscription_id = ?1 AND issue_number = ?2",
-            params![input.subscription_id, issue_number],
-            |r| r.get(0),
-        )
-        .optional()?;
-
-    if existing.is_some() {
-        return Err(AppError::Conflict(format!(
-            "Issue '{issue_number}' already exists for subscription '{title}'"
-        )));
-    }
-
     let tx = conn.transaction()?;
-    tx.execute(
-        "INSERT INTO serial_issues (subscription_id, issue_number, expected_date, notes)
-         VALUES (?1, ?2, ?3, ?4)",
+    let inserted = tx.execute(
+        "INSERT INTO serial_issues (subscription_id, issue_number, expected_date, notes, volume)
+         VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT DO NOTHING",
         params![
             input.subscription_id,
             issue_number,
             input.expected_date,
-            notes
+            notes,
+            volume
         ],
     )?;
+    if inserted == 0 {
+        return Err(AppError::Conflict(format!(
+            "A matching volume and issue already exists for subscription '{title}'"
+        )));
+    }
     let issue_id = tx.last_insert_rowid();
 
     audit::record(
@@ -1688,12 +1689,39 @@ mod tests {
             AddIssueInput {
                 subscription_id: sub_id,
                 issue_number: "Special Edition No. 1".into(),
+                volume: None,
                 expected_date: "2026-06-15".into(),
                 notes: Some("Monograph issue".into()),
             },
         )
         .unwrap();
         assert!(issue_id > 0);
+
+        for (volume, issue) in [("10", ""), ("10", "2"), ("11", "2")] {
+            add_issue(
+                &mut conn,
+                &actor,
+                AddIssueInput {
+                    subscription_id: sub_id,
+                    issue_number: issue.into(),
+                    volume: Some(volume.into()),
+                    expected_date: "2026-06-15".into(),
+                    notes: None,
+                },
+            )
+            .unwrap();
+        }
+        let issues = list_issues(&conn, IssueFilter::default()).unwrap();
+        assert!(issues
+            .iter()
+            .any(|issue| issue.volume.as_deref() == Some("10") && issue.issue_number.is_empty()));
+        assert_eq!(
+            issues
+                .iter()
+                .filter(|issue| issue.issue_number == "2")
+                .count(),
+            2
+        );
 
         // Duplicate issue number is rejected
         let dup = add_issue(
@@ -1702,6 +1730,7 @@ mod tests {
             AddIssueInput {
                 subscription_id: sub_id,
                 issue_number: "Special Edition No. 1".into(),
+                volume: None,
                 expected_date: "2026-07-15".into(),
                 notes: None,
             },

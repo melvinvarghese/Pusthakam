@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { TextField, SelectField } from "@/components/ui/Field";
@@ -17,11 +17,15 @@ import type {
 } from "@/lib/api/types";
 import { useSession, can } from "@/lib/session";
 import { BrowseCategoriesTab } from "./BrowseCategoriesTab";
+import { CatalogueScopeLink } from "./CatalogueScopeLink";
 
-type Tab = "schedules" | "categories" | "authors" | "publishers" | "subjects" | "marc";
+const tabs = ["schedules", "categories", "authors", "publishers", "subjects", "marc"] as const;
+type Tab = typeof tabs[number];
 
 export default function ClassificationPage() {
-  const [tab, setTab] = useState<Tab>("schedules");
+  const [params, setParams] = useSearchParams();
+  const tab = tabs.find(value => value === params.get("tab")) ?? "schedules";
+  const setTab = (value: Tab) => setParams({ tab: value }, { replace: true });
   const { session } = useSession();
   const writable = can(session, "classification.write") || can(session, "catalogue.write");
 
@@ -190,7 +194,12 @@ function SchedulesTab({ writable }: { writable: boolean }) {
 
       {currentScheme && (
         <div className="text-xs text-muted px-1 flex items-center justify-between">
-          <span>{currentScheme.description || currentScheme.name}</span>
+          <span>
+            <CatalogueScopeLink kind="scheme" id={currentScheme.id} name={currentScheme.name}>
+              View books in {currentScheme.name}
+            </CatalogueScopeLink>
+            {currentScheme.description && <span className="ml-2">{currentScheme.description}</span>}
+          </span>
           <span>
             {currentScheme.entryCount} schedule entries · {currentScheme.recordCount} titles classified
           </span>
@@ -261,7 +270,7 @@ function SchedulesTab({ writable }: { writable: boolean }) {
                 <tr key={entry.id} className="hover:bg-surface-hover">
                   <td className="px-4 py-2.5 font-mono font-medium">{entry.code}</td>
                   <td className="px-4 py-2.5 font-medium">
-                    {entry.title}
+                    <CatalogueScopeLink kind="class" id={entry.id} name={`${entry.code} ${entry.title}`}>{entry.title}</CatalogueScopeLink>
                     {entry.isCustom && (
                       <span className="ml-2 text-xs text-primary font-normal">(custom)</span>
                     )}
@@ -274,12 +283,9 @@ function SchedulesTab({ writable }: { writable: boolean }) {
                   </td>
                   <td className="px-4 py-2.5">
                     {entry.recordCount > 0 ? (
-                      <Link
-                        to={`/catalogue?query=${encodeURIComponent(entry.code)}`}
-                        className="inline-flex items-center gap-1 text-xs text-primary hover:underline font-mono"
-                      >
+                      <CatalogueScopeLink kind="class" id={entry.id} name={`${entry.code} ${entry.title}`}>
                         <Chip tone="fine">{entry.recordCount} titles</Chip>
-                      </Link>
+                      </CatalogueScopeLink>
                     ) : (
                       <span className="text-xs text-muted">0</span>
                     )}
@@ -412,7 +418,7 @@ function AuthorsTab({ writable }: { writable: boolean }) {
               authorsQuery.data?.map((author) => (
                 <tr key={author.id} className="hover:bg-surface-hover">
                   <td className="px-4 py-2.5 font-medium">
-                    <div>{author.name}</div>
+                    <div><CatalogueScopeLink kind="author" id={author.id} name={author.name} /></div>
                     {author.sortName && author.sortName !== author.name && (
                       <div className="text-xs text-muted">Sort: {author.sortName}</div>
                     )}
@@ -433,12 +439,9 @@ function AuthorsTab({ writable }: { writable: boolean }) {
                   </td>
                   <td className="px-4 py-2.5">
                     {author.recordCount > 0 ? (
-                      <Link
-                        to={`/catalogue?query=${encodeURIComponent(author.name)}`}
-                        className="inline-flex items-center gap-1 text-xs text-primary hover:underline font-mono"
-                      >
+                      <CatalogueScopeLink kind="author" id={author.id} name={author.name}>
                         <Chip tone="fine">{author.recordCount} titles</Chip>
-                      </Link>
+                      </CatalogueScopeLink>
                     ) : (
                       <span className="text-xs text-muted">0</span>
                     )}
@@ -546,7 +549,7 @@ function PublishersTab({ writable }: { writable: boolean }) {
             ) : (
               publishersQuery.data?.map((pub) => (
                 <tr key={pub.id} className="hover:bg-surface-hover">
-                  <td className="px-4 py-2.5 font-medium">{pub.name}</td>
+                  <td className="px-4 py-2.5 font-medium"><CatalogueScopeLink kind="publisher" id={pub.id} name={pub.name} /></td>
                   <td className="px-4 py-2.5 text-xs text-muted">{pub.place || "—"}</td>
                   <td className="px-4 py-2.5 font-mono text-xs text-muted">{pub.marcTag}</td>
                   <td className="px-4 py-2.5 text-xs text-muted max-w-xs truncate">
@@ -554,12 +557,9 @@ function PublishersTab({ writable }: { writable: boolean }) {
                   </td>
                   <td className="px-4 py-2.5">
                     {pub.recordCount > 0 ? (
-                      <Link
-                        to={`/catalogue?query=${encodeURIComponent(pub.name)}`}
-                        className="inline-flex items-center gap-1 text-xs text-primary hover:underline font-mono"
-                      >
+                      <CatalogueScopeLink kind="publisher" id={pub.id} name={pub.name}>
                         <Chip tone="fine">{pub.recordCount} titles</Chip>
-                      </Link>
+                      </CatalogueScopeLink>
                     ) : (
                       <span className="text-xs text-muted">0</span>
                     )}
@@ -682,7 +682,7 @@ function SubjectsTab({ writable }: { writable: boolean }) {
             ) : (
               subjectsQuery.data?.map((subject) => (
                 <tr key={subject.id} className="hover:bg-surface-hover">
-                  <td className="px-4 py-2.5 font-medium">{subject.heading}</td>
+                  <td className="px-4 py-2.5 font-medium"><CatalogueScopeLink kind="subject" id={subject.id} name={subject.heading} /></td>
                   <td className="px-4 py-2.5 uppercase text-xs text-muted">{subject.scheme}</td>
                   <td className="px-4 py-2.5 font-mono text-xs text-muted">{subject.marcTag}</td>
                   <td className="px-4 py-2.5 text-xs text-muted max-w-xs truncate">
@@ -693,12 +693,9 @@ function SubjectsTab({ writable }: { writable: boolean }) {
                   </td>
                   <td className="px-4 py-2.5">
                     {subject.recordCount > 0 ? (
-                      <Link
-                        to={`/catalogue?query=${encodeURIComponent(subject.heading)}`}
-                        className="inline-flex items-center gap-1 text-xs text-primary hover:underline font-mono"
-                      >
+                      <CatalogueScopeLink kind="subject" id={subject.id} name={subject.heading}>
                         <Chip tone="fine">{subject.recordCount} titles</Chip>
-                      </Link>
+                      </CatalogueScopeLink>
                     ) : (
                       <span className="text-xs text-muted">0</span>
                     )}

@@ -92,7 +92,9 @@ fn analyze(conn: &Connection, data_base64: &str) -> AppResult<Analysis> {
     let email = column("email");
     let phone = column("phone");
     let expiry = column("dateexpiry");
-    let mut stmt = conn.prepare("SELECT member_number FROM members")?;
+    let mut stmt = conn.prepare(
+        "SELECT member_number FROM members UNION SELECT opac_username FROM members WHERE opac_username IS NOT NULL",
+    )?;
     let mut seen = stmt
         .query_map([], |r| Ok(r.get::<_, String>(0)?.to_ascii_lowercase()))?
         .collect::<Result<HashSet<_>, _>>()?;
@@ -188,7 +190,13 @@ pub fn commit(
             "The patrons ready to import changed. Preview the file again.".into(),
         ));
     }
+    let mut reserved_member_numbers: HashSet<String> = analysis
+        .patrons
+        .iter()
+        .map(|patron| patron.member_number.to_ascii_lowercase())
+        .collect();
     for patron in analysis.patrons {
+        reserved_member_numbers.remove(&patron.member_number.to_ascii_lowercase());
         let category_id = mappings
             .get(&patron.category_code)
             .copied()
@@ -213,6 +221,7 @@ pub fn commit(
                 joined_on: None,
                 notes: None,
             },
+            &reserved_member_numbers,
         )?;
     }
     audit::record(

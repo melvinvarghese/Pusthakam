@@ -41,6 +41,30 @@ async function exportCsv(filename: RegExp) {
   });
 }
 
+it.each([false, true])("saves Malayalam report text through browser printing (simple: %s)", async (simple) => {
+  vi.mocked(invoke).mockImplementation(async command => {
+    if (command === "config_overview") return { library: { name: "പൊതുഗ്രന്ഥശാല" } };
+    if (command === "reports_popular_titles") return [{ title: "ബാല്യകാലസഖി", issues: 3, archived: false }];
+    if (command === "reports_circulation_activity") return [];
+    throw new Error(`Unexpected command ${command}`);
+  });
+  const print = vi.spyOn(window, "print").mockImplementation(() => {
+    const documentCopy = document.querySelector("body > .report-print");
+    expect(documentCopy).toHaveClass(simple ? "report-simple" : "report-polished");
+    expect(documentCopy).toHaveTextContent("പൊതുഗ്രന്ഥശാല");
+    expect(documentCopy).toHaveTextContent("ബാല്യകാലസഖി");
+    window.dispatchEvent(new Event("afterprint"));
+  });
+  renderReports();
+  await userEvent.selectOptions(screen.getByLabelText("Report"), "popular");
+  await screen.findByText("ബാല്യകാലസഖി");
+  if (simple) await userEvent.click(screen.getByRole("checkbox", { name: "Use simple report design" }));
+  await userEvent.click(screen.getByRole("button", { name: "Export PDF" }));
+  expect(print).toHaveBeenCalledOnce();
+  expect(vi.mocked(invoke).mock.calls.some(([command]) => command === "reports_export_file")).toBe(false);
+  expect(document.querySelector("body > .report-print")).toBeNull();
+});
+
 it("exports the displayed circulation rows and totals as a dated CSV", async () => {
   vi.mocked(invoke).mockResolvedValue([
     { date: "2026-11-16", issued: 3, returned: 2, lost: 0, renewed: 1, reservations: 4 },
@@ -92,9 +116,12 @@ it("exports the displayed circulation rows and totals as a dated CSV", async () 
 
 it("disables export and print after a failed refresh until a retry succeeds", async () => {
   const rows = [{ date: "2026-11-16", issued: 1, returned: 0, lost: 0, renewed: 0, reservations: 0 }];
-  vi.mocked(invoke).mockResolvedValueOnce(rows)
-    .mockRejectedValueOnce({ code: "INTERNAL", message: "Report refresh failed." })
-    .mockResolvedValueOnce(rows);
+  let calls = 0;
+  vi.mocked(invoke).mockImplementation(async command => {
+    if (command === "config_overview") return { library: { name: "Test Library" } };
+    if (++calls === 2) throw { code: "INTERNAL", message: "Report refresh failed." };
+    return rows;
+  });
   renderReports();
 
   const user = userEvent.setup();

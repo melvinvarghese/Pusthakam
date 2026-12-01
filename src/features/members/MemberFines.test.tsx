@@ -39,8 +39,34 @@ it("opens member-scoped payment/waiver history and returns to the account", asyn
   expect(screen.getByText(/Waiver:/)).toHaveTextContent("0.25");
   expect(api.fineHistory).toHaveBeenCalledExactlyOnceWith(4, 9, 1);
   expect(screen.getAllByRole("dialog")).toHaveLength(1);
+  await user.click(screen.getByRole("button", { name: "View receipt" }));
+  expect(screen.getByRole("button", { name: "Print receipt" })).toBeEnabled();
+  expect(screen.getByText("Fine payment receipt #10")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Back to history" }));
   await user.click(screen.getByRole("button", { name: "Back to fines" }));
   expect(screen.getByRole("table", { name: "All assessed fines by currency" })).toBeInTheDocument();
+});
+
+it("prints all fine pages with balances kept by currency", async () => {
+  api.fineAccount.mockImplementation(async (_memberId, page) => ({
+    ...account, page, pageSize: 1, total: 2,
+    rows: page === 1 ? account.rows : [{ ...account.rows[0], id: 12, title: "Book Two", currency: "USD" }],
+  }));
+  const print = vi.spyOn(window, "print").mockImplementation(() => {
+    expect(document.querySelector("body > .report-print")).toHaveTextContent("Book Two");
+    window.dispatchEvent(new Event("afterprint"));
+  });
+  show();
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Account statement" }));
+  const statement = await screen.findByRole("table", { name: "Assessed fines" });
+  expect(statement).toHaveTextContent("Book One");
+  expect(statement).toHaveTextContent("Book Two");
+  expect(api.fineAccount).toHaveBeenCalledWith(4, 2);
+  await user.click(screen.getByRole("button", { name: "Print statement" }));
+  expect(print).toHaveBeenCalledOnce();
+  expect(document.querySelector("body > .report-print")).toBeNull();
+  print.mockRestore();
 });
 
 it("shows an empty account and retries a failed account request", async () => {

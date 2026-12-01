@@ -1,5 +1,11 @@
 # Malayalam interface
 
+## Owner approved English report wording
+
+2026-12-01T16:17:52.176Z
+
+Report documents use English for built-in titles, headings, column labels, and summaries in preview, print, PDF, XLSX, and CSV, regardless of the interface language. Library names, book titles, member names, and other source text retain their entered language. The on-screen Reports controls remain eligible for normal app localization. Keep generated report wording out of the Malayalam review queue. This is a documentation decision. Next: rebuild the Windows installer and verify a PDF report containing Malayalam source text in the desktop print dialog.
+
 ## Current checkpoint - 1 December 2026
 
 Approved Malayalam coverage expanded in ImportDialog, BackupPage and AccessionPage:83 literal UI locations plus source/field/status label renderers and matching import warnings/errors. Reused reviewed519 resources/glossary; no new translation drafts or Excel edits. Added bilingual regressions for preview-before-import, unchanged file and merge-policy API payload, and explicit restore confirmation with unchanged backup filename. All41 tests across ImportDialog, catalogue, BackupPage and PrintingPage passed. TypeScript/Vite production build and full ESLint passed. Non-failing jsdom canvas notice and existing Vite chunk-size warning observed. Dynamic/unreviewed sentences, some accessibility templates, other modules and independent OPAC remain incomplete. Source-only: current installed/branded installer predates this batch; no native rebuild, database, installation, commit or push changes. Next continue remaining approved UI text, then audit uncovered phrases before creating more drafts.
