@@ -134,6 +134,7 @@ pub struct PublicOpacSearchResult {
     pub total: i64,
     pub page: i64,
     pub page_size: i64,
+    pub online_covers_enabled: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -620,6 +621,7 @@ pub fn opac_search_filtered(
             "Public OPAC access is currently disabled.".into(),
         ));
     }
+    let online_covers_enabled = crate::services::settings::online_covers_enabled(conn)?;
     let category = category.unwrap_or(0);
     if category < 0 {
         return Err(AppError::Validation("Choose a valid category.".into()));
@@ -636,6 +638,7 @@ pub fn opac_search_filtered(
             total: 0,
             page: p,
             page_size: ps,
+            online_covers_enabled,
         });
     }
     // Apply filters before counting and pagination, never to just the visible page.
@@ -676,6 +679,7 @@ pub fn opac_search_filtered(
         total,
         page: p,
         page_size: ps,
+        online_covers_enabled,
     })
 }
 
@@ -1826,6 +1830,39 @@ mod tests {
         assert!(String::from_utf8_lossy(&cover_response).contains("Content-Type: image/png"));
         assert!(cover_response.ends_with(include_bytes!("../../../src/assets/pusthakam-logo.png")));
 
+        let get = |path: &str| {
+            let mut client = TcpStream::connect("127.0.0.1:4399").unwrap();
+            client
+                .set_read_timeout(Some(Duration::from_secs(5)))
+                .unwrap();
+            write!(client, "GET {path} HTTP/1.1\r\nHost: localhost\r\n\r\n").unwrap();
+            let mut response = Vec::new();
+            client.read_to_end(&mut response).unwrap();
+            response
+        };
+        assert!(String::from_utf8_lossy(&get("/api/opac/search?q="))
+            .contains("\"onlineCoversEnabled\":true"));
+        crate::services::settings::set(
+            &conn,
+            crate::services::settings::ONLINE_COVERS_KEY,
+            "false",
+        )
+        .unwrap();
+        assert!(String::from_utf8_lossy(&get("/api/opac/search?q="))
+            .contains("\"onlineCoversEnabled\":false"));
+        assert!(
+            !opac_search(&conn, "***", 1, 10)
+                .unwrap()
+                .online_covers_enabled
+        );
+        let saved_cover = get("/api/opac/cover/888");
+        assert!(saved_cover.starts_with(b"HTTP/1.1 200 OK"));
+        assert!(saved_cover.ends_with(include_bytes!("../../../src/assets/pusthakam-logo.png")));
+        crate::services::settings::set(&conn, crate::services::settings::ONLINE_COVERS_KEY, "true")
+            .unwrap();
+        assert!(String::from_utf8_lossy(&get("/api/opac/search?q="))
+            .contains("\"onlineCoversEnabled\":true"));
+
         // Clean shutdown
         handle.stop();
     }
@@ -1870,8 +1907,11 @@ mod tests {
             ("POST", "/api/staff/circulation/issue"),
             ("POST", "/api/staff/circulation/return"),
         ] {
+            // Valid GET requests must reach routing rather than fail body validation.
+            let body = if method == "POST" { "{}" } else { "" };
             let resp = send_req(&format!(
-                "{method} {path} HTTP/1.1\r\nHost: localhost\r\nContent-Length: 2\r\n\r\n{{}}"
+                "{method} {path} HTTP/1.1\r\nHost: localhost\r\nContent-Length: {}\r\n\r\n{body}",
+                body.len()
             ));
             assert!(
                 resp.starts_with("HTTP/1.1 404 Not Found"),

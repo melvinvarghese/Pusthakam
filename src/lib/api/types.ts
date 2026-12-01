@@ -579,7 +579,7 @@ export interface Session {
 }
 
 export type ProfileCode =
-  | "school" | "college" | "university" | "public" | "special" | "research" | "institutional" | "private";
+  | "school" | "college" | "university" | "public" | "special" | "research" | "institutional" | "private" | "other";
 
 export interface SetupStatus {
   configured: boolean;
@@ -1034,7 +1034,7 @@ export interface Reservation {
   barcode: string;
   memberName: string;
   memberNumber: string;
-  status: "pending" | "ready";
+  status: "pending" | "ready" | "fulfilled" | "cancelled" | "expired";
   expiresAt: string | null;
 }
 
@@ -1347,6 +1347,7 @@ export interface PublicOpacSearchResult {
   total: number;
   page: number;
   pageSize: number;
+  onlineCoversEnabled: boolean;
 }
 
 
@@ -1361,3 +1362,5 @@ export interface StartupSetting {
   supported: boolean;
   enabled: boolean;
 }
+
+export interface HoldNotification { reservationId: number; title: string; memberName: string; memberNumber: string; createdAt: string; status: string; }

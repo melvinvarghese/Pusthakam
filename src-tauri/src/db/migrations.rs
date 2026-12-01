@@ -1,6 +1,7 @@
 //! Version-controlled migrations. Each migration is an immutable SQL file embedded in the binary.
-//! Applied migrations are recorded with a SHA-256 checksum; if an applied migration's text changes,
+//! Applied migrations are recorded with a SHA-256 checksum; if an applied migration's SQL changes,
 //! startup aborts rather than running against a schema that no longer matches the code.
+//! LF/CRLF checkout differences are equivalent; historical raw-byte checksums remain valid.
 
 use crate::error::{AppError, AppResult};
 use rusqlite::{Connection, OptionalExtension};
@@ -150,9 +151,23 @@ pub const MIGRATIONS: &[Migration] = &[
         name: "browse_categories",
         sql: include_str!("../../migrations/0027_browse_categories.sql"),
     },
+    Migration {
+        version: 28,
+        name: "other_library_profile",
+        sql: include_str!("../../migrations/0028_other_library_profile.sql"),
+    },
+    Migration {
+        version: 29,
+        name: "opac_hold_notifications",
+        sql: include_str!("../../migrations/0029_opac_hold_notifications.sql"),
+    },
 ];
 
 pub fn checksum(sql: &str) -> String {
+    raw_checksum(&sql.replace("\r\n", "\n"))
+}
+
+fn raw_checksum(sql: &str) -> String {
     Sha256::digest(sql.as_bytes())
         .iter()
         .map(|b| format!("{b:02x}"))
@@ -200,7 +215,13 @@ pub fn run(conn: &mut Connection, migrations: &[Migration]) -> AppResult<i64> {
             .optional()?;
         let sum = checksum(m.sql);
         match existing {
-            Some(stored) if stored == sum => continue,
+            Some(stored)
+                if stored == sum
+                    || stored
+                        == raw_checksum(&m.sql.replace("\r\n", "\n").replace('\n', "\r\n")) =>
+            {
+                continue
+            }
             Some(_) => {
                 return Err(AppError::Internal(format!(
                     "migration {:04}_{} was modified after it was applied",
@@ -340,6 +361,166 @@ mod tests {
         tampered[0].sql = "CREATE TABLE evil (id INTEGER);";
         let err = run(&mut c, &tampered).unwrap_err();
         assert!(matches!(err, AppError::Internal(_)));
+    }
+
+    #[test]
+    fn line_ending_only_changes_allow_upgrade_without_rewriting_history() {
+        let mut c = mem();
+        // The owner's older builds recorded CRLF for 1..15 and LF for 16..24.
+        run(&mut c, &MIGRATIONS[..24]).unwrap();
+        for m in &MIGRATIONS[..24] {
+            let lf = m.sql.replace("\r\n", "\n");
+            let historical = if m.version <= 15 {
+                lf.replace('\n', "\r\n")
+            } else {
+                lf
+            };
+            let stored: String = Sha256::digest(historical.as_bytes())
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect();
+            c.execute(
+                "UPDATE schema_migrations SET checksum = ?1 WHERE version = ?2",
+                (&stored, m.version),
+            )
+            .unwrap();
+        }
+        c.execute(
+            "INSERT INTO bibliographic_records (id, title) VALUES (42, 'Preserved book')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO book_covers (record_id, png) VALUES (42, X'010203')",
+            [],
+        )
+        .unwrap();
+        let history: Vec<(i64, String, String)> = {
+            let mut stmt = c
+                .prepare(
+                    "SELECT version, checksum, applied_at FROM schema_migrations ORDER BY version",
+                )
+                .unwrap();
+            stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+                .unwrap()
+                .collect::<Result<_, _>>()
+                .unwrap()
+        };
+        assert_eq!(run(&mut c, MIGRATIONS).unwrap(), latest_version());
+        assert_eq!(run(&mut c, MIGRATIONS).unwrap(), latest_version());
+        for (version, sum, applied) in history {
+            let actual: (String, String) = c
+                .query_row(
+                    "SELECT checksum, applied_at FROM schema_migrations WHERE version = ?1",
+                    [version],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )
+                .unwrap();
+            assert_eq!(actual, (sum, applied));
+        }
+        let book: (String, Vec<u8>) = c.query_row("SELECT title, png FROM bibliographic_records JOIN book_covers ON record_id = id WHERE id = 42", [], |r| Ok((r.get(0)?, r.get(1)?))).unwrap();
+        assert_eq!(book, ("Preserved book".into(), vec![1, 2, 3]));
+    }
+
+    #[test]
+    fn checksums_ignore_only_crlf_line_endings() {
+        assert_eq!(checksum("SELECT 1;\n"), checksum("SELECT 1;\r\n"));
+        assert_ne!(checksum("SELECT 1;\n"), checksum("SELECT 2;\n"));
+        assert_ne!(checksum("SELECT 1;\n"), checksum("SELECT 1; \n"));
+    }
+
+    #[test]
+    fn other_profile_upgrade_preserves_existing_library_and_constraints() {
+        let mut c = mem();
+        run(&mut c, &MIGRATIONS[..27]).unwrap();
+        c.execute_batch("INSERT INTO libraries (id,name,profile,address,contact,currency,locale,created_at,updated_at)
+            VALUES (1,'Existing Library','school','Main Road','contact','INR','ml','2025-01-01T00:00:00Z','2026-01-01T00:00:00Z');
+            INSERT INTO bibliographic_records (id,title) VALUES (42,'Preserved book');
+            INSERT INTO application_settings (key,value) VALUES ('covers.online_enabled','false');").unwrap();
+        let identity = |conn: &Connection| -> Vec<rusqlite::types::Value> {
+            conn.query_row("SELECT * FROM libraries", [], |r| {
+                (0..9).map(|i| r.get(i)).collect()
+            })
+            .unwrap()
+        };
+        let before = identity(&c);
+        assert_eq!(run(&mut c, MIGRATIONS).unwrap(), latest_version());
+        assert_eq!(identity(&c), before);
+        assert_eq!(
+            c.query_row(
+                "SELECT title FROM bibliographic_records WHERE id=42",
+                [],
+                |r| r.get::<_, String>(0)
+            )
+            .unwrap(),
+            "Preserved book"
+        );
+        assert_eq!(
+            c.query_row(
+                "SELECT value FROM application_settings WHERE key='covers.online_enabled'",
+                [],
+                |r| r.get::<_, String>(0)
+            )
+            .unwrap(),
+            "false"
+        );
+        c.execute("UPDATE libraries SET profile='other' WHERE id=1", [])
+            .unwrap();
+        for sql in [
+            "UPDATE libraries SET profile='unknown'",
+            "UPDATE libraries SET name=' '",
+            "UPDATE libraries SET currency='R'",
+            "UPDATE libraries SET id=2",
+        ] {
+            assert!(c.execute(sql, []).is_err(), "{sql}");
+        }
+        assert!(!c
+            .prepare("PRAGMA foreign_key_check")
+            .unwrap()
+            .exists([])
+            .unwrap());
+        assert_eq!(run(&mut c, MIGRATIONS).unwrap(), latest_version());
+    }
+
+    #[test]
+    fn failed_other_profile_upgrade_restores_original_table_and_history() {
+        let mut c = mem();
+        run(&mut c, &MIGRATIONS[..27]).unwrap();
+        c.execute("INSERT INTO libraries (id,name,profile,currency,locale) VALUES (1,'Existing','school','INR','en')", []).unwrap();
+        let mut broken: Vec<_> = MIGRATIONS[..27]
+            .iter()
+            .map(|m| Migration {
+                version: m.version,
+                name: m.name,
+                sql: m.sql,
+            })
+            .collect();
+        broken.push(Migration {
+            version: 28,
+            name: "other_library_profile",
+            sql: concat!(
+                include_str!("../../migrations/0028_other_library_profile.sql"),
+                "\nINSERT INTO missing_upgrade_table VALUES(1);"
+            ),
+        });
+        assert!(run(&mut c, &broken).is_err());
+        assert_eq!(
+            c.query_row("SELECT name FROM libraries", [], |r| r.get::<_, String>(0))
+                .unwrap(),
+            "Existing"
+        );
+        assert_eq!(
+            c.query_row("SELECT max(version) FROM schema_migrations", [], |r| r
+                .get::<_, i64>(0))
+                .unwrap(),
+            27
+        );
+        assert!(c
+            .execute("UPDATE libraries SET profile='other'", [])
+            .is_err());
+        assert_eq!(run(&mut c, MIGRATIONS).unwrap(), latest_version());
+        c.execute("UPDATE libraries SET profile='other'", [])
+            .unwrap();
     }
 
     #[test]

@@ -10,6 +10,7 @@ vi.mock("@/lib/api", async (orig) => ({ ...(await orig<typeof import("@/lib/api"
 import { ApiError } from "@/lib/api";
 import { SetupWizard, validateStep } from "./SetupWizard";
 import { setLanguage } from "@/lib/language";
+import { translate } from "@/lib/translations";
 
 const FORM = {
   name: "Demo Library", profile: "school" as const, address: "", currency: "INR", applyDefaults: true, fine: "0", backupFolder: "",
@@ -45,15 +46,39 @@ describe("validateStep", () => {
 });
 
 describe("SetupWizard", () => {
+  it("keeps Other selected through Malayalam setup and submits its stable profile code", async () => {
+    api.completeSetup.mockResolvedValue({});
+    renderWizard();
+    await userEvent.type(screen.getByLabelText("Library name"), "Community Library");
+    await userEvent.selectOptions(screen.getByLabelText("Type of library"), "other");
+    expect(screen.getByText("Members and staff.")).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText("Language"), "ml");
+    const ml = (text: string) => translate("ml", text);
+    expect(screen.getByLabelText(ml("Type of library"))).toHaveValue("other");
+    expect(screen.getByRole("option", { name: ml("Other") })).toHaveValue("other");
+    expect(screen.getByText(ml("Members and staff."))).toBeInTheDocument();
+    for (let step = 0; step < 3; step++) await userEvent.click(screen.getByRole("button", { name: ml("Continue") }));
+    await userEvent.type(screen.getByLabelText(ml("Your name")), "Librarian");
+    await userEvent.type(screen.getByLabelText(ml("Username")), "admin");
+    await userEvent.type(screen.getByLabelText(ml("Password")), "a long passphrase");
+    await userEvent.type(screen.getByLabelText(ml("Repeat password")), "a long passphrase");
+    await userEvent.click(screen.getByRole("button", { name: ml("Create library") }));
+    expect(api.completeSetup).toHaveBeenCalledWith(expect.objectContaining({
+      library: expect.objectContaining({ name: "Community Library", profile: "other", locale: "ml" }),
+      applyProfileDefaults: true,
+    }));
+  });
+
   it("defaults to English and switches setup language without losing entered data", async () => {
     const view = renderWizard();
-    expect(screen.getByLabelText("Language / ഭാഷ")).toHaveValue("en");
+    expect(screen.getByLabelText("Language")).toHaveValue("en");
     await userEvent.type(screen.getByLabelText("Library name"), "My Library");
-    await userEvent.selectOptions(screen.getByLabelText("Language / ഭാഷ"), "ml");
+    await userEvent.selectOptions(screen.getByLabelText("Language"), "ml");
     expect(screen.getByLabelText("ലൈബ്രറിയുടെ പേര്")).toHaveValue("My Library");
     expect(document.documentElement.lang).toBe("ml");
     expect(localStorage.getItem("pusthakam.language")).toBe("ml");
     await userEvent.click(screen.getByRole("button", { name: "തുടരുക" }));
+    expect(screen.queryByRole("combobox", { name: "Language" })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "തുടരുക" }));
     await userEvent.click(screen.getByRole("button", { name: "തുടരുക" }));
     await userEvent.type(screen.getByLabelText("നിങ്ങളുടെ പേര്"), "Melvin");
@@ -65,8 +90,8 @@ describe("SetupWizard", () => {
     expect(api.completeSetup.mock.calls[0]?.[0].library).toMatchObject({ name: "My Library", locale: "ml" });
     view.unmount();
     renderWizard();
-    expect(screen.getByLabelText("Language / ഭാഷ")).toHaveValue("ml");
-    await userEvent.selectOptions(screen.getByLabelText("Language / ഭാഷ"), "en");
+    expect(screen.getByLabelText("Language")).toHaveValue("ml");
+    await userEvent.selectOptions(screen.getByLabelText("Language"), "en");
     expect(screen.getByLabelText("Library name")).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("en");
   });

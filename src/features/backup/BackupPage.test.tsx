@@ -1,5 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
+import { setLanguage } from "@/lib/language";
+import { translate } from "@/lib/translations";
 import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
 import { afterEach, expect, it, vi } from "vitest";
@@ -7,7 +9,25 @@ import { SessionContext } from "@/lib/session";
 import { BackupPage } from "./BackupPage";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
-afterEach(() => { vi.unstubAllGlobals(); vi.mocked(invoke).mockReset(); });
+afterEach(() => { act(() => setLanguage("en")); vi.unstubAllGlobals(); vi.mocked(invoke).mockReset(); });
+
+it("keeps the restore confirmation and backup filename intact when switching to Malayalam", async () => {
+  vi.stubGlobal("__TAURI_INTERNALS__", {});
+  const name = "Catalogue-0001.sqlite3";
+  vi.mocked(invoke).mockImplementation(async (command) => {
+    if (command === "backup_list") return { folder: "test backups", files: [{ name, sizeBytes: 100, folder: "test backups" }], dailyEnabled: false, pendingRestore: null, lastRestore: null, dailyFolder: null, dailyFolderAvailable: true, dailyKeep: 7, lastDaily: null };
+    if (command === "backup_request_restore") return undefined;
+    throw new Error(`Unexpected command: ${command}`);
+  });
+  renderBackups();
+  await userEvent.click(await screen.findByRole("button", { name: `Restore ${name}` }));
+  act(() => setLanguage("ml"));
+  const dialog = within(screen.getByRole("dialog", { name: translate("ml", "Restore database on next launch") }));
+  expect(dialog.getByText(name)).toBeInTheDocument();
+  expect(invoke).not.toHaveBeenCalledWith("backup_request_restore", { name });
+  await userEvent.click(dialog.getByRole("button", { name: translate("ml", "Queue restore") }));
+  expect(invoke).toHaveBeenCalledWith("backup_request_restore", { name });
+});
 
 it("queues a saved backup only after explicit confirmation", async () => {
   vi.stubGlobal("__TAURI_INTERNALS__", {});

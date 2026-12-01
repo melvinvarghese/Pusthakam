@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { useVisibleNavGroups } from "@/app/nav";
+import { HoldNotifications } from "./HoldNotifications";
 import { PageHeader } from "@/components/PageHeader";
 import { Panel, PanelHeader } from "@/components/ui/Panel";
 import { appApi, ApiError, isDesktop, reportsApi, toApiError } from "@/lib/api";
@@ -45,7 +46,7 @@ export function Dashboard() {
   const overview = useQuery({
     queryKey: ["dashboard", session.userId],
     queryFn: appApi.overview,
-    enabled: isDesktop() || !!previewMode(),
+    enabled: true,
     retry: false,
     refetchInterval: 60_000,
   });
@@ -91,6 +92,7 @@ export function Dashboard() {
     <div className="mx-auto max-w-[1100px] space-y-5 p-6">
       <PageHeader title={t("Dashboard")} description={t("A Better Way to Manage Libraries.")} />
 
+      {can(session, "admin.settings") && <HoldNotifications userId={session.userId} />}
       {overview.isFetching && !overview.data && <p role="status" className="text-muted">{t("Loading library overview.")}</p>}
       {overview.isError && <p role="alert" className="text-danger">{toApiError(overview.error).message}</p>}
 

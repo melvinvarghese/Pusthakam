@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -171,7 +172,7 @@ describe("Hardware printing and USB scanner acceptance (PRN-HARDWARE)", () => {
           session: { userId: 1, username: "librarian", displayName: "Librarian", role: "circulation", permissions: ["circulation.issue", "members.read"] },
           signOut: async () => {},
         }}>
-          <CirculationPage />
+          <MemoryRouter><CirculationPage /></MemoryRouter>
         </SessionContext.Provider>
       </QueryClientProvider>,
     );

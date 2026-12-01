@@ -1,26 +1,81 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BookCover } from "./BookCover";
-import { catalogueApi } from "@/lib/api";
-import { fetchIsbnCover } from "@/lib/images";
+import { appApi, catalogueApi } from "@/lib/api";
+import { fetchIsbnCover, prepareImage } from "@/lib/images";
+import { coverLookupOptions } from "@/lib/coverLookup";
 
-vi.mock("@/lib/api", () => ({ catalogueApi: { getCover: vi.fn(), setCover: vi.fn() }, toApiError: (error: Error) => ({ message: error.message }) }));
+vi.mock("@/lib/api", () => ({ appApi: { setting: vi.fn() }, catalogueApi: { getCover: vi.fn(), setCover: vi.fn() }, toApiError: (error: Error) => ({ message: error.message }) }));
 vi.mock("@/lib/images", () => ({ fetchIsbnCover: vi.fn(), prepareImage: vi.fn() }));
-function mount({ editable = true, compact = false, isbn = "9780140328721" as string | null } = {}) {
-  return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })}>
+function mount({ editable = true, compact = false, isbn = "9780140328721" as string | null } = {}, client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })) {
+  return render(<QueryClientProvider client={client}>
     <BookCover id={1} title="Matilda" isbn={isbn} editable={editable} compact={compact} />
   </QueryClientProvider>);
 }
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.mocked(appApi.setting).mockResolvedValue(null);
   vi.mocked(catalogueApi.getCover).mockResolvedValue(null);
   vi.mocked(catalogueApi.setCover).mockResolvedValue(undefined);
   vi.mocked(fetchIsbnCover).mockResolvedValue("cover-png");
   vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
 });
 describe("BookCover", () => {
+  it("keeps saved covers and manual uploads available when lookups are off", async () => {
+    vi.mocked(appApi.setting).mockResolvedValue("false");
+    vi.mocked(catalogueApi.getCover).mockResolvedValue("saved-png");
+    vi.mocked(prepareImage).mockResolvedValue("uploaded-png");
+    mount();
+    expect(await screen.findByAltText("Cover of Matilda")).toHaveAttribute("src", "data:image/png;base64,saved-png");
+    await userEvent.upload(screen.getByLabelText("Choose book cover"), new File(["png"], "cover.png", { type: "image/png" }));
+    await waitFor(() => expect(catalogueApi.setCover).toHaveBeenCalledWith(1, "uploaded-png"));
+    expect(fetchIsbnCover).not.toHaveBeenCalled();
+  });
+
+  it("waits for the library preference before making an external request", async () => {
+    let finish!: (value: string | null) => void;
+    vi.mocked(appApi.setting).mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+    mount();
+    await screen.findByText("No cover available");
+    expect(fetchIsbnCover).not.toHaveBeenCalled();
+    await act(async () => finish("false"));
+    await screen.findByText("Online cover lookups are turned off in Library Settings.");
+    expect(fetchIsbnCover).not.toHaveBeenCalled();
+  });
+
+  it("does not save a late download after the switch is turned off", async () => {
+    let finish!: (value: string) => void;
+    vi.mocked(fetchIsbnCover).mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+    const client = new QueryClient();
+    mount({}, client);
+    await waitFor(() => expect(fetchIsbnCover).toHaveBeenCalledOnce());
+    act(() => client.setQueryData(coverLookupOptions.queryKey, false));
+    await act(async () => finish("late-png"));
+    await screen.findByText("Online cover lookups are turned off in Library Settings.");
+    expect(catalogueApi.setCover).not.toHaveBeenCalled();
+    expect(screen.queryByAltText("Cover of Matilda")).not.toBeInTheDocument();
+  });
+
+  it("fails closed if the library preference cannot be read", async () => {
+    vi.mocked(appApi.setting).mockRejectedValue(new Error("Unavailable"));
+    const client = new QueryClient();
+    mount({}, client);
+    await waitFor(() => expect(client.getQueryState(coverLookupOptions.queryKey)?.status).toBe("error"));
+    expect(fetchIsbnCover).not.toHaveBeenCalled();
+    expect(screen.queryByAltText("Cover of Matilda")).not.toBeInTheDocument();
+  });
+
+  it("does not download or offer retry when online cover lookups are disabled", async () => {
+    vi.mocked(appApi.setting).mockResolvedValue("false");
+    mount();
+    expect(await screen.findByText("Online cover lookups are turned off in Library Settings.")).toBeInTheDocument();
+    expect(fetchIsbnCover).not.toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: "Retry ISBN cover" })).not.toBeInTheDocument();
+    expect(screen.queryByAltText("Cover of Matilda")).not.toBeInTheDocument();
+  });
+
   it("shows a saved cover without contacting the ISBN provider", async () => {
     vi.mocked(catalogueApi.getCover).mockResolvedValue("saved-png");
     mount();

@@ -3,6 +3,7 @@ import { setupMalayalam } from "./setup-translations";
 import { useLanguage } from "./language";
 import { coreMalayalam } from "./core-translations";
 import { useCallback } from "react";
+import reviewedMalayalam from "./reviewed-malayalam.json";
 
 // User records, command names and role/permission values never pass through here.
 export const malayalam: Readonly<Record<string, string>> = {
@@ -67,6 +68,8 @@ export const malayalam: Readonly<Record<string, string>> = {
   "viewer": "വിവരങ്ങൾ കാണുന്നയാൾ",
   // Approved glossary wins over draft wording.
   ...glossary.terms,
+  // Latest completed owner workbook takes precedence over earlier drafts.
+  ...(reviewedMalayalam as Readonly<Record<string, string>>),
 };
 
 export type TranslationValues = Readonly<Record<string, string | number>>;

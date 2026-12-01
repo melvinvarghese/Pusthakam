@@ -206,9 +206,10 @@ crate::shared_command! {
 pub fn circulation_list_reservations(
     state: State<'_, AppState>,
     page: i64,
+    reservation_id: Option<i64>,
 ) -> AppResult<ReservationPage> {
     state.require("circulation.issue")?;
-    reservations::list(&mut *state.conn()?, page)
+    reservations::list(&mut *state.conn()?, page, reservation_id)
 }
 }
 

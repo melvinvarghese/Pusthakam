@@ -12,6 +12,7 @@ import { OptionalModules } from "./OptionalModules";
 import { LibraryCustomFields } from "./LibraryCustomFields";
 import { LanSettingsPanel } from "./LanSettingsPanel";
 import { StartupPanel } from "./StartupPanel";
+import { OnlineCoversPanel } from "./OnlineCoversPanel";
 import type { AccessionFormat, ArchiveKind, ConfigOverview, Library, Named, Policy, Shelf } from "@/lib/api/types";
 import { formatMinor } from "@/lib/money";
 import { can, useSession } from "@/lib/session";
@@ -131,6 +132,7 @@ export function SettingsPage() {
 
       <Panel><div className="max-w-md p-4"><LanguageSelect /></div></Panel>
       <StartupPanel canEdit={canEdit} />
+      <OnlineCoversPanel canEdit={canEdit} />
 
       {archive.isError && <p role="alert" className="text-danger">{archive.error instanceof ApiError ? archive.error.message : "Could not update."}</p>}
       <OptionalModules canEdit={canEdit} />
@@ -144,7 +146,7 @@ export function SettingsPage() {
         {c.library ? (
           <dl className="grid grid-cols-[10rem_1fr] gap-x-4 gap-y-2 p-4">
             <dt className="text-muted">Name</dt><dd className="font-medium">{c.library.name}</dd>
-            <dt className="text-muted">Type</dt><dd>{PROFILE_LABELS[c.library.profile]}</dd>
+            <dt className="text-muted">Type</dt><dd>{t(PROFILE_LABELS[c.library.profile])}</dd>
             <dt className="text-muted">Address</dt><dd>{c.library.address ?? "Not set"}</dd>
             <dt className="text-muted">Contact</dt><dd>{c.library.contact ?? "Not set"}</dd>
             <dt className="text-muted">Currency</dt><dd>{c.library.currency}</dd>

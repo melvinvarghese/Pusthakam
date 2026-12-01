@@ -1,0 +1,2637 @@
+{
+  "workbookSha256": "db2a302e6665b68e3721f1a2e2325ed467be2a78ff848ec8f84a35b23072e94a",
+  "ownerApproval": "Owner confirmed complete519 review on27 November2026",
+  "rows": [
+    {
+      "id": "TXT-0aee9af9c16a",
+      "english": "{available} of {total} available",
+      "corrected": false
+    },
+    {
+      "id": "TXT-842026fb5a74",
+      "english": "10 or 13 digits",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5013c2bb0e44",
+      "english": "A label for the search above, not search words.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d21b4a64a2d8",
+      "english": "Abstract",
+      "corrected": false
+    },
+    {
+      "id": "TXT-057fdb1eb48b",
+      "english": "Accession",
+      "corrected": false
+    },
+    {
+      "id": "TXT-59d72a2a2a73",
+      "english": "Add contributor",
+      "corrected": true
+    },
+    {
+      "id": "TXT-54da19c80420",
+      "english": "Add copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-009940e5e4bc",
+      "english": "Add copies to put it on the shelf.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-950eea0391cc",
+      "english": "Add record",
+      "corrected": false
+    },
+    {
+      "id": "TXT-ef6b229860f3",
+      "english": "Additional author",
+      "corrected": false
+    },
+    {
+      "id": "TXT-16a2d21226eb",
+      "english": "All collections",
+      "corrected": false
+    },
+    {
+      "id": "TXT-48385342f4f9",
+      "english": "All titles (no search words saved)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8ec1d576169e",
+      "english": "Archive records",
+      "corrected": true
+    },
+    {
+      "id": "TXT-78b3bec6a487",
+      "english": "Archive selected catalogue records",
+      "corrected": true
+    },
+    {
+      "id": "TXT-dd65b7d4a6f7",
+      "english": "Archive selected on this page ({count})",
+      "corrected": true
+    },
+    {
+      "id": "TXT-d95082a2ee57",
+      "english": "Author",
+      "corrected": false
+    },
+    {
+      "id": "TXT-16a6d8751e5a",
+      "english": "Authors and other contributors",
+      "corrected": true
+    },
+    {
+      "id": "TXT-2a4729fa7647",
+      "english": "Available now",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7ba481e0328b",
+      "english": "Back to the catalogue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a401f372102d",
+      "english": "Barcode",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d83ab68f7428",
+      "english": "Best match",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f608292e6166",
+      "english": "Call number",
+      "corrected": false
+    },
+    {
+      "id": "TXT-13dc33ab0bd9",
+      "english": "Catalogue search",
+      "corrected": false
+    },
+    {
+      "id": "TXT-be51c232bf81",
+      "english": "Choose a saved search",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4f3a9bd00397",
+      "english": "Class",
+      "corrected": true
+    },
+    {
+      "id": "TXT-dc4163eeeab0",
+      "english": "Classification number",
+      "corrected": true
+    },
+    {
+      "id": "TXT-560527ef32bf",
+      "english": "Classification scheme",
+      "corrected": true
+    },
+    {
+      "id": "TXT-7b790708ff1b",
+      "english": "Collection",
+      "corrected": false
+    },
+    {
+      "id": "TXT-350ad433c42f",
+      "english": "Contributors",
+      "corrected": true
+    },
+    {
+      "id": "TXT-39d4505d9a72",
+      "english": "Copies ({count})",
+      "corrected": false
+    },
+    {
+      "id": "TXT-90152a058231",
+      "english": "Copies and loan history will be retained.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6146114ff05b",
+      "english": "Could not check for duplicates.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-de77cc72c0c6",
+      "english": "Could not load this record.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a98334c35d9e",
+      "english": "Could not save searches on this computer.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-edae7c409911",
+      "english": "Could not save the record.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-bf2a93c75d0f",
+      "english": "Could not search the catalogue.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d28e508eafd9",
+      "english": "Could not update.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-45989de49fb7",
+      "english": "Details",
+      "corrected": false
+    },
+    {
+      "id": "TXT-20d0af43d405",
+      "english": "Edit record",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f37695a23c89",
+      "english": "Edition",
+      "corrected": false
+    },
+    {
+      "id": "TXT-936a161c3931",
+      "english": "Editor",
+      "corrected": false
+    },
+    {
+      "id": "TXT-37fea0236a3e",
+      "english": "Enter a search name.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8bca20c13b12",
+      "english": "Enter the title.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c3d69ffaa7be",
+      "english": "Enter words and filters in the catalogue search above, then save them with a name. Choose a saved search to run it, or use Run saved search to run it again. Saved for your staff account on this computer.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f2cfc9cc6566",
+      "english": "Export selected ({count})",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a4fc6e1df6f3",
+      "english": "For example 320 p.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-19ad39d5f395",
+      "english": "For example 894.8123",
+      "corrected": false
+    },
+    {
+      "id": "TXT-70824a6a039a",
+      "english": "Found {count} catalogue record.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-88d911388b00",
+      "english": "Found {count} catalogue records.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e32042c62a7b",
+      "english": "If this is another copy, open that record and add a copy instead. Otherwise save it as a new record.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-62809bf1374f",
+      "english": "Illustrator",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2cff9baabf56",
+      "english": "Import",
+      "corrected": false
+    },
+    {
+      "id": "TXT-73ce158dba99",
+      "english": "In repair",
+      "corrected": false
+    },
+    {
+      "id": "TXT-72055ddc7257",
+      "english": "In transit",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b6c3349ea061",
+      "english": "Include archived",
+      "corrected": true
+    },
+    {
+      "id": "TXT-e76fd2add010",
+      "english": "Keep editing",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8bfdb93cafaa",
+      "english": "Keywords",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0e66373f45dc",
+      "english": "Label",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a4fe65264ef7",
+      "english": "Language",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9a01090bfc1e",
+      "english": "Loading record…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c48768d1bcb0",
+      "english": "Name {number}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c6e997ca1f9c",
+      "english": "Newest publication",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5241e6ea3e6b",
+      "english": "No author",
+      "corrected": false
+    },
+    {
+      "id": "TXT-519f4d5a1739",
+      "english": "No copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7ba998d4f9b2",
+      "english": "No records match. Try fewer words or clear a filter.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dc937b598926",
+      "english": "None",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4895f73177ab",
+      "english": "Not set",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8a7525b1492f",
+      "english": "Notes",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8a9c1c15233f",
+      "english": "Nothing to save yet. Enter words in Search the catalogue or choose a filter first. The saved search name is only a label.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fbaeaff9b116",
+      "english": "One subject heading per line.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f97e9da0e3b8",
+      "english": "Other",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7b3f674b625e",
+      "english": "Pagination",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dc84dbfd3f6e",
+      "english": "Physical description",
+      "corrected": false
+    },
+    {
+      "id": "TXT-30d8a129a1bd",
+      "english": "Place of publication",
+      "corrected": false
+    },
+    {
+      "id": "TXT-21378545892f",
+      "english": "Publisher",
+      "corrected": false
+    },
+    {
+      "id": "TXT-96ec5d338ae3",
+      "english": "Recently added",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c3812fc4acb8",
+      "english": "Remove",
+      "corrected": true
+    },
+    {
+      "id": "TXT-e03563770bc1",
+      "english": "Remove contributor {number}",
+      "corrected": true
+    },
+    {
+      "id": "TXT-e711f4dd5570",
+      "english": "Remove saved search",
+      "corrected": true
+    },
+    {
+      "id": "TXT-3385ffe67470",
+      "english": "Reserved",
+      "corrected": true
+    },
+    {
+      "id": "TXT-14736a2eb9f4",
+      "english": "Role",
+      "corrected": false
+    },
+    {
+      "id": "TXT-76d4adebd839",
+      "english": "Run saved search",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d79009afdeb2",
+      "english": "Save as a new record",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dd0ae7a5cbcf",
+      "english": "Save changes",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0ad417a9c515",
+      "english": "Save record",
+      "corrected": false
+    },
+    {
+      "id": "TXT-426d6210e285",
+      "english": "Save search",
+      "corrected": false
+    },
+    {
+      "id": "TXT-855789e68bb3",
+      "english": "Saved search words:",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3e3e125453ca",
+      "english": "Saved searches",
+      "corrected": false
+    },
+    {
+      "id": "TXT-ededd8e8761c",
+      "english": "Search every title, author, subject, ISBN, accession number or barcode.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-121c9cb1ab5e",
+      "english": "Search name",
+      "corrected": false
+    },
+    {
+      "id": "TXT-ab23a13793fd",
+      "english": "Search the catalogue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c31723ab3302",
+      "english": "Searching…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-feaae900731e",
+      "english": "Select {title}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fdafd989278c",
+      "english": "Select records",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a8295e08ff7a",
+      "english": "Series",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c9129025bd3f",
+      "english": "Sort by",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1a7529ab14fd",
+      "english": "Subjects",
+      "corrected": false
+    },
+    {
+      "id": "TXT-383cd6c0b871",
+      "english": "Subtitle",
+      "corrected": false
+    },
+    {
+      "id": "TXT-bdabc6dc5c9d",
+      "english": "That name already exists. Use Update saved search to replace it.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-340e10dbf629",
+      "english": "The catalogue is empty.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5ae3912ee31c",
+      "english": "The catalogue is empty. Add your first record, or import your existing catalogue.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-75a2283c5c90",
+      "english": "The publication year must be a number such as 1999.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e42ec6f7d49e",
+      "english": "This entry saved all titles, without search words or filters.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9c3e703e5eaf",
+      "english": "This looks like a record you already have:",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a2f5acaf15fd",
+      "english": "This record is hidden from search.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-74560526c769",
+      "english": "This title has no copies yet.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-79300efcbc61",
+      "english": "Title and author",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fcc77e11e4c5",
+      "english": "Title, author, subject, ISBN, accession number or barcode",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e6fe8ee281de",
+      "english": "Translator",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4c7de9404556",
+      "english": "Update saved search",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dcefb4f2216b",
+      "english": "Use saved name as search words",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1daaa38f33cd",
+      "english": "Where",
+      "corrected": false
+    },
+    {
+      "id": "TXT-00c0b03fcfa2",
+      "english": "Withdrawn",
+      "corrected": false
+    },
+    {
+      "id": "TXT-89f6832560de",
+      "english": "Year",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e674447337e8",
+      "english": "Available",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3604e21d02f0",
+      "english": "Damaged",
+      "corrected": false
+    },
+    {
+      "id": "TXT-51e1357de85b",
+      "english": "Lost",
+      "corrected": false
+    },
+    {
+      "id": "TXT-41f0c27c00e8",
+      "english": "damaged",
+      "corrected": false
+    },
+    {
+      "id": "TXT-76f75e6129fe",
+      "english": "lost",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7e8cd2056da7",
+      "english": "Title",
+      "corrected": false
+    },
+    {
+      "id": "TXT-66f4804ee23d",
+      "english": "Archive",
+      "corrected": true
+    },
+    {
+      "id": "TXT-bdb86505f806",
+      "english": "Archived",
+      "corrected": true
+    },
+    {
+      "id": "TXT-464c4ffd019e",
+      "english": "Edit",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a76e13b98392",
+      "english": "Restore",
+      "corrected": false
+    },
+    {
+      "id": "TXT-23e39291d613",
+      "english": "Saving…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-920e413c7d41",
+      "english": "Status",
+      "corrected": true
+    },
+    {
+      "id": "TXT-b07e62813bb4",
+      "english": "{count} available",
+      "corrected": false
+    },
+    {
+      "id": "TXT-64cff1319d2f",
+      "english": "Action",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0c694e250746",
+      "english": "Author not recorded",
+      "corrected": false
+    },
+    {
+      "id": "TXT-94c4d3ed12c8",
+      "english": "Availability and reservation eligibility are checked again when you review the loan.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-71fa9f0414cc",
+      "english": "Book / Copy",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9be13e9fcc57",
+      "english": "Book barcode or accession number",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4a682cfe8e6a",
+      "english": "Book title",
+      "corrected": false
+    },
+    {
+      "id": "TXT-57709b5d727a",
+      "english": "Choose a copy",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e474152478bb",
+      "english": "Choose another title",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d44b1c910c9b",
+      "english": "Circulation action",
+      "corrected": false
+    },
+    {
+      "id": "TXT-32fef0e14bfb",
+      "english": "Close loan as lost",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e1a5f9561b2c",
+      "english": "Closed the loan for {title}. Marked {condition}.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e1fa7f4dd56f",
+      "english": "Confirm issue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-abd13124edfa",
+      "english": "Confirm renewal",
+      "corrected": false
+    },
+    {
+      "id": "TXT-48121910c618",
+      "english": "Confirm return",
+      "corrected": false
+    },
+    {
+      "id": "TXT-77f37bc5abde",
+      "english": "Copy condition",
+      "corrected": false
+    },
+    {
+      "id": "TXT-347f90ecfcf7",
+      "english": "Current due",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3363c3507eb5",
+      "english": "Current loans, earliest due first",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3a1fe5a1aa53",
+      "english": "Currently issued books",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1f7e69254092",
+      "english": "Days overdue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b5c6c3d9a1ff",
+      "english": "Estimated overdue fine",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d636568a6c77",
+      "english": "Find book by name",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2555d616a1f8",
+      "english": "Find member by name",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a2a32de6d35a",
+      "english": "Find open loan",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f444344aa73d",
+      "english": "Import renewal history",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7a7afe491db3",
+      "english": "Import reservations and fines",
+      "corrected": true
+    },
+    {
+      "id": "TXT-48dc76dfa23a",
+      "english": "Issue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fb5a1b7854cc",
+      "english": "Issue copy",
+      "corrected": false
+    },
+    {
+      "id": "TXT-73d97bb8ca0f",
+      "english": "Issued {title}. Due {dueOn}.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4cad8f0e1c03",
+      "english": "Loading copies.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-03b60a15219c",
+      "english": "Loading current loans.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-90c2d9ab0eb0",
+      "english": "Loading fines.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-582ff8b58d0c",
+      "english": "Loading history import.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d24af4e2853d",
+      "english": "Loading import preview.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4e659ce493f6",
+      "english": "Loading overdue loans.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-24ca57d3d50d",
+      "english": "Loading renewal import.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-33d5db2c75cb",
+      "english": "Loading reservations.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c10c50aa4bb9",
+      "english": "Looking up loan.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a84f1079ee0e",
+      "english": "Looking up…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-21d9a616aa29",
+      "english": "Matching books",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4f12fcced9fa",
+      "english": "Matching members",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7c968fb71f50",
+      "english": "Member",
+      "corrected": false
+    },
+    {
+      "id": "TXT-bba36aed946a",
+      "english": "Member and copy eligibility are checked when you place the reservation.",
+      "corrected": true
+    },
+    {
+      "id": "TXT-22b86d4f81bf",
+      "english": "Member name",
+      "corrected": false
+    },
+    {
+      "id": "TXT-ec4f341b6e23",
+      "english": "New due date",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3b03174ee6bf",
+      "english": "Next matches",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1c993a84196b",
+      "english": "No currently issued books.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-986a0b6ca9f5",
+      "english": "No matching books.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d9c4f12684d3",
+      "english": "No matching current loans.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-54ee0bf55214",
+      "english": "No overdue loans.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-749d510bf9f2",
+      "english": "Overdue fine: {amount}.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8760308f6ff8",
+      "english": "Overdue loans, oldest due first",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1bf997bc5b15",
+      "english": "Preview loan import",
+      "corrected": false
+    },
+    {
+      "id": "TXT-725bd1237e67",
+      "english": "Previous matches",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0916059688e6",
+      "english": "Renew loan",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c6bd3591a52a",
+      "english": "Renewed {title}. Now due {dueOn}.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5c210b27b08e",
+      "english": "Reservations",
+      "corrected": true
+    },
+    {
+      "id": "TXT-76a68ea8964b",
+      "english": "Retry copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a33388bc480c",
+      "english": "Retry loans",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f468ed38f202",
+      "english": "Retry search",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6b0143d03864",
+      "english": "Return",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c8c2729c11d5",
+      "english": "Return copy",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b573871f1b3e",
+      "english": "Return copy {barcode}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e453ee3602a7",
+      "english": "Returned {title}.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4989870da362",
+      "english": "Review loan",
+      "corrected": false
+    },
+    {
+      "id": "TXT-296b17af347c",
+      "english": "Review renew for copy {barcode}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d5bcc7bed1b6",
+      "english": "Review renewal",
+      "corrected": false
+    },
+    {
+      "id": "TXT-56dac27e6055",
+      "english": "Review return",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9466346bed7f",
+      "english": "Review return for copy {barcode}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-adf16808bb44",
+      "english": "Search by book, member, barcode or accession number.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3656e300a50f",
+      "english": "Search current loans",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5305d4060cd4",
+      "english": "Searching books.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4fbc9742f223",
+      "english": "Searching members…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-abdee58baf85",
+      "english": "This title has no copies.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-15dd38382837",
+      "english": "This title is archived. Choose another book.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2d9a7276b439",
+      "english": "Type a name or member number, then choose a match.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8bf54f9d2b06",
+      "english": "Type part of a title, choose a match, then select the copy to issue.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-44bfd701188d",
+      "english": "Type part of a title, choose a match, then select the copy to reserve.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-53f5ce048df4",
+      "english": "View due slip",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d8c64a723ac1",
+      "english": "You do not have permission to issue, return, or renew loans.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7d9eb7acb13e",
+      "english": "Close",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e6734cfcd5a8",
+      "english": "Fines",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5f32af552a91",
+      "english": "Member number",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7c3606f77479",
+      "english": "No matching members.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-240ab6d8dc2c",
+      "english": "Page {page} of {pages}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dd54c64c09e6",
+      "english": "{count} borrow",
+      "corrected": false
+    },
+    {
+      "id": "TXT-45daab425303",
+      "english": "{count} borrows",
+      "corrected": false
+    },
+    {
+      "id": "TXT-51523ac76028",
+      "english": "{count} hold is ready for pickup.",
+      "corrected": true
+    },
+    {
+      "id": "TXT-97ef10c6170b",
+      "english": "{count} holds are ready for pickup.",
+      "corrected": true
+    },
+    {
+      "id": "TXT-bbb79e9b02e9",
+      "english": "{count} loan is due today.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c53f418266fd",
+      "english": "{count} loan is overdue.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-74cfc033e97a",
+      "english": "{count} loans are due today.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-ad7211ad469f",
+      "english": "{count} loans are overdue.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a41248a59b7c",
+      "english": "{count}d",
+      "corrected": false
+    },
+    {
+      "id": "TXT-595c7c405986",
+      "english": "Action required:",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d396810b31fc",
+      "english": "Actionable alerts",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dcc56e9dfa24",
+      "english": "Active members",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a71abed00006",
+      "english": "Activity & growth trends",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5caabf86f707",
+      "english": "Available copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8f1113619fc8",
+      "english": "Catalogue titles",
+      "corrected": false
+    },
+    {
+      "id": "TXT-97c717b952b2",
+      "english": "Checking local database…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9a833e593f40",
+      "english": "Could not read system status.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-494ca78f7374",
+      "english": "Custom",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3e55f576865b",
+      "english": "Data folder",
+      "corrected": false
+    },
+    {
+      "id": "TXT-812d995bccaf",
+      "english": "Database file",
+      "corrected": false
+    },
+    {
+      "id": "TXT-bf3efcb83e0c",
+      "english": "Database schema",
+      "corrected": false
+    },
+    {
+      "id": "TXT-19e82138c35f",
+      "english": "Due today",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e370e3aa0bd7",
+      "english": "Due today:",
+      "corrected": false
+    },
+    {
+      "id": "TXT-14303aa0c4a0",
+      "english": "End date",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8d825ee1285c",
+      "english": "Holds ready",
+      "corrected": true
+    },
+    {
+      "id": "TXT-666067dd376e",
+      "english": "Issues",
+      "corrected": false
+    },
+    {
+      "id": "TXT-03b0e56a4b27",
+      "english": "Library at a glance",
+      "corrected": false
+    },
+    {
+      "id": "TXT-20014d642e0c",
+      "english": "Library modules",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a2c030e5bb4b",
+      "english": "Loading library overview.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4bdcfc279b62",
+      "english": "Most borrowed titles in this period",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7486f9ef7fc8",
+      "english": "New copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1811cdd6b2a1",
+      "english": "New titles",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d7c20bc5072e",
+      "english": "No circulation recorded for this period.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0fcb29b04743",
+      "english": "Open circulation desk →",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fd06125c94ed",
+      "english": "Outstanding fines",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a7323be7baad",
+      "english": "Pickup waiting:",
+      "corrected": false
+    },
+    {
+      "id": "TXT-01059eb32cda",
+      "english": "Range:",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6bb027cae12f",
+      "english": "Renewals",
+      "corrected": false
+    },
+    {
+      "id": "TXT-16dcaa923f16",
+      "english": "Returns",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0d0336bc56c0",
+      "english": "Review overdue loans →",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8169693101a4",
+      "english": "Start date",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1a553d985333",
+      "english": "Summary for {from} to {to}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-25b128ae6598",
+      "english": "System status",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dd167905de0d",
+      "english": "Version",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3c7be9dbe2e7",
+      "english": "View full reports →",
+      "corrected": false
+    },
+    {
+      "id": "TXT-cd7e6fa41976",
+      "english": "View reservations queue →",
+      "corrected": true
+    },
+    {
+      "id": "TXT-c95a7105b666",
+      "english": "Copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5ed8ddb4f284",
+      "english": "On loan",
+      "corrected": false
+    },
+    {
+      "id": "TXT-ff8059dc6752",
+      "english": "Actions",
+      "corrected": false
+    },
+    {
+      "id": "TXT-92340695899b",
+      "english": "Active",
+      "corrected": false
+    },
+    {
+      "id": "TXT-adb16f1540f1",
+      "english": "An active member category is required to register members.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-730b44da6b12",
+      "english": "Archive member",
+      "corrected": false
+    },
+    {
+      "id": "TXT-be3702e3f1af",
+      "english": "Card",
+      "corrected": false
+    },
+    {
+      "id": "TXT-27e3bfd2a468",
+      "english": "Card for {name} ({number})",
+      "corrected": false
+    },
+    {
+      "id": "TXT-292c06f0045a",
+      "english": "Category",
+      "corrected": false
+    },
+    {
+      "id": "TXT-42d2f266dffd",
+      "english": "Choose a category",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9071738f1459",
+      "english": "Due",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a07deaf5beb8",
+      "english": "Edit member",
+      "corrected": false
+    },
+    {
+      "id": "TXT-969ccbd3cf63",
+      "english": "Email",
+      "corrected": false
+    },
+    {
+      "id": "TXT-70a46a7ef904",
+      "english": "Expiry date",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9500871f5370",
+      "english": "Fines for {name} ({number})",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a7422a4a3d9d",
+      "english": "Import Koha patrons",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4169c811c03c",
+      "english": "Imported from {source}. Source staff label: {staff}.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0221e4875188",
+      "english": "Issued",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3595c4692b22",
+      "english": "Leave blank to use the category’s membership period.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-99a12ce28125",
+      "english": "Loading loan history.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a1e63c5b92e2",
+      "english": "Loading members.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-65dbcf602386",
+      "english": "Loading patron import.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b991de5d0141",
+      "english": "Loans",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6fcf920ccf67",
+      "english": "Loans for {name}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d5cadbf9b5c4",
+      "english": "Loans for {name} ({number})",
+      "corrected": false
+    },
+    {
+      "id": "TXT-eefeb8f770ed",
+      "english": "Member loan history, open loans first",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dcd1d5223f73",
+      "english": "Name",
+      "corrected": false
+    },
+    {
+      "id": "TXT-65f1ca525bc4",
+      "english": "Name or member number",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9f5455c3fef4",
+      "english": "No archived members.",
+      "corrected": true
+    },
+    {
+      "id": "TXT-eb17e56741b2",
+      "english": "No members registered yet.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-04c7be84c4d0",
+      "english": "Open Library Settings",
+      "corrected": false
+    },
+    {
+      "id": "TXT-63dceb8800b2",
+      "english": "Phone",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0aaae223b86d",
+      "english": "Register member",
+      "corrected": false
+    },
+    {
+      "id": "TXT-31b3265cb432",
+      "english": "Renewals:",
+      "corrected": false
+    },
+    {
+      "id": "TXT-99c0f6080360",
+      "english": "Restore member",
+      "corrected": false
+    },
+    {
+      "id": "TXT-90f8cd7276aa",
+      "english": "Returned {date}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7a89d25405f8",
+      "english": "Save member",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6497fc6f8400",
+      "english": "Search members",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f30521fe3e78",
+      "english": "This member has no loans.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1bcd7779ca42",
+      "english": "You do not have permission to view members.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3ea14aac102e",
+      "english": "{first}-{last} of {total}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1ff57a29d7c9",
+      "english": "Next",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a43619f32117",
+      "english": "No results",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a57b08a480b8",
+      "english": "Previous",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e9f0a85930cc",
+      "english": "{count} days",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c858c64211f1",
+      "english": "Checking local database.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-add9164abf66",
+      "english": "Custom range",
+      "corrected": false
+    },
+    {
+      "id": "TXT-512505c56bea",
+      "english": "Imported from",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f8f03fb441b8",
+      "english": "Last 30 days",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0603deca4fcb",
+      "english": "Last 7 days",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9902d7ae89e2",
+      "english": "Last 90 days",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7e996515fba7",
+      "english": "Leave blank to use the category's membership period.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f4aa07cb0c16",
+      "english": "Loading record.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d2e35739c9e2",
+      "english": "Looking up.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7c5cbd9d589d",
+      "english": "Lost · {date}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c08ac736a5e2",
+      "english": "Next page",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1208ec01f223",
+      "english": "Previous page",
+      "corrected": false
+    },
+    {
+      "id": "TXT-09979f0545fe",
+      "english": "Returned damaged · {date}",
+      "corrected": false
+    },
+    {
+      "id": "TXT-11335a99b708",
+      "english": "Saving.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2d77e6f0dd2e",
+      "english": "Searching.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-09eb40fd93c1",
+      "english": "Summary for",
+      "corrected": false
+    },
+    {
+      "id": "TXT-663ea1bfffe5",
+      "english": "to",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9dd2145468bf",
+      "english": "Accession number",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b737ba6b6734",
+      "english": "Other authors",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f44c7c14a460",
+      "english": "Mark when checked",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2ecbc07fe419",
+      "english": "Search copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c0c2cfd2298d",
+      "english": "Select copies on this page",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b90ba0778f13",
+      "english": "Book cover",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e90b4142eaa1",
+      "english": "Item category",
+      "corrected": false
+    },
+    {
+      "id": "TXT-51be1a11e7b1",
+      "english": "Number of copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9ab2d4ff8206",
+      "english": "Date acquired",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e9e383f54c73",
+      "english": "Every copy in the library, in accession order.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f38046070d25",
+      "english": "For example 894.8123 BAS",
+      "corrected": false
+    },
+    {
+      "id": "TXT-bd398b9d5c80",
+      "english": "Keeps the identifiers your library already uses. Without a barcode, numbers follow your accession format.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-ed20953f3513",
+      "english": "Recorded in the copy's history.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5e252e03bbef",
+      "english": "Choose book cover",
+      "corrected": false
+    },
+    {
+      "id": "TXT-98cfe5b0b64e",
+      "english": "Invoice reference",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f9b73e1abc37",
+      "english": "Note (optional)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c3288a17d17f",
+      "english": "Vendor or donor",
+      "corrected": false
+    },
+    {
+      "id": "TXT-338c8ac89226",
+      "english": "Shelf",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0e570ca6fabe",
+      "english": "Source",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4f12ee2f6af9",
+      "english": "Add an item category in Library Settings first.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-118d007da252",
+      "english": "Could not load the register.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4e6c7b5bb015",
+      "english": "Enter how many copies, from 1 to 500.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-af89e9effcde",
+      "english": "Export matching copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-145354d920e5",
+      "english": "Loading cover…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fc38674b534a",
+      "english": "Location / shelf",
+      "corrected": false
+    },
+    {
+      "id": "TXT-afb6c8cbc913",
+      "english": "No copies match.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d28b3f732428",
+      "english": "No copies yet. Add copies from a catalogue record.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-bf6a0792a21b",
+      "english": "No cover available",
+      "corrected": false
+    },
+    {
+      "id": "TXT-30a3b02cbee4",
+      "english": "No title",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0fca9a992b87",
+      "english": "Preview labels",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fd1d0cebc203",
+      "english": "Select copies for labels",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2136c71e3a8c",
+      "english": "The accession number and barcode cannot be empty.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2d466c15848e",
+      "english": "The price must look like 250 or 249.50.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a1fa01eb83dd",
+      "english": "Type one accession number on each line, matching the number of copies.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4ff8fa1bce03",
+      "english": "Could not save.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4fb015a38ca5",
+      "english": "Accession number, barcode, title or call number",
+      "corrected": false
+    },
+    {
+      "id": "TXT-78d44e38375b",
+      "english": "Accession numbers and barcodes are numbered automatically using your accession number format.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-cea4d2e010b8",
+      "english": "Clear selection",
+      "corrected": false
+    },
+    {
+      "id": "TXT-53aade77cd69",
+      "english": "Columns",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3c1f74a4daf1",
+      "english": "I will type the accession numbers myself",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6d73eff545c5",
+      "english": "One per line. The barcode will be the same number.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5b3a1334140f",
+      "english": "Print inventory sheet",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a1aa7b58e749",
+      "english": "Print label",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c321afa48451",
+      "english": "Remove cover",
+      "corrected": false
+    },
+    {
+      "id": "TXT-106f238b9b2a",
+      "english": "Retry ISBN cover",
+      "corrected": false
+    },
+    {
+      "id": "TXT-93c91c851e7a",
+      "english": "Price",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3423ed0db9fe",
+      "english": "Accession numbers",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e4dba78f9c30",
+      "english": "Inventory sheet",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d69d587c8165",
+      "english": "Bank transfer",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e2da108f6300",
+      "english": "Cash",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7f1769d494f9",
+      "english": "Fine status",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f0ff7aa04de7",
+      "english": "Waiver reason",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b948ac04b854",
+      "english": "Payment method",
+      "corrected": false
+    },
+    {
+      "id": "TXT-20ed161cf4aa",
+      "english": "Current loan",
+      "corrected": false
+    },
+    {
+      "id": "TXT-836eb74a3831",
+      "english": "Enter an amount greater than zero and no more than the outstanding balance.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8e35b970b7f7",
+      "english": "Hold expires",
+      "corrected": false
+    },
+    {
+      "id": "TXT-750b50712925",
+      "english": "Loan issue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5707dedaa72a",
+      "english": "Loan renewal",
+      "corrected": false
+    },
+    {
+      "id": "TXT-20d764a56cb3",
+      "english": "No outstanding fines.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-08d843e2c987",
+      "english": "Payment recorded.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f2181f1f714b",
+      "english": "Ready for pickup",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2195b71c57bd",
+      "english": "Record waiver",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3386d29fe54f",
+      "english": "Reservation cancelled.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c83ef61326e4",
+      "english": "Reservation placed.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a6862671f642",
+      "english": "Waiver recorded.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1ef3fba4680a",
+      "english": "Record payment",
+      "corrected": false
+    },
+    {
+      "id": "TXT-050bb3644abe",
+      "english": "No fines recorded.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-232ba6d1c5e6",
+      "english": "Active copy reservations",
+      "corrected": false
+    },
+    {
+      "id": "TXT-98833b60ca7e",
+      "english": "All fines",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e7166e685344",
+      "english": "Amount paid",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c6e5da97f657",
+      "english": "Back to history",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9b2ddc6f1d6c",
+      "english": "Borrower",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0e7696009337",
+      "english": "History",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4193f5fda48a",
+      "english": "Keep reservation",
+      "corrected": true
+    },
+    {
+      "id": "TXT-71aaa40c0ede",
+      "english": "Loading fine history.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-51f4e864ee01",
+      "english": "No active reservations.",
+      "corrected": true
+    },
+    {
+      "id": "TXT-6eb926887ff7",
+      "english": "No payments or waivers recorded.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e681b89952c4",
+      "english": "Outstanding",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e66b3f61daad",
+      "english": "Overdue fines",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8f1098b46082",
+      "english": "Place reservation",
+      "corrected": true
+    },
+    {
+      "id": "TXT-652d6bff4378",
+      "english": "Print receipt",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0bef56ffe3db",
+      "english": "Print slip",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c5a5aeb93f58",
+      "english": "Received by",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c7175fa7a0db",
+      "english": "Recorded",
+      "corrected": false
+    },
+    {
+      "id": "TXT-99b02666bfdd",
+      "english": "Waive",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1ef4240741fb",
+      "english": "Cancel reservation",
+      "corrected": true
+    },
+    {
+      "id": "TXT-e1eb5cb2a214",
+      "english": "Fine payment receipt",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3ae998c6e998",
+      "english": "Loan due slip",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c1390bcdeb76",
+      "english": "Fine history",
+      "corrected": false
+    },
+    {
+      "id": "TXT-38b462953eb2",
+      "english": "Member photo",
+      "corrected": false
+    },
+    {
+      "id": "TXT-170f63e46c3f",
+      "english": "Title / copy",
+      "corrected": false
+    },
+    {
+      "id": "TXT-560f113a39dc",
+      "english": "All assessed fines by currency",
+      "corrected": true
+    },
+    {
+      "id": "TXT-fd7bedbc2013",
+      "english": "Assessed fines only. Overdue estimates may be added when a copy is returned. Totals include all pages and are kept separate by currency. Payments and waivers are recorded in Circulation.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fc8fa970b031",
+      "english": "Back to fines",
+      "corrected": false
+    },
+    {
+      "id": "TXT-bb0f9ad6dc33",
+      "english": "Confirm removal",
+      "corrected": false
+    },
+    {
+      "id": "TXT-18d73dbfd623",
+      "english": "Keep photo",
+      "corrected": false
+    },
+    {
+      "id": "TXT-30af7493faca",
+      "english": "Loading member fines…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2ce68641cba5",
+      "english": "Loading settlement history…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fd1d9250db5f",
+      "english": "Member assessed fine ledger, including settled fines",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e2ad8f924211",
+      "english": "No payments or waivers recorded for this fine.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-445af0b76099",
+      "english": "Print card",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f46512ab2099",
+      "english": "Remove photo",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5a5b128d5427",
+      "english": "Retry fines",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5663075c859e",
+      "english": "Retry history",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4e24d5a035a5",
+      "english": "This member has no assessed fines.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-cbe86a0064ca",
+      "english": "This member number prints as text because it contains characters Code 128 cannot encode.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-dcc839a4015c",
+      "english": "View",
+      "corrected": false
+    },
+    {
+      "id": "TXT-707d0f5633e8",
+      "english": "Member card",
+      "corrected": false
+    },
+    {
+      "id": "TXT-55e14f40ed17",
+      "english": "Saved backups",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c688970da1b1",
+      "english": "Save a checked snapshot of the library database.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e5cc0d5cbec3",
+      "english": "Destination folder",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e85e36405289",
+      "english": "Ask the host operator to restart Pusthakam to apply the restore. Closing this browser does not restart the host. The current database will be backed up first.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5f815ae70d83",
+      "english": "Checking backup…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c08f8d0421b6",
+      "english": "Close every copy of Pusthakam, then reopen it to restore. The current database will be backed up first.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-85fb487f030a",
+      "english": "Create backup",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6a9c2e3f47e0",
+      "english": "Creating backup…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-aea82a51e462",
+      "english": "Queue restore",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6b9aff7e6576",
+      "english": "Save copy",
+      "corrected": false
+    },
+    {
+      "id": "TXT-64bad207a55b",
+      "english": "A checked daily backup replaces older daily copies. Manual backups and backups queued for restore are kept.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4ddf1cf29bfc",
+      "english": "Back up on first launch each day or when the date changes while Pusthakam is open",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f5a612712b2a",
+      "english": "Backup copy saved and checked.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fb2647f443e8",
+      "english": "Backup folder",
+      "corrected": false
+    },
+    {
+      "id": "TXT-24308e79bf2a",
+      "english": "Backup saved and checked.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d5af55d426b8",
+      "english": "Cancel queued restore",
+      "corrected": false
+    },
+    {
+      "id": "TXT-39cee2ed0f31",
+      "english": "Copy to folder",
+      "corrected": false
+    },
+    {
+      "id": "TXT-ca592d415b2d",
+      "english": "Could not verify this backup.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-669211280b63",
+      "english": "Download backup",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1c349f074ff4",
+      "english": "Keep a copy on a separate drive or another computer so you can recover if this computer is lost.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c2366035ce12",
+      "english": "Loading backups.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0991e5df0ca7",
+      "english": "No database backups yet.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-8ff03437c77a",
+      "english": "Restore…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-882346556377",
+      "english": "Restoring replaces the library database, including staff accounts and changes made since this backup. Pusthakam saves a recovery copy before replacing it.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-301544150234",
+      "english": "You do not have permission to manage backups.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-bc240e19fef5",
+      "english": "Copy backup to folder",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c12239c8c8b5",
+      "english": "Restore database on next launch",
+      "corrected": false
+    },
+    {
+      "id": "TXT-afbbe93ae00e",
+      "english": "Added to existing records",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a08a514df431",
+      "english": "Already in the catalogue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9b7a8a750ec8",
+      "english": "Another library system (MARC file, titles only)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c41810d12ee8",
+      "english": "Cannot be imported",
+      "corrected": false
+    },
+    {
+      "id": "TXT-615ca03701f4",
+      "english": "Catalogue records (JSON file)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6e52657544df",
+      "english": "Create the locations, collections and categories named in the file",
+      "corrected": false
+    },
+    {
+      "id": "TXT-50009ce1da4d",
+      "english": "File",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d63b2b691e7e",
+      "english": "File format",
+      "corrected": false
+    },
+    {
+      "id": "TXT-28212cf76524",
+      "english": "If a title is already in the catalogue (same ISBN)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-957096dc8d1e",
+      "english": "Item category for copies that have none",
+      "corrected": false
+    },
+    {
+      "id": "TXT-21baf7182125",
+      "english": "Koha (MARC file with items)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b6e86763659d",
+      "english": "Koha (MARCXML file with items)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9d0f8a7e3eef",
+      "english": "MARCXML (titles only)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c1c041247307",
+      "english": "Records added",
+      "corrected": false
+    },
+    {
+      "id": "TXT-00d28b76b03f",
+      "english": "Records in the file",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f1cd2c507244",
+      "english": "Skipped or failed",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5e6d42940185",
+      "english": "Spreadsheet (CSV file)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e96f1822c36b",
+      "english": "Spreadsheet (Excel XLSX file)",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2966c0dc4ead",
+      "english": "Use each barcode as the accession number",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c901a67b65a1",
+      "english": "Where is the data from?",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a3c5b249ae7a",
+      "english": "Copies added",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a4886486a8c9",
+      "english": "Choose a file first.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b2a7bd46919a",
+      "english": "Could not read the file.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fcfc67192bcd",
+      "english": "Prepare export",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b6d0d73a1902",
+      "english": "Prepare the export first.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e4c1d2ed77f0",
+      "english": "Preparing CSV…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2a6f7e3ba15d",
+      "english": "Save file",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a3593da30a73",
+      "english": "The import could not be completed.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-50979f0d8c3c",
+      "english": "Create a second record",
+      "corrected": false
+    },
+    {
+      "id": "TXT-5b17c8530e9f",
+      "english": "Leave it alone",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6ba1053159db",
+      "english": "Not in the file",
+      "corrected": false
+    },
+    {
+      "id": "TXT-27a2a65815ea",
+      "english": "Records that could not be imported",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f95f36336928",
+      "english": "Save cancelled. Your export is ready to save again.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-f7278e7eaa21",
+      "english": "Export catalogue records",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2194340e961a",
+      "english": "Import finished",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9b70f0396638",
+      "english": "Import records",
+      "corrected": false
+    },
+    {
+      "id": "TXT-fd8962b61138",
+      "english": "Browse by classification",
+      "corrected": false
+    },
+    {
+      "id": "TXT-a3beec0958d3",
+      "english": "Catalogue results",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d6ee7b951536",
+      "english": "Result pages",
+      "corrected": false
+    },
+    {
+      "id": "TXT-c3b5790c5cec",
+      "english": "Search catalogue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-6ed11be59167",
+      "english": "Title, author, subject, or ISBN",
+      "corrected": false
+    },
+    {
+      "id": "TXT-9329251b6993",
+      "english": "All classes",
+      "corrected": false
+    },
+    {
+      "id": "TXT-731c23d1c2ad",
+      "english": "Ask library staff",
+      "corrected": false
+    },
+    {
+      "id": "TXT-2c00c9aaa72c",
+      "english": "Authors",
+      "corrected": false
+    },
+    {
+      "id": "TXT-12f67f8539c4",
+      "english": "Availability",
+      "corrected": false
+    },
+    {
+      "id": "TXT-26e225eff622",
+      "english": "Cannot connect to the library. Check your connection and try again.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-3a63271cafc1",
+      "english": "Catalogue unavailable",
+      "corrected": false
+    },
+    {
+      "id": "TXT-67fa8067b009",
+      "english": "Could not load the catalogue. Try again.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-4b42c2a29242",
+      "english": "Could not read the catalogue response. Try again.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-95c61170318a",
+      "english": "Locations",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d67f15057b80",
+      "english": "No circulating copies",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b2ec3181b360",
+      "english": "No cover",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e2dc6dd0b6c0",
+      "english": "No titles found. Try another title, author, or ISBN, or clear the filters.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-b37c7879f6c3",
+      "english": "Not recorded",
+      "corrected": false
+    },
+    {
+      "id": "TXT-721134746501",
+      "english": "The public catalogue is currently disabled. Please ask library staff.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-1372a3810da5",
+      "english": "Unclassified",
+      "corrected": false
+    },
+    {
+      "id": "TXT-0ef06353b436",
+      "english": "Loading catalogue…",
+      "corrected": false
+    },
+    {
+      "id": "TXT-cd35cd1852a1",
+      "english": "Available copies only",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7179ea0035fc",
+      "english": "Clear filters",
+      "corrected": false
+    },
+    {
+      "id": "TXT-edc82d69e76d",
+      "english": "Close details",
+      "corrected": false
+    },
+    {
+      "id": "TXT-7c4568bbfafe",
+      "english": "Find a book. Check its availability. Locate it in the library.",
+      "corrected": false
+    },
+    {
+      "id": "TXT-da7020dfe2b6",
+      "english": "Public catalogue",
+      "corrected": false
+    },
+    {
+      "id": "TXT-e52d18f8b074",
+      "english": "Search by title, author, subject, or ISBN",
+      "corrected": false
+    },
+    {
+      "id": "TXT-13fee4dd41bd",
+      "english": "Skip to search",
+      "corrected": false
+    },
+    {
+      "id": "TXT-d8b8392e2c54",
+      "english": "Try again",
+      "corrected": false
+    }
+  ],
+  "corrections": {
+    "Add contributor": "സംഭവകന്റെ പേര് ചേർക്കുക",
+    "Archive records": "പുസ്തകവിവരങ്ങൾ ആർക്കൈവ് ചെയ്യുക",
+    "Archive selected catalogue records": "തിരഞ്ഞെടുത്ത പുസ്തകവിവരങ്ങൾ ആർക്കൈവ് ചെയ്യുക",
+    "Archive selected on this page ({count})": "ഈ പേജിൽ തിരഞ്ഞെടുത്തവ മാറ്റിവയ്ക്കുക ({count}) ആർക്കൈവ് ചെയ്യുക",
+    "Authors and other contributors": "എഴുത്തുകാരും മറ്റു സംഭാവകരും",
+    "Class": "ക്ലാസ്",
+    "Classification number": "ക്ലാസ്സിഫിക്കേഷൻ നമ്പർ",
+    "Classification scheme": "ക്ലാസ്സിഫിക്കേഷൻ സ്കീം",
+    "Contributors": "സംഭാവകർ",
+    "Include archived": "ആർക്കൈവ് ചെയ്തവയും കാണിക്കുക",
+    "Remove": "നീക്കം ചെയ്യുക",
+    "Remove contributor {number}": "സംഭാവകൻ {number} നീക്കം ചെയ്യുക",
+    "Remove saved search": "സേവ് ചെയ്ത തിരയൽ നീക്കം ചെയ്യുക",
+    "Reserved": "റിസേർവ് ചെയ്തത്",
+    "Archive": "ആർക്കൈവ് ചെയ്യുക",
+    "Archived": "ആർക്കൈവ് ചെയ്തവ",
+    "Status": "സ്റ്റാറ്റസ്",
+    "Import reservations and fines": "റിസേർവഷൻസും പിഴകളും ഇംപോർട്ട് ചെയ്യുക",
+    "Member and copy eligibility are checked when you place the reservation.": "റിസേർവ് ചെയ്യുമ്പോൾ അംഗത്തിന്റെയും കോപ്പിയുടെയും യോഗ്യത പരിശോധിക്കും.",
+    "Reservations": "റിസേർവഷൻസ്",
+    "{count} hold is ready for pickup.": "റിസേർവ് ചെയ്ത {count} പുസ്തകം എടുക്കാൻ തയ്യാറാണ്.",
+    "{count} holds are ready for pickup.": "റിസേർവ് ചെയ്ത {count} പുസ്തകങ്ങൾ എടുക്കാൻ തയ്യാറാണ്.",
+    "Holds ready": "എടുക്കാൻ തയ്യാറായ റിസേർവഷൻസ്",
+    "View reservations queue →": "റിസേർവഷൻസ് പട്ടിക കാണുക →",
+    "No archived members.": "ആർക്കൈവ് ചെയ്ത അംഗങ്ങളില്ല.",
+    "Keep reservation": "റിസർവേഷൻ നിലനിർത്തുക",
+    "No active reservations.": "നിലവിൽ റിസർവേഷനില്ല.",
+    "Place reservation": "പുസ്തകം റിസേർവ് ചെയ്യുക",
+    "Cancel reservation": "റിസർവേഷൻ റദ്ദാക്കുക",
+    "All assessed fines by currency": "രേഖപ്പെടുത്തിയ എല്ലാ പിഴകളും കറൻസി അനുസരിച്ച്"
+  },
+  "reviewedPhrases": 519,
+  "correctionCount": 30,
+  "normalization": "trim surrounding whitespace only; spelling preserved exactly",
+  "scope": "resource integration; individual screens still require translation wiring"
+}

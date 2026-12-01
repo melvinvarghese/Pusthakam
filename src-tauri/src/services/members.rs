@@ -520,19 +520,28 @@ pub fn summary(conn: &Connection, id: i64) -> AppResult<MemberSummary> {
     })
 }
 
-pub fn renew_membership(conn: &mut Connection, actor: &Session, id: i64) -> AppResult<String> {
+pub fn renew_membership(
+    conn: &mut Connection,
+    actor: &Session,
+    id: i64,
+    expires_on: &str,
+) -> AppResult<String> {
+    let new_expiry = validate::date("Membership end date", expires_on)?;
     let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-    let new_expiry: String = tx
+    let old_expiry: String = tx
         .query_row(
-            "SELECT date(MAX(date('now','localtime'), m.expires_on), '+' || c.membership_days || ' days')
-             FROM members m
-             JOIN member_categories c ON c.id = m.category_id
-             WHERE m.id = ?1 AND m.archived_at IS NULL",
+            "SELECT expires_on FROM members WHERE id = ?1 AND archived_at IS NULL",
             [id],
             |r| r.get(0),
         )
         .optional()?
         .ok_or_else(|| AppError::NotFound("Active member not found.".into()))?;
+    let today: String = tx.query_row("SELECT date('now','localtime')", [], |r| r.get(0))?;
+    if new_expiry <= old_expiry || new_expiry < today {
+        return Err(AppError::Validation(
+            "Choose a membership end date after the current expiry and not in the past.".into(),
+        ));
+    }
     tx.execute(
         "UPDATE members SET expires_on = ?1 WHERE id = ?2",
         params![new_expiry, id],
@@ -733,12 +742,7 @@ pub fn activity(conn: &Connection, member_id: i64) -> AppResult<Vec<MemberActivi
                 id: format!("fine-{}", r.get::<_, i64>(0)?),
                 kind: "fine".into(),
                 occurred_at: r.get(5)?,
-                title: format!(
-                    "Fine {}: {} {:.2}",
-                    kind,
-                    currency,
-                    (minor as f64) / 100.0
-                ),
+                title: format!("Fine {}: {} {:.2}", kind, currency, (minor as f64) / 100.0),
                 detail: format!(
                     "{book}{}",
                     method.map(|m| format!(" · {m}")).unwrap_or_default()
@@ -767,7 +771,11 @@ pub fn activity(conn: &Connection, member_id: i64) -> AppResult<Vec<MemberActivi
                 id: format!("hold-{}", r.get::<_, i64>(0)?),
                 kind: "hold".into(),
                 occurred_at: r.get(4)?,
-                title: format!("Hold ({}): {}", r.get::<_, String>(3)?, r.get::<_, String>(1)?),
+                title: format!(
+                    "Hold ({}): {}",
+                    r.get::<_, String>(3)?,
+                    r.get::<_, String>(1)?
+                ),
                 detail: format!("Copy {}", r.get::<_, String>(2)?),
                 staff_name: r.get(5)?,
             })
@@ -829,8 +837,11 @@ mod tests {
             [],
         )
         .unwrap();
-        conn.execute("INSERT INTO item_categories (id, name) VALUES (1, 'General')", [])
-            .unwrap();
+        conn.execute(
+            "INSERT INTO item_categories (id, name) VALUES (1, 'General')",
+            [],
+        )
+        .unwrap();
         conn.execute(
             "INSERT INTO circulation_policies (member_category_id, item_category_id, loan_days, max_loans)
              VALUES (1, 1, 14, 4)",
@@ -861,13 +872,27 @@ mod tests {
         assert_eq!(s1.max_loans_limit, Some(4));
         assert_eq!(s1.membership_days, 180);
 
-        let new_expiry = renew_membership(&mut conn, &actor, id).unwrap();
+        for bad in ["2099-02-30", "2020-01-01", "2019-12-31", ""] {
+            assert!(renew_membership(&mut conn, &actor, id, bad).is_err());
+            assert_eq!(
+                conn.query_row("SELECT expires_on FROM members WHERE id = ?1", [id], |r| {
+                    r.get::<_, String>(0)
+                })
+                .unwrap(),
+                "2020-01-01"
+            );
+        }
+        let new_expiry = renew_membership(&mut conn, &actor, id, "2099-06-30").unwrap();
+        assert_eq!(new_expiry, "2099-06-30");
+        assert!(renew_membership(&mut conn, &actor, id, "2099-06-30").is_err());
         let s2 = summary(&conn, id).unwrap();
         assert!(s2.eligible_to_borrow);
         assert!(new_expiry >= "2026-01-01".to_string());
 
         let act = activity(&conn, id).unwrap();
-        assert!(act.iter().any(|item| item.kind == "admin" && item.detail == "member.renew"));
+        assert!(act
+            .iter()
+            .any(|item| item.kind == "admin" && item.detail == "member.renew"));
         let h = holds(&mut conn, id).unwrap();
         assert!(h.is_empty());
     }

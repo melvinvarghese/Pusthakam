@@ -62,6 +62,12 @@ pub fn dispatch(
         "launch_at_startup_get" | "launch_at_startup_set" => Err(AppError::Validation(
             "Change starting with Windows on the computer that runs Pusthakam.".into(),
         )),
+        "dashboard_hold_notifications" => {
+            crate::commands::app::dashboard_hold_notifications::dispatch(state, args)
+        }
+        "dashboard_read_hold_notification" => {
+            crate::commands::app::dashboard_read_hold_notification::dispatch(state, args)
+        }
         "dashboard_overview" => crate::commands::app::dashboard_overview::dispatch(state, args),
         "get_setting" => crate::commands::app::get_setting::dispatch(state, args),
         "set_setting" => crate::commands::app::set_setting::dispatch(state, args),
@@ -158,7 +164,9 @@ pub fn dispatch(
         }
         "members_get_photo" => crate::commands::members::members_get_photo::dispatch(state, args),
         "members_set_photo" => crate::commands::members::members_set_photo::dispatch(state, args),
-        "members_set_opac_credentials" => crate::commands::members::members_set_opac_credentials::dispatch(state, args),
+        "members_set_opac_credentials" => {
+            crate::commands::members::members_set_opac_credentials::dispatch(state, args)
+        }
         "members_summary" => crate::commands::members::members_summary::dispatch(state, args),
         "members_renew" => crate::commands::members::members_renew::dispatch(state, args),
         "members_holds" => crate::commands::members::members_holds::dispatch(state, args),

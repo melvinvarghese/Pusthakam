@@ -1,4 +1,5 @@
 export const setupMalayalam: Record<string, string> = {
+  "Members and staff.": "അംഗങ്ങളും ജീവനക്കാരും.",
   "Set up your library": "നിങ്ങളുടെ ലൈബ്രറി സജ്ജമാക്കുക",
   "This takes about two minutes. You can change everything later.": "ഏകദേശം രണ്ടു മിനിറ്റ് മതി. വിവരങ്ങൾ പിന്നീട് മാറ്റാം.",
   "Setup steps": "സജ്ജീകരണ ഘട്ടങ്ങൾ",

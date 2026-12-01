@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "@/lib/translations";
 import { lazy, Suspense, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -44,7 +45,8 @@ export function CirculationPage() {
   const client = useQueryClient();
   const formRef = useRef<HTMLFormElement>(null);
   const actionGroup = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<View>("issue");
+  const [params] = useSearchParams();
+  const [mode, setMode] = useState<View>(() => params.get("view") === "reservations" ? "reservations" : "issue");
   const [review, setReview] = useState<Review | null>(null);
   const [message, setMessage] = useState<CompletionMessage | null>(null);
   const messageText = (value: CompletionMessage) =>

@@ -45,6 +45,20 @@ pub fn dashboard_overview(state: State<'_, AppState>) -> AppResult<dashboard::Ov
 }
 
 crate::shared_command! {
+pub fn dashboard_hold_notifications(state: State<'_, AppState>) -> AppResult<Vec<dashboard::HoldNotification>> {
+    state.require("admin.settings")?;
+    state.with_conn(dashboard::hold_notifications)
+}
+}
+
+crate::shared_command! {
+pub fn dashboard_read_hold_notification(state: State<'_, AppState>, reservation_id: i64) -> AppResult<()> {
+    let actor = state.require("admin.settings")?;
+    dashboard::read_hold_notification(&mut *state.conn()?, &actor, reservation_id)
+}
+}
+
+crate::shared_command! {
 
 pub fn get_setting(state: State<'_, AppState>, key: String) -> AppResult<Option<String>> {
     state.current()?;

@@ -8,7 +8,7 @@ export function LanguageSelect() {
   const { language, t } = useTranslation();
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-sm font-medium">Language / ഭാഷ</label>
+      <label htmlFor={id} className="block text-sm font-medium">Language</label>
       <select id={id} value={language} onChange={e => setLanguage(e.target.value as Language)}
         className="min-h-11 w-full rounded-md border border-field-line bg-surface px-3 text-base text-fg">
         <option value="en" lang="en">English</option>

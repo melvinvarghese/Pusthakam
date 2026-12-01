@@ -1,5 +1,12 @@
 # Malayalam interface
 
+## Current checkpoint - 1 December 2026
+
+Approved Malayalam coverage expanded in ImportDialog, BackupPage and AccessionPage:83 literal UI locations plus source/field/status label renderers and matching import warnings/errors. Reused reviewed519 resources/glossary; no new translation drafts or Excel edits. Added bilingual regressions for preview-before-import, unchanged file and merge-policy API payload, and explicit restore confirmation with unchanged backup filename. All41 tests across ImportDialog, catalogue, BackupPage and PrintingPage passed. TypeScript/Vite production build and full ESLint passed. Non-failing jsdom canvas notice and existing Vite chunk-size warning observed. Dynamic/unreviewed sentences, some accessibility templates, other modules and independent OPAC remain incomplete. Source-only: current installed/branded installer predates this batch; no native rebuild, database, installation, commit or push changes. Next continue remaining approved UI text, then audit uncovered phrases before creating more drafts.
+
+Earlier pause/review/build-blocker entries below are historical; owner review is complete and implementation resumed.
+
+
 ## Latest review file: 519 drafts
 
 2026-11-27T03:24:51.045Z
@@ -23,8 +30,11 @@ Use everyday Malayalam and familiar terms such as library, barcode and password.
 | Catalogue | Search, results, availability, record details, record form, saved searches and archive confirmation |
 | Circulation | Issue/return/renew tabs, lookup dialogs, confirmation dialogs, completion messages, current and overdue loan lists |
 | Members | List, search, registration/edit/archive, loan history |
+| Imports | Reviewed wizard labels, options, result statistics and matching warnings/errors; partial coverage |
+| Backups | Reviewed backup/restore controls, descriptions and confirmation; partial coverage |
+| Accession register | Reviewed filters, headings, selection controls and printed inventory table labels; partial coverage |
 
-Copy editing/adding, cover messages, fines, reservations, imports/exports, printed documents, most settings, other modules and the independent public OPAC still need further work. Backend errors without a matching translation remain in English. Original quotations remain as quoted; no translated quotation is presented as an original.
+Copy editing/adding, cover messages, fines, reservations, imports/exports, backups and printed documents have partial coverage. Dynamic messages, unreviewed phrases, most settings, other modules and the independent public OPAC still need further work. Backend errors without a matching translation remain in English. Original quotations remain as quoted; no translated quotation is presented as an original.
 
 ## Implementation rules
 
@@ -80,3 +90,25 @@ Latest Reservations wording follows approved-glossary.json and supersedes earlie
 ## Owner review completed; paused until Monday30 November2026
 
 Owner reports519 review done. Saved30 corrections; status metadata is30 Changed,11 OK,478 Not reviewed. Do not alter the workbook to force consistency or make the owner repeat319 review. OWNER_REVIEW_CHECKPOINT.json records hash/backup. On explicit resume reconcile current source and workbook IDs/placeholders before integrating corrections, preserving the approved glossary and newer ISBN work. No translation integration performed during save.
+
+
+## Reviewed519 resource integration -30 November2026
+
+Owner completed review confirmed: source IDs and placeholders reconciled;519 reviewed mappings and30 exact corrections are loaded by the React translator. Surrounding whitespace trimmed; spelling left as supplied. Latest corrections take precedence over earlier glossary. Evidence/source hash: REVIEW_INTEGRATION.json. Workbook unchanged. This does not wire every new phrase into its screen or translate the independent OPAC.58 focused frontend tests and build/lint passed; installer rebuild blocked on Windows Cargo TLS credential error fetching a missing dependency. Setup language selector now appears only on step1 and is labelled Language. Remaining module/font/mobile/native verification still pending.
+
+
+### 30 November: additional reviewed wording connected
+
+Continued reviewed Malayalam integration across BookCover, CopyDialogs, ExportDialog, Reservations, Fines, DueSlip, MemberFines and MemberCard. Connected 115 literal UI locations plus shared table/option labels, form submit labels, validation/success messages and settlement dialog titles to existing reviewed resources. Stored enum values, identifiers and user catalogue/member data remain unchanged. Partial coverage: dynamic sentences, some accessibility labels and unreviewed wording still fall back to English; OPAC localization and visual/native acceptance are not complete. Existing affected suite: 65 tests passed across seven files; TypeScript check, production build and full ESLint passed before the final title/test adjustment. Added bilingual payment workflow regression; first run failed because the test expected a book title in a dialog that only displays the member; corrected the assertion to check the unchanged member name/number. Final regression and static checks are running. Offline native retry still fails to resolve tauri-plugin-single-instance; no installer produced. Owner workbook untouched. No v1 scope/weight changes, commit or push.
+
+Final follow-up: all19 circulation tests passed, including the new Malayalam payment workflow. It verifies translated dialog/payment labels, unchanged member number and cash API enum, exact minor-unit settlement payload and live switch back to English. TypeScript and full ESLint also passed after the settlement-title change. Combined affected suite has66 distinct tests (65 original plus1 new); not a full repository suite. Production build passed before the final title/test adjustment; final typecheck covers that adjustment. Native installer remains blocked by unavailable Rust dependency; no visual/native acceptance claimed.
+
+
+Latest packaging checkpoint (2026-11-30T23:34:45.680Z): the 30 November branded NSIS build includes the Language-only shared label, English/Malayalam dropdown options and current reviewed translation resources. Earlier dependency-download blockers and source-only label notes are historical. Installer build and embedded-logo checks passed; full Malayalam coverage and visual/native language acceptance remain incomplete.
+
+
+1 December packaging: current Windows installer now includes the83-location import/backup/accession Malayalam batch, superseding earlier source-only notes. The new Online book covers setting/help text is English pending future review; the519-term owner workbook was not edited.
+
+1 December 2026: Other library type reuses the existing reviewed Other label. The new "Members and staff." setup hint has a Malayalam draft; owner review remains pending. The519-term owner workbook was not modified.
+
+1 December 2026 four-feature batch: new member renewal/photo and notification labels use the translation lookup with English fallback; the public OPAC recovery popup is English, matching the current OPAC. These new strings are not owner-reviewed Malayalam; existing519 workbook is untouched.

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/translations";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
@@ -12,6 +13,7 @@ import type { BackupList } from "@/lib/api/types";
 
 /** Where dated daily backups go. Set on the computer that runs Pusthakam, not from a browser. */
 function DailyFolder({ list, browserStaff }: { list: BackupList; browserStaff: boolean }) {
+  const { t } = useTranslation();
   const client = useQueryClient();
   const [editing, setEditing] = useState(false);
   const save = useMutation({
@@ -43,8 +45,8 @@ function DailyFolder({ list, browserStaff }: { list: BackupList; browserStaff: b
           <TextField label="Folder for daily backups" name="dailyFolder" required disabled={save.isPending}
             defaultValue={list.dailyFolder ?? ""} />
           <div className="flex gap-2">
-            <Button type="submit" size="sm" variant="primary" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save folder"}</Button>
-            <Button size="sm" disabled={save.isPending} onClick={() => setEditing(false)}>Cancel</Button>
+            <Button type="submit" size="sm" variant="primary" disabled={save.isPending}>{save.isPending ? t("Saving…") : "Save folder"}</Button>
+            <Button size="sm" disabled={save.isPending} onClick={() => setEditing(false)}>{t("Cancel")}</Button>
           </div>
         </form>
       )}
@@ -54,6 +56,7 @@ function DailyFolder({ list, browserStaff }: { list: BackupList; browserStaff: b
 }
 
 export function BackupPage() {
+  const { t } = useTranslation();
   const { session } = useSession();
   const allowed = can(session, "admin.backup");
   const browserStaff = staffHttpConfig() !== null;
@@ -85,18 +88,18 @@ export function BackupPage() {
     mutationFn: backupApi.cancelRestore,
     onSuccess: () => client.invalidateQueries({ queryKey: ["database-backups"] }),
   });
-  if (!allowed) return <p className="p-6" role="alert">You do not have permission to manage backups.</p>;
+  if (!allowed) return <p className="p-6" role="alert">{t("You do not have permission to manage backups.")}</p>;
 
   return (
     <div className="mx-auto max-w-[1040px] space-y-5 p-6">
-      <PageHeader title="Database Backups" description="Save a checked snapshot of the library database."
+      <PageHeader title="Database Backups" description={t("Save a checked snapshot of the library database.")}
         actions={<Button variant="primary" disabled={create.isPending} onClick={() => create.mutate()}>
-          {create.isPending ? "Creating backup…" : "Create backup"}
+          {create.isPending ? t("Creating backup…") : t("Create backup")}
         </Button>} />
       {create.isError && <p role="alert" className="text-danger">{toApiError(create.error).message}</p>}
-      {create.data && <p role="status">Backup saved and checked. <span className="font-mono">{create.data.name}</span></p>}
-      {copy.data && <p role="status">Backup copy saved and checked. <span className="font-mono">{copy.data.name}</span></p>}
-      {list.isPending && <p role="status" className="text-muted">Loading backups.</p>}
+      {create.data && <p role="status">{t("Backup saved and checked.")}{" "}<span className="font-mono">{create.data.name}</span></p>}
+      {copy.data && <p role="status">{t("Backup copy saved and checked.")}{" "}<span className="font-mono">{copy.data.name}</span></p>}
+      {list.isPending && <p role="status" className="text-muted">{t("Loading backups.")}</p>}
       {list.isError && <p role="alert" className="text-danger">{toApiError(list.error).message}</p>}
       {list.data && (
         <Panel className="p-4">
@@ -104,24 +107,23 @@ export function BackupPage() {
           {list.data.pendingRestore && (
             <div className="mb-4 space-y-2 rounded border border-line p-3">
               <p role="status">Restore queued for <span className="font-mono">{list.data.pendingRestore}</span>.</p>
-              <p className="text-sm">{browserStaff ? "Ask the host operator to restart Pusthakam to apply the restore. Closing this browser does not restart the host. The current database will be backed up first." : "Close every copy of Pusthakam, then reopen it to restore. The current database will be backed up first."}</p>
-              <Button size="sm" disabled={cancelRestore.isPending} onClick={() => cancelRestore.mutate()}>Cancel queued restore</Button>
+              <p className="text-sm">{browserStaff ? t("Ask the host operator to restart Pusthakam to apply the restore. Closing this browser does not restart the host. The current database will be backed up first.") : t("Close every copy of Pusthakam, then reopen it to restore. The current database will be backed up first.")}</p>
+              <Button size="sm" disabled={cancelRestore.isPending} onClick={() => cancelRestore.mutate()}>{t("Cancel queued restore")}</Button>
               {cancelRestore.isError && <p role="alert" className="text-danger">{toApiError(cancelRestore.error).message}</p>}
             </div>
           )}
           <label className="mb-4 flex items-center gap-2 text-sm">
             <input type="checkbox" checked={list.data.dailyEnabled} disabled={schedule.isPending}
               onChange={(event) => schedule.mutate(event.target.checked)} />
-            Back up on first launch each day or when the date changes while Pusthakam is open
-          </label>
+            {t("Back up on first launch each day or when the date changes while Pusthakam is open")}</label>
           <p className="mb-4 text-sm text-muted">Daily backups are named with the date. The last {list.data.dailyKeep} are kept and the oldest is deleted when a new one is made. Manual backups and backups queued for restore are kept.</p>
           {schedule.isError && <p role="alert" className="mb-4 text-danger">{toApiError(schedule.error).message}</p>}
           <DailyFolder list={list.data} browserStaff={browserStaff} />
           {list.data.lastDaily && <p className="mb-4 text-sm" role="status">{list.data.lastDaily}</p>}
           <p className="text-sm font-medium">Pusthakam data folder</p>
           <p className="mb-4 break-all font-mono text-xs text-muted">{list.data.folder}</p>
-          {list.data.files.length === 0 ? <p className="text-muted">No database backups yet.</p> : (
-            <ul aria-label="Saved backups" className="divide-y divide-line">
+          {list.data.files.length === 0 ? <p className="text-muted">{t("No database backups yet.")}</p> : (
+            <ul aria-label={t("Saved backups")} className="divide-y divide-line">
               {list.data.files.map((file) => (
                 <li key={file.name} className="flex flex-wrap items-baseline justify-between gap-2 py-3 text-sm">
                   <span className="break-all">
@@ -133,16 +135,16 @@ export function BackupPage() {
                     <Button size="sm" disabled={verify.isPending} onClick={() => verify.mutate(file.name)} aria-label={`Verify ${file.name}`}>
                       {verify.isPending && verify.variables === file.name ? "Checking…" : "Verify"}
                     </Button>
-                    {browserStaff ? <a className="inline-flex min-h-9 items-center rounded border border-line px-3" href={`/api/staff/backups/${encodeURIComponent(file.name)}`} download={file.name} target="_blank" rel="noopener noreferrer">Download backup</a> :
-                      <Button size="sm" onClick={() => { copy.reset(); setCopyTarget(file.name); }} aria-label={`Copy ${file.name} to folder`}>Copy to folder</Button>}
+                    {browserStaff ? <a className="inline-flex min-h-9 items-center rounded border border-line px-3" href={`/api/staff/backups/${encodeURIComponent(file.name)}`} download={file.name} target="_blank" rel="noopener noreferrer">{t("Download backup")}</a> :
+                      <Button size="sm" onClick={() => { copy.reset(); setCopyTarget(file.name); }} aria-label={`Copy ${file.name} to folder`}>{t("Copy to folder")}</Button>}
                     <Button size="sm" disabled={list.data.pendingRestore !== null} aria-label={`Restore ${file.name}`}
-                      onClick={() => { restore.reset(); setRestoreTarget(file.name); }}>Restore…</Button>
+                      onClick={() => { restore.reset(); setRestoreTarget(file.name); }}>{t("Restore…")}</Button>
                   </div>
                   {verify.variables === file.name && verify.isSuccess && (
                     <p className="w-full" role="status">Integrity check passed. Database schema version {verify.data}.</p>
                   )}
                   {verify.variables === file.name && verify.isError && (
-                    <p className="w-full text-danger" role="alert">Could not verify this backup. {toApiError(verify.error).message}</p>
+                    <p className="w-full text-danger" role="alert">{t("Could not verify this backup.")}{" "}{toApiError(verify.error).message}</p>
                   )}
                 </li>
               ))}
@@ -151,29 +153,29 @@ export function BackupPage() {
         </Panel>
       )}
       {copyTarget && (
-        <Modal title="Copy backup to folder" onClose={() => { if (!copy.isPending) setCopyTarget(null); }}>
+        <Modal title={t("Copy backup to folder")} onClose={() => { if (!copy.isPending) setCopyTarget(null); }}>
           <form className="space-y-3" onSubmit={(event) => {
             event.preventDefault();
             const folder = String(new FormData(event.currentTarget).get("folder") ?? "");
             copy.mutate({ name: copyTarget, folder });
           }}>
             <p className="break-all font-mono">{copyTarget}</p>
-            <TextField label="Destination folder" name="folder" required disabled={copy.isPending} />
+            <TextField label={t("Destination folder")} name="folder" required disabled={copy.isPending} />
             {copy.isError && <p role="alert" className="text-danger">{toApiError(copy.error).message}</p>}
-            <Button type="submit" variant="primary" disabled={copy.isPending}>{copy.isPending ? "Copying…" : "Save copy"}</Button>
+            <Button type="submit" variant="primary" disabled={copy.isPending}>{copy.isPending ? "Copying…" : t("Save copy")}</Button>
           </form>
         </Modal>
       )}
       {restoreTarget && (
-        <Modal title="Restore database on next launch" onClose={() => { if (!restore.isPending) setRestoreTarget(null); }}
+        <Modal title={t("Restore database on next launch")} onClose={() => { if (!restore.isPending) setRestoreTarget(null); }}
           footer={<>
-            <Button disabled={restore.isPending} onClick={() => setRestoreTarget(null)}>Cancel</Button>
+            <Button disabled={restore.isPending} onClick={() => setRestoreTarget(null)}>{t("Cancel")}</Button>
             <Button variant="primary" disabled={restore.isPending} onClick={() => restore.mutate(restoreTarget)}>
-              {restore.isPending ? "Checking backup…" : "Queue restore"}
+              {restore.isPending ? t("Checking backup…") : t("Queue restore")}
             </Button>
           </>}>
           <p className="break-all font-mono">{restoreTarget}</p>
-          <p className="text-sm">Restoring replaces the library database, including staff accounts and changes made since this backup. Pusthakam saves a recovery copy before replacing it.</p>
+          <p className="text-sm">{t("Restoring replaces the library database, including staff accounts and changes made since this backup. Pusthakam saves a recovery copy before replacing it.")}</p>
           {restore.isError && <p role="alert" className="text-danger">{toApiError(restore.error).message}</p>}
         </Modal>
       )}

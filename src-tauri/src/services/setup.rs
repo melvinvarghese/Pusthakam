@@ -245,7 +245,8 @@ mod tests {
         let (_t, c) = open();
         let s = status(&c).unwrap();
         assert!(!s.configured);
-        assert_eq!(s.profiles.len(), 8);
+        assert_eq!(s.profiles.len(), profiles::PROFILES.len());
+        assert!(s.profiles.contains(&"other"));
     }
 
     #[test]
@@ -296,6 +297,36 @@ mod tests {
             complete(&mut c, &input(p)).unwrap_or_else(|e| panic!("{p}: {e}"));
             assert!(count(&c, "circulation_policies") >= 1, "{p}");
         }
+    }
+
+    #[test]
+    fn other_setup_creates_general_editable_defaults_and_keeps_reference_non_lendable() {
+        let (_t, mut c) = open();
+        complete(&mut c, &input("other")).unwrap();
+        let overview = config::overview(&c).unwrap();
+        assert_eq!(overview.library.unwrap().profile, "other");
+        let names: Vec<_> = overview
+            .member_categories
+            .iter()
+            .map(|m| m.name.as_str())
+            .collect();
+        assert_eq!(names, ["Member", "Staff"]);
+        assert_eq!(overview.policies.len(), 2);
+        assert!(overview.policies.iter().all(|p| p.loan_days == 14
+            && p.max_loans == 5
+            && p.max_renewals == 2
+            && p.renewal_days == 14));
+        let reference = overview
+            .item_categories
+            .iter()
+            .find(|c| c.name == "Reference")
+            .unwrap()
+            .id;
+        assert!(overview
+            .policies
+            .iter()
+            .all(|p| p.item_category_id != reference));
+        assert_eq!(count(&c, "staff_users"), 1);
     }
 
     #[test]

@@ -1,5 +1,368 @@
 # PROGRESS
 
+## Four requested improvements finished; Windows installer ready
+
+2026-12-01T04:45:42.714Z
+
+Owner-requested items1,8,7,4 completed and packaged: Renew Membership opens date selection and requires confirmation; Include photo controls card preview/print without changing saved photo; new successful OPAC holds create persistent admin dashboard notifications with member/book/time, exact reservation links and Mark as read; Forgot password OPAC dialog directs members to library staff.49 distinct focused frontend tests,134 native service tests and17 database tests passed, plus strengthened notification-write rollback regression. Final actual-notification/expiry/permission command test passed on desktop IPC and browser staff HTTP. Production TypeScript/Vite build, ESLint, rustfmt and diff checks passed. Windows NSIS build succeeded (optimized Rust5m29s); all6 approved icon frames verified. Installer 8460212bytes; SHA256 b751c8b6db18fe090479ff8f8e06f366a78d4128b8eaf4dfe3b327b9a500a937. Physical installation, native calendar/printed card and two-device OPAC acceptance remain owner checks. No owner database, installation, commit or push changes. New text has English fallback and is not newly owner-reviewed Malayalam. All other requested changes remain queued.10:15 fallback automation paused after owner resumed; no duplicate task running.
+
+Installer: `D:/Pusthakam/src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe`
+
+Owner check: install latest package; open Members > member profile > Renew Membership, choose date and confirm; print card with Include photo off/on; place a member hold in OPAC and check admin Dashboard within30seconds, open its title and mark as read; open OPAC My account > Forgot password. Continue other queued changes only after this batch per owner instruction.
+
+
+## All four feature gates passed; installer compiling
+
+2026-12-01T04:41:59.356Z
+
+All four authorized improvements passed automated acceptance.49 distinct focused frontend tests;134 native service tests and17 database tests passed. Strengthened notification rollback proof passed. Final command test with actual hold payload, selected-reservation link/list, acknowledgement and viewer denial passed on desktop IPC and browser-staff HTTP. Production TypeScript/Vite, ESLint, rustfmt and diff checks passed. Windows NSIS build running; no installation or owner database changes. Other requested features remain queued; physical owner acceptance pending.
+
+
+## Four improvements core gates passed; Windows packaging
+
+2026-12-01T04:40:26.343Z
+
+Requested items1,8,7,4 implemented.49 focused frontend tests,134 native service tests and17 database tests passed, plus strengthened notification-write rollback proof. Desktop IPC and browser-staff HTTP tests passed for custom expiry and denied viewer notification access. Lint/typecheck/rustfmt/diff checks passed after test-only fixes. Added actual hold notification payload and acknowledgement assertions to the same transport test; final strengthened desktop/HTTP rerun queued behind Windows release build. Production source stable; NSIS build running. No owner database changed; other requests queued.10:15 fallback paused after owner resume to avoid duplicate work.
+
+
+## Four improvements final gate checkpoint
+
+2026-12-01T04:38:16.083Z
+
+Four authorized improvements complete in source.49 focused frontend tests passed;134 native services and17 database tests passed; the strengthened notification-write rollback test passed separately. Desktop/browser command rerun pending after correcting test expectation FORBIDDEN to actual PERMISSION_DENIED. Final lint/typecheck/format/diff checks running. Earlier lost process sessions treated as incomplete. Scheduled fallback paused because owner resumed10:04IST. Installer rebuild next after gates; owner database untouched. Other requests remain queued.
+
+
+## Four improvements resumed
+
+2026-12-01T04:36:21.186Z
+
+Owner resumed at10:04IST before10:15 fallback. Paused resume automation Automation_932a159dd260819180e06315165fcf95 to avoid duplicate workers. Earlier exec cells/sessions no longer attached; no final result claimed for their pending checks. Rerunning lint/typecheck/rustfmt, focused native notification rollback+persistence, database migration tests and command permissions. Previously observed49 focused frontend and134 native service passes remain recorded. Source for requested1,8,7,4 complete; installer not rebuilt. All other requests remain queued; owner database untouched.
+
+
+## Four improvements verification checkpoint
+
+2026-12-01T03:58:54.479Z
+
+Source for the four authorized improvements is complete.49 distinct focused frontend tests passed across members/dashboard/circulation/printing/OPAC runs.134 native service tests passed, including renewal validation and durable notifications; added a final notification-write failure rollback assertion afterward (rerun pending). Initial native audit-table test typo and missing frontend DTO import corrected; production build passed; lint found a test-only unqualified Response reference, corrected to globalThis.Response, final lint/typecheck pending. New commands/transport permissions test is compiling. New holds only generate notifications; acknowledgement is shared across admins, no email/SMS.30-second dashboard polling, oldest100 unread displayed until acknowledged; links target exact reservations including closed ones. Calendar chooses a later non-past membership date. Photo defaults included to preserve behavior; checkbox never modifies stored photo. Owner requested conditional resume10:15AM IST1Dec2026; a one-time scheduled incomplete-work check was created. No owner data modified. Installer still pending; other nine requests remain queued.
+
+
+## Four improvements source checkpoint
+
+2026-12-01T03:53:50.338Z
+
+Four authorized improvements implemented in source: explicit membership expiry selection with backend calendar/extension validation; Include photo checkbox affects card preview/print only; Forgot password OPAC dialog directs to staff; migration0029 persists one notification per successful OPAC hold, with admin-only dashboard list/read commands and selected-reservation links. Initial red UI regressions confirmed absent controls. Four new UI checks and41 focused existing/new checks passed; first native notification run3 passed/1 failed due test-only audit_log table typo, corrected to audit_events. Initial typecheck caught missing DTO import, corrected. Native/UI/build/lint final gates running. No owner database/installer changes; other requests remain queued.
+
+
+## Four member/OPAC improvements in progress
+
+2026-12-01T03:46:24.941Z
+
+Authorized scope only: custom membership renewal expiry, optional card photo, persistent admin OPAC hold notifications, forgot-password contact popup. Other recorded requests remain queued. Auditing existing paths; no owner data modified.
+
+
+## Signed-in OPAC book requests into Acquisitions - 1 December 2026
+
+Status: PLANNED; owner expanded the existing patron purchase-suggestion roadmap item. Implementation and verification pending.
+
+Add a **Recommend / Request a book** action for authenticated OPAC members. The form must collect the same book-detail fields as the admin acquisition-request form, with equivalent validation and required/optional behavior. Inspect the actual admin form before implementation so fields remain consistent. Staff-only approval/order controls are not member-editable book details.
+
+On Submit, persist a pending acquisition request and show it in the admin/staff **Acquisitions** request queue, identifying its OPAC origin, requesting member name/number and submission time. Derive requester identity from the authenticated session, never from a supplied member ID or a typed requester. Staff can review it through the acquisition workflow; submission must not automatically approve or order the book. A separate pre-acquisition suggestion queue is not required: this owner clarification puts submitted requests directly into Acquisitions for staff review. Do not leave two competing intake workflows from the older deferred plan.
+
+Members must be signed in to submit; protect the real endpoint as well as the visible form. Use existing session/CSRF validation, input limits, transaction/error handling and appropriate duplicate-submit protection. Show clear submission success or validation errors without losing entered details. Verify anonymous rejection, valid member submission, all matching book fields, correct requester identity, persistence and staff visibility, no automatic approval/order, and repeated-submit behavior. Whether members also see request status/history is not specified. No source, database or installer changes made in this note-taking update; release scheduling remains unchanged until implementation is resumed.
+
+
+## Acquisition requester autocomplete - 1 December 2026
+
+Status: PLANNED; owner requirement recorded only.
+
+Replace the plain acquisition-request **Requested By (Patron / Department)** experience with selectable suggestions while staff type. Use case-insensitive name-prefix matching: A shows member/department names starting with A; AL narrows to names starting with AL, including ALAN. Clicking a suggestion fills/selects that requester without typing the full name. Member entries must show **name and member number** to distinguish people with identical names. Clearly distinguish department suggestions from member suggestions.
+
+Inspect existing member department data and configuration before choosing a department source; do not invent a separate duplicate department registry. Preserve existing free-text requester values and historical acquisition requests. Review whether new selections need a stable member/department reference in addition to the display text, and migrate safely if needed; existing requests must remain readable. Retaining free-text entry for unlisted requesters is not explicitly decided by the owner. Handle empty/no-match states, keyboard selection/Escape, focus and accessible combobox semantics, responsive layout, and stale/out-of-order responses. Avoid exposing unnecessary personal information in suggestions. Test narrowing A -> AL, member number display, same-name disambiguation, department selection, persisted selected requester and existing request compatibility. Current source inspection confirms requestedBy is a manually entered string. No application, database or installer changes in this note-taking update.
+
+
+## Classification and Authorities catalogue links - 1 December 2026
+
+Status: PLANNED; owner requirements recorded only.
+
+In Classification & Authorities, make each of these entries clickable and show matching books held by the library:
+
+1. Author name -> books by that author.
+2. Classification schedule -> books classified under that schedule.
+3. Category -> books assigned to that category.
+4. Publisher -> books from that publisher.
+5. Subject -> books assigned to that subject.
+
+Use a clearly labelled filtered catalogue result view with the selected entry visible, result counts, pagination and an empty state; preserve normal catalogue permissions and record-detail navigation. Match the actual author/publisher/category/subject relationship or identifier rather than relying on a general text search. For classification schedules, define exact-class versus descendant-range behavior against the existing classification model during implementation, so the displayed scope is clear. The owner used "categories schedule"; map it to the corresponding category list after inspecting the current page rather than creating a new taxonomy. "Available in the library" here means library holdings, including currently issued copies with their status shown; do not silently restrict to currently lendable copies. If an Available now filter is offered, retain it as an explicit choice. Preserve separate editing actions and accessible keyboard navigation. Verify all five links, correct matching/exclusion, empty results, pagination and back navigation. No application, database or installer changes made in this documentation update.
+
+
+## Catalogue search control alignment - 1 December 2026
+
+Status: PLANNED; owner screenshot confirms visible misalignment in the saved-search section of Catalogue. The saved-search dropdown, Search name text input and Save search button sit at different heights because labels/help text occupy different space. Align control baselines and heights, with labels above and help text below their controls. Review the main search/filter row as part of this small layout fix. Preserve accessible labels, focus rings, help associations and existing search/save behavior. Check English and Malayalam, desktop and narrow layouts, allowing sensible wrapping without horizontal overflow. No application code changed in this note-taking update; visual acceptance pending.
+
+
+## Separate periodical Volume and Issue - 1 December 2026
+
+Status: PLANNED; owner requirement recorded only.
+
+Periodicals must offer separate **Volume** and **Issue** fields, e.g. Volume:10 and Issue:2. Staff choose which to fill: volume only, issue only, or both; neither field is individually mandatory. Display only supplied values with their correct labels. Define handling when both are empty during implementation. Preserve entered identifiers as text so combined/special issue designations remain possible.
+
+Current schema inspection: issue_number is required and unique per subscription. Implementation must add a new migration rather than edit applied SQL, preserve existing issue identifiers unchanged without guessing volume, and review uniqueness so Issue2 in Volume10 and Issue2 in Volume11 can coexist. Carry both fields through persistence, API types, create/edit forms and relevant list/detail/print/export views where available. Cover volume-only, issue-only, both, repeated issue numbers across volumes and existing-data upgrade in tests. No application or database changes made in this documentation update; existing installer unchanged.
+
+
+## Member label/card photo option - 1 December 2026
+
+Owner acceptance: Melvin tested member photo upload and reports it works. This confirms that tested upload path only, not all image/printing cases.
+
+New requirement (PLANNED): Add an **Include photo** checkbox to the member label/card printing dialog. Staff can print with or without the uploaded member photo. The preview and printed output must both obey the choice. Unchecking must keep the saved photo on the member profile; it must not remove or change the uploaded image. Keep member name, number/barcode and other card details available in either mode. Keep the checkbox itself outside the printed card. Default selection/persistence is not specified by the owner yet; resolve during implementation without claiming it as an owner decision.
+
+Source inspection: src/features/members/MemberCard.tsx currently renders any saved photo unconditionally inside print-area and uses window.print(). No application changes made in this note-taking update. Regression checks pending: uploaded photo with checkbox on/off, unchanged saved photo after printing without it, and member with no photo. Physical print acceptance remains pending.
+
+
+## OPAC member accounts and hold notifications - 1 December 2026
+
+Status: PLANNED; requirements recorded, no application changes in this update.
+
+- **Forgot password:** Add a visible **Forgot password?** link to member OPAC sign-in. Open an accessible popup stating: "Please contact library staff to have a new password assigned to your account." Include a clear close action; this is staff-assisted recovery, not email/SMS recovery.
+- **Automatic member credentials:** On member creation, generate a username from the full name in lowercase with spaces removed. Resolve collisions with sequential numeric suffixes: alanjames, alanjames1, alanjames2. Enforce uniqueness atomically in the backend. Initial password is the member phone number without country code, as requested. Hash passwords; never retain plaintext in logs or audit records. Do not overwrite an existing member-chosen password when editing a name/phone or upgrading. Before implementation, define behavior for missing/invalid phone numbers, international number parsing, non-Latin names/punctuation and current username length/character limits without silently inventing credentials. Apply consistent rules to all supported creation paths, including imports, with explicit handling for incomplete rows.
+- **Member password changes and admin reset:** Members can change their own password in OPAC. The library admin can assign a new password even after a member changes it and later forgets it. Keep staff reset permission checks and audit records; staff assign a replacement, never retrieve the old password. Review session invalidation on reset/change. Existing source already has member-profile OPAC credential editing and a backend hashed-password update path; do not mark the complete requested workflow done on that basis.
+- **OPAC hold notifications:** Notify the library admin in the app/staff portal when a member successfully places a hold through OPAC. Show the member, book and placement time with a link to the relevant hold. Create the notification only after a successful hold; avoid duplicates for retries or rejected requests. Persist unread/read state so a request made while staff are signed out is visible later. An in-app notification is the working interpretation; no email/SMS delivery requested. Final placement and read/dismiss behavior remain implementation details to define.
+
+Acceptance checks pending: collision numbering and concurrent creation, phone normalization and absent-phone handling, password hashing and permissions, member password change and admin reassignment, recovery popup accessibility/mobile behavior, and a real OPAC hold reaching an admin notification without duplicate/failed-hold alerts. No existing members, credentials, library data or installer modified.
+
+
+## Owner requirements recorded 1 December 2026
+
+Status: PLANNED; documentation only, implementation and verification pending.
+
+1. **Membership end-date picker:** On the member/patron page, replace `Renew (+365d)` with **Renew Membership**. Clicking opens a calendar/date picker so staff choose the new membership end date instead of applying a fixed365-day extension. Save only after confirmation; cancellation must leave membership unchanged. Preserve backend permissions, validation and audit trail. Cover custom dates, cancellation and persisted expiry in regression tests.
+2. **Full public product name:** Use **Pusthakam Library Management System** as the full name in public-facing website, search metadata and pre-installation product presentation. Keep the installed app name, shortcut and window display as **Pusthakam**. Preserve the existing application identifier, data paths and upgrade compatibility. This is a naming/presentation requirement, not a new application identity.
+3. **Startup quotation relevance:** Owner reports unrelated quotes during startup. Review the actual active quote pool and retain only authentic, correctly attributed quotes directly about reading, books or libraries. General inspiration/philosophy quotes without that connection must be removed. Check primary/reliable sources before approving wording and attribution; do not invent replacements or mark unverified quotes approved. Track sources in SPLASH_QUOTE_SOURCES.md.
+
+Next implementation: membership renewal date picker, then public naming and quote-pool review. Existing installer does not include these changes. No source, database or installer changes in this note-taking update.
+
+
+## Other library type finished; Windows installer ready
+
+2026-12-01T01:39:21.358Z
+
+Other library type completed and packaged. Available in setup and Library Settings; fresh Member/Staff defaults use14-day loans,5 books and2 renewals, all editable. Existing categories/rules preserved when changing type. Migration0028 preserves library/catalogue/settings, constraints and rollback/retry; historical migrations untouched.50 distinct focused frontend and31 native tests passed, including bilingual selection, existing-library API and actual restore IPC. TypeScript/Vite build, lint and Windows NSIS packaging passed (Rust5m59s). Installer8481618bytes; SHA256 cb9ccedb9116c41b9478bca554f9b93fa63716e5c4140d03d3b5b94bc9d617bf;6 approved installer icon frames match. Other label reuses owner-reviewed translation; new Members and staff hint remains a draft. Owner workbook/database untouched. Physical installation acceptance pending; no installation, commit or push performed.
+
+Installer: `D:/Pusthakam/src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe`
+
+Next owner check: install this package and confirm Other appears in setup or Library Settings. Continue remaining work from docs/PENDING_WORK.md; broader release/mobile/security acceptance stays open.
+
+
+## Other library type complete; package building
+
+2026-12-01T01:31:45.077Z
+
+Other library type implemented in setup and Library Settings. Fresh defaults: Member/Staff categories, 14-day loans, 5 books, 2 renewals; Reference remains non-lendable. Existing library type changes preserve configured categories/rules. Migration 0028 preserves all library fields and existing catalogue/settings; rollback/retry and constraints verified without editing historical SQL. 50 distinct focused frontend tests and 31 native tests passed (17 database,10 setup,2 profile,Other IPC,restore IPC). TypeScript/Vite build and lint passed. The backup module filter matched zero tests and provides no evidence; actual restore IPC passed. English/Malayalam selection verified; Other reuses reviewed label, new hint remains a draft. Owner workbook/database untouched. Windows installer rebuilding; owner installation acceptance pending.
+
+
+## Other profile frontend/database gates passed
+
+2026-12-01T01:28:40.440Z
+
+Other profile source complete.29 native tests passed (17 database,10 setup,2 profile defaults); initial49 frontend tests passed and final setup/settings rerun21 passed, giving50 distinct focused frontend tests with the new existing-library case. Final production TypeScript/Vite build and full lint passed. Test organization error restored full bilingual regression after build caught unused import. Initial Other IPC test failed because setup_body wraps arguments in input; corrected fixture to input.library.profile without changing assertions. IPC rerun and backup/restore suite are pending; installer not rebuilt yet. No owner database or applied SQL modified.
+
+
+## Other profile implemented; migration proof running
+
+2026-12-01T01:19:53.495Z
+
+Other profile implemented in source:9th backend profile with Member/Staff365-day categories,14-day/5-book policies and existing Reference exclusion. New0028 rebuilds libraries with unchanged fields/constraints plus allowed other; no earlier SQL edited. Setup/API/settings labels support other; approved Malayalam Other label reused, new Members and staff hint added as Malayalam draft (workbook untouched). Regression covers schema27 identity/settings/catalogue preservation, CHECK constraints, failure after table replacement restoring old schema/history and safe retry, fresh general defaults, all profiles, bilingual wizard payload and existing-library settings/IPC configuration preservation. Expected red wizard test failed before implementation; initial native compile hit test-only &String vs &&str mismatch, corrected.49 frontend tests passed before final settings-display/extra settings test adjustment; latest focused/static gates and native suites running. Original library database untouched; no downgrade, migration execution on owner data, installation or push.
+
+
+## Other library profile in progress
+
+2026-12-01T01:11:49.161Z
+
+Owner requested Other library type (existing roadmap item). Add profile code other to setup/API/settings display with Member and Staff categories, general14-day/5-book loan defaults and existing non-lendable Reference defaults. Implement new0028 migration rebuilding only libraries with unchanged columns/constraints plus allowed other value; preserve data/timestamps and old migration checksums. Audit found no FK references or dependent views/triggers for libraries in existing migrations. Existing startup pre-upgrade snapshot and newer-schema refusal provide recovery/old-version protection. Plan regression for version27 upgrade/rollback, fresh Other setup and existing configuration preservation; English/Malayalam wizard selection and IPC validation. No owner database mutation; test on temporary fixtures.
+
+
+## Online cover switch finished; new Windows installer ready
+
+2026-12-01T00:46:54.057Z
+
+Online cover lookup switch completed and packaged. Library Settings > Online book covers controls shared covers.online_enabled; defaults on, persists across restart, validates true/false and requires admin.settings to change. Desktop/browser staff cover fetch, retry and direct-image fallback obey policy; late downloads recheck before saving. OPAC search supplies onlineCoversEnabled and the actual public script only uses remote fallback for explicit true. Saved covers/manual uploads remain usable. Other open pages reload after a change; already-sent requests cannot be undone.49 distinct focused frontend tests and4 native checks passed; production build and full lint passed. Full Windows NSIS build succeeded (optimized Rust6m32s). Installer8486855bytes, SHA256 d56d6ac297e292d027067f02811e06b97d0c74217b7a9e3e264069f5cd0c23e0, all6 approved icon frames verified. Includes prior83-location Malayalam batch. New switch/help copy remains English pending future Malayalam review. README privacy, PENDING_WORK S-R15, roadmap and test strategy updated. No owner database/settings changed, installer execution, commit or push; physical owner acceptance of this latest package remains pending.
+
+Installer: `D:/Pusthakam/src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe`
+
+Next owner check: install this package, toggle Library Settings > Online book covers and reload other staff/OPAC pages. Broader security, import and Malayalam work remains in PENDING_WORK.
+
+
+## Cover switch verified; Windows package rebuilding
+
+2026-12-01T00:38:16.049Z
+
+Cover switch source and verification complete.49 distinct focused frontend tests passed across settings, BookCover, images and raw OPAC DOM tests (latest BookCover/OPAC14 rerun passed; latest OPAC4 rerun passed). Four native tests passed: boolean default/validation/reopen persistence, real HTTP OPAC flag and saved-cover response, administrator setting IPC, and denied non-admin writes. Final TypeScript/Vite production build and full ESLint passed after resolving test harness issues. Initial disabled-cover regression failed before implementation as expected. Earlier OPAC import.meta path, missing jsdom declaration and JavaScript Response-global lint failures were corrected without weakening assertions; attempted @types/jsdom download failed ECONNRESET and left package/lock unchanged. No new dependency. Defaults on; disabling applies to app/staff/OPAC after other open pages reload, saved images/uploads remain usable, late downloads cannot save after policy off. New settings copy is English pending future Malayalam review. Starting full Windows installer rebuild, which also includes prior83-location Malayalam batch. No owner data changes or deployment.
+
+
+## Cover switch source complete; final gates running
+
+2026-12-01T00:35:27.485Z
+
+Online cover setting implementation complete in source: validated covers.online_enabled boolean defaults true; existing set_setting admin.settings guard retained; common React policy query gates automatic fetch, retry and direct fallback and rechecks policy before saving late downloads. OnlineCoversPanel added to Library Settings with read-only/error handling. OPAC search DTO carries server policy and bundled catalogue.js permits remote fallback only for explicit true; saved local covers remain served. README now accurately discloses automatic default-on requests, ISBN/network metadata, shared setting and reload behaviour. Initial disabled-cover regression failed as expected before implementation.45 frontend tests passed; OPAC test setup initially failed import.meta URL scheme, then4 OPAC tests passed after path fix. Type check initially lacked jsdom declarations; attempted dev type package install failed ECONNRESET without package/lock changes. OPAC test now JavaScript (matching raw script), retaining assertions and avoiding new dependency; final14 cover/OPAC tests pass. Rust setting persistence, real loopback policy/saved-cover and administrator configuration IPC tests passed. Denied-write IPC check and final build/lint still pending. No installer rebuild or owner-data changes.
+
+
+## Online cover lookup control in progress
+
+2026-12-01T00:23:47.928Z
+
+Owner requested online cover switch (PENDING_WORK S-R15). Plan: persisted library-wide boolean covers.online_enabled, enabled by default for existing behaviour, validated in Rust and writable through existing admin.settings enforcement. React cover requests/direct-image fallback wait for successful policy read and obey disabled state; saved covers/manual uploads remain available. OPAC receives flag in search response and suppresses remote fallback when false/missing. Add settings control and privacy documentation; test policy, permissions, app/OPAC request paths and saved-cover preservation. No new schema migration, external requests or owner-data edits needed.
+
+
+## Malayalam import, backup and accession batch verified
+
+2026-12-01T00:07:30.234Z
+
+Approved Malayalam coverage expanded in ImportDialog, BackupPage and AccessionPage:83 literal UI locations plus source/field/status label renderers and matching import warnings/errors. Reused reviewed519 resources/glossary; no new translation drafts or Excel edits. Added bilingual regressions for preview-before-import, unchanged file and merge-policy API payload, and explicit restore confirmation with unchanged backup filename. All41 tests across ImportDialog, catalogue, BackupPage and PrintingPage passed. TypeScript/Vite production build and full ESLint passed. Non-failing jsdom canvas notice and existing Vite chunk-size warning observed. Dynamic/unreviewed sentences, some accessibility templates, other modules and independent OPAC remain incomplete. Source-only: current installed/branded installer predates this batch; no native rebuild, database, installation, commit or push changes. Next continue remaining approved UI text, then audit uncovered phrases before creating more drafts.
+
+
+## Malayalam import, backup and accession integration
+
+2026-12-01T00:06:00.801Z
+
+Resumed approved Malayalam UI wiring after KI-029 verification. Audited TSX against reviewed519 mappings and approved glossary. Connected83 literal UI locations across ImportDialog, BackupPage and AccessionPage, plus rendered source/field/status labels and matching import errors/warnings. No new translation drafts or workbook edits. Renamed import totals local variable to avoid collision with translation hook. Added bilingual import regression preserving file, preview-confirm flow and duplicate-policy payload; added restore-confirmation regression preserving backup filename and requiring explicit confirmation after language switch. Dynamic/unreviewed wording and some accessibility templates remain English. Focused tests/build/lint pending. Source-only changes; no installer rebuild or production data changes.
+
+
+## KI-029 verified and closed
+
+2026-11-30T23:55:42.270Z
+
+KI-029 verified on 1 December 2026 (owner timezone). Native retired-route regression passed: all6 retired endpoints return404, serverFingerprint is absent and OPTIONS has no wildcard CORS. Companion staff_web browser login/session integration test passed: cookie rotation, permission enforcement, independent logout and continued other-session access. Initial regression failed400 because its GET fixture incorrectly sent a body; corrected only cfg(test) request construction, retaining strict404 and security assertions. No production code or installed database changes. Two focused tests passed; not the entire native suite. Existing unused brand_browser_page warning remains. Prior Cargo dependency/TLS blocker superseded for these checks. KI-029 closed in PENDING_WORK/KNOWN_ISSUES; KI-028 LAN HTTPS decision and other security work remain open. No installer rebuild, commit or push. Next: remaining Malayalam coverage.
+
+
+## Retired LAN endpoint regression passed
+
+2026-11-30T23:52:41.398Z
+
+Corrected KI-029 native regression passed:1 test,164 filtered,1.48s runtime. All6 retired routes return404; fingerprint and wildcard CORS assertions pass. Test-only valid GET fixture correction preserved strict assertions; production code unchanged. Companion integration test browser_logins_rotate_cookies_and_keep_permissions_and_logout_separate now running to confirm current gateway remains functional. Final checklist/issue reconciliation follows companion result.
+
+
+## KI-029 initial failure traced to invalid test request
+
+2026-11-30T23:51:51.736Z
+
+Initial native KI-029 regression compiled successfully after9m25s, then failed: GET /api/lan/status returned400 instead of404. Cause confirmed in web_http::read_head: non-POST requests with nonzero Content-Length are rejected. Existing test incorrectly sent Content-Length:2 and {} on GET. Corrected cfg(test) request fixture to use empty GET bodies and actual body lengths; strict404, no-fingerprint and no-wildcard-CORS assertions unchanged. No production server behaviour changed. Corrected regression rerun in progress; KI-029 remains unverified.
+
+
+## KI-029 native regression verification running
+
+2026-11-30T23:41:53.147Z
+
+Owner authorized next security verification. Running cargo test --offline --manifest-path src-tauri/Cargo.toml --lib test_embedded_http_server_serves_no_legacy_staff_api -- --nocapture. Acceptance: real loopback server returns404 for retired pairing, status/fingerprint, login, me and circulation routes; no serverFingerprint exposure or wildcard CORS. Existing product implementation unchanged. Keep KI-029 and pending checklist unverified until test actually passes; prior dependency blocker may be superseded by this run. No installed app/database/configuration changes.
+
+
+## Owner accepted latest installer presentation
+
+2026-11-30T23:38:50.329Z
+
+Owner tried the latest branded Windows installer and reported it is good, following the request to check installer logo and Language label. Recorded owner acceptance of that presentation update. Do not infer successful authentication, complete catalogue/member/loan reconciliation, backup/tray behaviour or full installer acceptance from this general confirmation. Native build/icon verification already passed. Next development priority remains legacy staff API regression verification, then remaining Malayalam coverage. No product code, database, installation, commit or push changes in this checkpoint.
+
+
+## Current: branded Windows installer completion saved
+
+2026-11-30T23:34:45.680Z
+
+Reconnected and saved previously interrupted final build record. The 30 November Windows installer build passed TypeScript/Vite, optimized Rust (5m04s) and NSIS packaging. Installer and uninstaller explicitly use the approved teal P icon. Rechecked actual installer PE resources: all six approved ICO frames match exactly; generated NSIS script confirms both icon paths. Installer is 8473467 bytes (8.08 MiB), SHA256 b7f2cdfc150506fb4e02b995785416d6dc440d92b1e05c731b842669ac8025f4. It includes the shared Language-only label, English/Malayalam options, reviewed translations and migration startup repair. Earlier source-only label and build-pending notes are superseded. Owner confirmed startup of the earlier repaired package; interactive acceptance of this latest branded installer remains pending. No installation, library data, commit or push changes.
+
+Installer: `D:/Pusthakam/src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe`
+
+Next: install this branded package and confirm icon and Language label; broader backup/tray/sign-in acceptance remains on PENDING_WORK.
+
+
+## Windows installer logo configuration
+
+2026-11-30T15:17:19.989Z
+
+Owner requested Pusthakam logo on installer. Existing app ICO already derives from approved teal raster master, but NSIS installerIcon/uninstallerIcon were unset. Explicitly configured both as icons/icon.ico, preserving application branding, install mode and hooks. Checked fields against installed Tauri CLI config schema and visually inspected approved generated app icon. Full npm.cmd run build:windows running; package will also include latest source-only shared Language selector label. Embedded-icon proof and final build pending. No database, installed app or external configuration changes.
+
+
+## Startup confirmed; shared selector label simplified
+
+2026-11-30T15:05:33.325Z
+
+Owner confirmed corrected installed app now opens and supplied sign-in screenshot. Migration startup issue resolved by owner observation; sign-in success/backup/tray acceptance not inferred. Marked specific startup acceptance item done in PENDING_WORK. Owner requested shared selector label only Language, retaining English and Malayalam option names. Updated LanguageSelect label and existing sign-in language-switch test selector; options unchanged. Focused translation tests running. This label change is source-only and is not in the installer built earlier today; include in next Windows package. No database changes, commit or push.
+
+
+## Corrected Windows installer ready; owner startup check next
+
+2026-11-30T15:00:39.619Z
+
+Corrected Windows NSIS installer successfully rebuilt with npm.cmd run build:windows after migration line-ending repair. TypeScript/Vite passed; optimized Rust release finished in6m03s; makensis produced8.07MiB installer at D:\Pusthakam\src-tauri\target\release\bundle\nsis\Pusthakam_0.1.0_x64-setup.exe. Existing Vite chunk-size and unused brand_browser_page warnings only. Source fix and10 repository migration tests plus private owner-snapshot test (11total) passed through isolated real-module Cargo harness. Real library file unchanged; isolated copy upgraded24to27, reopened, retained existing record counts and passed integrity/foreign-key checks. No checksum/history edits to owner database, no restart or unrelated process termination. .gitattributes pins SQL migration line endings toLF; no applied SQL files edited. New installer is concrete and ready for owner to install over current version; native GUI acceptance remains pending and PENDING_WORK records that release blocker. Earlier WebView2 hypothesis is superseded by owner confirmed migration0016 error. No commit/push.
+
+
+## Migration startup repair verified; packaging in progress
+
+2026-11-30T14:54:04.219Z
+
+Migration line-ending compatibility fix verified using11 focused Rust tests in an isolated Cargo harness that compiles the actual repository migrations.rs and embedded SQL, with a minimal error-type adapter. Ten repository migration tests plus one private owner-snapshot upgrade test passed. SQLite backup API created the isolated copy from a read-only, no-WAL source; original owner DB unchanged. Snapshot upgrades from24 to27, reopens, retains counts for catalogue/copies/members/loans/covers/fines/staff and passes integrity_check and foreign_key_check. Regression covers mixed historic CRLF1..15/LF16..24, unchanged recorded checksums/timestamps, fresh setup and SQL-tampering rejection. Initial harness compile hit a test-only SHA2 formatting error, corrected before11pass. Full app debug test build was canceled after dependency compilation in favor of focused harness; direct rustc harness attempt lacked release rlibs and did not run. These are not full app/native GUI tests. rustfmt applied to migration runner. npm.cmd run build:windows frontend build passed; Rust release compilation in progress. Actual root cause is line endings, superseding earlier speculative WebView2/profile troubleshooting. Native startup acceptance pending corrected installer.
+
+
+## Confirmed startup cause: migration line endings
+
+2026-11-30T14:49:55.615Z
+
+Confirmed interactive startup root cause: migration0016 checksum rejection, not the restricted-tool WebView2 error. Read-only immutable inspection of owner SQLite migration metadata found exact raw CRLF checksums for1..15 and raw LF checksums for16..24; current checkout SQL is CRLF throughout. No SQL edits are needed. Added regression tests for mixed historic line endings, preservation of catalogue/cover/history, repeated open and substantive-edit rejection. Implemented canonical LF checksums plus acceptance of exact historic CRLF form, without rewriting stored history; added migration-specific .gitattributes LF checkout policy. Tests/native build pending; no owner database modification or deletion performed by repair. Retain existing pre-upgrade snapshots. Next run migration tests, legacy LAN regression, rebuild installer and verify owner startup.
+
+
+## Recovery profile unsuccessful
+
+2026-11-30T14:43:02.097Z
+
+Owner reports recovery-profile one-line launch also shows nothing. Retest through restricted tools with that profile exits101 with the same WebView2 HRESULT0x800700AA. Fresh-profile workaround is unsuccessful; do not claim original-profile corruption or confirmed contention. No Pusthakam process was found before retry. Need capture stderr from owner normal PowerShell using Start-Process -Wait -RedirectStandardError, since restricted execution may differ from interactive launch; then diagnose actual owner-side failure. No restart, unrelated process termination or data deletion.
+
+
+## WebView2 investigation: no restart or unrelated process termination
+
+2026-11-30T14:30:58.652Z
+
+Owner cannot restart and normal launch still fails. Further diagnostic used process-scoped WEBVIEW2_USER_DATA_FOLDER pointing to new Windows Temp folder: app stayed alive but had no main-window handle, so usable UI recovery is NOT established. Stopped only diagnostic Pusthakam PID8616 launched by this investigation; did not terminate any WebView2 or unrelated processes. Existing installed normal-launch stderr0x800700AA remains strongest evidence; shared/profile contention is a hypothesis, not confirmed cause. Next owner-side normal PowerShell test: process-scoped WEBVIEW2_USER_DATA_FOLDER to LocalAppData app.pusthakam.desktop WebView2-Recovery, launch installed exe, then clear that shell override. Keeps SQLite database and original profile intact; no global environment change or restart. Needs owner report before treating workaround as successful. No product source fix or rebuilt installer yet.
+
+
+## Installed startup blocked: WebView2 resource in use
+
+2026-11-30T14:21:51.349Z
+
+Owner reports newly installed app does not open. Reproduced installed C:\Program Files (x86)\Pusthakam\pusthakam.exe exiting101. Captured stderr: Tauri failed to create WebView2, HRESULT0x800700AA, requested resource is in use. Immediate underlying holder/cause not established; process command-line inspection through CIM denied. No data/profile deletion or process termination performed. Recommend Windows Restart then launch installed app once to rule out stale WebView2 resource holders. If persistent, investigate WebView2 profile/runtime initialization with captured error. Installer build passed but runtime acceptance fails; earlier log shows startup/pre-upgrade snapshot, not proof of usable UI.
+
+
+## Windows installer build succeeded (owner log)
+
+2026-11-30T14:13:45.266Z
+
+Owner pasted full PowerShell output: cargo fetch downloaded tauri-plugin-single-instance v2.5.5 successfully; npm.cmd run build:windows completed optimized Rust release and NSIS bundle (8.10 MiB) at D:\Pusthakam\src-tauri\target\release\bundle\nsis\Pusthakam_0.1.0_x64-setup.exe. This supersedes the earlier dependency-download blocker for the owner build. Output confirms bundled Noto Sans Malayalam assets. Warnings: unused brand_browser_page and Vite chunk size, neither blocked packaging. Subsequent nnpm.cmd error is a typo after successful build, not a failed installer build. Evidence is owner-provided log Pasted text.txt; installer runtime acceptance and KI-029 native regression remain unverified.
+
+
+## Verified: additional Malayalam screen integration
+
+2026-11-30T12:54:12.589Z
+
+Final follow-up: all19 circulation tests passed, including the new Malayalam payment workflow. It verifies translated dialog/payment labels, unchanged member number and cash API enum, exact minor-unit settlement payload and live switch back to English. TypeScript and full ESLint also passed after the settlement-title change. Combined affected suite has66 distinct tests (65 original plus1 new); not a full repository suite. Production build passed before the final title/test adjustment; final typecheck covers that adjustment. Native installer remains blocked by unavailable Rust dependency; no visual/native acceptance claimed. Next: continue remaining dynamic/unwired UI strings, or rerun KI-029 native regression once Cargo dependencies are available.
+
+
+## Current: Malayalam screen integration
+
+2026-11-30T12:53:45.050Z
+
+Continued reviewed Malayalam integration across BookCover, CopyDialogs, ExportDialog, Reservations, Fines, DueSlip, MemberFines and MemberCard. Connected 115 literal UI locations plus shared table/option labels, form submit labels, validation/success messages and settlement dialog titles to existing reviewed resources. Stored enum values, identifiers and user catalogue/member data remain unchanged. Partial coverage: dynamic sentences, some accessibility labels and unreviewed wording still fall back to English; OPAC localization and visual/native acceptance are not complete. Existing affected suite: 65 tests passed across seven files; TypeScript check, production build and full ESLint passed before the final title/test adjustment. Added bilingual payment workflow regression; first run failed because the test expected a book title in a dialog that only displays the member; corrected the assertion to check the unchanged member name/number. Final regression and static checks are running. Offline native retry still fails to resolve tauri-plugin-single-instance; no installer produced. Owner workbook untouched. No v1 scope/weight changes, commit or push.
+
+
+## Current: Monday source changes checked; native build blocked
+
+2026-11-30T12:44:07.822Z
+
+30 Nov owner explicitly resumed and asked to use all project records. Followed PENDING_WORK section1 priority: attempted existing KI-029 legacy-API regression, but offline Cargo lacks tauri-plugin-single-instance and online retry fails schannel SEC_E_NO_CREDENTIALS (0x8009030e) fetching crates.io index. KI-029 remains unchecked; no new installer can be built until dependencies are available. Completed source changes: reconciled all519 workbook IDs/English/placeholder sets against snapshots, imported30 owner corrections plus confirmed reviewed defaults into src/lib/reviewed-malayalam.json. REVIEW_INTEGRATION.json pins source workbook hash, corrected keys and normalization (surrounding whitespace only; spelling preserved exactly). Explicit workbook completion is approval even though cached row statuses remain mixed; workbook itself untouched. Latest corrections override earlier glossary where overlapping. NOTE: resource availability is not full screen localization; previously unwired additional200 phrases still need screen integration. Implemented documented setup refinement: selector only step1, label Language, English/Malayalam choices, locale retained on later steps and setup submission. Marked that item done in PENDING_WORK with evidence. Verification: restored frontend dependencies with npm ci after missing vitest/tsc/eslint;58 focused tests in setup/translations/catalogue/circulation passed. Initial final build hit intentional-dictionary-overlap TS2783; corrected overlay typing; final TypeScript/Vite production build and full ESLint passed. Existing chunk-size warning only. No native/installer/browser/font rendering acceptance earned in this turn. Other library type, import examples, demo decisions, cover lookup control and deferred Koha/report features remain open as documented; not implemented here. No database/owner workbook/installation/external configuration/commit/push changes. Next unblock: in normal Windows PowerShell try cargo fetch --manifest-path D:\Pusthakam\src-tauri\Cargo.toml; then rerun KI-029 test and build Windows installer from completed frontend using documented release scripts. Do not disable certificate validation to work around TLS.
+
+
+## Current: Monday resume from all project records
+
+2026-11-30T12:40:58.021Z
+
+Owner explicitly resumed work using PROGRESS/roadmap/handoff/PENDING_WORK together. Current bounded work: verify already-implemented KI-029 legacy LAN route removal first, integrate completed519 Malayalam review, simplify setup language selector, then rebuild local Windows installer for owner backup acceptance. Reconciled source IDs and placeholders for all519 workbook rows; generated src/lib/reviewed-malayalam.json and REVIEW_INTEGRATION.json, with30 owner corrections taking precedence; spelling preserved exactly and surrounding whitespace trimmed. Glossary overlaps updated to latest owner corrections. Workbook unchanged. Setup selector now labelled Language and shown only on first step; new tests verify reviewed resources and selector hiding/preserved submission. Verification blocked initially: vitest/tsc/eslint executables missing from node_modules on this PC; Rust offline test cannot resolve tauri-plugin-single-instance. Restoring npm dependencies from lockfile and retrying native test with network (bounded fetch settings). Do not tick KI-029 or mark checks passed yet. Other library type, online demo decisions, import examples and deferred Koha scope remain recorded; not silently forgotten. No owner database, installation, commit/push or external domain changes.
+
+
 ## Import workflow expansion requirement recorded (documentation only)
 
 2026-11-28T18:00:00+05:30
@@ -1451,3 +1814,6 @@ Release sequence:
 Still requiring owner decisions: exact trial-start trigger and clock policy (especially offline use), post-expiry access and feature restrictions, licence price, licence scope (for example, the number of library installations covered), activation/online validation and device-transfer rules, and support entitlement. Do not delete or corrupt library data when a trial expires; preserve customer data and provide a clear purchase/activation path. The exact post-expiry access policy requires owner approval.
 
 This records product/business decisions only. No trial timer, licence enforcement, payment integration, installer, CI or release implementation was changed or verified in this documentation update.
+
+
+2026-11-30T15:05:49.094Z: Shared LanguageSelect now labels the dropdown Language only, with English and Malayalam options retained. All6 translation tests passed, including switching sign-in language while preserving entered credentials and API payload. Owner confirmed corrected installed app opens. Label change is source-only for next installer.

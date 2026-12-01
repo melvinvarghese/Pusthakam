@@ -49,3 +49,22 @@ See MOBILE_BROWSER_ACCEPTANCE.md. The OPAC review uses current production templa
 
 
 Mobile release verification25 November2026: the compiled embedded app passes115 Edge touch-emulation checks against a temporary real library at320/390/768px; exact release also passes11 headless delayed-packet/restore checks. Reports and binary hashes are in WEB_RELEASE_VERIFICATION.json. Actual screenshots are under design/mobile/previews/actual-*.png. Earlier source-layout fixtures are not functional app proof. Physical phones, Safari, actual soft keyboards and complete workflow/hardware acceptance remain separate.
+
+## Migration checksum portability
+
+Migration checksums normalize CRLF to LF. The runner also accepts the exact historical raw CRLF checksum without rewriting existing checksum or applied-at records. Other text changes remain errors. Keep SQL migration files immutable and add schema changes in new files; `.gitattributes` pins migration checkout line endings to LF.
+
+Regression coverage lives in `src-tauri/src/db/migrations.rs`: `checksums_ignore_only_crlf_line_endings`, `line_ending_only_changes_allow_upgrade_without_rewriting_history`, and `tampered_migration_is_rejected`. Run normally with `cargo test --manifest-path src-tauri/Cargo.toml --lib db::migrations::tests`. On 30 November 2026, an isolated Cargo harness compiled that exact module and embedded SQL: ten migration tests and an isolated SQLite-backup copy of the owner database passed (11 total). The copied database upgraded from schema 24 to 27 and reopened, with existing record counts preserved and integrity/foreign-key checks passing. This evidence does not replace native installer startup acceptance.
+
+
+## Online cover preference
+
+`covers.online_enabled` stores true/false in application settings and defaults on when absent. Writes use the existing admin.settings guard and Rust boolean validation. OPAC search includes onlineCoversEnabled; the public script permits remote fallback only for explicit true, while local saved-image access remains available. React waits for a successful preference read and rechecks it before persisting a late download. Other already-open pages must reload after a library-wide change; requests already sent cannot be undone.
+
+Focused proof: BookCover tests cover disabled/pending/failed reads, saved covers/manual uploads and late download handling; OnlineCoversPanel tests cover toggle/read-only/save failure; opacCovers.test.js executes the actual bundled script for false/missing/true policy and saved-image display. Rust tests cover persistence/validation, test_embedded_http_server_loopback covers the policy over HTTP and preserved saved PNGs, and IPC configuration/permission tests cover allowed and denied writes. No external provider request is needed for these checks.
+
+Other profile verification (1 December 2026):50 distinct focused frontend tests and31 native tests passed. Includes bilingual setup payload, existing-library settings/API preservation, schema27-to28 data preservation and constraints, failed-migration rollback/retry, and actual restore IPC. Production build and lint passed. A backup-module filter matched zero tests and is not counted. Physical installer acceptance remains pending.
+
+Four member/OPAC improvements (1 December2026):49 focused frontend tests passed across members/dashboard/circulation/printing/OPAC script tests.134 native service and17 database tests passed. Notification regression proves transaction rollback when notification insert fails, no duplicate/rejected-hold alert, durability on reopen and idempotent audited acknowledgement. Command test runs through desktop IPC and browser staff HTTP; final nonempty notification payload assertions pending rerun. Physical date-picker, member-card printing and two-device OPAC hold acceptance remain owner checks. Windows package building.
+
+Final four-feature acceptance1December2026: strengthened actual hold notification payload, selected reservation and read acknowledgement passed through desktop IPC and browser staff HTTP. All recorded feature gates and Windows NSIS packaging passed;6 icon frames matched. See current SESSION_HANDOFF for installer SHA256 and owner checks. Prior pending-rerun/packaging notes for this batch are superseded. Physical acceptance remains pending.

@@ -129,9 +129,9 @@ pub fn members_summary(state: State<'_, AppState>, id: i64) -> AppResult<MemberS
 
 crate::shared_command! {
 
-pub fn members_renew(state: State<'_, AppState>, id: i64) -> AppResult<String> {
+pub fn members_renew(state: State<'_, AppState>, id: i64, expires_on: String) -> AppResult<String> {
     let actor = state.require("members.write")?;
-    members::renew_membership(&mut *state.conn()?, &actor, id)
+    members::renew_membership(&mut *state.conn()?, &actor, id, &expires_on)
 }
 }
 

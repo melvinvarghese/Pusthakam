@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/translations";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/Button";
@@ -42,6 +43,7 @@ function Stat({ label, value }: { label: string; value: number }) {
 
 /** Import wizard: choose a file, check the preview (nothing is saved yet), confirm, read the result. */
 export function ImportDialog({ onClose }: { onClose: () => void }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const config = useConfig();
   const [source, setSource] = useState<(typeof SOURCES)[number]["id"]>("koha");
@@ -101,12 +103,12 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
   // ----- step 3: result -----
   if (report) {
     return (
-      <Modal title="Import finished" onClose={onClose} wide footer={<Button variant="primary" onClick={onClose}>Done</Button>}>
+      <Modal title={t("Import finished")} onClose={onClose} wide footer={<Button variant="primary" onClick={onClose}>Done</Button>}>
         <div className="grid grid-cols-4 gap-3">
-          <Stat label="Records added" value={report.createdRecords} />
-          <Stat label="Copies added" value={report.copiesAdded} />
-          <Stat label="Added to existing records" value={report.mergedRecords} />
-          <Stat label="Skipped or failed" value={report.skippedRecords + report.failedRecords} />
+          <Stat label={t("Records added")} value={report.createdRecords} />
+          <Stat label={t("Copies added")} value={report.copiesAdded} />
+          <Stat label={t("Added to existing records")} value={report.mergedRecords} />
+          <Stat label={t("Skipped or failed")} value={report.skippedRecords + report.failedRecords} />
         </div>
         <ul className="list-disc pl-5 text-muted">
           {report.skippedRecords > 0 && <li>{report.skippedRecords} records were already in the catalogue and were left alone.</li>}
@@ -115,7 +117,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
         </ul>
         {report.problems.length > 0 && (
           <div>
-            <h3 className="mb-1 text-[13px] font-semibold">Records that could not be imported</h3>
+            <h3 className="mb-1 text-[13px] font-semibold">{t("Records that could not be imported")}</h3>
             <ul className="max-h-40 overflow-auto rounded-md border border-line p-2 text-xs">
               {report.problems.map((p, i) => <li key={i}>Row {p.row}: {p.message}</li>)}
             </ul>
@@ -129,20 +131,20 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
   if (!preview) {
     return (
       <Modal
-        title="Import records"
+        title={t("Import records")}
         onClose={cancelAndClose}
         wide
         footer={
           <>
-            <Button onClick={cancelAndClose}>Cancel</Button>
+            <Button onClick={cancelAndClose}>{t("Cancel")}</Button>
             <Button variant="primary" disabled={!file || runPreview.isPending} onClick={() => runPreview.mutate(null)}>
               {runPreview.isPending ? "Reading…" : "Preview"}
             </Button>
           </>
         }
       >
-        <SelectField label="Where is the data from?" value={source} onChange={(e) => setSource(e.target.value as typeof source)}>
-          {SOURCES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+        <SelectField label={t("Where is the data from?")} value={source} onChange={(e) => setSource(e.target.value as typeof source)}>
+          {SOURCES.map((s) => <option key={s.id} value={s.id}>{t(s.label)}</option>)}
         </SelectField>
         {(source === "kohaxml" || source === "marcxml") && <p className="text-xs text-muted">Choose MARC21 XML, either one record or a collection. The Koha profile reads field 952 as copies. Check the preview before importing.</p>}
         {source === "json" && <p className="text-xs text-muted">Choose a JSON array of catalogue records with optional nested copies. Identifiers must be text and prices must be integer minor units. Unsupported fields are rejected so they are not silently lost. Check the preview before importing.</p>}
@@ -156,19 +158,19 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
         {source === "xlsx" && <p className="text-xs text-muted">Use one worksheet with column names in the first row. Store ISBNs, barcodes and accession numbers as text to preserve leading zeroes. Use values instead of formulas and dates as YYYY-MM-DD text. Prices use major currency units, such as 125.50.</p>}
         {source === "csv" && <p className="text-xs text-muted">The first row must contain column names. Pusthakam recognises common names (Title, Author, ISBN, Barcode…) and lets you fix the rest.</p>}
         <TextField
-            label="File"
+            label={t("File")}
             type="file"
             accept=".mrc,.marc,.mrd,.csv,.txt,.json,.xml,.marcxml,.xlsx"
             onChange={(e) => pick(e.target.files?.[0] ?? null)}
           />
-        {error && <p role="alert" className="text-xs text-danger">{error}</p>}
+        {error && <p role="alert" className="text-xs text-danger">{t(error)}</p>}
       </Modal>
     );
   }
 
   // ----- step 2: preview and options -----
-  const t = preview.totals;
-  const importable = t.records - t.withErrors;
+  const totals = preview.totals;
+  const importable = totals.records - totals.withErrors;
   const needsCategory = preview.sample.some((r) => r.copies.some((c) => !c.itemCategory)) || (preview.format === "csv" || preview.format === "xlsx");
   return (
     <Modal
@@ -185,10 +187,10 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
       }
     >
       <div className="grid grid-cols-4 gap-3">
-        <Stat label="Records in the file" value={t.records} />
-        <Stat label="Copies" value={t.copies} />
-        <Stat label="Already in the catalogue" value={t.duplicates} />
-        <Stat label="Cannot be imported" value={t.withErrors} />
+        <Stat label={t("Records in the file")} value={totals.records} />
+        <Stat label={t("Copies")} value={totals.copies} />
+        <Stat label={t("Already in the catalogue")} value={totals.duplicates} />
+        <Stat label={t("Cannot be imported")} value={totals.withErrors} />
       </div>
 
       {preview.parseErrors.length > 0 && (
@@ -200,11 +202,11 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
 
       {(preview.format === "csv" || preview.format === "xlsx") && preview.headers && preview.mappingFields && (
         <div>
-          <h3 className="mb-1 text-[13px] font-semibold">Columns</h3>
+          <h3 className="mb-1 text-[13px] font-semibold">{t("Columns")}</h3>
           <div className="grid max-h-48 grid-cols-3 gap-2 overflow-auto">
             {preview.mappingFields.map((field) => (
               <label key={field} className="flex flex-col gap-0.5 text-xs">
-                {FIELD_LABELS[field] ?? field}
+                {t(FIELD_LABELS[field] ?? field)}
                 <select
                   aria-label={`Column for ${FIELD_LABELS[field] ?? field}`}
                   value={preview.mapping?.[field] ?? ""}
@@ -216,7 +218,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
                   }}
                   className="h-8 rounded-md border border-line-strong bg-surface px-2 text-[13px]"
                 >
-                  <option value="">Not in the file</option>
+                  <option value="">{t("Not in the file")}</option>
                   {preview.headers!.map((h) => <option key={h} value={h}>{h}</option>)}
                 </select>
               </label>
@@ -240,9 +242,9 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
           <thead>
             <tr className="h-7 text-left font-semibold uppercase tracking-wide text-muted">
               <th className="w-12 border-b border-line px-2">Row</th>
-              <th className="border-b border-line px-2">Title</th>
-              <th className="w-14 border-b border-line px-2">Copies</th>
-              <th className="w-2/5 border-b border-line px-2">Notes</th>
+              <th className="border-b border-line px-2">{t("Title")}</th>
+              <th className="w-14 border-b border-line px-2">{t("Copies")}</th>
+              <th className="w-2/5 border-b border-line px-2">{t("Notes")}</th>
             </tr>
           </thead>
           <tbody>
@@ -250,34 +252,34 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
               <tr key={r.row} className="align-top">
                 <td className="border-b border-line px-2 py-1">{r.row}</td>
                 <td className="border-b border-line px-2 py-1">
-                  <span className="font-medium">{r.title || "No title"}</span>
+                  <span className="font-medium">{r.title || t("No title")}</span>
                   <span className="block text-muted">{r.contributors[0]?.name}</span>
                 </td>
                 <td className="border-b border-line px-2 py-1">{r.copies.length}</td>
                 <td className="border-b border-line px-2 py-1">
-                  {r.errors.map((m, i) => <span key={`e${i}`} className="block text-danger">{m}</span>)}
-                  {r.warnings.map((m, i) => <span key={`w${i}`} className="block text-muted">{m}</span>)}
+                  {r.errors.map((m, i) => <span key={`e${i}`} className="block text-danger">{t(m)}</span>)}
+                  {r.warnings.map((m, i) => <span key={`w${i}`} className="block text-muted">{t(m)}</span>)}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {t.records > preview.sample.length && <p className="text-xs text-muted">Showing {preview.sample.length} of {t.records} records: the first ones plus those with notes.</p>}
+      {totals.records > preview.sample.length && <p className="text-xs text-muted">Showing {preview.sample.length} of {totals.records} records: the first ones plus those with notes.</p>}
 
       <div className="grid grid-cols-2 gap-3">
         <SelectField
-          label="If a title is already in the catalogue (same ISBN)"
+          label={t("If a title is already in the catalogue (same ISBN)")}
           value={opts.duplicatePolicy}
           onChange={(e) => setOpts({ ...opts, duplicatePolicy: e.target.value as ImportOptions["duplicatePolicy"] })}
         >
-          <option value="skip">Leave it alone</option>
+          <option value="skip">{t("Leave it alone")}</option>
           <option value="merge">Add the file's new copies to it</option>
-          <option value="new">Create a second record</option>
+          <option value="new">{t("Create a second record")}</option>
         </SelectField>
         {needsCategory && (
           <SelectField
-            label="Item category for copies that have none"
+            label={t("Item category for copies that have none")}
             value={String(opts.defaultItemCategoryId ?? "")}
             onChange={(e) => setOpts({ ...opts, defaultItemCategoryId: e.target.value ? Number(e.target.value) : null })}
           >
@@ -286,14 +288,14 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
           </SelectField>
         )}
       </div>
-      <CheckField label="Create the locations, collections and categories named in the file" checked={opts.createMissing} onChange={(e) => setOpts({ ...opts, createMissing: e.target.checked })} />
+      <CheckField label={t("Create the locations, collections and categories named in the file")} checked={opts.createMissing} onChange={(e) => setOpts({ ...opts, createMissing: e.target.checked })} />
       <CheckField
-        label="Use each barcode as the accession number"
-        hint="Keeps the identifiers your library already uses. Without a barcode, numbers follow your accession format."
+        label={t("Use each barcode as the accession number")}
+        hint={t("Keeps the identifiers your library already uses. Without a barcode, numbers follow your accession format.")}
         checked={opts.barcodeAsAccession}
         onChange={(e) => setOpts({ ...opts, barcodeAsAccession: e.target.checked })}
       />
-      {error && <p role="alert" className="text-xs text-danger">{error}</p>}
+      {error && <p role="alert" className="text-xs text-danger">{t(error)}</p>}
     </Modal>
   );
 }

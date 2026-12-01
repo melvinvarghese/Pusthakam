@@ -49,6 +49,8 @@ export function MemberProfileDialog({
   const [clearPassword, setClearPassword] = useState(false);
   const [credNotice, setCredNotice] = useState<string | null>(null);
   const [expiresOn, setExpiresOn] = useState(member.expiresOn);
+  const [renewOpen, setRenewOpen] = useState(false);
+  const [renewDate, setRenewDate] = useState(member.expiresOn);
   const [renewNotice, setRenewNotice] = useState<string | null>(null);
 
   const photo = useQuery({
@@ -88,9 +90,10 @@ export function MemberProfileDialog({
   });
 
   const renew = useMutation({
-    mutationFn: () => membersApi.renew(member.id),
+    mutationFn: () => membersApi.renew(member.id, renewDate),
     onSuccess: async (newExpiry) => {
       setExpiresOn(newExpiry);
+        setRenewOpen(false);
       setRenewNotice(t("Membership renewed through {date}.", { date: newExpiry }));
       await client.invalidateQueries({ queryKey: ["member-summary", member.id] });
       await client.invalidateQueries({ queryKey: ["member-activity", member.id] });
@@ -237,16 +240,17 @@ export function MemberProfileDialog({
                     <>
                       <Button size="sm" variant="secondary" disabled={!hasLibrary} onClick={() => { onClose(); onCard(); }}>{t("Card")}</Button>
                       <Button size="sm" variant="secondary" onClick={() => { onClose(); onEdit(); }}>{t("Edit details")}</Button>
-                      <Button size="sm" variant="secondary" disabled={renew.isPending} onClick={() => { setRenewNotice(null); renew.mutate(); }}>
-                        {renew.isPending
-                          ? t("Renewing…")
-                          : summary.data
-                            ? t("Renew (+{days}d)", { days: summary.data.membershipDays })
-                            : t("Renew membership")}
-                      </Button>
+                      <Button size="sm" variant="secondary" disabled={renew.isPending} onClick={() => { setRenewNotice(null); setRenewDate(expiresOn); renew.reset(); setRenewOpen(true); }}>{t("Renew Membership")}</Button>
                     </>
                   )}
                 </div>
+                {canEdit && renewOpen && <div className="space-y-2 rounded-md border border-line p-3">
+                  <TextField label={t("New membership end date")} type="date" value={renewDate} min={expiresOn} disabled={renew.isPending} onChange={e => setRenewDate(e.target.value)} />
+                  <div className="flex gap-2">
+                    <Button disabled={renew.isPending} onClick={() => { setRenewOpen(false); renew.reset(); }}>{t("Cancel renewal")}</Button>
+                    <Button variant="primary" disabled={renew.isPending || !renewDate || renewDate <= expiresOn} onClick={() => renew.mutate()}>{t("Confirm renewal")}</Button>
+                  </div>
+                </div>}
                 {renewNotice && <p role="status" className="text-xs text-ok">{renewNotice}</p>}
                 {renew.error && <p role="alert" className="text-xs text-danger">{toApiError(renew.error).message}</p>}
               </div>

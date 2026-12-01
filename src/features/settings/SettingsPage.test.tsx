@@ -50,6 +50,19 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("SettingsPage", () => {
+  it("offers Other for an existing library and sends only the library details", async () => {
+    api.updateLibrary.mockResolvedValue(undefined);
+    renderPage(ADMIN);
+    await screen.findByText("Demo Library");
+    await userEvent.click(within(screen.getByRole("region", { name: "Library" })).getByRole("button", { name: "Edit" }));
+    const dialog = within(screen.getByRole("dialog", { name: "Edit library details" }));
+    await userEvent.selectOptions(dialog.getByLabelText("Type of library"), "other");
+    api.overview.mockResolvedValue({ ...CONFIG, library: { ...CONFIG.library!, profile: "other" } });
+    await userEvent.click(dialog.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText("Other")).toBeInTheDocument();
+    expect(api.updateLibrary).toHaveBeenCalledExactlyOnceWith({ ...CONFIG.library, profile: "other" });
+  });
+
   it("saves a custom library field as a number", async () => {
     vi.spyOn(appApi, "setting").mockResolvedValue(null);
     const save = vi.spyOn(appApi, "setSetting").mockResolvedValue(undefined);

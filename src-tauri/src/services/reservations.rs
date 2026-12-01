@@ -236,12 +236,16 @@ pub fn cancel(conn: &mut Connection, actor: &Session, id: i64) -> AppResult<()> 
     Ok(())
 }
 
-pub fn list(conn: &mut Connection, page: i64) -> AppResult<ReservationPage> {
+pub fn list(
+    conn: &mut Connection,
+    page: i64,
+    reservation_id: Option<i64>,
+) -> AppResult<ReservationPage> {
     refresh(conn)?;
     const SIZE: i64 = 25;
     let total: i64 = conn.query_row(
-        "SELECT count(*) FROM reservations WHERE closed_at IS NULL",
-        [],
+        "SELECT count(*) FROM reservations WHERE (?1 IS NULL AND closed_at IS NULL) OR id = ?1",
+        [reservation_id],
         |r| r.get(0),
     )?;
     let page = page.clamp(1, ((total + SIZE - 1) / SIZE).max(1));
@@ -249,11 +253,11 @@ pub fn list(conn: &mut Connection, page: i64) -> AppResult<ReservationPage> {
         "SELECT r.id, br.title, i.barcode, m.name, m.member_number, r.status, r.expires_at
          FROM reservations r JOIN physical_items i ON i.id = r.item_id
          JOIN bibliographic_records br ON br.id = i.record_id JOIN members m ON m.id = r.member_id
-         WHERE r.closed_at IS NULL
+         WHERE (?3 IS NULL AND r.closed_at IS NULL) OR r.id = ?3
          ORDER BY r.status = 'ready' DESC, r.id LIMIT ?1 OFFSET ?2",
     )?;
     let rows = stmt
-        .query_map(params![SIZE, (page - 1) * SIZE], |r| {
+        .query_map(params![SIZE, (page - 1) * SIZE, reservation_id], |r| {
             Ok(Reservation {
                 id: r.get(0)?,
                 title: r.get(1)?,
@@ -340,6 +344,10 @@ pub fn place_for_patron_record(
         params![item_id, member_id, system_actor],
     )?;
     let id = tx.last_insert_rowid();
+    tx.execute(
+        "INSERT INTO opac_hold_notifications (reservation_id) VALUES (?1)",
+        [id],
+    )?;
     refresh_copy(&tx, item_id)?;
     audit::record(
         &tx,

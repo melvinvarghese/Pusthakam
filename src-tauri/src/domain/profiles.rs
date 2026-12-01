@@ -2,7 +2,7 @@
 //! wizard: every value is ordinary configuration that an administrator can edit afterwards.
 //! An item category with no policy row for a member category means "not lendable" (e.g. Reference).
 
-pub const PROFILES: [&str; 8] = [
+pub const PROFILES: [&str; 9] = [
     "school",
     "college",
     "university",
@@ -11,6 +11,7 @@ pub const PROFILES: [&str; 8] = [
     "research",
     "institutional",
     "private",
+    "other",
 ];
 
 pub struct MemberCategoryDef {
@@ -114,6 +115,10 @@ pub fn defaults_for(profile: &str) -> Option<ProfileDefaults> {
             vec![pol("Staff", 21, 5, 2, 14), pol("Guest", 14, 2, 0, 0)],
         ),
         "private" => (vec![mc("Reader", 3650)], vec![pol("Reader", 30, 10, 2, 14)]),
+        "other" => (
+            vec![mc("Member", 365), mc("Staff", 365)],
+            vec![pol("Member", 14, 5, 2, 14), pol("Staff", 14, 5, 2, 14)],
+        ),
         _ => return None,
     };
     Some(ProfileDefaults {

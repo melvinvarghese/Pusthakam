@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/translations";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
@@ -17,23 +18,24 @@ import { StatusChip, STATUS_LABELS, useConfig, useDebounced } from "./shared";
 const PAGE_SIZE = 25;
 
 function InventorySheet({ rows, page, library, onClose }: { rows: CopyRow[]; page: number; library?: string; onClose: () => void }) {
+  const { t } = useTranslation();
   return (
-    <Modal title="Inventory sheet" onClose={onClose} wide footer={<>
-      <Button onClick={onClose}>Close</Button>
-      <Button variant="primary" onClick={() => window.print()}>Print inventory sheet</Button>
+    <Modal title={t("Inventory sheet")} onClose={onClose} wide footer={<>
+      <Button onClick={onClose}>{t("Close")}</Button>
+      <Button variant="primary" onClick={() => window.print()}>{t("Print inventory sheet")}</Button>
     </>}>
       <section className="print-area bg-white p-3 text-black">
-        <h3 className="font-semibold">{library ?? "Library"} inventory sheet</h3>
+        <h3 className="font-semibold">{library ?? t("Library")} inventory sheet</h3>
         <p className="mb-3 text-xs">Accession Register page {page}</p>
         <table className="w-full border-collapse text-left text-xs [&_td]:border [&_td]:border-black/30 [&_td]:p-1 [&_th]:p-1">
           <thead><tr>{["Accession", "Title", "Call number", "Location / shelf", "Status", "Checked"].map((label) => (
-            <th key={label} scope="col">{label}</th>
+            <th key={label} scope="col">{t(label)}</th>
           ))}</tr></thead>
           <tbody>{rows.map((copy) => (
             <tr key={copy.id} className="break-inside-avoid">
               <td className="font-mono">{copy.accessionNo}</td><td>{copy.title}</td><td>{copy.callNumber}</td>
-              <td>{[copy.location, copy.shelf].filter(Boolean).join(" / ")}</td><td>{STATUS_LABELS[copy.status]}</td>
-              <td aria-label="Mark when checked" />
+              <td>{[copy.location, copy.shelf].filter(Boolean).join(" / ")}</td><td>{t(STATUS_LABELS[copy.status])}</td>
+              <td aria-label={t("Mark when checked")} />
             </tr>
           ))}</tbody>
         </table>
@@ -44,6 +46,7 @@ function InventorySheet({ rows, page, library, onClose }: { rows: CopyRow[]; pag
 
 /** Every physical copy in the library, searchable by accession number, barcode, title or call number. */
 export function AccessionPage({ printing = false }: { printing?: boolean }) {
+  const { t } = useTranslation();
   const config = useConfig();
   const [text, setText] = useState("");
   const debounced = useDebounced(text, 250);
@@ -79,11 +82,11 @@ export function AccessionPage({ printing = false }: { printing?: boolean }) {
 
   return (
     <div className={printing ? "space-y-5" : "mx-auto max-w-[1100px] space-y-5 p-6"}>
-      <PageHeader title={printing ? "Select copies for labels" : "Accession Register"} description="Every copy in the library, in accession order."
+      <PageHeader title={printing ? t("Select copies for labels") : "Accession Register"} description={t("Every copy in the library, in accession order.")}
         actions={<>
-          {selected.size > 0 && <Button onClick={() => setSelected(new Map())}>Clear selection</Button>}
+          {selected.size > 0 && <Button onClick={() => setSelected(new Map())}>{t("Clear selection")}</Button>}
           <Button disabled={selected.size === 0} onClick={() => setPreviewOpen(true)}>
-            {selected.size ? `Preview labels (${selected.size})` : "Preview labels"}
+            {selected.size ? `Preview labels (${selected.size})` : t("Preview labels")}
           </Button>
         </>}
       />
@@ -91,19 +94,19 @@ export function AccessionPage({ printing = false }: { printing?: boolean }) {
         <div className="flex flex-wrap items-center gap-3 border-b border-line p-3">
           <input
             type="search"
-            aria-label="Search copies"
-            placeholder="Accession number, barcode, title or call number"
+            aria-label={t("Search copies")}
+            placeholder={t("Accession number, barcode, title or call number")}
             value={text}
             onChange={(e) => setText(e.target.value)}
             autoFocus={typeof window.matchMedia === "function" && window.matchMedia("(min-width: 1024px)").matches}
             className="h-9 min-w-72 flex-1 rounded-md border border-line-strong bg-surface px-3 text-[13px] placeholder:text-muted"
           />
-          <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value as CopyStatus | "")} className="h-9 rounded-md border border-line-strong bg-surface px-2 text-[13px]">
+          <select aria-label={t("Status")} value={status} onChange={(e) => setStatus(e.target.value as CopyStatus | "")} className="h-9 rounded-md border border-line-strong bg-surface px-2 text-[13px]">
             <option value="">Any status</option>
-            {(Object.keys(STATUS_LABELS) as CopyStatus[]).map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
+            {(Object.keys(STATUS_LABELS) as CopyStatus[]).map((s) => <option key={s} value={s}>{t(STATUS_LABELS[s])}</option>)}
           </select>
-          <select aria-label="Collection" value={collectionId ?? ""} onChange={(e) => setCollectionId(e.target.value ? Number(e.target.value) : null)} className="h-9 rounded-md border border-line-strong bg-surface px-2 text-[13px]">
-            <option value="">All collections</option>
+          <select aria-label={t("Collection")} value={collectionId ?? ""} onChange={(e) => setCollectionId(e.target.value ? Number(e.target.value) : null)} className="h-9 rounded-md border border-line-strong bg-surface px-2 text-[13px]">
+            <option value="">{t("All collections")}</option>
             {(config.data?.collections ?? []).filter((c) => !c.archived).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
           <Button disabled={!rows.length || result.isPlaceholderData} onClick={() => {
@@ -111,30 +114,30 @@ export function AccessionPage({ printing = false }: { printing?: boolean }) {
           }}>Inventory sheet for this page</Button>
           <Button disabled={!result.data?.total || result.isPlaceholderData || debounced !== text || exportCopies.isPending}
             onClick={() => exportCopies.mutate(query)}>
-            {exportCopies.isPending ? "Preparing CSV…" : "Export matching copies"}
+            {exportCopies.isPending ? t("Preparing CSV…") : t("Export matching copies")}
           </Button>
         </div>
         {exportCopies.isError && <p role="alert" className="px-4 py-2 text-danger">{toApiError(exportCopies.error).message}</p>}
-        {result.isError && <p role="alert" className="px-4 py-6 text-danger">{result.error instanceof ApiError ? result.error.message : "Could not load the register."}</p>}
+        {result.isError && <p role="alert" className="px-4 py-6 text-danger">{result.error instanceof ApiError ? result.error.message : t("Could not load the register.")}</p>}
         {result.isPending && <p role="status" className="px-4 py-6 text-muted">Loading…</p>}
         {result.data && (result.data.rows.length === 0 ? (
-          <p className="px-4 py-10 text-center text-muted">{debounced.trim() || status || collectionId ? "No copies match." : "No copies yet. Add copies from a catalogue record."}</p>
+          <p className="px-4 py-10 text-center text-muted">{debounced.trim() || status || collectionId ? t("No copies match.") : t("No copies yet. Add copies from a catalogue record.")}</p>
         ) : (
           <table className="w-full table-fixed border-collapse">
             <thead>
               <tr className="h-8 text-left text-[11px] font-semibold uppercase tracking-wide text-muted">
                 <th className="w-10 border-b border-line text-center">
-                  <input type="checkbox" aria-label="Select copies on this page" className="size-4 align-middle"
+                  <input type="checkbox" aria-label={t("Select copies on this page")} className="size-4 align-middle"
                     checked={pageSelected} disabled={result.isPlaceholderData}
                     ref={(checkbox) => { if (checkbox) checkbox.indeterminate = selectedOnPage > 0 && !pageSelected; }}
                     onChange={(event) => selectCopies(rows, event.target.checked)} />
                 </th>
-                <th className="w-32 border-b border-line px-4">Accession</th>
-                <th className="border-b border-line px-4">Title</th>
-                <th className="w-36 border-b border-line px-4">Call number</th>
-                <th className="w-44 border-b border-line px-4">Where</th>
-                <th className="w-24 border-b border-line px-4">Price</th>
-                <th className="w-28 border-b border-line px-4">Status</th>
+                <th className="w-32 border-b border-line px-4">{t("Accession")}</th>
+                <th className="border-b border-line px-4">{t("Title")}</th>
+                <th className="w-36 border-b border-line px-4">{t("Call number")}</th>
+                <th className="w-44 border-b border-line px-4">{t("Where")}</th>
+                <th className="w-24 border-b border-line px-4">{t("Price")}</th>
+                <th className="w-28 border-b border-line px-4">{t("Status")}</th>
               </tr>
             </thead>
             <tbody>
@@ -147,12 +150,12 @@ export function AccessionPage({ printing = false }: { printing?: boolean }) {
                   </td>
                   <td className="border-b border-line px-4 py-2 font-mono text-xs">{c.accessionNo}</td>
                   <td className="border-b border-line px-4 py-2"><Link to={`/catalogue/${c.recordId}`} className="font-medium hover:underline">{c.title}</Link></td>
-                  <td className="border-b border-line px-4 py-2">{c.callNumber ?? <span className="text-muted">Not set</span>}</td>
+                  <td className="border-b border-line px-4 py-2">{c.callNumber ?? <span className="text-muted">{t("Not set")}</span>}</td>
                   <td className="border-b border-line px-4 py-2">
-                    {[c.location, c.shelf].filter(Boolean).join(" · ") || <span className="text-muted">Not set</span>}
+                    {[c.location, c.shelf].filter(Boolean).join(" · ") || <span className="text-muted">{t("Not set")}</span>}
                     {c.collection && <span className="block text-xs text-muted">{c.collection}</span>}
                   </td>
-                  <td className="border-b border-line px-4 py-2">{c.priceMinor != null ? formatMinor(c.priceMinor, currency) : <span className="text-muted">Not set</span>}</td>
+                  <td className="border-b border-line px-4 py-2">{c.priceMinor != null ? formatMinor(c.priceMinor, currency) : <span className="text-muted">{t("Not set")}</span>}</td>
                   <td className="border-b border-line px-4 py-2"><StatusChip status={c.status} /></td>
                 </tr>
               ))}

@@ -6,7 +6,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { previewMode } from "@/lib/preview";
 import { staffHttpCommand, staffHttpConfig } from "./staffHttp";
-import type { BrowseCategory, BrowseCategoryInput, MemberActivityItem, MemberHold, MemberProfileSummary, HistoryBatchSummary, HistorySummary, HistoryPreview, RenewalImportPreview, LoanImportPreview, MemberFineAccount, LibraryCalendar, Holiday,
+import type { HoldNotification, BrowseCategory, BrowseCategoryInput, MemberActivityItem, MemberHold, MemberProfileSummary, HistoryBatchSummary, HistorySummary, HistoryPreview, RenewalImportPreview, LoanImportPreview, MemberFineAccount, LibraryCalendar, Holiday,
   CatalogueExportFormat, CatalogueExportFile, AccessionFormat, AppErrorPayload, AppInfo, ArchiveKind, CirculationDay, ConfigOverview, CopyBatchInput, CopyPage, CopyQuery,
   CopyRecord, CopyStatus, CopyUpdateInput, DashboardOverview, DuplicateHit, DuplicateProbe, FineAmount, FineHistoryPage, FinePage, FineSettlement, ImportOptions, ImportPreview,
   ImportPreviewRequest, ImportReport, IssuePreview, KohaPatronPreview, LibraryInput, MemberCategoryInput, MemberInput, MemberLoanPage, MemberPage, OpenLoanPage, OverduePage, RenewalPreview, ReservationPage, ReturnCondition, ReturnPreview,
@@ -89,6 +89,8 @@ export const appApi = {
   startup: () => call<StartupSetting>("launch_at_startup_get"),
   setStartup: (enabled: boolean) => call<StartupSetting>("launch_at_startup_set", { enabled }),
   overview: () => call<DashboardOverview>("dashboard_overview"),
+  holdNotifications: () => call<HoldNotification[]>("dashboard_hold_notifications"),
+  readHoldNotification: (reservationId: number) => call<void>("dashboard_read_hold_notification", { reservationId }),
 };
 
 export const reportsApi = {
@@ -195,7 +197,7 @@ export const membersApi = {
   setPhoto: (id: number, pngBase64: string | null) => call<void>("members_set_photo", { id, pngBase64 }),
   setOpacCredentials: (id: number, username: string | null, password: string | null, clearPassword: boolean) => call<void>("members_set_opac_credentials", { id, username, password, clearPassword }),
   summary: (id: number) => call<MemberProfileSummary>("members_summary", { id }),
-  renew: (id: number) => call<string>("members_renew", { id }),
+  renew: (id: number, expiresOn: string) => call<string>("members_renew", { id, expiresOn }),
   holds: (id: number) => call<MemberHold[]>("members_holds", { id }),
   activity: (id: number) => call<MemberActivityItem[]>("members_activity", { id }),
 };
@@ -219,7 +221,7 @@ export const circulationApi = {
   prepareRenewal: (barcode: string) => call<RenewalPreview>("circulation_prepare_renewal", { barcode }),
   listOpenLoans: (search: string, page: number) => call<OpenLoanPage>("circulation_list_open_loans", { search, page }),
   listOverdue: (page: number) => call<OverduePage>("circulation_list_overdue", { page }),
-  listReservations: (page: number) => call<ReservationPage>("circulation_list_reservations", { page }),
+  listReservations: (page: number, reservationId?: number) => call<ReservationPage>("circulation_list_reservations", { page, ...(reservationId ? { reservationId } : {}) }),
   placeReservation: (memberNumber: string, barcode: string) =>
     call<void>("circulation_place_reservation", { memberNumber, barcode }),
   cancelReservation: (id: number) => call<void>("circulation_cancel_reservation", { id }),

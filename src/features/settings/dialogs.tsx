@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
+import { useTranslation } from "@/lib/translations";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/Button";
 import { SelectField, TextField } from "@/components/ui/Field";
@@ -19,6 +20,7 @@ export const LIST_LABELS: Record<ListKind, { singular: string; plural: string }>
 export const PROFILE_LABELS: Record<ProfileCode, string> = {
   school: "School library", college: "College library", university: "University library", public: "Public library",
   special: "Special library", research: "Research library", institutional: "Institutional library", private: "Private collection",
+  other: "Other",
 };
 
 /** Shared save wrapper: runs the call, refreshes the configuration, closes on success, shows the backend's message on failure. */
@@ -95,6 +97,7 @@ export function ListDialog({ kind, item, onClose }: { kind: ListKind; item?: Nam
 }
 
 export function LibraryDialog({ library, onClose }: { library: Library; onClose: () => void }) {
+  const { t } = useTranslation();
   const [f, setF] = useState({ name: library.name, profile: library.profile, address: library.address ?? "", contact: library.contact ?? "", currency: library.currency });
   const [local, setLocal] = useState<string | null>(null);
   const { m, error } = useSave(onClose, () =>
@@ -109,8 +112,8 @@ export function LibraryDialog({ library, onClose }: { library: Library; onClose:
   return (
     <FormModal title="Edit library details" onClose={onClose} onSubmit={submit} pending={m.isPending} error={local ?? error}>
       <TextField label="Library name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-      <SelectField label="Type of library" value={f.profile} onChange={(e) => setF({ ...f, profile: e.target.value as ProfileCode })}>
-        {Object.entries(PROFILE_LABELS).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+      <SelectField label={t("Type of library")} value={f.profile} onChange={(e) => setF({ ...f, profile: e.target.value as ProfileCode })}>
+        {Object.entries(PROFILE_LABELS).map(([code, label]) => <option key={code} value={code}>{t(label)}</option>)}
       </SelectField>
       <TextField label="Address (optional)" value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} />
       <TextField label="Contact (optional)" value={f.contact} onChange={(e) => setF({ ...f, contact: e.target.value })} />

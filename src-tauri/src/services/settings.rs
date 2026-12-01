@@ -5,6 +5,14 @@ use rusqlite::{Connection, OptionalExtension};
 
 const MAX_VALUE_LEN: usize = 10_000;
 const CUSTOM_FIELDS_KEY: &str = "library.custom_fields";
+pub const ONLINE_COVERS_KEY: &str = "covers.online_enabled";
+
+pub fn online_covers_enabled(conn: &Connection) -> AppResult<bool> {
+    Ok(match get(conn, ONLINE_COVERS_KEY)? {
+        None => true,
+        Some(value) => value == "true",
+    })
+}
 
 #[derive(serde::Deserialize)]
 #[serde(tag = "kind", rename_all = "lowercase", deny_unknown_fields)]
@@ -77,6 +85,11 @@ pub fn set(conn: &Connection, key: &str, value: &str) -> AppResult<()> {
     if key == CUSTOM_FIELDS_KEY {
         validate_custom_fields(value)?;
     }
+    if key == ONLINE_COVERS_KEY && !matches!(value, "true" | "false") {
+        return Err(AppError::Validation(
+            "Choose whether online book covers are enabled.".into(),
+        ));
+    }
     if key == "web.public_url" {
         crate::services::staff_web::normalize_public_url(value)?;
     }
@@ -93,6 +106,23 @@ pub fn set(conn: &Connection, key: &str, value: &str) -> AppResult<()> {
 mod tests {
     use super::*;
     use crate::db;
+
+    #[test]
+    fn online_cover_policy_defaults_on_validates_and_survives_reopen() {
+        let (tmp, conn) = conn();
+        assert!(online_covers_enabled(&conn).unwrap());
+        set(&conn, ONLINE_COVERS_KEY, "false").unwrap();
+        assert!(!online_covers_enabled(&conn).unwrap());
+        for invalid in ["", "1", "yes", "\"false\""] {
+            assert!(set(&conn, ONLINE_COVERS_KEY, invalid).is_err());
+            assert!(!online_covers_enabled(&conn).unwrap());
+        }
+        drop(conn);
+        let reopened = db::open(&tmp.path().join("s.db")).unwrap();
+        assert!(!online_covers_enabled(&reopened).unwrap());
+        set(&reopened, ONLINE_COVERS_KEY, "true").unwrap();
+        assert!(online_covers_enabled(&reopened).unwrap());
+    }
 
     #[test]
     fn custom_library_fields_validate_and_survive_reopen() {

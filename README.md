@@ -54,7 +54,8 @@ Pusthakam is built around local ownership of your library's records:
 
 - **No cloud database** — Library records stay on your computer.
 - **No telemetry or tracking** — Pusthakam does not collect usage analytics.
-- **Optional online helpers only** — Features like **Fill from ISBN**, online book covers, and **Email / WhatsApp** reminders only contact external services when you explicitly use them, and never send your library's database.
+- **Optional online helpers** - **Fill from ISBN** and **Email / WhatsApp** links contact external services when used; they do not send your library's database. Automatic ISBN cover lookups contact Open Library by default when a saved cover is missing.
+- **Online cover control** - Administrators can turn **Library Settings → Online book covers → Look up book covers online using ISBN** off for the app, browser staff portal and public OPAC. The preference is saved for the library. Open Library receives the ISBN and standard network information (such as the requesting device's IP address). Saved covers and manually uploaded images remain available when lookups are off. Reload other open staff/OPAC pages after changing the setting. Turning it off prevents new lookups; it cannot undo requests already sent. Explicit **Fill from ISBN** metadata lookup is a separate action.
 
 ---
 
@@ -96,3 +97,7 @@ For support, licensing inquiries, or documentation, visit **[melvinvarghese.in/s
 - [Known issues](docs/KNOWN_ISSUES.md)
 
 </details>
+
+Library setup also offers **Other**, starting with Member and Staff categories and editable 14-day/5-book borrowing rules. Changing an existing library type preserves its configured categories and loan rules.
+
+Member profiles offer **Renew Membership** to choose and confirm a new expiry date. In the member-card dialog, **Include photo** controls the preview and printed card without removing the saved photo. OPAC sign-in offers **Forgot password?** with instructions to contact library staff. Administrators see new OPAC holds on the dashboard (refreshes every30 seconds); select the title to view that reservation or use **Mark as read** to acknowledge it for the library.

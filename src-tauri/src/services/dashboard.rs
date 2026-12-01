@@ -29,6 +29,65 @@ pub struct Overview {
     circulation: Option<CirculationCounts>,
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HoldNotification {
+    reservation_id: i64,
+    title: String,
+    member_name: String,
+    member_number: String,
+    created_at: String,
+    status: String,
+}
+
+pub fn hold_notifications(conn: &Connection) -> AppResult<Vec<HoldNotification>> {
+    let mut stmt = conn.prepare(
+        "SELECT n.reservation_id, b.title, m.name, m.member_number, n.created_at, r.status
+         FROM opac_hold_notifications n JOIN reservations r ON r.id = n.reservation_id
+         JOIN members m ON m.id = r.member_id JOIN physical_items i ON i.id = r.item_id
+         JOIN bibliographic_records b ON b.id = i.record_id
+         WHERE n.read_at IS NULL ORDER BY n.reservation_id LIMIT 100",
+    )?;
+    let rows = stmt
+        .query_map([], |r| {
+            Ok(HoldNotification {
+                reservation_id: r.get(0)?,
+                title: r.get(1)?,
+                member_name: r.get(2)?,
+                member_number: r.get(3)?,
+                created_at: r.get(4)?,
+                status: r.get(5)?,
+            })
+        })?
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(rows)
+}
+
+pub fn read_hold_notification(
+    conn: &mut Connection,
+    actor: &Session,
+    reservation_id: i64,
+) -> AppResult<()> {
+    let tx = conn.transaction()?;
+    let changed = tx.execute(
+        "UPDATE opac_hold_notifications SET read_at = strftime('%Y-%m-%dT%H:%M:%SZ','now')
+         WHERE reservation_id = ?1 AND read_at IS NULL",
+        [reservation_id],
+    )?;
+    if changed > 0 {
+        crate::services::audit::record(
+            &tx,
+            Some(actor),
+            "notification.read",
+            "reservations",
+            Some(reservation_id),
+            "Acknowledged OPAC hold notification",
+        )?;
+    }
+    tx.commit()?;
+    Ok(())
+}
+
 pub fn overview(conn: &mut Connection, session: &Session) -> AppResult<Overview> {
     let can_read_catalogue = session.can("catalogue.read");
     let can_read_circulation = session.can("circulation.issue");

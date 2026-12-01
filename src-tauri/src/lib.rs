@@ -19,6 +19,8 @@ macro_rules! app_handlers {
         ::tauri::generate_handler![
             $crate::commands::app::app_info,
             $crate::commands::app::dashboard_overview,
+            $crate::commands::app::dashboard_hold_notifications,
+            $crate::commands::app::dashboard_read_hold_notification,
             $crate::commands::app::get_setting,
             $crate::commands::app::set_setting,
             $crate::commands::app::launch_at_startup_get,

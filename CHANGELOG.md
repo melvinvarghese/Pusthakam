@@ -1,7 +1,14 @@
 # Changelog
 
 ## [Unreleased]
+### Fixed
+- Windows installer and uninstaller now use the approved teal Pusthakam logo instead of the default setup icon.
+- Existing libraries now open across Windows, macOS and Linux builds when migration files differ only in LF/CRLF line endings. Historical checksums remain unchanged, and actual SQL changes are still rejected.
+
 ### Added
+- Membership renewal with a selected end date, optional photo on printed member cards, a staff-contact Forgot password popup in OPAC, and persistent admin dashboard notifications for new OPAC holds.
+- Other library type in setup and Library Settings, with editable general borrowing defaults.
+- Library-wide online ISBN cover lookup switch in Library Settings, shared by desktop, browser staff and OPAC; saved covers and manual uploads remain available when disabled.
 - Public catalogue (OPAC) browse categories: members browse by names such as Malayalam Fiction, Physics or Management instead of DDC numbers. 31 default categories are filled in automatically from DDC numbers; staff manage them under Classification & Authorities → Browse Categories and adjust any book from its record form. OPAC results no longer show class numbers; book details show where to find the book.
 - Daily backups keep the last 7 days in a folder chosen in the library setup wizard (Backups step, with a folder dialog; another drive or USB suggested), changeable on the Database Backups page. If the folder is unreachable, that day's backup goes to the data folder and the page shows a warning.
 - The Windows installer installs for all users and offers `C:\Program Files (x86)\Pusthakam` as the default folder.

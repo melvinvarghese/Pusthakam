@@ -20,6 +20,7 @@ const PROFILES: { code: ProfileCode; label: string; hint: string }[] = [
   { code: "research", label: "Research library", hint: "Researchers and staff." },
   { code: "institutional", label: "Institutional library", hint: "Staff and guests of an institution." },
   { code: "private", label: "Private collection", hint: "One person or family." },
+  { code: "other", label: "Other", hint: "Members and staff." },
 ];
 
 const STEPS = ["Your library", "Loan rules", "Backups", "Administrator"] as const;
@@ -137,10 +138,10 @@ export function SetupWizard() {
 
       <main className="flex items-start justify-center overflow-auto bg-bg p-10">
         <form onSubmit={next} className="w-[min(32rem,100%)] space-y-5" noValidate>
-          <SelectField label="Language / ഭാഷ" value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
+          {step === 0 && <SelectField label="Language" value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
             <option value="en">English</option>
             <option value="ml">മലയാളം</option>
-          </SelectField>
+          </SelectField>}
           <h2 className="text-lg font-bold leading-7 tracking-tight">{t(STEPS[step] ?? STEPS[0])}</h2>
 
           {step === 0 && (

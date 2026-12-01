@@ -507,6 +507,62 @@ mod tests {
     }
 
     #[test]
+    fn opac_hold_notifications_are_atomic_durable_and_readable() {
+        let (dir, mut conn) = seed_db();
+        conn.execute_batch("CREATE TRIGGER reject_notification BEFORE INSERT ON opac_hold_notifications BEGIN SELECT RAISE(ABORT, 'notification unavailable'); END;").unwrap();
+        assert!(reservations::place_for_patron_record(&mut conn, 1, 1).is_err());
+        assert_eq!(
+            conn.query_row("SELECT count(*) FROM reservations", [], |r| r
+                .get::<_, i64>(0))
+                .unwrap(),
+            0
+        );
+        conn.execute_batch("DROP TRIGGER reject_notification;")
+            .unwrap();
+        assert!(reservations::place_for_patron_record(&mut conn, 1, 9999).is_err());
+        assert!(crate::services::dashboard::hold_notifications(&conn)
+            .unwrap()
+            .is_empty());
+        reservations::place_for_patron_record(&mut conn, 1, 1).unwrap();
+        assert!(reservations::place_for_patron_record(&mut conn, 1, 1).is_err());
+        let rows =
+            serde_json::to_value(crate::services::dashboard::hold_notifications(&conn).unwrap())
+                .unwrap();
+        assert_eq!(rows.as_array().unwrap().len(), 1);
+        assert_eq!(rows[0]["memberNumber"], "M-101");
+        assert_eq!(rows[0]["title"], "Balyakalasakhi");
+        let id = rows[0]["reservationId"].as_i64().unwrap();
+        assert_eq!(
+            serde_json::to_value(reservations::list(&mut conn, 1, Some(id)).unwrap()).unwrap()
+                ["total"],
+            1
+        );
+        drop(conn);
+        let mut conn = db::open(&dir.path().join("test.sqlite3")).unwrap();
+        assert_eq!(
+            crate::services::dashboard::hold_notifications(&conn)
+                .unwrap()
+                .len(),
+            1
+        );
+        let actor = auth::login(&conn, "admin", "admin_pass_123").unwrap();
+        crate::services::dashboard::read_hold_notification(&mut conn, &actor, id).unwrap();
+        crate::services::dashboard::read_hold_notification(&mut conn, &actor, id).unwrap();
+        assert!(crate::services::dashboard::hold_notifications(&conn)
+            .unwrap()
+            .is_empty());
+        assert_eq!(
+            conn.query_row(
+                "SELECT count(*) FROM audit_events WHERE action = 'notification.read'",
+                [],
+                |r| r.get::<_, i64>(0)
+            )
+            .unwrap(),
+            1
+        );
+    }
+
+    #[test]
     fn patron_can_place_and_cancel_hold_and_view_account() {
         let (_dir, mut conn) = seed_db();
         let barcode = reservations::place_for_patron_record(&mut conn, 1, 1).unwrap();

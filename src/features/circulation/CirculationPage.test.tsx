@@ -1,5 +1,7 @@
+import { MemoryRouter } from "react-router-dom";
 import { act } from "@testing-library/react";
 import { setLanguage } from "@/lib/language";
+import { translate } from "@/lib/translations";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -10,6 +12,33 @@ import { circulationApi } from "@/lib/api";
 import { CirculationPage } from "./CirculationPage";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
+
+it("records a payment in Malayalam while retaining the cash API value", async () => {
+  const fine = { id: 9, title: "Catalogue", memberName: "Members", memberNumber: "000101", amountMinor: 250, paidMinor: 0, waivedMinor: 0, outstandingMinor: 250, currency: "INR" };
+  vi.mocked(invoke)
+    .mockResolvedValueOnce({ page: 1, pageSize: 25, total: 1, rows: [fine] })
+    .mockResolvedValueOnce(undefined)
+    .mockResolvedValueOnce({ page: 1, pageSize: 25, total: 0, rows: [] });
+  act(() => setLanguage("ml"));
+  const ml = (text: string) => translate("ml", text);
+  renderCirculation();
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: ml("Fines") }));
+  await user.click(await screen.findByRole("button", { name: ml("Record payment") }));
+  const dialog = within(screen.getByRole("dialog", { name: ml("Record payment") }));
+  expect(dialog.getByText("Members (000101)")).toBeInTheDocument();
+  expect(dialog.getByRole("option", { name: ml("Cash") })).toHaveValue("cash");
+  const amount = dialog.getByRole("textbox", { name: "Amount (INR)" });
+  await user.clear(amount);
+  await user.type(amount, "1.25");
+  await user.click(dialog.getByRole("button", { name: ml("Record payment") }));
+  expect(await screen.findByText(ml("Payment recorded."))).toBeInTheDocument();
+  expect(invoke).toHaveBeenNthCalledWith(2, "circulation_settle_fine", {
+    fineId: 9, amountMinor: 125, expectedBalance: 250, entry: { kind: "payment", method: "cash" },
+  });
+  act(() => setLanguage("en"));
+  expect(screen.getByText("Payment recorded.")).toBeInTheDocument();
+});
 beforeEach(() => { vi.spyOn(circulationApi, "listOpenLoans").mockResolvedValue({rows:[],page:1,pageSize:25,total:0}); });
 
 afterEach(() => {
@@ -27,7 +56,7 @@ function renderCirculation(admin = false, catalogue = false) {
         session: { userId: 1, username: "clerk", displayName: "Clerk", role: "circulation", permissions: ["circulation.issue", "members.read", ...(catalogue ? ["catalogue.read"] : []), ...(admin ? ["admin.settings"] : [])] },
         signOut: async () => {},
       }}>
-        <CirculationPage />
+        <MemoryRouter><CirculationPage /></MemoryRouter>
       </SessionContext.Provider>
     </QueryClientProvider>,
   );

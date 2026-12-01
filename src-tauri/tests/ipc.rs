@@ -109,6 +109,121 @@ fn setup_body() -> Value {
 }
 
 #[test]
+fn member_renewal_dates_and_hold_notifications_enforce_permissions() {
+    let h = Harness::new();
+    assert_eq!(
+        h.code("dashboard_hold_notifications", json!({})),
+        "AUTH_FAILED"
+    );
+    h.ok("complete_setup", setup_body());
+    let config = h.ok("config_overview", json!({}));
+    let id = h.ok("members_save", json!({"input": {
+        "memberNumber": "RENEW-1", "name": "Alan James", "categoryId": config["memberCategories"][0]["id"],
+        "email": null, "phone": null, "expiresOn": "2027-01-01"
+    }}));
+    assert_eq!(
+        h.code(
+            "members_renew",
+            json!({"id": id, "expiresOn": "2027-02-30"})
+        ),
+        "VALIDATION"
+    );
+    assert_eq!(
+        h.code(
+            "members_renew",
+            json!({"id": id, "expiresOn": "2026-01-01"})
+        ),
+        "VALIDATION"
+    );
+    assert_eq!(
+        h.ok(
+            "members_renew",
+            json!({"id": id, "expiresOn": "2028-06-30"})
+        ),
+        "2028-06-30"
+    );
+    assert_eq!(
+        h.ok(
+            "members_list",
+            json!({"search":"RENEW-1","page":1,"archived":false})
+        )["rows"][0]["expiresOn"],
+        "2028-06-30"
+    );
+    assert_eq!(h.ok("dashboard_hold_notifications", json!({})), json!([]));
+    {
+        let state = h.webview.state::<AppState>();
+        let mut conn = state.conn().unwrap();
+        conn.execute(
+            "INSERT INTO bibliographic_records (title) VALUES ('Notification book')",
+            [],
+        )
+        .unwrap();
+        let record_id = conn.last_insert_rowid();
+        conn.execute("INSERT INTO physical_items (record_id, accession_no, barcode, item_category_id, status) VALUES (?1, 'HOLD-TEST', 'HOLD-TEST', ?2, 'available')",
+            rusqlite::params![record_id, config["itemCategories"][0]["id"].as_i64().unwrap()]).unwrap();
+        pusthakam_lib::services::reservations::place_for_patron_record(
+            &mut conn,
+            id.as_i64().unwrap(),
+            record_id,
+        )
+        .unwrap();
+    }
+    let notifications = h.ok("dashboard_hold_notifications", json!({}));
+    assert_eq!(notifications.as_array().unwrap().len(), 1);
+    assert_eq!(notifications[0]["title"], "Notification book");
+    assert_eq!(notifications[0]["memberName"], "Alan James");
+    assert_eq!(notifications[0]["memberNumber"], "RENEW-1");
+    let reservation_id = &notifications[0]["reservationId"];
+    assert_eq!(
+        h.ok(
+            "circulation_list_reservations",
+            json!({"page":1,"reservationId":reservation_id})
+        )["total"],
+        1
+    );
+    h.ok(
+        "dashboard_read_hold_notification",
+        json!({"reservationId":reservation_id}),
+    );
+    assert_eq!(h.ok("dashboard_hold_notifications", json!({})), json!([]));
+    h.ok(
+        "dashboard_read_hold_notification",
+        json!({"reservationId":999}),
+    );
+    {
+        let state = h.webview.state::<AppState>();
+        auth::create_user(
+            &state.conn().unwrap(),
+            "viewer",
+            "Viewer",
+            "viewer_pass_123",
+            "viewer",
+        )
+        .unwrap();
+    }
+    h.ok("logout", json!({}));
+    h.ok(
+        "login",
+        json!({"username":"viewer","password":"viewer_pass_123"}),
+    );
+    assert_eq!(
+        h.code("members_renew", json!({"id":id,"expiresOn":"2029-01-01"})),
+        "PERMISSION_DENIED"
+    );
+    assert_eq!(
+        h.code("dashboard_hold_notifications", json!({})),
+        "PERMISSION_DENIED"
+    );
+    assert_eq!(
+        h.code(
+            "dashboard_read_hold_notification",
+            json!({"reservationId":999})
+        ),
+        "PERMISSION_DENIED"
+    );
+}
+
+#[test]
 fn loan_import_preview_is_admin_only_and_read_only() {
     use base64::{engine::general_purpose::STANDARD, Engine};
     let h = Harness::new();
@@ -1273,12 +1388,65 @@ fn setup_sign_in_and_configuration_work_through_the_real_commands() {
     // Settings (key/value) are admin-only to change.
     h.ok(
         "set_setting",
+        json!({ "key": "covers.online_enabled", "value": "false" }),
+    );
+    assert_eq!(
+        h.ok("get_setting", json!({ "key": "covers.online_enabled" })),
+        "false"
+    );
+    assert_eq!(
+        h.code(
+            "set_setting",
+            json!({ "key": "covers.online_enabled", "value": "yes" })
+        ),
+        "VALIDATION"
+    );
+    assert_eq!(
+        h.ok("get_setting", json!({ "key": "covers.online_enabled" })),
+        "false"
+    );
+    h.ok(
+        "set_setting",
         json!({ "key": "ui.density", "value": "\"compact\"" }),
     );
     assert_eq!(
         h.ok("get_setting", json!({ "key": "ui.density" })),
         "\"compact\""
     );
+}
+
+#[test]
+fn other_profile_can_be_created_and_existing_configuration_is_preserved() {
+    let fresh = Harness::new();
+    assert!(fresh.ok("setup_status", json!({}))["profiles"]
+        .as_array()
+        .unwrap()
+        .contains(&json!("other")));
+    let mut input = setup_body();
+    input["input"]["library"]["profile"] = json!("other");
+    fresh.ok("complete_setup", input);
+    let created = fresh.ok("config_overview", json!({}));
+    assert_eq!(created["library"]["profile"], "other");
+    assert_eq!(created["memberCategories"].as_array().unwrap().len(), 2);
+    assert_eq!(created["policies"].as_array().unwrap().len(), 2);
+
+    let existing = Harness::new();
+    existing.ok("complete_setup", setup_body());
+    let before = existing.ok("config_overview", json!({}));
+    let mut library = before["library"].clone();
+    library["profile"] = json!("other");
+    existing.ok("config_update_library", json!({ "input": library }));
+    let after = existing.ok("config_overview", json!({}));
+    assert_eq!(after["library"]["profile"], "other");
+    for key in [
+        "memberCategories",
+        "itemCategories",
+        "collections",
+        "locations",
+        "policies",
+    ] {
+        assert_eq!(after[key], before[key], "{key}");
+    }
 }
 
 #[test]
@@ -1341,6 +1509,13 @@ fn sign_out_and_in_and_permissions_are_enforced_in_rust() {
     );
     assert_eq!(
         h.code("set_setting", json!({ "key": "a", "value": "b" })),
+        "PERMISSION_DENIED"
+    );
+    assert_eq!(
+        h.code(
+            "set_setting",
+            json!({ "key": "covers.online_enabled", "value": "false" })
+        ),
         "PERMISSION_DENIED"
     );
     assert_eq!(

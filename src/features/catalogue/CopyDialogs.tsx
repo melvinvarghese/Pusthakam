@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/translations";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CallNumberLabel } from "@/components/CallNumberLabel";
@@ -29,6 +30,7 @@ function Form({ title, onClose, onSubmit, pending, error, children, submit = "Sa
   title: string; onClose: () => void; onSubmit: () => void; pending: boolean; error: string | null;
   children: ReactNode; submit?: string; wide?: boolean;
 }) {
+  const { t } = useTranslation();
   const handle = (e: FormEvent) => {
     e.preventDefault();
     onSubmit();
@@ -37,10 +39,10 @@ function Form({ title, onClose, onSubmit, pending, error, children, submit = "Sa
     <Modal title={title} onClose={onClose} wide={wide}>
       <form onSubmit={handle} className="space-y-4" noValidate>
         {children}
-        {error && <p role="alert" className="text-xs text-danger">{error}</p>}
+        {error && <p role="alert" className="text-xs text-danger">{t(error)}</p>}
         <div className="flex justify-end gap-2 pt-1">
-          <Button type="button" onClick={onClose}>Cancel</Button>
-          <Button type="submit" variant="primary" disabled={pending}>{pending ? "Saving…" : submit}</Button>
+          <Button type="button" onClick={onClose}>{t("Cancel")}</Button>
+          <Button type="submit" variant="primary" disabled={pending}>{pending ? t("Saving…") : submit}</Button>
         </div>
       </form>
     </Modal>
@@ -49,6 +51,7 @@ function Form({ title, onClose, onSubmit, pending, error, children, submit = "Sa
 
 /** The fields shared by "add copies" and "edit copy". */
 function useCopyFields(config: ConfigOverview, initial?: CopyRecord, defaults?: { callNumber: string }) {
+  const { t } = useTranslation();
   const [f, setF] = useState({
     category: String(initial?.itemCategoryId ?? config.itemCategories.find((c) => !c.archived)?.id ?? ""),
     collection: String(initial?.collectionId ?? ""),
@@ -86,35 +89,36 @@ function useCopyFields(config: ConfigOverview, initial?: CopyRecord, defaults?: 
 
   const fields = (
     <div className="grid grid-cols-2 gap-3">
-      <SelectField label="Item category" value={f.category} onChange={set("category")}>
+      <SelectField label={t("Item category")} value={f.category} onChange={set("category")}>
         {config.itemCategories.filter((c) => !c.archived).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
       </SelectField>
-      <SelectField label="Collection" value={f.collection} onChange={set("collection")}>
-        <option value="">None</option>
+      <SelectField label={t("Collection")} value={f.collection} onChange={set("collection")}>
+        <option value="">{t("None")}</option>
         {config.collections.filter((c) => !c.archived).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
       </SelectField>
       <SelectField label="Location" value={f.location} onChange={(e) => setF((s) => ({ ...s, location: e.target.value, shelf: "" }))}>
-        <option value="">Not set</option>
+        <option value="">{t("Not set")}</option>
         {config.locations.filter((l) => !l.archived).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
       </SelectField>
-      <SelectField label="Shelf" value={f.shelf} onChange={set("shelf")}>
-        <option value="">Not set</option>
+      <SelectField label={t("Shelf")} value={f.shelf} onChange={set("shelf")}>
+        <option value="">{t("Not set")}</option>
         {shelves.map((s) => <option key={s.id} value={s.id}>{s.code}</option>)}
       </SelectField>
-      <TextField label="Call number" value={f.callNumber} onChange={set("callNumber")} hint="For example 894.8123 BAS" />
-      <TextField label="Date acquired" value={f.date} onChange={set("date")} hint="YYYY-MM-DD" />
-      <SelectField label="Source" value={f.source} onChange={set("source")}>
-        {Object.entries(SOURCE_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+      <TextField label={t("Call number")} value={f.callNumber} onChange={set("callNumber")} hint={t("For example 894.8123 BAS")} />
+      <TextField label={t("Date acquired")} value={f.date} onChange={set("date")} hint="YYYY-MM-DD" />
+      <SelectField label={t("Source")} value={f.source} onChange={set("source")}>
+        {Object.entries(SOURCE_LABELS).map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}
       </SelectField>
       <TextField label={`Price (${config.library?.currency ?? ""})`} value={f.price} onChange={set("price")} inputMode="decimal" />
-      <TextField label="Vendor or donor" value={f.vendor} onChange={set("vendor")} />
-      <TextField label="Invoice reference" value={f.invoice} onChange={set("invoice")} />
+      <TextField label={t("Vendor or donor")} value={f.vendor} onChange={set("vendor")} />
+      <TextField label={t("Invoice reference")} value={f.invoice} onChange={set("invoice")} />
     </div>
   );
   return { f, set, check, payload, fields };
 }
 
 export function AddCopiesDialog({ record, config, onClose }: { record: RecordDetail; config: ConfigOverview; onClose: () => void }) {
+  const { t } = useTranslation();
   const firstAuthor = record.contributors.find((c) => c.role === "author")?.name ?? null;
   const cf = useCopyFields(config, undefined, { callNumber: suggestCallNumber(record.classificationNumber, firstAuthor) });
   const [count, setCount] = useState("1");
@@ -146,23 +150,22 @@ export function AddCopiesDialog({ record, config, onClose }: { record: RecordDet
   };
 
   return (
-    <Form title={`Add copies of "${record.title}"`} onClose={onClose} onSubmit={submit} pending={m.isPending} error={local ?? error} submit="Add copies" wide>
+    <Form title={`Add copies of "${record.title}"`} onClose={onClose} onSubmit={submit} pending={m.isPending} error={local ?? error} submit={t("Add copies")} wide>
       <div className="flex items-end gap-4">
-        <TextField label="Number of copies" value={count} onChange={(e) => setCount(e.target.value)} inputMode="numeric" className="w-28" />
+        <TextField label={t("Number of copies")} value={count} onChange={(e) => setCount(e.target.value)} inputMode="numeric" className="w-28" />
         <label className="flex items-center gap-2 pb-2 text-[13px]">
           <input type="checkbox" checked={manual} onChange={(e) => setManual(e.target.checked)} className="size-4" />
-          I will type the accession numbers myself
-        </label>
+          {t("I will type the accession numbers myself")}</label>
       </div>
       {manual ? (
         <div className="space-y-1">
-          <label htmlFor="acc-numbers" className="block text-[13px] font-medium">Accession numbers</label>
+          <label htmlFor="acc-numbers" className="block text-[13px] font-medium">{t("Accession numbers")}</label>
           <textarea id="acc-numbers" value={numbers} onChange={(e) => setNumbers(e.target.value)} rows={3}
             className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 font-mono text-[13px]" />
-          <p className="text-xs text-muted">One per line. The barcode will be the same number.</p>
+          <p className="text-xs text-muted">{t("One per line. The barcode will be the same number.")}</p>
         </div>
       ) : (
-        <p className="text-xs text-muted">Accession numbers and barcodes are numbered automatically using your accession number format.</p>
+        <p className="text-xs text-muted">{t("Accession numbers and barcodes are numbered automatically using your accession number format.")}</p>
       )}
       {cf.fields}
     </Form>
@@ -170,6 +173,7 @@ export function AddCopiesDialog({ record, config, onClose }: { record: RecordDet
 }
 
 export function EditCopyDialog({ copy, config, onClose }: { copy: CopyRecord; config: ConfigOverview; onClose: () => void }) {
+  const { t } = useTranslation();
   const cf = useCopyFields(config, copy);
   const [acc, setAcc] = useState(copy.accessionNo);
   const [bar, setBar] = useState(copy.barcode);
@@ -185,16 +189,17 @@ export function EditCopyDialog({ copy, config, onClose }: { copy: CopyRecord; co
   return (
     <Form title={`Edit copy ${copy.accessionNo}`} onClose={onClose} onSubmit={submit} pending={m.isPending} error={local ?? error} wide>
       <div className="grid grid-cols-2 gap-3">
-        <TextField label="Accession number" value={acc} onChange={(e) => setAcc(e.target.value)} />
-        <TextField label="Barcode" value={bar} onChange={(e) => setBar(e.target.value)} />
+        <TextField label={t("Accession number")} value={acc} onChange={(e) => setAcc(e.target.value)} />
+        <TextField label={t("Barcode")} value={bar} onChange={(e) => setBar(e.target.value)} />
       </div>
       {cf.fields}
-      <TextField label="Notes" value={cf.f.notes} onChange={cf.set("notes")} />
+      <TextField label={t("Notes")} value={cf.f.notes} onChange={cf.set("notes")} />
     </Form>
   );
 }
 
 export function StatusDialog({ copy, onClose }: { copy: CopyRecord; onClose: () => void }) {
+  const { t } = useTranslation();
   const locked = copy.status === "on_loan" || copy.status === "reserved_hold";
   const [status, setStatus] = useState<CopyStatus>(locked ? "available" : copy.status);
   const [note, setNote] = useState("");
@@ -205,10 +210,10 @@ export function StatusDialog({ copy, onClose }: { copy: CopyRecord; onClose: () 
         <p>This copy is {STATUS_LABELS[copy.status].toLowerCase()}. Return it first, then change its status.</p>
       ) : (
         <>
-          <SelectField label="Status" value={status} onChange={(e) => setStatus(e.target.value as CopyStatus)}>
-            {MANUAL_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
+          <SelectField label={t("Status")} value={status} onChange={(e) => setStatus(e.target.value as CopyStatus)}>
+            {MANUAL_STATUSES.map((s) => <option key={s} value={s}>{t(STATUS_LABELS[s])}</option>)}
           </SelectField>
-          <TextField label="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} hint="Recorded in the copy's history." />
+          <TextField label={t("Note (optional)")} value={note} onChange={(e) => setNote(e.target.value)} hint={t("Recorded in the copy's history.")} />
         </>
       )}
     </Form>
@@ -219,12 +224,13 @@ export function StatusDialog({ copy, onClose }: { copy: CopyRecord; onClose: () 
 export function LabelDialog({ copy, title, schemeCode, onClose }: {
   copy: CopyRecord; title: string; schemeCode?: string; onClose: () => void;
 }) {
+  const { t } = useTranslation();
   const { heading, field } = useLabelHeading();
   return (
     <Modal
       title={`Label for ${copy.accessionNo}`}
       onClose={onClose}
-      footer={<><Button onClick={onClose}>Close</Button><Button variant="primary" onClick={() => window.print()}>Print label</Button></>}
+      footer={<><Button onClick={onClose}>{t("Close")}</Button><Button variant="primary" onClick={() => window.print()}>{t("Print label")}</Button></>}
     >
       {field}
       <div className="print-area flex items-center gap-4 rounded-md border border-line p-4">
@@ -234,7 +240,7 @@ export function LabelDialog({ copy, title, schemeCode, onClose }: {
           <div className="truncate font-semibold">{title}</div>
           <BarcodeSvg value={copy.barcode} displayValue={false} />
           <div className="font-mono text-xs">{copy.barcode}</div>
-          {copy.accessionNo !== copy.barcode && <div className="font-mono text-xs">Accession {copy.accessionNo}</div>}
+          {copy.accessionNo !== copy.barcode && <div className="font-mono text-xs">{t("Accession")}{" "}{copy.accessionNo}</div>}
         </div>
       </div>
     </Modal>

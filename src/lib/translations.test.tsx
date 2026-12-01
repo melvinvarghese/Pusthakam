@@ -8,6 +8,8 @@ import { malayalam, translate } from "./translations";
 import { setLanguage } from "./language";
 import { LoginScreen } from "@/features/auth/LoginScreen";
 import { CommandPalette } from "@/components/CommandPalette";
+import review from "../../docs/translations/REVIEW_INTEGRATION.json";
+import reviewedMalayalam from "./reviewed-malayalam.json";
 
 const api = vi.hoisted(() => ({ login: vi.fn() }));
 vi.mock("@/lib/api", async original => ({ ...await original<typeof import("@/lib/api")>(), authApi: api }));
@@ -19,6 +21,18 @@ vi.mock("@/app/nav", () => ({ useVisibleNavGroups: () => [{ label: "Main", items
 beforeEach(() => { setLanguage("en"); api.login.mockReset(); });
 
 describe("Malayalam shared screens", () => {
+  it("uses the completed owner workbook over earlier drafts while retaining English keys", () => {
+    expect(Object.keys(reviewedMalayalam)).toHaveLength(519);
+    expect(Object.keys(review.corrections)).toHaveLength(30);
+    for (const [english, approved] of Object.entries(reviewedMalayalam)) {
+      expect(translate("ml", english), english).toBe(approved);
+      expect(translate("en", english), english).toBe(english);
+    }
+    for (const [english, corrected] of Object.entries(review.corrections)) {
+      expect(translate("ml", english), english).toBe(corrected);
+    }
+  });
+
   it("keeps every named placeholder in the Malayalam resources", () => {
     const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
     for (const [english, translated] of Object.entries(malayalam)) {
@@ -46,7 +60,7 @@ describe("Malayalam shared screens", () => {
     render(<QueryClientProvider client={new QueryClient()}><LoginScreen /></QueryClientProvider>);
     await userEvent.type(screen.getByLabelText("Username"), "melvin");
     await userEvent.type(screen.getByLabelText("Password"), "secret-password");
-    await userEvent.selectOptions(screen.getByLabelText("Language / ഭാഷ"), "ml");
+    await userEvent.selectOptions(screen.getByLabelText("Language"), "ml");
     expect(screen.getByRole("heading", { name: "ലോഗിൻ ചെയ്യുക" })).toBeInTheDocument();
     expect(screen.getByLabelText("ഉപയോക്തൃനാമം")).toHaveValue("melvin");
     expect(screen.getByLabelText("പാസ്‌വേഡ്")).toHaveValue("secret-password");

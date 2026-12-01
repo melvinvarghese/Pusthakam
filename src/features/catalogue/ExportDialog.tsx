@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/translations";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/Button";
@@ -8,6 +9,7 @@ import type { CatalogueExportFormat } from "@/lib/api/types";
 import { downloadBase64File } from "@/lib/files";
 
 export function ExportDialog({ ids, onClose }: { ids: number[]; onClose: () => void }) {
+  const { t } = useTranslation();
   const [format, setFormat] = useState<CatalogueExportFormat>("json");
   const output = useMutation({ mutationFn: () => catalogueApi.exportRecords(ids, format) });
   const save = useMutation({ mutationFn: async () => {
@@ -22,15 +24,15 @@ export function ExportDialog({ ids, onClose }: { ids: number[]; onClose: () => v
     return saved;
   } });
   const busy = output.isPending || save.isPending;
-  return <Modal title="Export catalogue records" onClose={() => { if (!busy) onClose(); }} footer={<>
-    <Button disabled={busy} onClick={onClose}>Close</Button>
+  return <Modal title={t("Export catalogue records")} onClose={() => { if (!busy) onClose(); }} footer={<>
+    <Button disabled={busy} onClick={onClose}>{t("Close")}</Button>
     {output.data ? <Button variant="primary" disabled={save.isPending} onClick={() => save.mutate()}>
-      {save.isPending ? "Saving…" : "Save file"}</Button> : <Button variant="primary" disabled={output.isPending || ids.length === 0} onClick={() => output.mutate()}>
-      {output.isPending ? "Preparing…" : "Prepare export"}
+      {save.isPending ? t("Saving…") : t("Save file")}</Button> : <Button variant="primary" disabled={output.isPending || ids.length === 0} onClick={() => output.mutate()}>
+      {output.isPending ? "Preparing…" : t("Prepare export")}
     </Button>}
   </>}>
     <p>{ids.length} selected title{ids.length === 1 ? "" : "s"}, including their copies. Selection can include other results pages.</p>
-    <SelectField label="File format" value={format} disabled={busy} onChange={(e) => { setFormat(e.target.value as CatalogueExportFormat); output.reset(); save.reset(); }}>
+    <SelectField label={t("File format")} value={format} disabled={busy} onChange={(e) => { setFormat(e.target.value as CatalogueExportFormat); output.reset(); save.reset(); }}>
       <option value="json">JSON</option><option value="csv">CSV</option><option value="xlsx">Excel XLSX</option>
       <option value="marc">MARC (ISO 2709)</option><option value="marcxml">MARCXML</option>
     </SelectField>
@@ -40,7 +42,7 @@ export function ExportDialog({ ids, onClose }: { ids: number[]; onClose: () => v
       {output.data.warnings.length > 0 && <ul className="list-disc pl-5 text-xs text-muted">{output.data.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
     </div>}
     {save.isSuccess && save.data.path && <p role="status" className="break-all">Saved to {save.data.path}</p>}
-    {save.isSuccess && save.data.native && !save.data.path && <p role="status">Save cancelled. Your export is ready to save again.</p>}
+    {save.isSuccess && save.data.native && !save.data.path && <p role="status">{t("Save cancelled. Your export is ready to save again.")}</p>}
     {save.isError && <p role="alert" className="text-danger">{toApiError(save.error).message}</p>}
     {output.isError && <p role="alert" className="text-danger">{toApiError(output.error).message}</p>}
   </Modal>;

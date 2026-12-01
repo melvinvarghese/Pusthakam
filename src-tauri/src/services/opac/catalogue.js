@@ -1,6 +1,7 @@
 (() => {
   const $ = selector => document.querySelector(selector);
   let category = '', page = 1, controller, request = 0, books = [];
+  let onlineCoversEnabled = false;
   let patron = { signedIn: false, csrfToken: null, member: null, unpaidFineMinor: 0, loans: [], reservations: [] };
   const formatMoney = (minor, currency) => {
     try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: currency || 'INR' }).format(minor / 100); }
@@ -62,7 +63,7 @@
     let remote = false;
     image.addEventListener('load', () => { fallback.hidden = true; image.hidden = false; image.style.opacity = '1'; });
     image.addEventListener('error', () => {
-      if (!remote && validIsbn) {
+      if (!remote && validIsbn && onlineCoversEnabled) {
         remote = true;
         image.src = `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`;
       } else { image.hidden = true; fallback.hidden = false; }
@@ -154,6 +155,7 @@
     });
   }
   async function load() {
+    onlineCoversEnabled = false;
     controller?.abort(); controller = new AbortController();
     const sequence = ++request;
     const query = new URLSearchParams({ q: $('#q').value.trim(), page: String(page), category, available: String($('#available').checked) });
@@ -167,6 +169,7 @@
       if (!response.ok) throw new Error(response.status === 403 ? 'The public catalogue is currently disabled. Please ask library staff.' : 'Could not load the catalogue. Try again.');
       if (sequence !== request) return;
       if (!Array.isArray(data.items) || !Number.isFinite(data.total) || !(data.pageSize > 0)) throw new Error('Could not read the catalogue response. Try again.');
+      onlineCoversEnabled = data.onlineCoversEnabled === true;
       books = data.items;
       if (data.total && (page - 1) * data.pageSize >= data.total) { page = 1; load(); return; }
       render(books);
@@ -194,6 +197,7 @@
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !$('#details').open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) { event.preventDefault(); $('#q').focus(); }
   });
+  $('#close-password-help').addEventListener('click', () => $('#password-help').close());
   function updateAccountButton() {
     const btn = $('#account-btn');
     if (!btn) return;
@@ -217,7 +221,9 @@
       l2.append(verIn);
       const err = element('p', undefined, 'danger-note'); err.setAttribute('role', 'alert'); err.hidden = true;
       const submit = element('button', 'Sign in'); submit.type = 'submit';
-      form.append(l1, l2, err, submit);
+      const forgot = element('button', 'Forgot password?'); forgot.type = 'button';
+      forgot.addEventListener('click', () => $('#password-help').showModal());
+      form.append(l1, l2, err, submit, forgot);
       form.addEventListener('submit', async e => {
         e.preventDefault(); err.hidden = true; submit.disabled = true;
         try {

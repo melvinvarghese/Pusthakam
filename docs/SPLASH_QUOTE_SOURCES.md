@@ -179,3 +179,7 @@ Montagu follow-up: opened the complete Gutenberg-derived letter reproduction and
 Final build checkpoint: offline native Windows build passed (44.65s); all 100 quotations are included in the rebuilt executable. Progress recalculation passed without changing product weights or release readiness. No interactive native launch, installer, commit or push. Source image/access follow-ups above remain open.
 
 Source-audit verification checkpoint (24 November): 34 focused startup/splash/shell tests passed; final catalogue-only rerun passed all 10 after metadata changes. Lint, TypeScript/Vite production build, both progress validation modes and diff whitespace checks passed. The hashed audit remains synchronized with all 100 enabled entries. No native executable/installer rebuild or Git commit/push in this source-review batch.
+
+## Owner relevance requirement - 1 December 2026
+
+Owner reports unrelated startup quotations. Pending review of the active pool: retain only quotes directly about books, reading or libraries, with verified wording and attribution. Remove unrelated general inspiration/philosophy. This note does not certify the current pool or add verified quotes. See DEVELOPMENT_ROADMAP owner requirements for acceptance criteria.
