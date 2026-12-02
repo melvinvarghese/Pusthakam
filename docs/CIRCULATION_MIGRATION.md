@@ -18,6 +18,7 @@ Import catalogue copies and members first. Source database IDs are never treated
 
 ## Preview and confirmation
 
+Administrators with admin.settings can choose **Circulation > Import loans**. Rust checks the same permission for preview and commit. Preview shows total/open/closed/invalid counts and up to 100 record-numbered problems. No invalid records are silently skipped; any invalid record blocks commit.
 
 Preview reads one database snapshot. The fingerprint covers file bytes and relevant library tables. Confirmation rechecks the fingerprint, validates all rows and writes in an immediate transaction. Changes to members, copies, loans, categories, policies or import history require a new preview. This is deliberately conservative: an unrelated catalogue edit can also invalidate a preview.
 
