@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <em>Windows · macOS · Linux</em>
+  <em>Windows · Linux</em>
 </p>
 
 ---
@@ -78,6 +78,7 @@ For support, licensing inquiries, or documentation, visit **[melvinvarghese.in/s
 
 ### Standalone Windows Builds
 - Build standalone app & NSIS installer: `npm.cmd run build:windows`
+- Build and install a Debian test package on Ubuntu using the [Ubuntu installation guide](docs/UBUNTU_INSTALL.md).
 - Build standalone debug executable: `npm.cmd run build:standalone-debug`
 - *(A plain `cargo build` produces a dev binary expecting Vite on `127.0.0.1:1420`; use Tauri CLI commands above for standalone testing.)*
 

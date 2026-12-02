@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "V3 full staff browser parity; local network and internet; library PC default, optional always-on host",
   "source": "src-tauri/src/lib.rs app_handlers!",
-  "commandCount": 176,
+  "commandCount": 178,
   "legacyStaffPortal": "Pairing/sign-in and issue/return only; does not establish full browser parity",
   "commands": [
     {

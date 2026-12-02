@@ -1071,6 +1071,12 @@ export interface CatalogueGrowthDay {
   copiesAdded: number;
 }
 
+export type ReportSnapshotKind = "catalogue" | "available" | "issued" | "stockChecks";
+
+export type DepartmentSummary = Pick<MemberSummary, "current" | "expired" | "archived" | "total"> & {
+  department: string | null;
+};
+
 export interface MemberSummary {
   categoryId: number;
   category: string;

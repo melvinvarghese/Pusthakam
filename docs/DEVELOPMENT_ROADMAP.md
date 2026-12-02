@@ -5,17 +5,17 @@ Status key: NOT STARTED · IN PROGRESS · IMPLEMENTED · VERIFIED · BLOCKED
 | Phase | Scope | Status | Acceptance criteria |
 |---|---|---|---|
 | 0 | Discovery, docs, architecture | VERIFIED | Product scope and architecture documented. Migration and LAN decisions recorded. |
-| 1 | Tauri shell, React UI shell, SQLite + migrations, nav, design system, theme, errors, logging, settings | IMPLEMENTED (persistence verified; offline-with-network-off, fmt/clippy, Playwright, CI still open: see PROGRESS.md) | Launches offline; DB created in app-data and persists across restarts |
-| 2 | First-launch wizard, library profile, collections/locations/shelves, categories, circulation policies, admin login | IMPLEMENTED (50 Rust + 54 frontend tests pass; not yet clicked through inside the Tauri window) | Admin configures a new library with no code edits |
-| 3 | Catalogue, contributors, subjects, classification, copies, accession, barcodes, search, bulk import (CSV + MARC/Koha) | IMPLEMENTED (103 Rust + 81 frontend tests pass; Koha mapping unverified against a real export; not clicked through in the Tauri window) | One title → many independently managed copies |
-| 4 | Members, issue/return/renew/reserve, due dates, overdue, fines, history | IN PROGRESS (core circulation, cards, photos and Koha patron CSV workflow implemented; desktop verification pending) | Full borrow/return workflow on real records |
-| 5 | Dashboard analytics, reports, PDF/CSV/XLSX, labels, receipts | IN PROGRESS (live dashboard, circulation reports, CSV and due slips available) | Reports match DB; exports open in Excel/PDF readers |
-| 6 | Acquisitions, serials, stock verification, advanced classification, MARC21 | NOT STARTED | Receive PO → records + copies created |
-| 7 | Staff/roles, audit log UI, backup/restore, integrity checks | NOT STARTED | Backup → restore round-trip verified |
-| 7b | **Several computers, one library (LAN mode)**: owner request 2026-11-15 | NOT STARTED | Staff on multiple same-LAN computers see and change the same data using individual accounts and one host, with no internet required |
-| 8 | Installers, CI matrix, signing docs, user docs | NOT STARTED | Per-platform smoke tests passed |
+| 1 | Tauri shell, React UI shell, SQLite + migrations, nav, design system, theme, errors, logging, settings | IMPLEMENTED (hosted acceptance pending) | Launches offline; DB created in app-data and persists across restarts |
+| 2 | First-launch wizard, library profile, collections/locations/shelves, categories, circulation policies, admin login | VERIFIED | Admin configures a new library with no code edits |
+| 3 | Catalogue, contributors, subjects, classification, copies, accession, barcodes, search, bulk import (CSV + MARC/Koha) | VERIFIED | One title → many independently managed copies |
+| 4 | Members, issue/return/renew/reserve, due dates, overdue, fines, history | VERIFIED | Full borrow/return workflow on real records |
+| 5 | Dashboard analytics, reports, PDF/CSV/XLSX, labels, receipts | IMPLEMENTED (hardware acceptance pending) | Reports match DB; exports open in Excel/PDF readers |
+| 6 | Acquisitions, serials, stock verification, advanced classification, MARC21 | VERIFIED | Receive PO → records + copies created |
+| 7 | Staff/roles, audit log UI, backup/restore, integrity checks | VERIFIED | Backup → restore round-trip verified |
+| 7b | **Several computers, one library (LAN mode)**: owner request 2026-11-15 | IMPLEMENTED (real-device and LAN acceptance pending) | Staff on multiple same-LAN computers see and change the same data using individual accounts and one host, with no internet required |
+| 8 | Installers, CI matrix, signing docs, user docs | IMPLEMENTED (hosted Windows and target Ubuntu acceptance pending) | Per-platform smoke tests passed |
 
-> **Open work checklist (added 27 November 2026):** [PENDING_WORK.md](PENDING_WORK.md) lists everything still open apart from Malayalam translation, with the source of each item. Note: the phase statuses above for 6, 7, 7b and 8 are out of date (much of that work exists); see PENDING_WORK.md section 5.
+> **Open work checklist (added 27 November 2026):** [PENDING_WORK.md](PENDING_WORK.md) lists everything still open apart from Malayalam translation, with the source of each item. See PROGRESS.json for the task evidence and release gates.
 
 ## Deferred Koha-parity additions (owner direction, 28 November 2026)
 
@@ -233,7 +233,7 @@ Evidence inspected:
 2. **Vitest runner capacity:** inspect Vitest pool configuration and CI runner limits; use a bounded worker count or a suitable pool, retaining the full test suite.
 3. **Pager assertion:** settle the intended typography (hyphen or en dash) and make component, accessibility test, and translation review source agree.
 4. **Circulation reservation assertion:** inspect the test fixture and current reservation UI flow; determine whether implementation regressed or the test is asserting an obsolete interaction. Update implementation or test only after confirming intended behavior.
-5. **Run all downstream stages:** after the above pass, confirm release smoke checks and Linux/macOS/Windows packaging actually execute and pass. Do not treat skipped jobs as successful verification.
+5. **Run all downstream stages:** after the above pass, confirm release smoke checks and Windows and Linux packaging actually execute and pass. Do not treat skipped jobs as successful verification.
 
 ### Guardrails
 - Keep Node.js pinned to 22.22.2 in both jobs.
@@ -483,3 +483,33 @@ Report documents use English for built-in titles, headings, column labels, and s
 2026-12-01T16:45:26.768Z
 
 Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained. See the [consolidated handoff](SESSION_HANDOFF.md) and [open checklist](PENDING_WORK.md).
+
+## Windows installer rebuilt for member statements and reports
+
+2026-12-02T01:33:58.488Z
+
+The Windows NSIS rebuild succeeded from commit 71d71ba. The installer includes Member Profile Batch 3, polished and simple report designs, and browser-shaped Malayalam source text in report PDFs with English report headings. Installer at src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe, 8550644 bytes, SHA-256 154070112cdd6a70295d6ffa650a7f9f2271917f1316e368638255d8fa974347. All 6 approved icon frames match. The production build, 20 focused frontend tests, and both targeted desktop IPC checks passed. The native print dialog, installed-library walkthrough, and physical printer acceptance remain pending. Next: install on Windows, open the existing library, save a report with a Malayalam title using Export PDF and Save as PDF, and print a fine receipt and the full account statement. The weighted v1 milestone remains macOS and Linux package smoke testing.
+
+## Original report and release-plan gaps corrected in source
+
+2026-12-02T03:17:09.178Z
+
+Added dedicated Department, Catalogue, Available Copies, Issued Loans and Stock Verification reports using the existing English report and export workflows. Added the Phase 1 Playwright smoke tests and CI job, and made missing release packages fail CI. The tracker now leaves broader report-format, physical printer/scanner, hosted CI and large Koha benchmark acceptance open. Scores are recalculated from existing weights. Report and browser tests are running. Next: finish local verification and run the hosted matrix on an authorized CI change.
+
+## Original report coverage verified on desktop and staff HTTP
+
+2026-12-02T03:35:56.499Z
+
+Members by Department, Catalogue, Available Copies, Issued Loans and Stock Verification now appear in Reports with English headings and the shared export controls. Seventeen focused frontend report tests passed. The native data and permission regression passed through desktop IPC and staff HTTP. Workflow YAML checks passed. Both Edge smoke tests passed with exit code 0 on bundled Node 24 using the existing Vite server. An earlier Node 26 run passed both assertions but stalled before its final summary. The production frontend build and strict Rust Clippy passed. Clippy initially found an overly complex type annotation in the OPAC credential query. A local type alias resolved it. Physical print and scanner acceptance, full report-format acceptance, the large Koha benchmark, and hosted CI acceptance remain open. The next release milestone is the hosted package matrix, including macOS and Linux smoke tests. The previous Windows installer predates these changes.
+
+## Scaled Koha import verification
+
+The Koha IPC regression passed the representative MARCXML reconciliation and a scaled synthetic import of 10,000 titles and 20,000 copies. Preview and commit counts agreed with zero failed records. Preview took 17.04 seconds and commit took 107.42 seconds, for 124.46 seconds total. Windows reported a 160.61 MiB peak working set for the test process. The offline Windows installer build and full report-format acceptance review are in progress. Hosted CI for these changes requires approval to publish a branch.
+
+## Large catalogue search check
+
+Reconciled 10,000 Koha titles and 20,000 copies after the catalogue query fix. Preview took 25.71 seconds and commit took 117.36 seconds in the rerun. The title query returned the expected record and both copies in 84.17 ms. The separate memory run measured 160.61 MiB peak process working set. The Windows installer that includes both the print and search fixes is still building, and focused catalogue unit checks are in progress. Hosted CI stays pending under the owner's local-only decision.
+
+## Windows and Linux release scope · 2 December 2026
+
+The v1 desktop release targets Windows and Linux. macOS packaging and native acceptance are outside the release scope. Windows keeps its NSIS installer. Linux keeps Debian and AppImage packages, with native Ubuntu acceptance pending. The retired REL-MAC task and its four points were removed from the active score, with all other task weights preserved. The desktop release gate requires both in-scope platform tasks. The owner’s local-only instruction remains in effect.

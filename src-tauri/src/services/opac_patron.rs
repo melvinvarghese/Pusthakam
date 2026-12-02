@@ -331,7 +331,8 @@ pub fn authenticate(conn: &Connection, input: &PatronLoginInput) -> AppResult<i6
             "Enter your member number or username, plus your password, PIN, or phone/email.".into(),
         ));
     }
-    let row: Option<(i64, Option<String>, Option<String>, Option<String>)> = conn
+    type Credentials = (i64, Option<String>, Option<String>, Option<String>);
+    let row: Option<Credentials> = conn
         .query_row(
             "SELECT id, email, phone, opac_password_hash
              FROM members

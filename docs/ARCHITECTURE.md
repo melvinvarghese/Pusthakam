@@ -57,7 +57,7 @@ Backup: `rusqlite::backup` (online backup API) to a temp file → `PRAGMA integr
 - Barcodes: Code 128 SVG generated in Rust (testable, offline). USB scanners act as keyboard input; scan fields are plain inputs with Enter-to-submit.
 
 ## 9. Packaging
-Tauri bundler: NSIS/MSI (Windows), `.app`/DMG (macOS), AppImage/deb/rpm (Linux). GitHub Actions matrix builds per OS. A platform is "supported" only after it is built and smoke-tested on that OS.
+Tauri bundler: NSIS (Windows) and Debian/AppImage packages (Linux). GitHub Actions builds both release targets. A platform is "supported" only after it is built and smoke-tested on that OS.
 
 ## 10. Modularity of library types
 One core. Library **profile** (school, college, …) seeds defaults (member categories, policies, fields) at setup; everything remains editable configuration. Optional modules (acquisitions, serials) are toggled by `application_settings` and hidden from navigation when off.

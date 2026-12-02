@@ -34,6 +34,7 @@ Build success ≠ working app. Domain logic is pure and unit-tested; database be
 
 ## Acceptance gates
 - CI: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`, `npm run typecheck`, `npm run lint`, `npm test`, Playwright smoke.
+- Browser smoke: install Chromium with `npx playwright install chromium`, then run `npm run test:browser`. The suite opens first-run setup and a catalogue record using synthetic Vite preview data. On Windows, `$env:PUSTHAKAM_SMOKE_EDGE='1'` uses installed Edge.
 - A requirement becomes VERIFIED only after its mapped tests ran green and results are recorded in PROGRESS.md.
 - Platform support claims require a build + smoke test on that OS.
 

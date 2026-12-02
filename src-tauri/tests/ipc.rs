@@ -2975,12 +2975,15 @@ fn koha_bibliographic_migration_reconciliation_and_benchmark() {
     assert_eq!(c3a["callNumber"], "894.8123 BAS");
 
     // 2. Large Export Migration Benchmark
-    // Construct a synthetic 200-record / 400-copy Koha MARCXML export in memory
+    let record_count: usize = std::env::var("PUSTHAKAM_KOHA_BENCHMARK_RECORDS")
+        .map(|value| value.parse().expect("expected a benchmark record count"))
+        .unwrap_or(200);
+    assert!((1..=99_999).contains(&record_count));
     let mut large_xml = String::with_capacity(512 * 1024);
     large_xml.push_str(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<collection xmlns=\"http://www.loc.gov/MARC21/slim\">\n",
     );
-    for i in 1..=200 {
+    for i in 1..=record_count {
         use std::fmt::Write;
         write!(
             large_xml,
@@ -3016,8 +3019,8 @@ fn koha_bibliographic_migration_reconciliation_and_benchmark() {
     let bench_preview = h.ok("import_preview", request(&large_xml));
     let preview_duration = t0.elapsed();
 
-    assert_eq!(bench_preview["totals"]["records"], 200);
-    assert_eq!(bench_preview["totals"]["copies"], 400);
+    assert_eq!(bench_preview["totals"]["records"], record_count);
+    assert_eq!(bench_preview["totals"]["copies"], record_count * 2);
 
     let t1 = Instant::now();
     let bench_report = h.ok(
@@ -3029,15 +3032,27 @@ fn koha_bibliographic_migration_reconciliation_and_benchmark() {
     );
     let commit_duration = t1.elapsed();
 
-    assert_eq!(bench_report["createdRecords"], 200);
-    assert_eq!(bench_report["copiesAdded"], 400);
+    assert_eq!(bench_report["createdRecords"], record_count);
+    assert_eq!(bench_report["copiesAdded"], record_count * 2);
     assert_eq!(bench_report["failedRecords"], 0);
 
     let total_duration = t0.elapsed();
     println!(
-        "KOHA_BENCHMARK: 200 records / 400 copies. Preview: {:?}, Commit: {:?}, Total: {:?}",
-        preview_duration, commit_duration, total_duration
+        "KOHA_BENCHMARK: {record_count} records / {} copies. Preview: {preview_duration:?}, Commit: {commit_duration:?}, Total: {total_duration:?}",
+        record_count * 2
     );
+
+    let search_start = Instant::now();
+    let search = h.ok(
+        "catalogue_search",
+        json!({"query": {"text": format!("Benchmark Volume {record_count}"), "page": 1, "pageSize": 10}}),
+    );
+    println!(
+        "KOHA_BENCHMARK: Catalogue search: {:?}",
+        search_start.elapsed()
+    );
+    assert_eq!(search["total"], 1);
+    assert_eq!(search["rows"][0]["totalCopies"], 2);
 }
 
 #[test]
@@ -5371,6 +5386,84 @@ fn lan_full_workflow_via_ipc() {
                 }
             })
         ),
+        "PERMISSION_DENIED"
+    );
+}
+
+#[test]
+fn original_report_snapshots_match_live_data_and_require_permission() {
+    let h = Harness::new();
+    assert_eq!(
+        h.code("reports_department_summary", json!({})),
+        "AUTH_FAILED"
+    );
+    assert_eq!(
+        h.code("reports_snapshot", json!({"kind":"catalogue"})),
+        "AUTH_FAILED"
+    );
+    h.ok("complete_setup", setup_body());
+    {
+        let state = h.webview.state::<AppState>();
+        state.conn().unwrap().execute_batch(
+            "INSERT INTO members (id, member_number, name, category_id, expires_on, department)
+             SELECT 100, 'T-100', 'Current reader', min(id), '2099-01-01', 'Physics' FROM member_categories;
+             INSERT INTO members (id, member_number, name, category_id, expires_on, department)
+             SELECT 101, 'T-101', 'Expired reader', min(id), '2000-01-01', ' physics ' FROM member_categories;
+             INSERT INTO members (id, member_number, name, category_id, expires_on, archived_at)
+             SELECT 102, 'T-102', 'Archived reader', min(id), '2099-01-01', '2026-01-01' FROM member_categories;
+             INSERT INTO bibliographic_records (id,title) VALUES (100,'History'), (101,'Other title');
+             UPDATE bibliographic_records SET archived_at = '2026-01-01' WHERE id=101;
+             INSERT INTO physical_items (id,record_id,accession_no,barcode,item_category_id,status)
+             SELECT 100,100,'AC-100','B-100',min(id),'available' FROM item_categories;
+             INSERT INTO physical_items (id,record_id,accession_no,barcode,item_category_id,status)
+             SELECT 101,100,'AC-101','B-101',min(id),'on_loan' FROM item_categories;
+             INSERT INTO physical_items (id,record_id,accession_no,barcode,item_category_id,status)
+             SELECT 102,101,'AC-102','B-102',min(id),'available' FROM item_categories;
+             INSERT INTO loans (item_id,member_id,item_category_id,issued_by,issued_at,due_on)
+             SELECT 101,100,(SELECT min(id) FROM item_categories),min(id),'2026-12-01T10:00:00Z','2026-12-15' FROM staff_users;
+             INSERT INTO stock_checks (id,location_id,location_name,started_at,started_by)
+             SELECT 100,min(id),'Main','2026-12-01T10:00:00Z',(SELECT min(id) FROM staff_users) FROM locations;
+             INSERT INTO stock_check_expected VALUES (100,100,'B-100','AC-100','History');
+             INSERT INTO stock_check_scans (check_id,barcode,matched,scanned_by)
+             SELECT 100,'UNKNOWN',0,min(id) FROM staff_users;",
+        ).unwrap();
+    }
+    assert_eq!(
+        h.ok("reports_department_summary", json!({})),
+        json!([
+            {"department":"Physics","current":1,"expired":1,"archived":0,"total":2},
+            {"department":null,"current":0,"expired":0,"archived":1,"total":1}
+        ])
+    );
+    assert_eq!(
+        h.ok("reports_snapshot", json!({"kind":"catalogue"})),
+        json!([["History", "", "", "2"]])
+    );
+    assert_eq!(
+        h.ok("reports_snapshot", json!({"kind":"available"})),
+        json!([["History", "AC-100", "B-100", "", ""]])
+    );
+    assert_eq!(
+        h.ok("reports_snapshot", json!({"kind":"issued"}))[0][3],
+        "Current reader"
+    );
+    assert_eq!(
+        h.ok("reports_snapshot", json!({"kind":"stockChecks"})),
+        json!([["Main", "", "2026-12-01", "Open", "1", "0", "1", "1"]])
+    );
+    {
+        let state = h.webview.state::<AppState>();
+        state.conn().unwrap().execute(
+            "DELETE FROM role_permissions WHERE role_id=(SELECT role_id FROM staff_users WHERE username='admin')
+             AND permission_id=(SELECT id FROM permissions WHERE code='reports.read')", [],
+        ).unwrap();
+    }
+    assert_eq!(
+        h.code("reports_department_summary", json!({})),
+        "PERMISSION_DENIED"
+    );
+    assert_eq!(
+        h.code("reports_snapshot", json!({"kind":"issued"})),
         "PERMISSION_DENIED"
     );
 }

@@ -6,12 +6,12 @@
 | KI-002 | Low | `git` not on PATH. GitHub Desktop's bundled git works (path in CLAUDE.md). | Workaround |
 | KI-003 | Info | Node v26 is very new; everything passes with it. | Monitoring |
 | KI-004 | Medium | Commands were unauthenticated. Now every data command checks the signed-in user's permission in Rust (verified by IPC tests). Only `setup_status`, `complete_setup` (works once), `login`, `logout`, `current_session` and `app_info` work signed out. | RESOLVED 2026-11-15 |
-| KI-005 | Low | App icon is a generated placeholder and does not match the Spine Label brand mark. Needs a final icon before release. | Open |
+| KI-005 | Low | Approved teal P logo generated into the app icons on 23 November 2026. | Resolved |
 | KI-006 | Low | `npm audit` reports moderate advisories in dev dependencies; review before release. | Open |
 | KI-007 | Low | `C:` has under 10 GB free; build output goes to D: via `CARGO_TARGET_DIR`. | Monitoring |
 | KI-008 | Low | Without `?preview`, a plain browser shows "Open Pusthakam as an app" (backend only exists in the desktop app). Intended. | Accepted |
 | KI-009 | Low | Vermilion class-8 label band sits near the red overdue colour; re-check when real catalogue data arrives. | Watch |
-| KI-010 | Low | `cargo fmt`/`clippy`, Playwright tests and CI are not set up yet. | Open |
+| KI-010 | Low | Formatting, Clippy and Playwright are configured in CI. A hosted run is pending. | Acceptance pending |
 | KI-011 | Medium | Staff management and account unlock are implemented. Administrator recovery requires a one-use code generated while signed in. | Implemented |
 | KI-012 | Low | Currency amounts assume 2 decimal places (minor units = 1/100). Currencies with other exponents (e.g. JPY) are not handled. | Open |
 | KI-013 | Low | Account lockout is per account (5 failures, 5 minutes). There is no separate rate limit for unknown usernames; acceptable for a local desktop app. | Accepted |
@@ -19,7 +19,7 @@
 | KI-015 | Medium | Koha import follows Koha's default MARC21 framework (952 subfields) as documented, but has not been tried on a real Koha export. A customised framework may use other subfields. The preview always shows what will be imported. | Open: needs a sample file |
 | KI-016 | Low | Import supports ISO 2709 MARC (UTF-8) and CSV. MARCXML, JSON, XLSX and MARC-8 encoded files are not supported yet. Non-UTF-8 text is read as Latin-1 and flagged. | Open |
 | KI-017 | Low | Publisher and author authority records, subject hierarchies and bulk edit/delete are not built (Phase 6). Subjects are flat headings; publishers are plain text. | Open |
-| KI-018 | Low | Import has not been benchmarked on very large files; the whole file is held in memory until confirmed (limit 100 MB). | Open |
+| KI-018 | Low | 10,000-record Koha import and catalogue search benchmarked on 2 December 2026. Import still retains the file until confirmation (100 MB limit). | Benchmarked |
 | KI-019 | Low | Imported locations, collections and item categories are named after the source codes (for example MAIN, BK); rename them in Library Settings. A code-to-name mapping step is not built. | Open |
 | KI-020 | Low | The Accession Register supports batch label sheets on plain paper or full-sheet label stock. Preset die-cut layouts and physical printer and scanner checks remain. | Open |
 | KI-021 | Low | Setup sidebar now fills the app viewport; reveal wrapper and wizard height corrected. All three steps checked in real Chrome at 1366x705 and 1024x480, with reachable navigation and no horizontal overflow. | RESOLVED 2026-11-24; Windows owner walkthrough pending |
@@ -31,9 +31,9 @@
 | KI-028 | High | Same-network staff pages and API use plain HTTP; staff passwords and session cookies cross Wi-Fi unencrypted. DECISIONS D-026 promised an encrypted LAN API. See S-R02. Added by review 2026-11-27. | Open: owner decision needed |
 | KI-029 | Medium | Retired pairing, bearer-token staff/circulation and unauthenticated fingerprint routes removed from embedded HTTP server; current staff gateway retained. See S-R03. | Resolved: verified 1 December 2026 with `test_embedded_http_server_serves_no_legacy_staff_api` and `browser_logins_rotate_cookies_and_keep_permissions_and_logout_separate`; invalid GET-body test fixture corrected, production code unchanged. |
 | KI-030 | Medium | No licence: no LICENSE file and no licence field in `package.json` or `Cargo.toml`. See S-R04. Added by review 2026-11-27. | Open |
-| KI-031 | Medium | USER_MANUAL describes unbuilt packages (MSIX, Universal DMG), wrong macOS minimum (12 vs 10.15 in tauri.conf.json), an immediate restore (actual: queued for next start), "rolling" backups and placeholder signing commands. See S-R06. Added by review 2026-11-27. | Open |
-| KI-032 | Low | Status docs stale: README lists Acquisitions & serials as Planned; roadmap phases 6-8 NOT STARTED; KI-005 and KI-010 below are out of date; PROGRESS.md/PROGRESS.json/SESSION_HANDOFF.md are too large to use. See S-R07. Added by review 2026-11-27. | Open |
-| KI-033 | Low | CI Windows and macOS package smoke tests are skipped silently when no package is found (`if ($installer)`, `if [ -f "$DMG_FILE" ]`). See S-R10. Added by review 2026-11-27. | Open |
+| KI-031 | Medium | USER_MANUAL describes an immediate restore (actual: queued for next start), "rolling" backups and placeholder signing commands. See S-R06. Added by review 2026-11-27. | Open |
+| KI-032 | Low | README and roadmap statuses are current as of 2 December 2026. Trimming the progress and handoff history remains open. See S-R07. | Open |
+| KI-033 | Low | CI smoke steps now fail when the Windows NSIS installer or Linux Debian package is missing. A hosted run is pending. | Acceptance pending |
 
 KI-024 live diagnosis 25 November 2026: host all-interface listener and both portals respond200. Active trusted Wi-Fi is still classified Public; explicit Public TCP Block matches the installed running executable, and its Allow rule is Private only. Administrator launch failed0xc0000142. Set trusted connection Private through Windows Settings and recheck actual second device; not yet resolved.
 
@@ -48,8 +48,8 @@ Owner reported OPAC and staff were not optimized on phones. The fresh compiled a
 ## Review notes, 27 November 2026 (Claude)
 
 Read-only review; owner to confirm before changing statuses above.
-- KI-005 looks resolved: `src-tauri/icons/` were regenerated from the approved teal P logo on 23 November 2026 (`tools/generate-brand-icons.ps1`). Confirm and mark RESOLVED.
-- KI-010 is partly out of date: `.github/workflows/ci.yml` runs `cargo fmt --check`, Clippy, tests and package builds. Playwright tests are still not in CI.
+- KI-005 resolved. The repository includes the approved teal P icons generated on 23 November 2026.
+- KI-010 updated 2 December 2026. The workflow configures Playwright alongside formatting, Clippy, tests and package builds. Hosted execution remains open.
 - New issues KI-027 to KI-033 above come from this review; proposed fixes are in SUGGESTIONS.md under "Release-readiness review: 27 November 2026".
 
 

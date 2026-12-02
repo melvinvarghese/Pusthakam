@@ -103,6 +103,8 @@ macro_rules! app_handlers {
             $crate::commands::reports::reports_stock_by_location,
             $crate::commands::reports::reports_fine_summary,
             $crate::commands::reports::reports_member_summary,
+            $crate::commands::reports::reports_department_summary,
+            $crate::commands::reports::reports_snapshot,
             $crate::commands::reports::reports_catalogue_growth,
             $crate::commands::reports::reports_overdues_list,
             $crate::commands::reports::reports_accession_list,

@@ -1,22 +1,23 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-01T16:45:26.768Z",
-  "currentPhase": "5",
+  "lastUpdated": "2026-12-02T04:52:16.643Z",
+  "currentPhase": "8",
   "currentTask": {
-    "title": "Malayalam report PDF rendering verified in Edge",
+    "title": "Ubuntu source handoff prepared",
     "status": "implemented",
-    "detail": "Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained."
+    "detail": "Prepared target/ubuntu-handoff/Pusthakam-Ubuntu-source.tar.gz with the current local source, lockfiles, Ubuntu build/install script, and instructions. The archive contains 354 files and is 1,623,805 bytes. SHA-256 fbc40600a3e27b62efdf48d8b3ede9ffec027030a4155b6b15c3dacc1e4529e6. Bash syntax and the frontend build from a fresh archive extraction passed on Windows. No Debian artifact or Ubuntu build environment was available locally. Next, copy the archive to the Ubuntu desktop, install the toolchain described in docs/UBUNTU_INSTALL.md, run the script, and verify setup, sign-in and restart persistence. No changes were published.",
+    "taskId": "REL-LINUX"
   },
   "nextMilestone": {
-    "title": "macOS and Linux package smoke tests",
-    "detail": "Verify macOS DMG and Linux Debian/AppImage packaging and smoke testing workflows on target runners.",
-    "nextTaskId": "REL-MAC"
+    "title": "Native Linux package smoke test",
+    "detail": "Build Debian and AppImage packages and verify rendered setup, sign-in, restart and persistence on target Ubuntu. Run the hosted Windows and Linux matrix when the owner publishes the workflow.",
+    "nextTaskId": "REL-LINUX"
   },
   "totals": {
-    "overall": 96.7,
+    "overall": 93.4,
     "implementation": 100,
-    "verification": 97,
-    "releaseReadiness": 76
+    "verification": 95.5,
+    "releaseReadiness": 48
   },
   "phases": [
     {
@@ -591,7 +592,9 @@
         "src-tauri/src/services/import/marc.rs parsing Koha 952 fields (accession , barcode , call number , branch /, shelf , collection , item type , vendor , date , price , lost , withdrawn , damaged , not-for-loan )."
       ],
       "verificationEvidence": [
-        "koha-bibliographic-reconciliation-and-benchmark-2026-11-21"
+        "koha-bibliographic-reconciliation-and-benchmark-2026-11-21",
+        "pending-1796183727760-0",
+        "pending-1796185814112-0"
       ],
       "verificationNeeded": []
     },
@@ -1094,7 +1097,9 @@
         "member-summary",
         "operational-reports-coverage",
         "full-suite-2026-11-20-afternoon",
-        "vitest-2026-11-20-afternoon"
+        "vitest-2026-11-20-afternoon",
+        "original-plan-1796182556503-0",
+        "original-plan-1796182556503-1"
       ],
       "verificationNeeded": [],
       "verificationNotes": "Fine summary, catalogue growth, member summary and operational reports all automated in ipc tests and vitest. Multi-page print preview under large data deferred to production data session."
@@ -1131,7 +1136,9 @@
         "batch3-check-1796131538326-0",
         "batch3-final-report-1796131617186",
         "ml-pdf-1796141574328-0",
-        "ml-pdf-1796141574328-3"
+        "ml-pdf-1796141574328-3",
+        "pending-1796185295932-0",
+        "pending-1796185295932-1"
       ],
       "verificationNeeded": [],
       "verificationNotes": "XLSX and PDF report generation automated in test_generate_xlsx / test_generate_pdf unit tests (144 lib tests pass). Polished design mode and owner visual verification deferred to future design sprint."
@@ -1197,7 +1204,7 @@
       "phase": "5",
       "module": "printing",
       "weight": 3,
-      "status": "verified",
+      "status": "implemented",
       "title": "Physical printer and USB scanner acceptance",
       "requirements": [
         "REQ-PRN"
@@ -1218,7 +1225,9 @@
         "fine-receipt-inventory-ui",
         "labels-heading-and-search-execution"
       ],
-      "verificationNeeded": []
+      "verificationNeeded": [
+        "Print a label, member card and due slip on a physical printer and scan the printed barcodes on a USB keyboard-wedge scanner."
+      ]
     },
     {
       "id": "ACQ-ORDER",
@@ -1648,34 +1657,10 @@
         "phase2-windows-settings-restart",
         "windows-interactive-setup-completed",
         "windows-issue-return",
-        "phase1-offline-windows-walkthrough"
+        "phase1-offline-windows-walkthrough",
+        "win-dec2-1796175238497-0"
       ],
       "verificationNeeded": []
-    },
-    {
-      "id": "REL-MAC",
-      "phase": "8",
-      "module": "release",
-      "weight": 4,
-      "status": "implemented",
-      "title": "macOS package and native smoke test",
-      "requirements": [
-        "V1-RELEASE"
-      ],
-      "acceptanceCriteria": [
-        "Install, launch, configure, restart and uninstall the packaged app on macOS."
-      ],
-      "sourceEvidence": [
-        "src-tauri/tauri.conf.json configures macOS bundle with minimumSystemVersion 10.15 and icon.icns.",
-        ".github/workflows/ci.yml configures macos-latest release runner building macOS DMG and App bundle.",
-        "docs/USER_MANUAL.md Section 1.2 documents macOS installation (.dmg drag-to-Applications), Gatekeeper quarantine clearance, and uninstallation."
-      ],
-      "verificationEvidence": [
-        "baseline-build"
-      ],
-      "verificationNeeded": [
-        "Run native macOS launch, setup, restart and uninstallation walkthrough on macOS runner."
-      ]
     },
     {
       "id": "REL-LINUX",
@@ -1693,7 +1678,7 @@
       "sourceEvidence": [
         "src-tauri/tauri.conf.json configures Linux Debian packaging with dependencies libwebkit2gtk-4.1-0, libssl3, and libayatana-appindicator3-1.",
         ".github/workflows/ci.yml configures ubuntu-22.04 runner building Debian (.deb) and AppImage packages.",
-        "docs/USER_MANUAL.md Section 1.3 documents Linux installation (apt/dpkg and AppImage), desktop integration, and uninstallation.",
+        "docs/USER_MANUAL.md documents Linux installation (apt/dpkg and AppImage), desktop integration, and uninstallation.",
         "tools/release/linux-package-smoke.sh requires a Debian package, verifies assets, runs isolated startup/restart and uninstalls.",
         "tools/release/linux-launch-smoke.py validates process survival and migrated database integrity using isolated XDG directories."
       ],
@@ -1710,7 +1695,7 @@
       "phase": "8",
       "module": "release",
       "weight": 5,
-      "status": "verified",
+      "status": "implemented",
       "title": "Automated release quality checks",
       "requirements": [
         "V1-RELEASE"
@@ -1720,7 +1705,7 @@
         "Build the package matrix for the claimed operating systems."
       ],
       "sourceEvidence": [
-        ".github/workflows/ci.yml defines automated GitHub Actions pipeline executing frontend lint, typecheck, vitest tests, progress validation, Cargo Clippy with -D warnings, Rust unit and IPC integration tests, security tests, and multi-platform packaging matrix (Windows, macOS, Linux).",
+        ".github/workflows/ci.yml defines automated GitHub Actions pipeline executing frontend lint, typecheck, vitest tests, progress validation, Cargo Clippy with -D warnings, Rust unit and IPC integration tests, security tests, and multi-platform packaging matrix (Windows and Linux).",
         "npm scripts typecheck, lint, test, progress:validate, and cargo clippy are all tested and passing locally."
       ],
       "verificationEvidence": [
@@ -1730,7 +1715,9 @@
         "clippy-clean-and-ci-workflow-2026-11-20",
         "automated-ci-quality-pipeline-2026-11-20"
       ],
-      "verificationNeeded": []
+      "verificationNeeded": [
+        "Run the updated hosted quality and package jobs for Windows and Linux and confirm artifact enforcement."
+      ]
     },
     {
       "id": "REL-DOCS",
@@ -1773,7 +1760,6 @@
       "weight": 24,
       "taskIds": [
         "REL-WIN",
-        "REL-MAC",
         "REL-LINUX"
       ]
     },
@@ -1827,6 +1813,230 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "pending-1796187136652-0",
+      "at": "2026-12-02T04:52:16.643Z",
+      "title": "Ubuntu handoff archive and frontend verification",
+      "check": "Python tar allowlist and extraction; Git Bash bash -n tools/release/install-ubuntu.sh; npm.cmd --prefix <extracted source> run build",
+      "outcome": "passed",
+      "result": "354 source files passed path and file type checks. Archive extraction and build passed. Ubuntu native build and installation remain pending."
+    },
+    {
+      "id": "windows-linux-release-scope-1796186398368",
+      "at": "2026-12-02T04:39:58.366Z",
+      "title": "Windows and Linux release scope validation",
+      "check": "Parse CI workflow with js-yaml and assert Windows NSIS and Linux Debian/AppImage matrix; Python release smoke tests with Git Bash; Bash syntax check; progress:validate",
+      "outcome": "passed",
+      "result": "Workflow has two package jobs, no macOS step/artifact, and mandatory artifact upload. Four Linux smoke tooling tests passed. Native Ubuntu and hosted Windows/Linux execution remain pending."
+    },
+    {
+      "id": "pending-1796186149278-0",
+      "at": "2026-12-02T04:35:49.265Z",
+      "title": "Final Windows package with print and search fixes",
+      "check": "CARGO_NET_OFFLINE=true npm.cmd run build:windows; PE MZ signature; Get-FileHash -Algorithm SHA256",
+      "outcome": "passed",
+      "result": "NSIS packaged successfully and verified as Windows PE. 8537578 bytes, SHA-256 5fe83f5b5823c8478ea3819eed1e091bd8ff612a7f3f146a99abe50ead124045. Native installation remains pending."
+    },
+    {
+      "id": "pending-1796186149278-1",
+      "at": "2026-12-02T04:35:49.265Z",
+      "title": "Complete desktop IPC suite with final search query",
+      "check": "Compiled desktop IPC test executable --test-threads=4",
+      "outcome": "passed",
+      "result": "42 tests passed, including standard Koha fixture, report snapshots and save permissions."
+    },
+    {
+      "id": "pending-1796185973296-0",
+      "at": "2026-12-02T04:32:53.286Z",
+      "title": "Catalogue regression suite and Rust lint",
+      "check": "cargo test --offline --manifest-path src-tauri/Cargo.toml --lib services::catalogue::tests; cargo clippy --offline --manifest-path src-tauri/Cargo.toml -- -D warnings; cargo fmt --manifest-path src-tauri/Cargo.toml -- --check; git diff --check",
+      "outcome": "passed",
+      "result": "19 catalogue tests passed. Strict Clippy, formatting and diff checks exited 0."
+    },
+    {
+      "id": "pending-1796185814112-0",
+      "at": "2026-12-02T04:30:14.093Z",
+      "title": "Scaled IPC Koha import and catalogue search after query fix",
+      "check": "PUSTHAKAM_KOHA_BENCHMARK_RECORDS=10000 cargo test --offline --manifest-path src-tauri/Cargo.toml --test ipc koha_bibliographic_migration_reconciliation_and_benchmark -- --nocapture",
+      "outcome": "passed",
+      "result": "10000 titles and 20000 copies, zero failures. Preview 25.71 s, commit 117.36 s, single matching title with two copies in 84.17 ms."
+    },
+    {
+      "id": "pending-1796185573912-0",
+      "at": "2026-12-02T04:26:13.899Z",
+      "title": "Scaled import followed by baseline catalogue title search",
+      "check": "PUSTHAKAM_KOHA_BENCHMARK_RECORDS=10000 cargo test --offline --manifest-path src-tauri/Cargo.toml --test ipc koha_bibliographic_migration_reconciliation_and_benchmark -- --nocapture",
+      "outcome": "incomplete",
+      "result": "Import verified in 104.62 s. Title search ran for more than three minutes after commit and was stopped."
+    },
+    {
+      "id": "pending-1796185573912-1",
+      "at": "2026-12-02T04:26:13.899Z",
+      "title": "Reproduced and corrected expensive SQLite query plan",
+      "check": "SQLite EXPLAIN QUERY PLAN and one-hit count against a 10000-title FTS5 fixture",
+      "outcome": "passed",
+      "result": "Old plan scanned catalogue records with an FTS virtual table left join. Revised plan materialized FTS matches and searched the records primary key. One hit returned in 0.013 seconds in the standalone query."
+    },
+    {
+      "id": "pending-1796185295932-0",
+      "at": "2026-12-02T04:21:35.922Z",
+      "title": "Full digital report acceptance after barcode fix",
+      "check": "Production staff UI with synthetic report rows, actual staff export commands and Edge CDP Page.printToPDF; openpyxl, pdfplumber, Poppler; npm.cmd test -- src/features/reports; npm.cmd run lint",
+      "outcome": "passed",
+      "result": "15 reports and two designs produced 30 exact workbook reconciliations, 30 native PDFs, and 30 browser print PDFs. Printed DOM counts and identifiers matched export arguments. Rasterized 110 first and last pages and checked printed layouts including the corrected barcode columns. Seventeen frontend tests and ESLint passed."
+    },
+    {
+      "id": "pending-1796185295932-1",
+      "at": "2026-12-02T04:21:35.922Z",
+      "title": "Final Windows NSIS installer with barcode print parity",
+      "check": "CARGO_NET_OFFLINE=true npm.cmd run build:windows; Get-FileHash -Algorithm SHA256; PE MZ signature",
+      "outcome": "passed",
+      "result": "Build exited 0 and current NSIS signature and checksum verified. 8534088 bytes; SHA-256 a8fc19b64a14c63007f4bcebb6dbee81242005df2f20634d08326e82563d98b6. Installation and real hardware acceptance pending."
+    },
+    {
+      "id": "pending-1796184568835-0",
+      "at": "2026-12-02T04:09:28.827Z",
+      "title": "First isolated browser export acceptance",
+      "check": "Production staff UI, Windows Edge CDP, synthetic report fixtures and real staff export commands; openpyxl, pdfplumber and Poppler",
+      "outcome": "failed",
+      "result": "All 90 files generated and workbooks reconciled. Overdue print lacked member/item barcode columns and Accession print lacked item barcode. Several other short identifiers wrapped across lines. An initial harness attempt timed out at a viewport-dependent signed-in header; desktop viewport corrected it."
+    },
+    {
+      "id": "pending-1796184421704-0",
+      "at": "2026-12-02T04:07:01.694Z",
+      "title": "Local Windows NSIS installer rebuild",
+      "check": "CARGO_NET_OFFLINE=true npm.cmd run build:windows; Get-FileHash -Algorithm SHA256; PE MZ signature",
+      "outcome": "passed",
+      "result": "Production frontend, optimized Rust and NSIS build passed. Pusthakam_0.1.0_x64-setup.exe is 8534996 bytes; SHA-256 2855e64c40036fdfa4d6052e451b7290ad15105b8ebfa34be23969c78bfa585."
+    },
+    {
+      "id": "pending-1796184421704-1",
+      "at": "2026-12-02T04:07:01.694Z",
+      "title": "Release smoke regression checks",
+      "check": "python -m unittest discover -s tools/release -p 'test_*.py' -v; Git Bash bash -n tools/release/linux-package-smoke.sh; cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+      "outcome": "passed",
+      "result": "Four unit tests passed with Git Bash on PATH, including missing package failure. Wrapper syntax and Rust formatting passed. No target Linux installer executed."
+    },
+    {
+      "id": "pending-1796183727760-0",
+      "at": "2026-12-02T03:55:27.693Z",
+      "title": "Scaled Koha MARCXML reconciliation and memory",
+      "check": "cargo test --offline --manifest-path src-tauri/Cargo.toml --test ipc --no-run; PUSTHAKAM_KOHA_BENCHMARK_RECORDS=10000 compiled IPC test --exact koha_bibliographic_migration_reconciliation_and_benchmark --nocapture; PowerShell PeakWorkingSet64",
+      "outcome": "passed",
+      "result": "Representative sample reconciled. Scaled preview and commit each matched 10000 records and 20000 copies, zero failures. Preview 17.04 s, commit 107.42 s, total 124.46 s. Peak working set 168411136 bytes."
+    },
+    {
+      "id": "original-plan-clippy-fail-1796183245257",
+      "at": "2026-12-02T03:47:25.238Z",
+      "title": "Initial strict Rust lint",
+      "check": "cargo clippy --offline --manifest-path src-tauri/Cargo.toml -- -D warnings",
+      "outcome": "failed",
+      "result": "Clippy flagged the existing credential query tuple annotation in opac_patron.rs for type_complexity."
+    },
+    {
+      "id": "original-plan-clippy-pass-1796183245257",
+      "at": "2026-12-02T03:47:25.238Z",
+      "title": "Strict Rust lint after alias fix",
+      "check": "cargo clippy --offline --manifest-path src-tauri/Cargo.toml -- -D warnings",
+      "outcome": "passed",
+      "result": "Clippy exited 0 after naming the credential tuple type. Rust formatting also passed."
+    },
+    {
+      "id": "original-plan-edge-1796183110470",
+      "at": "2026-12-02T03:45:10.400Z",
+      "title": "Edge smoke suite passed",
+      "check": "PUSTHAKAM_SMOKE_EDGE=1 bundled Node 24 node_modules/@playwright/test/cli.js test --reporter=list",
+      "outcome": "passed",
+      "result": "Both tests passed and command exited 0 using the existing Vite server. Hosted Chromium remains pending."
+    },
+    {
+      "id": "original-plan-build-1796182916311",
+      "at": "2026-12-02T03:41:56.175Z",
+      "title": "Frontend production build",
+      "check": "npm.cmd run build",
+      "outcome": "passed",
+      "result": "TypeScript and Vite production build passed."
+    },
+    {
+      "id": "original-plan-smoke-1796182916311",
+      "at": "2026-12-02T03:41:56.175Z",
+      "title": "Local Edge smoke assertions and runner shutdown",
+      "check": "PUSTHAKAM_SMOKE_EDGE=1 npm.cmd run test:browser -- --reporter=list",
+      "outcome": "incomplete",
+      "result": "Setup and catalogue both reported ok. The Windows Playwright command hung during shutdown."
+    },
+    {
+      "id": "original-plan-1796182556503-0",
+      "at": "2026-12-02T03:35:56.499Z",
+      "title": "Reports frontend",
+      "check": "npm.cmd test -- src/features/reports; npm.cmd run typecheck; npm.cmd run lint",
+      "outcome": "passed",
+      "result": "17 report tests passed. TypeScript and ESLint passed."
+    },
+    {
+      "id": "original-plan-1796182556503-1",
+      "at": "2026-12-02T03:35:56.499Z",
+      "title": "Report snapshots and permissions on desktop and staff HTTP",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc original_report_snapshots_match_live_data_and_require_permission; compiled test executable repeated with PUSTHAKAM_TEST_TRANSPORT=http",
+      "outcome": "passed",
+      "result": "One native regression passed on each transport."
+    },
+    {
+      "id": "original-plan-1796182556503-2",
+      "at": "2026-12-02T03:35:56.499Z",
+      "title": "Workflow YAML and formatting",
+      "check": "Parse .github/workflows/ci.yml with js-yaml, assert Playwright and missing-artifact settings; cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+      "outcome": "passed",
+      "result": "Workflow parsed. Both assertions and Rust formatting passed."
+    },
+    {
+      "id": "original-plan-1796182556503-3",
+      "at": "2026-12-02T03:35:56.499Z",
+      "title": "Initial Windows Edge browser smoke",
+      "check": "PUSTHAKAM_SMOKE_EDGE=1 npm.cmd run test:browser",
+      "outcome": "failed",
+      "result": "Initial run timed out with Vite watcher EBUSY during compilation. Added an ignore for the Rust target directory. A subsequent run progressed to catalogue and was interrupted after it did not exit cleanly."
+    },
+    {
+      "id": "original-plan-1796181429183-0",
+      "at": "2026-12-02T03:17:09.178Z",
+      "title": "Initial Playwright dependency download",
+      "check": "npm.cmd install --save-dev --save-exact @playwright/test@1.58.2 --no-audit --no-fund --fetch-retries=0",
+      "outcome": "failed",
+      "result": "Sandboxed npm fetch returned EACCES. Authorized retry installed the pinned dependency."
+    },
+    {
+      "id": "win-dec2-1796175238497-0",
+      "at": "2026-12-02T01:33:58.488Z",
+      "title": "Rebuilt Windows NSIS installer",
+      "check": "npm.cmd run build:windows; Windows PE resource comparison and SHA-256",
+      "outcome": "passed",
+      "result": "Optimized Rust build completed in 7m48s. NSIS wrote the x64 installer. 8550644 bytes, SHA-256 154070112cdd6a70295d6ffa650a7f9f2271917f1316e368638255d8fa974347, all 6 approved icon frames matched without launching the installer."
+    },
+    {
+      "id": "win-dec2-1796175238497-1",
+      "at": "2026-12-02T01:33:58.488Z",
+      "title": "Windows release report and member IPC checks",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc reports_save_export_checks_permission_and_payload_before_dialog; cargo test --manifest-path src-tauri/Cargo.toml --test ipc member_fine_accounts_reconcile_payments_waivers_currencies_and_read_permissions",
+      "outcome": "passed",
+      "result": "Both targeted IPC tests passed. Export permissions and input validation checked before opening any native dialog. Fine balances reconcile payments and waivers by currency with read permissions enforced."
+    },
+    {
+      "id": "win-dec2-1796174985833-0",
+      "at": "2026-12-02T01:29:45.735Z",
+      "title": "Reports and Member Fines Windows release frontend checks",
+      "check": "npm.cmd exec -- vitest run src/features/reports/ReportsPage.test.tsx src/features/members/MemberFines.test.tsx --maxWorkers=2",
+      "outcome": "passed",
+      "result": "20 tests across 2 files passed."
+    },
+    {
+      "id": "win-dec2-1796174985834-1",
+      "at": "2026-12-02T01:29:45.735Z",
+      "title": "Production Windows report assets",
+      "check": "npm.cmd run build:windows beforeBuildCommand and Node production asset inspection",
+      "outcome": "passed",
+      "result": "TypeScript and Vite production build passed. Bundled assets contain the Malayalam font, PDF print workflow, and member account statement."
+    },
     {
       "id": "report-language-ledger-1796141911970",
       "title": "Initial report decision ledger validation",
@@ -4642,6 +4852,122 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-02T04:52:16.643Z",
+      "title": "Ubuntu source handoff prepared",
+      "detail": "Prepared target/ubuntu-handoff/Pusthakam-Ubuntu-source.tar.gz with the current local source, lockfiles, Ubuntu build/install script, and instructions. The archive contains 354 files and is 1,623,805 bytes. SHA-256 fbc40600a3e27b62efdf48d8b3ede9ffec027030a4155b6b15c3dacc1e4529e6. Bash syntax and the frontend build from a fresh archive extraction passed on Windows. No Debian artifact or Ubuntu build environment was available locally. Next, copy the archive to the Ubuntu desktop, install the toolchain described in docs/UBUNTU_INSTALL.md, run the script, and verify setup, sign-in and restart persistence. No changes were published.",
+      "taskId": "REL-LINUX"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T04:39:10.710Z",
+      "title": "Windows and Linux release scope applied",
+      "detail": "The v1 desktop release targets Windows and Linux. macOS packaging and native acceptance are outside the release scope. Windows keeps its NSIS installer. Linux keeps Debian and AppImage packages, with native Ubuntu acceptance pending. The retired REL-MAC task and its four points were removed from the active score, with all other task weights preserved. The desktop release gate requires both in-scope platform tasks. The owner’s local-only instruction remains in effect. Local workflow parsing, the four Linux smoke tooling tests, and shell syntax checks passed. Native Ubuntu and hosted Windows/Linux execution remain pending.",
+      "taskId": "REL-LINUX"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T04:35:49.265Z",
+      "title": "Final local Windows package and acceptance checks completed",
+      "detail": "The rebuilt NSIS installer includes all five original-plan reports, the print barcode fix, and the faster catalogue query. It is 8,537,578 bytes, SHA-256 5fe83f5b5823c8478ea3819eed1e091bd8ff612a7f3f146a99abe50ead124045, built 2026-12-02T04:35:19.7655306Z. All 42 desktop IPC and 19 catalogue tests passed. The 10,000-title and 20,000-copy Koha benchmark reconciled, with an 84.17 ms title lookup after the search fix. All 15 report types passed browser print and PDF/XLSX review in both designs. The owner chose to keep changes local. Hosted CI and target macOS/Linux package smokes remain open. The next locally available acceptance step is to run the new installer on a test Windows PC and check native Save As, followed by real printer and USB scanner testing.",
+      "taskId": "REL-WIN"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T04:32:53.286Z",
+      "title": "Catalogue regressions and strict lint passed",
+      "detail": "All 19 catalogue unit tests passed after the full-text query change, including exact ISBN, barcode and accession lookup, archive and collection filters, authority scope, Malayalam prefix search and pagination. Strict Clippy, Rust formatting and diff checks passed. The 10,000-record benchmark and 84.17 ms title search are verified. The updated Windows release bundle is compiling. macOS and Linux package smokes, hosted CI, native Windows dialogs and physical hardware acceptance remain pending.",
+      "taskId": "IMP-KOHA"
+    },
+    {
+      "kind": "completed",
+      "at": "2026-12-02T04:30:14.093Z",
+      "title": "Large Koha import and catalogue search verified",
+      "detail": "Reconciled 10,000 Koha titles and 20,000 copies after the catalogue query fix. Preview took 25.71 seconds and commit took 117.36 seconds in the rerun. The title query returned the expected record and both copies in 84.17 ms. The separate memory run measured 160.61 MiB peak process working set. The Windows installer that includes both the print and search fixes is still building, and focused catalogue unit checks are in progress. Hosted CI stays pending under the owner's local-only decision.",
+      "taskId": "IMP-KOHA"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T04:26:13.899Z",
+      "title": "Catalogue query performance fix under verification",
+      "detail": "The 10,000-record recheck again reconciled the import but was interrupted after the subsequent title search exceeded three minutes. SQLite's query plan performed the full-text match in a per-record left join. Materializing the matched IDs and joining them by primary key preserved the rank and filters. A standalone SQLite query-plan check returned the expected single hit in 13 ms on 10,000 synthetic rows. The full IPC test and replacement Windows package are in progress. The earlier report PNG, XLSX and PDF checks remain verified, and the last completed installer includes the report fixes.",
+      "taskId": "IMP-KOHA"
+    },
+    {
+      "kind": "completed",
+      "at": "2026-12-02T04:21:35.922Z",
+      "title": "All report formats verified and corrected Windows installer built",
+      "detail": "Verified the 15 report types in both designs through the production staff UI with synthetic report rows and the real export commands. Reopened 30 XLSX files and reconciled headers, counts, typed values and totals. Opened 30 native PDF exports and 30 browser print PDFs and rasterized and reviewed 110 first and last pages. Both report designs now include the Overdue Loans and Accession List barcode columns in print. Narrow browser-print columns can wrap codes across lines while preserving the values. All 17 focused frontend tests, lint, and frontend production build passed. The replacement NSIS installer includes this fix, is 8,534,088 bytes, and has SHA-256 a8fc19b64a14c63007f4bcebb6dbee81242005df2f20634d08326e82563d98b6. Native Windows Save As, installed-library acceptance, and physical printer and scanner checks remain open. Hosted CI stays pending under the owner's local-only decision. Next release milestone remains the target-platform package smoke tests.",
+      "taskId": "RPT-FORMATS"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T04:09:28.827Z",
+      "title": "Report review found and fixed missing print barcode columns",
+      "detail": "Exported 30 workbooks, 30 native PDFs and 30 browser print PDFs across all 15 reports and both designs. Workbooks reconciled to their export payloads. PDF inspection found that Overdue Loans print was missing member and item barcodes, and Accession List print was missing the item barcode. Added those preview and print columns and a focused regression. The earlier rebuilt installer predates this fix. A fresh installer and output rerun are in progress. Hosted CI remains pending under the owner's local-only decision.",
+      "taskId": "RPT-FORMATS"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T04:07:01.694Z",
+      "title": "Windows installer rebuilt for the five reports",
+      "detail": "The new local NSIS installer includes the five original-plan reports and current English report layout. The offline Windows build and PE signature check passed. Installer 8,534,996 bytes, SHA-256 2855e64c40036fdfa4d6052e451b7290ad15105b8ebfa34be23969c78bfa585. This build was packaged without installing over the owner's copy. All four release smoke runner unit tests and Linux wrapper Bash syntax passed locally using Git Bash. The owner chose to keep changes local, leaving hosted CI pending. Report export review is finishing.",
+      "taskId": "REL-WIN"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T03:59:17.581Z",
+      "title": "Release verification kept local",
+      "detail": "The owner chose to keep the changes local on 2 December 2026. Hosted CI remains pending for the changed workflow. The 10,000-title and 20,000-copy migration benchmark remains verified. The Windows installer and isolated staff server are compiling. Next, use the current production Reports UI to capture both export formats and browser print PDFs for all report types.",
+      "taskId": "IMP-KOHA"
+    },
+    {
+      "kind": "completed",
+      "at": "2026-12-02T03:55:27.693Z",
+      "title": "Large Koha migration benchmark passed",
+      "detail": "The Koha IPC regression passed the representative MARCXML reconciliation and a scaled synthetic import of 10,000 titles and 20,000 copies. Preview and commit counts agreed with zero failed records. Preview took 17.04 seconds and commit took 107.42 seconds, for 124.46 seconds total. Windows reported a 160.61 MiB peak working set for the test process. The offline Windows installer build and full report-format acceptance review are in progress. Hosted CI for these changes requires approval to publish a branch.",
+      "taskId": "IMP-KOHA"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T03:51:32.109Z",
+      "title": "Pending release acceptance in progress",
+      "detail": "Started the scalable Koha migration regression and report export acceptance. Preparing a new Windows installer. The hosted matrix for the changed workflow requires the branch to be published to GitHub. Next, reconcile the scaled import and capture peak working set.",
+      "taskId": "IMP-KOHA"
+    },
+    {
+      "kind": "completed",
+      "at": "2026-12-02T03:35:56.499Z",
+      "title": "Original report coverage verified on desktop and staff HTTP",
+      "detail": "Members by Department, Catalogue, Available Copies, Issued Loans and Stock Verification now appear in Reports with English headings and the shared export controls. Seventeen focused frontend report tests passed. The native data and permission regression passed through desktop IPC and staff HTTP. Workflow YAML checks passed. Both Edge smoke tests passed with exit code 0 on bundled Node 24 using the existing Vite server. An earlier Node 26 run passed both assertions but stalled before its final summary. The production frontend build and strict Rust Clippy passed. Clippy initially found an overly complex type annotation in the OPAC credential query. A local type alias resolved it. Physical print and scanner acceptance, full report-format acceptance, the large Koha benchmark, and hosted CI acceptance remain open. The next release milestone is the hosted package matrix, including macOS and Linux smoke tests. The previous Windows installer predates these changes.",
+      "taskId": "RPT-COVERAGE"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T03:17:09.178Z",
+      "title": "Original report and release-plan gaps corrected in source",
+      "detail": "Added dedicated Department, Catalogue, Available Copies, Issued Loans and Stock Verification reports using the existing English report and export workflows. Added the Phase 1 Playwright smoke tests and CI job, and made missing release packages fail CI. The tracker now leaves broader report-format, physical printer/scanner, hosted CI and large Koha benchmark acceptance open. Scores are recalculated from existing weights. Report and browser tests are running. Next: finish local verification and run the hosted matrix on an authorized CI change.",
+      "taskId": "RPT-COVERAGE"
+    },
+    {
+      "kind": "completed",
+      "at": "2026-12-02T01:33:58.488Z",
+      "title": "Windows installer rebuilt for member statements and reports",
+      "detail": "The Windows NSIS rebuild succeeded from commit 71d71ba. The installer includes Member Profile Batch 3, polished and simple report designs, and browser-shaped Malayalam source text in report PDFs with English report headings. Installer at src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe, 8550644 bytes, SHA-256 154070112cdd6a70295d6ffa650a7f9f2271917f1316e368638255d8fa974347. All 6 approved icon frames match. The production build, 20 focused frontend tests, and both targeted desktop IPC checks passed. The native print dialog, installed-library walkthrough, and physical printer acceptance remain pending. Next: install on Windows, open the existing library, save a report with a Malayalam title using Export PDF and Save as PDF, and print a fine receipt and the full account statement. The weighted v1 milestone remains macOS and Linux package smoke testing."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T01:29:45.735Z",
+      "title": "Windows rebuild passed frontend checks",
+      "detail": "The production frontend build and all 20 focused Reports and Member Fines tests passed. Production assets contain the Malayalam font, print-to-PDF workflow, and member statement. The optimized Windows package and two targeted desktop IPC checks are running. Next: verify the rebuilt NSIS file and capture its checksum and icon resource match. The native print dialog and physical printing remain open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T01:24:25.219Z",
+      "title": "Windows installer rebuild in progress",
+      "detail": "Resumed the recorded Windows package checkpoint for Member Profile Batch 3, report designs, and Malayalam source text in report PDFs. Started npm.cmd run build:windows from commit 71d71ba. The weighted v1 milestone remains macOS and Linux package smoke testing. Next: verify the NSIS artifact and run isolated report and member checks. Native print dialog and physical printer acceptance remain open."
+    },
     {
       "kind": "progress",
       "at": "2026-12-01T16:45:26.768Z",

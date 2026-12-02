@@ -249,6 +249,10 @@ pub fn dispatch(
         "reports_member_summary" => {
             crate::commands::reports::reports_member_summary::dispatch(state, args)
         }
+        "reports_department_summary" => {
+            crate::commands::reports::reports_department_summary::dispatch(state, args)
+        }
+        "reports_snapshot" => crate::commands::reports::reports_snapshot::dispatch(state, args),
         "reports_catalogue_growth" => {
             crate::commands::reports::reports_catalogue_growth::dispatch(state, args)
         }

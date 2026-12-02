@@ -22,7 +22,13 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [x] Add an on/off setting for online cover lookups and privacy documentation. Done 1 December 2026: Library Settings control persists `covers.online_enabled`, defaults on, admin-settings permission enforced, app/direct fallback and OPAC obey the policy; saved covers and manual uploads remain available.49 focused frontend tests and4 native checks passed (persistence, real HTTP policy/images, admin write and denied staff write); build/lint passed. Source: S-R15, README privacy section.
 - [ ] Review `npm audit` and run `cargo audit` before release. Source: KI-006.
 
-## 2. Features not built yet
+## 2. Feature work
+
+- [x] Verify all report PDF, XLSX and browser print outputs in both designs. Done 2 December 2026. All 15 reports passed the isolated production UI check after adding missing print barcode columns. See REPORT_DESIGN_PLAN.md.
+
+- [x] Reconcile a large Koha MARCXML import and capture peak working set. Done 2 December 2026. The IPC benchmark reconciled 10,000 titles and 20,000 copies with zero failures and a 160.61 MiB peak. See DEVELOPMENT_ROADMAP.md.
+
+- [x] Add original-plan Members by Department, Catalogue, Available Copies, Issued Loans and Stock Verification reports. Done 2 December 2026. Reports UI tests and native data and permission tests passed on desktop IPC and staff HTTP. See REPORT_DESIGN_PLAN.md.
 
 - [x] Polished and simple report designs implemented 1 December 2026. Preview, print, PDF and styled XLSX share the same report records. Both sample PDFs rendered and both XLSX samples reopened. Physical printing and native Save As remain listed in real-world testing. Source: REPORT_DESIGN_PLAN.md.
 
@@ -56,7 +62,8 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 
 ## 3. Real-world testing
 
-- [ ] Rebuild the Windows installer to include Member Profile Batch 3 and the latest report work. Verify native **Export PDF → Save as PDF** in both designs with a Malayalam title and English report labels, plus receipt and full account statement printing. Source: REPORT_DESIGN_PLAN and SESSION_HANDOFF.
+- [x] Rebuilt the Windows installer with the original-plan reports and corrected Overdue Loans and Accession List print barcodes on 2 December 2026. The current package size and SHA-256 are in SESSION_HANDOFF.
+- [ ] **[owner]** Verify the rebuilt Windows installer with the existing library. Save both report designs as PDF with Malayalam source text and English labels, then print a fine receipt and full account statement. Source: REPORT_DESIGN_PLAN and SESSION_HANDOFF.
 
 - [ ] **[owner]** Install from the NSIS installer on a clean Windows PC; click through setup, catalogue, circulation, fines, reports; uninstall and reinstall and confirm data survives. Source: DEVELOPMENT_ROADMAP phases 2-4, S-R05.
 - [ ] **[owner]** Import a real Koha export and reconcile record counts. Source: KI-015.
@@ -64,10 +71,11 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] **[owner]** Native Save As dialogs for PDF/XLSX reports and catalogue exports. Source: KI-022.
 - [ ] **[owner]** Staff pages and OPAC on real phones, including Safari and the on-screen keyboard. Source: KI-026, MOBILE_BROWSER_ACCEPTANCE.md.
 - [ ] **[owner]** Host PC sleep, restart and Wi-Fi loss during an issue; two or more staff working at once. Source: TESTING_STRATEGY "Staff HTTP and console-host verification".
-- [ ] Import 10,000+ records and time import and search. Source: KI-018.
+- [x] Import 10,000 records and time import and search. Done 2 December 2026. 10,000 titles and 20,000 copies reconciled, title search returned both copies in 84.17 ms after the SQLite query fix. Source: KI-018 and PROGRESS.json.
 - [ ] Run the app with the network adapter disabled. Source: DEVELOPMENT_ROADMAP phase 1, TESTING_STRATEGY "Offline".
-- [ ] Add Playwright UI tests and run them in CI. Source: KI-010, TESTING_STRATEGY.
-- [ ] **[owner]** First run of macOS and Linux builds by a person, or state "Windows first" in README. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
+- [x] Add Playwright setup and catalogue smoke tests and configure the CI step. Done 2 December 2026. Both Edge tests passed locally. See `playwright.config.mjs` and `.github/workflows/ci.yml`.
+- [ ] Confirm Playwright and the quality checks pass in hosted CI when the owner publishes the changes. Source: KI-010, TESTING_STRATEGY.
+- [ ] **[owner]** Verify the first run, setup, restart and persistence on target Ubuntu. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
 - [ ] Recheck the class-8 label colour against overdue red with real data. Source: KI-009.
 
 ## 4. Release and distribution
@@ -76,7 +84,8 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] **[owner]** Confirm bundle identifier `app.pusthakam.desktop` is final. Source: DECISIONS D-015.
 - [ ] Sign the Windows installer (e.g. SignPath Foundation for open source). Source: S-R08.
 - [ ] Versioned GitHub Releases with checksums and notes; website download page; optional "new version available" notice. Source: S-R09.
-- [ ] Make CI fail when the Windows or macOS package is missing; align CI Node version. Source: S-R10, KI-033, KI-003.
+- [x] Configure CI to fail for a missing Windows NSIS installer or Linux Debian package. Done 2 December 2026. CI uses Node 22.22.2 consistently. See workflow package smoke steps and upload configuration.
+- [ ] Confirm package enforcement and Windows/Linux smokes in hosted CI. Source: S-R10, KI-033.
 - [ ] Host-failure recovery guide; run `pusthakam-server` as a Windows service or at start-up. Source: S-R11, WEB_HOSTING.md.
 
 ### Commercial trial release readiness
@@ -97,7 +106,7 @@ Source: owner decisions recorded 27 November 2026 in PROGRESS.md, PROGRESS.json,
 ## 5. Documentation
 
 - [ ] Rewrite `docs/USER_MANUAL.md` as a short, accurate librarian guide with screenshots; move developer material elsewhere. Source: S-R06, KI-031.
-- [ ] Update README status table, DEVELOPMENT_ROADMAP phase table (6, 7, 7b, 8 are marked NOT STARTED but largely built), and close or update KI-005 and KI-010. Source: S-R07, KI-032.
+- [x] Reconcile the README status table, development roadmap phase table, and KI-005 and KI-010. Done 2 December 2026. The README already lists Acquisitions & Periodicals, and the roadmap and known issues now reflect implementation and outstanding acceptance. Source: S-R07, KI-032.
 - [ ] Archive old entries from `PROGRESS.md`, `PROGRESS.json` and `docs/SESSION_HANDOFF.md`; keep a one-page current status. Source: S-R07.
 - [ ] Printable quick start, first-week checklist and demo library. Source: S-R13. (The online demo's sample library in WEB_DEMO_PLAN.md can be reused for this.)
 

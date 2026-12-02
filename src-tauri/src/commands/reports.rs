@@ -58,6 +58,20 @@ pub fn reports_member_summary(state: State<'_, AppState>) -> AppResult<Vec<Membe
 }
 
 crate::shared_command! {
+pub fn reports_department_summary(state: State<'_, AppState>) -> AppResult<Vec<reports::DepartmentSummary>> {
+    state.require("reports.read")?;
+    state.with_conn(reports::department_summary)
+}
+}
+
+crate::shared_command! {
+pub fn reports_snapshot(state: State<'_, AppState>, kind: reports::SnapshotKind) -> AppResult<Vec<Vec<String>>> {
+    state.require("reports.read")?;
+    state.with_conn(|conn| reports::snapshot(conn, kind))
+}
+}
+
+crate::shared_command! {
 
 pub fn reports_catalogue_growth(
     state: State<'_, AppState>,
