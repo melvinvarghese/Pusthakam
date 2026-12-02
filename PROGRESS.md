@@ -2,6 +2,12 @@
 
 **Weighted v1 status**  93% overall, 100% implemented, 94% verified, and 48% release-ready.
 
+## Temporary Ubuntu branch removed
+
+2026-12-02T15:26:53.043Z
+
+The owner approved deletion if the temporary Ubuntu branch was redundant. Confirmed its exact tip was an ancestor of GitHub main at 0342638, deleted the branch with a lease on that tip, and confirmed only main remained locally and for the queried GitHub branches. The first post-delete read timed out resolving GitHub, then the retry succeeded. The corrected local Ubuntu installer remains present. Native Ubuntu desktop acceptance is pending. Feature development remains paused.
+
 ## Consolidated work on local main
 
 2026-12-02T15:07:42.887Z

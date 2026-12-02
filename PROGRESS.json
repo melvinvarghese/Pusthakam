@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-02T15:09:23.000Z",
+  "lastUpdated": "2026-12-02T15:26:53.043Z",
   "currentPhase": "8",
   "currentTask": {
     "title": "Consolidated work on local main",
     "status": "implemented",
-    "detail": "Reconciled local main with the temporary Ubuntu build branch. The branch was originally used to build and test the Debian installer without publishing everything on main. Resolved conflict markers carried into local main and preserved Windows/Linux scope, offline sign-in, the English interface, OPAC changes and the local support page. The college PC had no internet, so the Debian file could not be transferred to it and desktop acceptance remains pending. The Ubuntu package passed automated runner checks. Main and the support page stay local. Feature development remains paused. TypeScript, conflict-marker scan, release-scope assertions, and both progress validation passes succeeded."
+    "detail": "Reconciled local main with the temporary Ubuntu build branch. The branch was originally used to build and test the Debian installer without publishing everything on main. Resolved conflict markers carried into local main and preserved Windows/Linux scope, offline sign-in, the English interface, OPAC changes and the local support page. The college PC had no internet, so the Debian file could not be transferred to it and desktop acceptance remains pending. The Ubuntu package passed automated runner checks. Main and the support page stay local. Feature development remains paused. TypeScript, conflict-marker scan, release-scope assertions, and both progress validation passes succeeded. The owner approved deletion if the temporary Ubuntu branch was redundant. Confirmed its exact tip was an ancestor of GitHub main at 0342638, deleted the branch with a lease on that tip, and confirmed only main remained locally and for the queried GitHub branches. The first post-delete read timed out resolving GitHub, then the retry succeeded. The corrected local Ubuntu installer remains present. Native Ubuntu desktop acceptance is pending. Feature development remains paused."
   },
   "nextMilestone": {
     "title": "Ubuntu desktop setup and restart walkthrough",
@@ -1816,6 +1816,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "ubuntu-branch-cleanup-1796225213082",
+      "at": "2026-12-02T15:26:53.043Z",
+      "title": "Temporary Ubuntu branch removed",
+      "check": "git ls-remote --heads origin; git merge-base --is-ancestor; lease-protected remote branch removal; retry git ls-remote; local Debian file check",
+      "outcome": "passed",
+      "result": "The owner approved deletion if the temporary Ubuntu branch was redundant. Confirmed its exact tip was an ancestor of GitHub main at 0342638, deleted the branch with a lease on that tip, and confirmed only main remained locally and for the queried GitHub branches. The first post-delete read timed out resolving GitHub, then the retry succeeded. The corrected local Ubuntu installer remains present. Native Ubuntu desktop acceptance is pending. Feature development remains paused."
+    },
     {
       "id": "main-merge-1796224163011",
       "at": "2026-12-02T15:09:23.000Z",
@@ -5007,6 +5015,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-02T15:26:53.043Z",
+      "title": "Temporary Ubuntu branch removed",
+      "detail": "The owner approved deletion if the temporary Ubuntu branch was redundant. Confirmed its exact tip was an ancestor of GitHub main at 0342638, deleted the branch with a lease on that tip, and confirmed only main remained locally and for the queried GitHub branches. The first post-delete read timed out resolving GitHub, then the retry succeeded. The corrected local Ubuntu installer remains present. Native Ubuntu desktop acceptance is pending. Feature development remains paused."
+    },
     {
       "kind": "progress",
       "at": "2026-12-02T15:07:42.887Z",
