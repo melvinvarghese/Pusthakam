@@ -7,7 +7,6 @@ import { ApiError, authApi, backupApi } from "@/lib/api";
 import { staffHttpConfig } from "@/lib/api/staffHttp";
 import type { ProfileCode, SetupInput } from "@/lib/api/types";
 import { parseMinor } from "@/lib/money";
-import { setLanguage, type Language } from "@/lib/language";
 import { useTranslation } from "@/lib/translations";
 import { cn } from "@/lib/utils";
 
@@ -67,7 +66,7 @@ export function validateStep(step: number, f: Form): Partial<Record<keyof Form, 
 }
 
 export function SetupWizard() {
-  const { language, t } = useTranslation();
+  const { t } = useTranslation();
   const translatedError = (text?: string) => text ? t(text) : undefined;
   const qc = useQueryClient();
   const [step, setStep] = useState(0);
@@ -80,7 +79,7 @@ export function SetupWizard() {
       const input: SetupInput = {
         library: {
           name: form.name, profile: form.profile, address: form.address || null, contact: null,
-          currency: form.currency, locale: language,
+          currency: form.currency, locale: "en",
         },
         admin: { username: form.username, displayName: form.displayName, password: form.password },
         applyProfileDefaults: form.applyDefaults,
@@ -138,10 +137,6 @@ export function SetupWizard() {
 
       <main className="flex items-start justify-center overflow-auto bg-bg p-10">
         <form onSubmit={next} className="w-[min(32rem,100%)] space-y-5" noValidate>
-          {step === 0 && <SelectField label="Language" value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
-            <option value="en">English</option>
-            <option value="ml">മലയാളം</option>
-          </SelectField>}
           <h2 className="text-lg font-bold leading-7 tracking-tight">{t(STEPS[step] ?? STEPS[0])}</h2>
 
           {step === 0 && (
@@ -172,12 +167,12 @@ export function SetupWizard() {
             <>
               <CheckField
                 label={t("Start with typical member categories and loan rules")}
-                hint={language === "ml" ? `${profile ? t(profile.label) : "ലൈബ്രറി"}: സാധാരണ അംഗവിഭാഗങ്ങൾ, ശേഖരങ്ങൾ, പുസ്തക വിതരണ കാലാവധികൾ എന്നിവ സൃഷ്ടിക്കും. ലൈബ്രറി ക്രമീകരണങ്ങളിൽ ഇവ മാറ്റാം.` : `Creates the usual categories, collections and loan periods for a ${profile?.label.toLowerCase()}. You can edit all of it in Library Settings.`}
+                hint={`Creates the usual categories, collections and loan periods for a ${profile?.label.toLowerCase()}. You can edit all of it in Library Settings.`}
                 checked={form.applyDefaults}
                 onChange={(e) => set("applyDefaults", e.target.checked)}
               />
               <TextField
-                label={`${language === "ml" ? "വൈകിയാൽ ദിവസേനയുള്ള പിഴ" : "Late fine per day"} (${form.currency || t("Currency")})`}
+                label={`Late fine per day (${form.currency || t("Currency")})`}
                 value={form.fine}
                 onChange={(e) => set("fine", e.target.value)}
                 error={translatedError(errors.fine)}

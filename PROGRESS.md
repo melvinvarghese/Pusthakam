@@ -1,5 +1,219 @@
 # PROGRESS
 
+<<<<<<< Updated upstream
+=======
+**Weighted v1 status**  93% overall, 100% implemented, 94% verified, and 48% release-ready.
+
+## Development paused at owner request
+
+2026-12-02T14:39:43.923Z
+
+The owner ended work for the evening on 2 December 2026. Development is paused until the owner explicitly resumes. The checkout is on codex/ubuntu-test-package with local uncommitted documentation, English-only interface, Settings/manual, startup quote, OPAC branding and website support changes. Keep the support page local. The current milestone remains the Ubuntu desktop setup and restart walkthrough.
+
+- Windows offline sign-in passed the owner walkthrough. The corrected Windows and Ubuntu installers include that fix and predate the later English-only interface, Settings copy, quote and OPAC changes. The corrected Ubuntu package is in `target/ubuntu-handoff/offline-fix/Pusthakam_0.1.0_amd64.deb` (GitHub Actions run 46858698047).
+- Current source uses an English-only interface and preserves Malayalam library data. The Settings and manual corrections are in place. The OPAC footer carries the product branding. All 86 startup excerpts were checked for relevance and 82 remain. Primary-source wording and attribution and the broader manual review remain open.
+- The local `website/support/` page is linked from Home and About. Edge passed both links and layouts at 390px and 1366px. Payment buttons await owner-approved public details. Deployment and the desktop About link are pending.
+- On resume, use the corrected Debian package on the approved Ubuntu desktop and verify setup, sign-in and persistence after restart. The pending checklist also tracks the installed Windows workflows, import gaps, full hosted CI and release work.
+
+## Creator support page added to the local GitHub Pages site
+
+2026-12-02T14:36:12.001Z
+
+Created website/support/index.html with the existing site design and free-use/optional-contribution copy. Home and About now link to it, and the sitemap includes it. Local asset and link validation passed. Edge passed navigation from Home and About and layout at 390px and 1366px. The owner chose to keep the page local. Payment buttons await approved public Ko-fi, Gumroad, PayPal, Patreon or UPI details. The app About link can be connected once a public support page exists. The Ubuntu desktop walkthrough remains the release milestone.
+
+## GitHub Pages creator support hub documented
+
+2026-12-02T14:28:32.867Z
+
+The website’s “Support the creator” button will open a dedicated /support/ page on the same GitHub Pages site. The desktop About link will open that page in the system browser. The page will list separate buttons for the owner-approved Ko-fi, Gumroad, PayPal, Patreon, and UPI options. Only publish options with confirmed public payment details. Downloads remain directly accessible and contributions are optional. Next, obtain the approved public URLs and UPI ID or QR, then build website/support/index.html and connect both entry points. Documentation only. The Ubuntu desktop walkthrough remains the next release milestone.
+
+## Free-use and creator-support decision documented
+
+2026-12-02T14:21:02.706Z
+
+Pusthakam will be free to use. Optional contributions support ongoing development. The planned “Support the creator” link will appear on the website and in the desktop app’s About area once the owner supplies Ko-fi and/or Gumroad URLs. Links open in the system browser on request. The previous paid-trial, purchase, and activation plans are retired. The software licence remains a separate decision. Documentation only. The next release milestone remains the Ubuntu desktop walkthrough.
+
+## Settings copy, startup quote relevance and public catalogue verified
+
+2026-12-02T13:00:49.916Z
+
+Optional modules now describes the available Acquisitions and Periodicals toggles. The manual uses the first-run Backups step, queued restore on restart, and unsigned Windows test installer wording. All 86 current startup excerpts were reviewed for relevance and four context-dependent entries were removed, leaving 82. Primary-source wording and attribution audit remains open. OPAC product logo and name now appear only in the visible footer, with account controls retained in the header and personal attribution removed. Startup, Settings, and AppShell regressions, production build, lint, eight native OPAC tests and one native HTTP loopback passed. A browser template check passed at 390 and 1366 pixels after fixing a fixture that replaced only the favicon token. A broader illustrated user manual review remains pending. Existing installers predate these changes.
+
+## Settings, manual and public catalogue corrections in verification
+
+2026-12-02T12:55:56.501Z
+
+Corrected Optional modules copy and the manual's backup folder, queued restore and Windows signing instructions. Reviewed all 86 current startup excerpts for topical relevance and removed four that were indirect or needed surrounding context. The retained 82 excerpts concern books, reading, literature or libraries. Kept prior source evidence and open attribution checks. Moved the public catalogue product logo and name to the footer and removed the personal footer attribution. Focused frontend and native OPAC tests are running.
+
+## Original phase audit
+
+2026-12-02T12:49:54.019Z
+
+Compared first committed phase plan and specification at 0d0ad17 with current code and tracker. Found stale Phase 2 optional-module copy and a Phase 2 sections ambiguity, a Phase 1 shared-feedback plan discrepancy, and an outdated Phase 8 manual. Bulk archive and inventory sheets are implemented. Reopened REL-DOCS verification for the manual mismatch. Next release milestone remains the Ubuntu desktop walkthrough.
+
+## English-only interface verified
+
+2026-12-02T11:56:24.861Z
+
+Retired the Malayalam interface translation initiative by owner decision. The English UI now ignores previous language settings and has no selectors in setup, sign-in or Library Settings. Production bundle retains Noto Sans Malayalam for entered catalogue and member text and PDF output. Existing stored data and historical review material are preserved. After removing a stale language selector expectation, 10 setup tests passed and the other 10 focused files passed. Typecheck, ESLint and production build passed. Both Edge smoke tests individually reported success. The local runner stayed open afterward and was stopped without a clean suite exit. The Windows and Ubuntu installers currently on disk predate this change. The Ubuntu desktop walkthrough remains the next release milestone.
+
+## English-only interface implementation
+
+2026-12-02T11:51:29.223Z
+
+The owner retired the Malayalam interface translation initiative on 2 December 2026. Setup, sign-in, staff screens and the public OPAC use English interface text. Keep Malayalam and other Unicode library data searchable and printable. Preserve existing database locale values and historical translation review material. Existing language preferences are ignored. No roadmap weights changed. Focused checks are in progress.
+
+## Owner backlog reconciled
+
+2026-12-02T11:43:33.605Z
+
+Reconciled the owner’s December queue, known issues and pending work. Updated stale MARC format and same-Wi-Fi reachability entries. Import workflow expansion remains open pending examples of missing mappings or rejected data. LAN security and recovery, installed Windows workflow checks, Malayalam coverage and the staff/OPAC demo remain tracked. Native Ubuntu first-run and restart remain the release milestone. No implementation or status scoring changed.
+
+## Installed Windows offline sign-in accepted
+
+2026-12-02T11:36:49.773Z
+
+The owner confirmed the corrected installed Windows offline sign-in walkthrough passed. This confirmation closes the offline sign-in regression alongside the automated cold-start and disconnect-at-login checks. Next, install the corrected Ubuntu package on the college desktop, complete test-library setup, and verify sign-in and catalogue persistence after restart.
+
+## Offline sign-in fixes packaged for Windows and Ubuntu
+
+2026-12-02T10:20:46.452Z
+
+Both corrected installers are available. The Windows NSIS build succeeded, PE header verified, 8535470 bytes, SHA-256 183baf21088056392b4ba34256550564fb9784232b5a5e044feecd0994099554. Ubuntu run 46858698047 (artifact 15592971419) passed Debian installation, startup, restart and uninstall. The local corrected package is at target/ubuntu-handoff/offline-fix/Pusthakam_0.1.0_amd64.deb with SHA-256 fa28a2fda3ede3ec79838281090b35d74e51824904085b49e88de17499875be8. The 22 focused frontend tests, including cold-start and disconnect-at-login regressions, and the native authentication check passed. Next, install a corrected package and sign in with Wi-Fi and Ethernet disconnected before launch and after the sign-in screen appears. The release gate remains open until the installed-app walkthrough passes.
+
+## Corrected Ubuntu package verified
+
+2026-12-02T10:18:37.155Z
+
+The Ubuntu offline sign-in rebuild at 691a941 succeeded in GitHub Actions run 46858698047, including Debian install, startup, restart and uninstall smoke. The downloaded target/ubuntu-handoff/offline-fix/Pusthakam_0.1.0_amd64.deb is 14713158 bytes and matched SHA-256 fa28a2fda3ede3ec79838281090b35d74e51824904085b49e88de17499875be8. The local Windows installer build is still running. The physical network-disconnected sign-in walkthrough remains the next acceptance step.
+
+## Offline desktop regression tests passed and installers rebuilding
+
+2026-12-02T10:12:44.386Z
+
+Both offline sign-in regressions pass with the desktop query/mutation fix. All 22 focused tests passed with one worker, and ESLint, production frontend build and native authentication IPC passed. A parallel test run initially timed out in administrator recovery and passed on the single-worker rerun. Automatic approval review blocked the initial push attempt. The owner separately approved the Ubuntu rebuild, and commit 691a941 was pushed to the dedicated branch. Ubuntu run 46858698047 and the local Windows NSIS build are in progress. Installed desktop acceptance with physical networking disconnected remains open.
+
+## Offline desktop sign-in regression reproduced and fixed in source
+
+2026-12-02T10:09:17.062Z
+
+Owner reported staff sign-in requires a network. Reproduced an offline cold-start splash hang and a sign-in submission paused after losing connectivity. The React Query client was gating desktop IPC on online status. Desktop queries and mutations now run regardless of connectivity, while browser staff retains connection-aware behavior. The offline release gate was reopened. Focused regression reruns and Windows packaging are underway.
+
+## Ubuntu Debian installer built and smoke-tested
+
+2026-12-02T05:06:09.061Z
+
+GitHub Actions run 46813621076 on codex/ubuntu-test-package at c5af237 built the Ubuntu 22.04 amd64 package. Debian installation, startup, restart with database integrity, and uninstall all passed on the runner. Downloaded and verified target/ubuntu-handoff/Pusthakam_0.1.0_amd64.deb, 14712624 bytes, SHA-256 43ab347079218db8ec5b155fa86809bdc9dcde2796b45ae167da901d24ac3993. The next step is a rendered first-run setup, sign-in and persistence walkthrough on the target Ubuntu desktop. AppImage runtime acceptance and the full hosted matrix remain pending. Main was not merged.
+
+## Hosted Ubuntu installer build running
+
+2026-12-02T04:58:33.269Z
+
+Owner approved publishing a separate branch for the Ubuntu installer. Pushed codex/ubuntu-test-package at c5af237 without merging to main. GitHub Actions run 46813621076 is in progress. The workflow builds an Ubuntu 22.04 Debian package, uploads the package and SHA-256, and runs install, startup, restart and uninstall checks. Next, inspect the result, download and verify the artifact, then arrange a rendered setup test on Ubuntu.
+
+## Ubuntu source handoff prepared
+
+2026-12-02T04:52:16.643Z
+
+Prepared target/ubuntu-handoff/Pusthakam-Ubuntu-source.tar.gz with the current local source, lockfiles, Ubuntu build/install script, and instructions. The archive contains 354 files and is 1,623,805 bytes. SHA-256 fbc40600a3e27b62efdf48d8b3ede9ffec027030a4155b6b15c3dacc1e4529e6. Bash syntax and the frontend build from a fresh archive extraction passed on Windows. No Debian artifact or Ubuntu build environment was available locally. Next, copy the archive to the Ubuntu desktop, install the toolchain described in docs/UBUNTU_INSTALL.md, run the script, and verify setup, sign-in and restart persistence. No changes were published.
+
+## Windows and Linux release scope
+
+2026-12-02T04:39:10.710Z
+
+The v1 desktop release targets Windows and Linux. macOS packaging and native acceptance are outside the release scope. Windows keeps its NSIS installer. Linux keeps Debian and AppImage packages, with native Ubuntu acceptance pending. The retired REL-MAC task and its four points were removed from the active score, with all other task weights preserved. The desktop release gate requires both in-scope platform tasks. The owner’s local-only instruction remains in effect. Next, run the Ubuntu package and setup smoke. Local workflow parsing, the four Linux smoke tooling tests, and shell syntax checks passed. Native Ubuntu and hosted Windows/Linux execution remain pending.
+
+## Final local Windows package and acceptance checks completed
+
+2026-12-02T04:35:49.265Z
+
+The rebuilt NSIS installer includes all five original-plan reports, the print barcode fix, and the faster catalogue query. It is 8,537,578 bytes, SHA-256 5fe83f5b5823c8478ea3819eed1e091bd8ff612a7f3f146a99abe50ead124045, built 2026-12-02T04:35:19.7655306Z. All 42 desktop IPC and 19 catalogue tests passed. The 10,000-title and 20,000-copy Koha benchmark reconciled, with an 84.17 ms title lookup after the search fix. All 15 report types passed browser print and PDF/XLSX review in both designs. The owner chose to keep changes local. Hosted CI and target macOS/Linux package smokes remain open. The next locally available acceptance step is to run the new installer on a test Windows PC and check native Save As, followed by real printer and USB scanner testing.
+
+## Catalogue regressions and strict lint passed
+
+2026-12-02T04:32:53.286Z
+
+All 19 catalogue unit tests passed after the full-text query change, including exact ISBN, barcode and accession lookup, archive and collection filters, authority scope, Malayalam prefix search and pagination. Strict Clippy, Rust formatting and diff checks passed. The 10,000-record benchmark and 84.17 ms title search are verified. The updated Windows release bundle is compiling. macOS and Linux package smokes, hosted CI, native Windows dialogs and physical hardware acceptance remain pending.
+
+## Large Koha import and catalogue search verified
+
+2026-12-02T04:30:14.093Z
+
+Reconciled 10,000 Koha titles and 20,000 copies after the catalogue query fix. Preview took 25.71 seconds and commit took 117.36 seconds in the rerun. The title query returned the expected record and both copies in 84.17 ms. The separate memory run measured 160.61 MiB peak process working set. The Windows installer that includes both the print and search fixes is still building, and focused catalogue unit checks are in progress. Hosted CI stays pending under the owner's local-only decision.
+
+## Catalogue query performance fix under verification
+
+2026-12-02T04:26:13.899Z
+
+The 10,000-record recheck again reconciled the import but was interrupted after the subsequent title search exceeded three minutes. SQLite's query plan performed the full-text match in a per-record left join. Materializing the matched IDs and joining them by primary key preserved the rank and filters. A standalone SQLite query-plan check returned the expected single hit in 13 ms on 10,000 synthetic rows. The full IPC test and replacement Windows package are in progress. The earlier report PNG, XLSX and PDF checks remain verified, and the last completed installer includes the report fixes.
+
+## All report formats verified and corrected Windows installer built
+
+2026-12-02T04:21:35.922Z
+
+Verified the 15 report types in both designs through the production staff UI with synthetic report rows and the real export commands. Reopened 30 XLSX files and reconciled headers, counts, typed values and totals. Opened 30 native PDF exports and 30 browser print PDFs and rasterized and reviewed 110 first and last pages. Both report designs now include the Overdue Loans and Accession List barcode columns in print. Narrow browser-print columns can wrap codes across lines while preserving the values. All 17 focused frontend tests, lint, and frontend production build passed. The replacement NSIS installer includes this fix, is 8,534,088 bytes, and has SHA-256 a8fc19b64a14c63007f4bcebb6dbee81242005df2f20634d08326e82563d98b6. Native Windows Save As, installed-library acceptance, and physical printer and scanner checks remain open. Hosted CI stays pending under the owner's local-only decision. Next release milestone remains the target-platform package smoke tests.
+
+## Report review found and fixed missing print barcode columns
+
+2026-12-02T04:09:28.827Z
+
+Exported 30 workbooks, 30 native PDFs and 30 browser print PDFs across all 15 reports and both designs. Workbooks reconciled to their export payloads. PDF inspection found that Overdue Loans print was missing member and item barcodes, and Accession List print was missing the item barcode. Added those preview and print columns and a focused regression. The earlier rebuilt installer predates this fix. A fresh installer and output rerun are in progress. Hosted CI remains pending under the owner's local-only decision.
+
+## Windows installer rebuilt for the five reports
+
+2026-12-02T04:07:01.694Z
+
+The new local NSIS installer includes the five original-plan reports and current English report layout. The offline Windows build and PE signature check passed. Installer 8,534,996 bytes, SHA-256 2855e64c40036fdfa4d6052e451b7290ad15105b8ebfa34be23969c78bfa585. This build was packaged without installing over the owner's copy. All four release smoke runner unit tests and Linux wrapper Bash syntax passed locally using Git Bash. The owner chose to keep changes local, leaving hosted CI pending. Report export review is finishing.
+
+## Release verification kept local
+
+2026-12-02T03:59:17.581Z
+
+The owner chose to keep the changes local on 2 December 2026. Hosted CI remains pending for the changed workflow. The 10,000-title and 20,000-copy migration benchmark remains verified. The Windows installer and isolated staff server are compiling. Next, use the current production Reports UI to capture both export formats and browser print PDFs for all report types.
+
+## Large Koha migration benchmark passed
+
+2026-12-02T03:55:27.693Z
+
+The Koha IPC regression passed the representative MARCXML reconciliation and a scaled synthetic import of 10,000 titles and 20,000 copies. Preview and commit counts agreed with zero failed records. Preview took 17.04 seconds and commit took 107.42 seconds, for 124.46 seconds total. Windows reported a 160.61 MiB peak working set for the test process. The offline Windows installer build and full report-format acceptance review are in progress. Hosted CI for these changes requires approval to publish a branch.
+
+## Pending release acceptance in progress
+
+2026-12-02T03:51:32.109Z
+
+Started the scalable Koha migration regression and report export acceptance. Preparing a new Windows installer. The hosted matrix for the changed workflow requires the branch to be published to GitHub. Next, reconcile the scaled import and capture peak working set.
+
+## Original report coverage verified on desktop and staff HTTP
+
+2026-12-02T03:35:56.499Z
+
+Members by Department, Catalogue, Available Copies, Issued Loans and Stock Verification now appear in Reports with English headings and the shared export controls. Seventeen focused frontend report tests passed. The native data and permission regression passed through desktop IPC and staff HTTP. Workflow YAML checks passed. Both Edge smoke tests passed with exit code 0 on bundled Node 24 using the existing Vite server. An earlier Node 26 run passed both assertions but stalled before its final summary. The production frontend build and strict Rust Clippy passed. Clippy initially found an overly complex type annotation in the OPAC credential query. A local type alias resolved it. Physical print and scanner acceptance, full report-format acceptance, the large Koha benchmark, and hosted CI acceptance remain open. The next release milestone is the hosted package matrix, including macOS and Linux smoke tests. The previous Windows installer predates these changes.
+
+## Original report and release-plan gaps corrected in source
+
+2026-12-02T03:17:09.178Z
+
+Added dedicated Department, Catalogue, Available Copies, Issued Loans and Stock Verification reports using the existing English report and export workflows. Added the Phase 1 Playwright smoke tests and CI job, and made missing release packages fail CI. The tracker now leaves broader report-format, physical printer/scanner, hosted CI and large Koha benchmark acceptance open. Scores are recalculated from existing weights. Report and browser tests are running. Next: finish local verification and run the hosted matrix on an authorized CI change.
+
+## Windows installer rebuilt for member statements and reports
+
+2026-12-02T01:33:58.488Z
+
+The Windows NSIS rebuild succeeded from commit 71d71ba. The installer includes Member Profile Batch 3, polished and simple report designs, and browser-shaped Malayalam source text in report PDFs with English report headings. Installer at src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe, 8550644 bytes, SHA-256 154070112cdd6a70295d6ffa650a7f9f2271917f1316e368638255d8fa974347. All 6 approved icon frames match. The production build, 20 focused frontend tests, and both targeted desktop IPC checks passed. The native print dialog, installed-library walkthrough, and physical printer acceptance remain pending. Next: install on Windows, open the existing library, save a report with a Malayalam title using Export PDF and Save as PDF, and print a fine receipt and the full account statement. The weighted v1 milestone remains macOS and Linux package smoke testing.
+
+## Windows rebuild passed frontend checks
+
+2026-12-02T01:29:45.735Z
+
+The production frontend build and all 20 focused Reports and Member Fines tests passed. Production assets contain the Malayalam font, print-to-PDF workflow, and member statement. The optimized Windows package and two targeted desktop IPC checks are running. Next: verify the rebuilt NSIS file and capture its checksum and icon resource match. The native print dialog and physical printing remain open.
+
+## Windows installer rebuild in progress
+
+2026-12-02T01:24:25.219Z
+
+Resumed the recorded Windows package checkpoint for Member Profile Batch 3, report designs, and Malayalam source text in report PDFs. Started npm.cmd run build:windows from commit 71d71ba. The weighted v1 milestone remains macOS and Linux package smoke testing. Next: verify the NSIS artifact and run isolated report and member checks. Native print dialog and physical printer acceptance remain open.
+
+>>>>>>> Stashed changes
 ## Development backlog and release handoff saved
 
 2026-12-01T16:45:26.768Z

@@ -29,7 +29,7 @@ export function OptionalModules({ canEdit }: { canEdit: boolean }) {
   return (
     <Panel aria-labelledby="optional-modules" className="space-y-3 p-4">
       <h2 id="optional-modules" className="font-semibold">Optional modules</h2>
-      <p className="text-sm text-muted">Choose which optional modules appear in navigation. Acquisitions and Periodicals are planned features.</p>
+      <p className="text-sm text-muted">Show or hide Acquisitions and Periodicals in navigation. Hiding a module keeps its records.</p>
       {OPTIONAL_MODULES.map((module) => <ModuleVisibility key={module.path} {...module} canEdit={canEdit} />)}
     </Panel>
   );

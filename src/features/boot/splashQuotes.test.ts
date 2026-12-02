@@ -12,7 +12,7 @@ describe("splash quote catalogue", () => {
   afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
 
   it("only ships reviewed entries with distinct text and auditable sources", () => {
-    expect(SPLASH_QUOTES).toHaveLength(86);
+    expect(SPLASH_QUOTES).toHaveLength(82);
     expect(new Set(SPLASH_QUOTES.map((quote) => quote.id)).size).toBe(SPLASH_QUOTES.length);
     expect(new Set(SPLASH_QUOTES.map((quote) => quote.text)).size).toBe(SPLASH_QUOTES.length);
 
@@ -42,7 +42,7 @@ describe("splash quote catalogue", () => {
   });
 
   it("excludes broad study and literary excerpts whose wording does not concern reading, books, or libraries", () => {
-    const excluded = ["bacon-studies", "keats-gold", "adichie-stories", "alcott-words", "whitman-audiences"];
+    const excluded = ["bacon-studies", "keats-gold", "adichie-stories", "alcott-words", "whitman-audiences", "lang-vanished-past", "seneca-reading", "woolf-author", "gaiman-fiction"];
     expect(SPLASH_QUOTES.filter(quote => excluded.includes(quote.id))).toEqual([]);
   });
 

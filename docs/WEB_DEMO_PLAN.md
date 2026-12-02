@@ -27,7 +27,7 @@ GitHub Pages serves only static files, so there is no Rust backend and no SQLite
 - `call()` in `src/lib/api/index.ts` already has one seam for the dev `?preview` stand-in. Add a second branch: when the demo flag is set, dynamically import `src/demo/backend.ts` and answer from it. The flag is a build-time constant, so the normal desktop build drops the demo code and data (same mechanism as D-023). Add a test that a production `dist/` build contains no demo seed strings.
 - `src/demo/` holds: `seed.ts` (sample library), `store.ts` (state), `backend.ts` (one handler per supported command). It can grow out of `src/features/dev/preview.ts`, which today answers only about a dozen of the ~176 commands.
 - Handlers follow the same types as `src/lib/api/types.ts`, so `npm run typecheck` catches shape drift. Business rules (loan period, max loans, renewals, fine per day, hold queue) are applied from the seeded circulation policy table in a simplified form. The demo is an illustration; the Rust services stay the only source of truth.
-- Commands the demo does not support return a clear error `DEMO_UNAVAILABLE`: "This is not part of the online demo. Download Pusthakam to try it." Out of scope for the demo: imports, exports and file downloads, backup and restore, printing to hardware, LAN and hosting settings, adding staff, online ISBN and cover lookups, Malayalam translation workflow.
+- Commands the demo does not support return a clear error `DEMO_UNAVAILABLE`: "This is not part of the online demo. Download Pusthakam to try it." Out of scope for the demo: imports, exports and file downloads, backup and restore, printing to hardware, LAN and hosting settings, adding staff, online ISBN and cover lookups.
 - Read-only in the first version: acquisitions, periodicals, classification and authorities, inventory, audit log, settings.
 - A thin banner on every demo screen: "Online demo with sample data. Changes stay in this browser." with a **Reset demo** button.
 
@@ -81,4 +81,4 @@ GitHub Pages serves only static files, so there is no Rust backend and no SQLite
 - Credentials and URLs above, or different ones.
 - Editable per browser with Reset (recommended), read-only, or reset on every load.
 - Which modules besides the core ones should be in the first version.
-- When to build it, relative to the Monday queue (Member Profile Batch 3, Malayalam reconciliation, PENDING_WORK section 1).
+- When to build it, relative to the Monday queue (Member Profile Batch 3, PENDING_WORK section 1).

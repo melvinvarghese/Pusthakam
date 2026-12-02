@@ -55,3 +55,9 @@ The preliminary concept is a librarian's desk and classification-spine compositi
 - OpenAI crawler documentation: https://developers.openai.com/api/docs/bots
 
 Recheck official deployment/indexing guidance when implementation begins. These references inform technical planning, not promises of discoverability.
+
+## Optional creator support
+
+Add a compact link-in-bio style page at `website/support/index.html` on the same GitHub Pages site. Link to it from the website’s **Support the creator** button and the desktop app’s About area. Provide one button per confirmed public Ko-fi, Gumroad, PayPal, Patreon, or UPI option. Display an owner-approved UPI ID or QR where applicable. Keep downloads freely accessible. Use the wording in [Website copy](WEBSITE_COPY.md).
+
+2 December 2026: the local page and website entry points are in place. The owner chose to keep this local. Payment methods and the desktop About link remain pending.

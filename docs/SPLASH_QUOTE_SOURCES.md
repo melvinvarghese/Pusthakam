@@ -188,3 +188,7 @@ Source-audit verification checkpoint (24 November): 34 focused startup/splash/sh
 ## Owner relevance requirement - 1 December 2026
 
 Owner reports unrelated startup quotations. Pending review of the active pool: retain only quotes directly about books, reading or libraries, with verified wording and attribution. Remove unrelated general inspiration/philosophy. This note does not certify the current pool or add verified quotes. See DEVELOPMENT_ROADMAP owner requirements for acceptance criteria.
+
+## Relevance recheck · 2 December 2026
+
+Reviewed the 86 enabled excerpts in context of the splash screen. Removed lang-vanished-past, seneca-reading, woolf-author and gaiman-fiction because the displayed excerpts were indirect or depended on surrounding context. The retained 82 concern books, reading, literature or libraries. This was a relevance check of catalogue text. The source and edition audit remains open.

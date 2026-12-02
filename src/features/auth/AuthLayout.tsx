@@ -1,5 +1,4 @@
 import { useTranslation } from "@/lib/translations";
-import { LanguageSelect } from "@/components/LanguageSelect";
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/BrandMark";
 import { CopyrightNotice } from "@/components/CopyrightNotice";
@@ -16,7 +15,6 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           <div className="text-xs text-rail-mute">{t("A Better Way to Manage Libraries.")}</div>
         </div>
       </div>
-      <div className="w-[min(24rem,100%)] rounded-lg bg-surface p-4 text-fg"><LanguageSelect /></div>
       {children}
       <footer className="text-xs text-rail-mute"><CopyrightNotice placement="app_auth" /></footer>
     </div>

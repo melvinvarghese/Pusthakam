@@ -68,3 +68,9 @@ Other profile verification (1 December 2026):50 distinct focused frontend tests 
 Four member/OPAC improvements (1 December2026):49 focused frontend tests passed across members/dashboard/circulation/printing/OPAC script tests.134 native service and17 database tests passed. Notification regression proves transaction rollback when notification insert fails, no duplicate/rejected-hold alert, durability on reopen and idempotent audited acknowledgement. Command test runs through desktop IPC and browser staff HTTP; final nonempty notification payload assertions pending rerun. Physical date-picker, member-card printing and two-device OPAC hold acceptance remain owner checks. Windows package building.
 
 Final four-feature acceptance1December2026: strengthened actual hold notification payload, selected reservation and read acknowledgement passed through desktop IPC and browser staff HTTP. All recorded feature gates and Windows NSIS packaging passed;6 icon frames matched. See current SESSION_HANDOFF for installer SHA256 and owner checks. Prior pending-rerun/packaging notes for this batch are superseded. Physical acceptance remains pending.
+
+## Offline desktop staff sign-in regression
+
+The desktop QueryClient runs local IPC queries and mutations even when the online manager reports disconnected. src/App.test.tsx covers cold start and disconnecting immediately before submitting sign-in. Install a corrected package and repeat both cases with physical networking disconnected, then confirm catalogue access. Browser staff still requires a connection to its host.
+
+The owner confirmed the installed Windows offline walkthrough passed on 2 December 2026. The Ubuntu desktop walkthrough remains tracked under REL-LINUX.

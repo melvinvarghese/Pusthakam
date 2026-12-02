@@ -11,7 +11,7 @@ A Better Way to Manage Libraries.
 
 ### Your library deserves software that works for you.
 
-A free, offline-first library management system for Windows, macOS and Linux. Catalogue your collection, manage accession records and organise everyday library work — without cloud dependency or subscription fees.
+A free, offline-first library management system for Windows and Linux. Catalogue your collection, manage accession records and organise everyday library work — without cloud dependency or subscription fees.
 
 **Primary CTA:** Explore the project<br />
 **Secondary CTA:** View development progress
@@ -81,6 +81,14 @@ Follow the project, review its progress and help shape a tool made for the peopl
 
 **CTA:** View Pusthakam on GitHub
 
+## Support the creator
+
+**Suggested copy:** Pusthakam is free to use. If it helps your library, you can support its development with an optional contribution.
+
+**Website link:** Support the creator. It opens the same-site `/support/` page.
+
+**Support page buttons:** Support on Ko-fi, Support on Gumroad, Support with PayPal, Support on Patreon, and Support via UPI. Show only the methods the owner has confirmed. Keep the download link available independently.
+
 ## Search / metadata
 
 **Suggested page title:** Pusthakam — Free Offline Library Management Software
@@ -93,7 +101,7 @@ Follow the project, review its progress and help shape a tool made for the peopl
 
 - Always say “free to use” and “offline-first” prominently.
 - Never imply that every planned module is already available.
-- Never claim stable release, production readiness, or verified support on all three operating systems until those are true.
+- Never claim stable release, production readiness, or verified support on both target operating systems until those are true.
 - Do not invent customers, testimonials, adoption numbers, performance figures or security certifications.
 - Keep “no cloud” and “no subscription” as product commitments; do not imply that optional external links are core dependencies.
 - Use the approved product name “Pusthakam” and tagline “A Better Way to Manage Libraries.”

@@ -1,7 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen, within } from "@testing-library/react";
-import { setLanguage } from "@/lib/language";
-import { translate } from "@/lib/translations";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
 import { afterEach, expect, it, vi } from "vitest";
@@ -9,9 +7,9 @@ import { SessionContext } from "@/lib/session";
 import { BackupPage } from "./BackupPage";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
-afterEach(() => { act(() => setLanguage("en")); vi.unstubAllGlobals(); vi.mocked(invoke).mockReset(); });
+afterEach(() => { vi.unstubAllGlobals(); vi.mocked(invoke).mockReset(); });
 
-it("keeps the restore confirmation and backup filename intact when switching to Malayalam", async () => {
+it("keeps the backup filename intact through restore confirmation", async () => {
   vi.stubGlobal("__TAURI_INTERNALS__", {});
   const name = "Catalogue-0001.sqlite3";
   vi.mocked(invoke).mockImplementation(async (command) => {
@@ -21,11 +19,10 @@ it("keeps the restore confirmation and backup filename intact when switching to 
   });
   renderBackups();
   await userEvent.click(await screen.findByRole("button", { name: `Restore ${name}` }));
-  act(() => setLanguage("ml"));
-  const dialog = within(screen.getByRole("dialog", { name: translate("ml", "Restore database on next launch") }));
+  const dialog = within(screen.getByRole("dialog", { name: "Restore database on next launch" }));
   expect(dialog.getByText(name)).toBeInTheDocument();
   expect(invoke).not.toHaveBeenCalledWith("backup_request_restore", { name });
-  await userEvent.click(dialog.getByRole("button", { name: translate("ml", "Queue restore") }));
+  await userEvent.click(dialog.getByRole("button", { name: "Queue restore" }));
   expect(invoke).toHaveBeenCalledWith("backup_request_restore", { name });
 });
 

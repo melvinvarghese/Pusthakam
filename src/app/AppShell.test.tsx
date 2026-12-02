@@ -95,7 +95,8 @@ describe("AppShell", () => {
 
   it("explains outside the desktop app that status needs the desktop app", async () => {
     renderApp();
-    expect(await screen.findByRole("alert")).toHaveTextContent(/desktop app/i);
+    const status = within(screen.getByRole("region", { name: "System status" }));
+    expect(await status.findByRole("alert")).toHaveTextContent(/desktop app/i);
   });
 
   it("opens the command palette with Ctrl+K and navigates with the keyboard", async () => {

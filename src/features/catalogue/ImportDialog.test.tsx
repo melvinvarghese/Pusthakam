@@ -1,7 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, render, screen, waitFor, within } from "@testing-library/react";
-import { setLanguage } from "@/lib/language";
-import { translate } from "@/lib/translations";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ConfigOverview, ImportPreview, ImportReport } from "@/lib/api/types";
@@ -46,15 +44,13 @@ function renderDialog(onClose = vi.fn()) {
 const mrc = () => new File([new Uint8Array([0x30, 0x30, 0x1d])], "export.mrc");
 
 beforeEach(() => {
-  act(() => setLanguage("en"));
   [...Object.values(imp), ...Object.values(cfg)].forEach((f) => f.mockReset());
   cfg.overview.mockResolvedValue(CONFIG);
   imp.cancel.mockResolvedValue(undefined);
 });
 
-afterEach(() => { act(() => setLanguage("en")); });
 
-it("switches the import preview to Malayalam without changing the file or chosen import policy", async () => {
+it("retains the selected merge policy from preview through commit", async () => {
   imp.preview.mockResolvedValue(PREVIEW);
   imp.commit.mockResolvedValue(REPORT);
   renderDialog();
@@ -62,16 +58,14 @@ it("switches the import preview to Malayalam without changing the file or chosen
   await userEvent.click(screen.getByRole("button", { name: "Preview" }));
   await screen.findByText("Check before importing: export.mrc");
   await userEvent.selectOptions(screen.getByLabelText(/already in the catalogue \(same ISBN\)/), "merge");
-  act(() => setLanguage("ml"));
-  expect(screen.getByLabelText(translate("ml", "If a title is already in the catalogue (same ISBN)"))).toHaveValue("merge");
+  expect(screen.getByLabelText("If a title is already in the catalogue (same ISBN)")).toHaveValue("merge");
   expect(screen.getByText("Balyakalasakhi")).toBeInTheDocument();
   expect(imp.commit).not.toHaveBeenCalled();
   await userEvent.click(screen.getByRole("button", { name: "Import 1 record" }));
-  const report = within(await screen.findByRole("dialog", { name: translate("ml", "Import finished") }));
-  expect(report.getByText(translate("ml", "Records added"))).toBeInTheDocument();
+  const report = within(await screen.findByRole("dialog", { name: "Import finished" }));
+  expect(report.getByText("Records added")).toBeInTheDocument();
   expect(imp.preview).toHaveBeenCalledWith(expect.objectContaining({ fileName: "export.mrc", format: "marc", profile: "koha", mapping: null }));
   expect(imp.commit).toHaveBeenCalledExactlyOnceWith("tok1", { duplicatePolicy: "merge", createMissing: true, defaultItemCategoryId: 5, barcodeAsAccession: true });
-  act(() => setLanguage("en"));
   expect(screen.getByRole("dialog", { name: "Import finished" })).toBeInTheDocument();
 });
 

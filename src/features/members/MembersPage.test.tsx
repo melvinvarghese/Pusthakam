@@ -1,5 +1,3 @@
-import { act } from "@testing-library/react";
-import { setLanguage } from "@/lib/language";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -10,13 +8,12 @@ import { MembersPage } from "./MembersPage";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
 afterEach(() => {
-  setLanguage("en");
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.mocked(invoke).mockReset();
 });
 
-it("keeps member data and unsaved registration fields when changing language", async () => {
+it("accepts a Malayalam name in the member registration form", async () => {
   vi.stubGlobal("__TAURI_INTERNALS__", {});
   vi.mocked(invoke).mockImplementation(async command => {
     if (command === "config_overview") return { memberCategories: [{ id: 1, name: "Students", archived: false }] } as never;
@@ -29,12 +26,11 @@ it("keeps member data and unsaved registration fields when changing language", a
   </QueryClientProvider>);
   await screen.findByText("Save");
   await userEvent.click(screen.getByRole("button", { name: "Register member" }));
-  await userEvent.type(screen.getByRole("textbox", { name: "Name" }), "Catalogue");
-  act(() => setLanguage("ml"));
-  const dialog = within(screen.getByRole("dialog", { name: "അംഗത്തെ ചേർക്കുക" }));
-  expect(dialog.getByRole("textbox", { name: "പേര്" })).toHaveValue("Catalogue");
+  await userEvent.type(screen.getByRole("textbox", { name: "Name" }), "മാധവി");
+  const dialog = within(screen.getByRole("dialog", { name: "Register member" }));
+  expect(dialog.getByRole("textbox", { name: "Name" })).toHaveValue("മാധവി");
   expect(dialog.getByRole("option", { name: "Students" })).toBeInTheDocument();
-  await userEvent.click(dialog.getByRole("button", { name: "റദ്ദാക്കുക" }));
+  await userEvent.click(dialog.getByRole("button", { name: "Cancel" }));
   expect(screen.getByText("Save")).toBeInTheDocument();
   expect(screen.getByText("0001")).toBeInTheDocument();
 });

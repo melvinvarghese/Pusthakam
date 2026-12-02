@@ -1,6 +1,6 @@
 # Pending Work
 
-_Created 27 November 2026 by a review (Claude). Single checklist of what is still open in Pusthakam, apart from Malayalam translation (see `docs/translations/README.md`). Each line names its source; open that source for full detail before starting. Do not duplicate details here: update the source, then tick the box here._
+_Created 27 November 2026 by a review (Claude). Single checklist of what is still open in Pusthakam. Each line names its source; open that source for full detail before starting. Do not duplicate details here: update the source, then tick the box here._
 
 **How to use this file (people or AI agents):**
 - Pick an item, read its source, follow CLAUDE.md rules (tests first for bug fixes, no code without tests, never mark VERIFIED without running them).
@@ -9,6 +9,23 @@ _Created 27 November 2026 by a review (Claude). Single checklist of what is stil
 - Items marked **[unchecked]** come from older suggestions that this review did not verify against the code. Check the code first; they may already be built.
 
 Suggested order: section 1, then the [owner] tests in section 3, then section 4. Sections 2, 5 and 6 can run alongside.
+
+**Paused 2 December 2026.** Resume development when the owner explicitly asks. See [the handoff](SESSION_HANDOFF.md) for the saved state.
+
+## Current priorities · 2 December 2026
+
+- **Import workflow:** The owner reported that imports were too limiting. Inspect representative exports to pin down absent mappings, duplicate handling, corrections, and history requirements. The 10,000-record result covers throughput and reconciliation for the synthetic fixture.
+- **LAN staff:** Basic same-Wi-Fi reachability was confirmed earlier. Staff sign-in protection, concurrent use, Wi-Fi loss and real phone usability still need work.
+- **Installed Windows acceptance:** Recheck backup folder and tray startup behavior, native Save As, and physical labels, cards, slips, and USB scanning.
+- **Development backlog:** Progress the staff/OPAC demo and recovery documentation, and keep advanced catalogue and periodical enhancements on the roadmap.
+- **Release:** Ubuntu desktop acceptance and AppImage, full CI, dependency audits, installer signing, and pilot and software licence decisions remain open.
+
+## Original-phase follow-ups
+
+- [x] Correct Optional modules text so Acquisitions and Periodicals are described as available. Done 2 December 2026. Settings tests and production build passed.
+- [ ] Resolve whether Phase 2 sections are represented by locations or require their own hierarchy.
+- [ ] Reconcile the original Phase 1 toast and shared empty-state plan with the current inline feedback.
+- [x] Correct the manual’s backup-folder, queued-restore and Windows signing wording. Done 2 December 2026. Checked against current app labels and unsigned Windows installer.
 
 ## 1. Safety and security fixes (do first)
 
@@ -33,7 +50,7 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] **Post-release Koha parity 4:** Richer serials operations: configurable issue-number patterns, routing lists, renewal reminders and vendor claim notices. Source: DEVELOPMENT_ROADMAP "Deferred Koha-parity additions".
 - [x] OPAC browse categories instead of DDC class buttons (owner decision 27 Nov 2026, DECISIONS "OPAC browse categories"). Done 27 Nov 2026 on branch `opac-browse-categories`: migration 0025, Rust tests `services::browse_categories::tests::*`, `services::lan::tests` OPAC filter test, IPC tests `browse_categories_drive_record_categories_and_need_permission` and the `/api/opac/categories` route check; Vitest `browseCategories.test.ts`.
 - [ ] **[owner]** Check the new OPAC category buttons and the default category list on a real catalogue; rename, add or archive categories to suit the library. Source: DECISIONS "OPAC browse categories".
-- [ ] Optional: a parent level for browse categories (Fiction → Malayalam Fiction), Malayalam display names for categories, and bulk "add category to selected books" in the catalogue. Source: DECISIONS "OPAC browse categories".
+- [ ] Optional: a parent level for browse categories (Fiction → Malayalam Fiction), bulk "add category to selected books" in the catalogue. Source: DECISIONS "OPAC browse categories".
 - [ ] Import step that maps source codes (e.g. MAIN, BK) to proper location, collection and item-category names. Source: KI-019.
 - [ ] **Import workflow expansion:** Owner is not satisfied with the current import feature because it is too limiting. Before implementation, inspect the current CSV/XLSX/MARC/Koha import paths with real source files and define the missing mappings, field coverage, duplicate handling, error correction, preview/review and history/import requirements. Preserve transactional rollback and never silently discard unmatched data. Source: DEVELOPMENT_ROADMAP "Import workflow expansion requirement". Status: NOT STARTED; scope needs owner examples/acceptance criteria.
 - [ ] Preset layouts for common die-cut label sheets. Source: KI-020, KI-023.
@@ -52,7 +69,7 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
   - [ ] **[owner]** Try the demo on a laptop and a phone before it is published.
 
 - [x] Add **Other** library type in setup and Library Settings. Done 1 December 2026: migration0028, Member/Staff general defaults, existing configuration preserved;50 focused frontend and31 native tests passed, including upgrade rollback/retry and actual restore IPC. Build/lint passed; Windows NSIS package built and icon verified; owner installation acceptance pending. Source: DEVELOPMENT_ROADMAP "Other library type".
-- [x] Simplify first-run language selection (owner request 28 Nov 2026): show it only on setup step 1; retain the choice silently for every later step; change the control label from `Language / ഭാഷ` to `Language`; keep `English` and `മലയാളം` as the dropdown choices. Preserve the per-device setting, immediate translation behaviour, entered setup data and accessibility label association. Tests: update `SetupWizard` language tests for step-one-only visibility, English/Malayalam selection and preserved submission data. Source: DEVELOPMENT_ROADMAP "Setup-wizard language selection simplification". Done 30 November 2026: first-step-only control labelled Language; source state persists across later steps. SetupWizard and translation tests passed in the 58-test focused run; TypeScript/Vite build passed.
+- [x] Simplify first-run language selection (owner request 28 Nov 2026): show it only on setup step 1; retain the choice silently for every later step; change the control label from `Language / ഭാഷ` to `Language`; keep `English` and `മലയാളം` as the dropdown choices. Preserve the per-device setting, immediate translation behaviour, entered setup data and accessibility label association. Tests: update `SetupWizard` language tests for step-one-only visibility, English/Malayalam selection and preserved submission data. Source: DEVELOPMENT_ROADMAP "Setup-wizard language selection simplification". Superseded on 2 December 2026 by English-only setup. Original 30 November 2026 implementation: first-step-only control labelled Language; source state persists across later steps. SetupWizard and translation tests passed in the 58-test focused run; TypeScript/Vite build passed.
 
 ## 3. Real-world testing
 
@@ -64,10 +81,19 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] **[owner]** Native Save As dialogs for PDF/XLSX reports and catalogue exports. Source: KI-022.
 - [ ] **[owner]** Staff pages and OPAC on real phones, including Safari and the on-screen keyboard. Source: KI-026, MOBILE_BROWSER_ACCEPTANCE.md.
 - [ ] **[owner]** Host PC sleep, restart and Wi-Fi loss during an issue; two or more staff working at once. Source: TESTING_STRATEGY "Staff HTTP and console-host verification".
+<<<<<<< Updated upstream
 - [ ] Import 10,000+ records and time import and search. Source: KI-018.
 - [ ] Run the app with the network adapter disabled. Source: DEVELOPMENT_ROADMAP phase 1, TESTING_STRATEGY "Offline".
 - [ ] Add Playwright UI tests and run them in CI. Source: KI-010, TESTING_STRATEGY.
 - [ ] **[owner]** First run of macOS and Linux builds by a person, or state "Windows first" in README. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
+=======
+- [x] Import 10,000 records and time import and search. Done 2 December 2026. 10,000 titles and 20,000 copies reconciled, title search returned both copies in 84.17 ms after the SQLite query fix. Source: KI-018 and PROGRESS.json.
+- [x] Repeat desktop startup and staff sign-in with Wi-Fi/Ethernet disconnected, including disconnecting at the sign-in screen. Owner confirmed the Windows walkthrough passed on 2 December 2026. Source: DEVELOPMENT_ROADMAP phase 1, TESTING_STRATEGY "Offline".
+- [x] Add Playwright setup and catalogue smoke tests and configure the CI step. Done 2 December 2026. Both Edge tests passed locally. See `playwright.config.mjs` and `.github/workflows/ci.yml`.
+- [ ] Confirm Playwright and the quality checks pass in hosted CI when the owner publishes the changes. Source: KI-010, TESTING_STRATEGY.
+- [x] Build the Ubuntu amd64 Debian package and pass the automated install, restart and uninstall smoke. GitHub Actions run 46813621076.
+- [ ] **[owner]** Verify the first run, setup, restart and persistence on target Ubuntu. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
+>>>>>>> Stashed changes
 - [ ] Recheck the class-8 label colour against overdue red with real data. Source: KI-009.
 
 ## 4. Release and distribution
@@ -79,20 +105,13 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] Make CI fail when the Windows or macOS package is missing; align CI Node version. Source: S-R10, KI-033, KI-003.
 - [ ] Host-failure recovery guide; run `pusthakam-server` as a Windows service or at start-up. Source: S-R11, WEB_HOSTING.md.
 
-### Commercial trial release readiness
+### Free release and creator support
 
-- [ ] **[owner/product]** Decide the 30-day trial start trigger and offline clock policy.
-- [ ] **[owner/product]** Decide the exact post-expiry access policy; preserve all library data and never make it inaccessible through destructive expiry handling.
-- [x] **[owner/product]** Decide licence duration and update entitlement: perpetual use, with future Pusthakam updates (including later version upgrades) included in the original one-time payment; no extra payment for existing customers if the public price later increases (owner decision 27 Nov 2026).
-- [ ] **[owner/product]** Set the one-time licence price and confirm licence scope (for example, number of library installations) and support entitlement.
-- [x] **[owner/product]** Record internal pricing policy: price increases apply to new purchases only; existing purchasers do not pay the difference.
-- [x] **[owner/marketing]** Keep customer-facing messaging focused on the 30-day trial and one-time payment; do not separately advertise the internal future-update/pricing protection.
-- [ ] **[owner/product]** Decide activation, online/offline validation and device-transfer rules.
-- [ ] Implement and test trial countdown/expiry, purchase and licence activation only after the owner decisions above are recorded.
-- [ ] Complete CI, security, installer and supported-platform acceptance; run a controlled library beta/pilot before the public official release.
-- [ ] At official release, publish clear 30-day trial terms and purchase/activation instructions.
-
-Source: owner decisions recorded 27 November 2026 in PROGRESS.md, PROGRESS.json, DEVELOPMENT_ROADMAP.md and SESSION_HANDOFF.md.
+- [x] Adopt free use with optional creator contributions. Owner decision recorded 2 December 2026 in DECISIONS.md.
+- [ ] **[owner]** Supply the public Ko-fi, Gumroad, PayPal, and Patreon links to enable, plus a public UPI ID or QR image if using UPI.
+- [x] Create the local GitHub Pages support page and link to it from Home and About. Done 2 December 2026. Relative links and sitemap validated.
+- [ ] Add confirmed payment buttons, publish when the owner approves, and connect the desktop About link. Keep downloads directly accessible.
+- [ ] Complete CI, security, installer and supported-platform acceptance, then run a controlled library pilot before public release.
 
 ## 5. Documentation
 

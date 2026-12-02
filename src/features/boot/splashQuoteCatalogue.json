@@ -232,18 +232,6 @@
     "rightsBasis": "Brief attributed excerpt; historical text or identified edition. No modern translation silently substituted; no claim of worldwide legal clearance."
   },
   {
-    "id": "lang-vanished-past",
-    "text": "The vanished past returns when we look at the pages.",
-    "author": "Andrew Lang",
-    "work": "The Library",
-    "sourceUrl": "https://en.wikisource.org/wiki/The_Library_(Lang)/Chapter_1",
-    "locator": "Chapter I, paragraph beginning He hardly knows, following Selling books",
-    "edition": "1892 second edition, Macmillan; original English.",
-    "reviewNote": "Opened chapter transcription and checked the sentence. Corrected previous Chapter II locator to Chapter I in the linked edition; no scan-image inspection claimed.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt; historical text or identified edition. No modern translation silently substituted; no claim of worldwide legal clearance."
-  },
-  {
     "id": "penniman-any-place",
     "text": "At any place, at any time, without preparation we may read.",
     "author": "James Hosmer Penniman",
@@ -692,18 +680,6 @@
     "speaker": "Alice"
   },
   {
-    "id": "woolf-author",
-    "text": "Do not dictate to your author; try to become him.",
-    "author": "Virginia Woolf",
-    "work": "How Should One Read a Book?",
-    "sourceUrl": "https://ndla.no/en/r/engelsk-2/how-should-one-read-a-book-by-virginia-woolf/2448574de5",
-    "locator": "Essay paragraph beginning Yet few people ask from books",
-    "edition": "Original English essay; collected in The Common Reader, Second Series, 1932; NDLA educational reproduction.",
-    "reviewNote": "Opened reproduced essay and checked complete sentence in context. Reader independence and imaginative engagement, not submission to an authority. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction; no modern translation or website commentary copied. No claim of worldwide legal clearance."
-  },
-  {
     "id": "obama-information",
     "text": "libraries remind us that truth isn’t about who yells the loudest, but who has the right information.",
     "author": "Barack Obama",
@@ -712,18 +688,6 @@
     "locator": "Paragraph beginning At a time when book banning",
     "edition": "Original English; American Libraries, August 2005 speech adaptation, republished 2 June 2021.",
     "reviewNote": "Indexed primary-text passage checked; full original-page access remains a follow-up. Official association publication; full-page request returned HTTP 403. Exact contiguous clause retains lowercase.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
-  },
-  {
-    "id": "gaiman-fiction",
-    "text": "Fiction is the lie that tells the truth, after all.",
-    "author": "Neil Gaiman",
-    "work": "Reading Agency lecture",
-    "sourceUrl": "https://www.theguardian.com/books/2013/oct/15/neil-gaiman-future-libraries-reading-daydreaming",
-    "locator": "Fiction passage",
-    "edition": "Original English; edited transcript, 2013.",
-    "reviewNote": "Opened published transcript and checked wording. Only two brief sentences are bundled; full article is not reproduced. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
     "reviewedAt": "2026-11-24",
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
   },
@@ -833,18 +797,6 @@
     "locator": "Poems, 1890, Life, X; printed page 22, opening two lines",
     "edition": "Original English; Todd/Higginson edited edition, 1890.",
     "reviewNote": "Scan-backed transcription checked. Early edited wording retained, including split contraction; line break replaced by space, boundary before comma. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
-    "reviewedAt": "2026-11-24",
-    "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
-  },
-  {
-    "id": "seneca-reading",
-    "text": "You must linger among a limited number of master-thinkers, and digest their works",
-    "author": "Seneca",
-    "work": "Moral Letters to Lucilius",
-    "sourceUrl": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2",
-    "locator": "Letter II, On Discursiveness in Reading, section 2",
-    "edition": "Richard Mott Gummere English translation, volume I, 1917; original Latin first century.",
-    "reviewNote": "Opened complete letter and checked clause in context. Quote ends before conditional clause without invented terminal punctuation; identified historical translation. Recheck 24 November 2026: wording located in the reopened source passage; original-page image inspection is not implied.",
     "reviewedAt": "2026-11-24",
     "rightsBasis": "Brief attributed excerpt from the identified text or reproduction. Modern translations and recent speeches are not asserted to be public domain; no website commentary or illustrations reproduced."
   },

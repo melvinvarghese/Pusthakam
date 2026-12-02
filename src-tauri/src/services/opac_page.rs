@@ -49,4 +49,29 @@ mod tests {
         assert!(!html.contains("{{"));
         assert!(!html.contains("Balyakalasakhi"));
     }
+
+    #[test]
+    fn catalogue_places_product_branding_in_the_footer() {
+        let html = super::render("Town Library");
+        let header = html
+            .split("<header")
+            .nth(1)
+            .unwrap()
+            .split("</header>")
+            .next()
+            .unwrap();
+        let footer = html
+            .split("<footer")
+            .nth(1)
+            .unwrap()
+            .split("</footer>")
+            .next()
+            .unwrap();
+        assert!(header.contains("My account"));
+        assert!(!header.contains("Pusthakam"));
+        assert!(!header.contains("<img"));
+        assert!(footer.contains("data:image/png;base64,"));
+        assert!(footer.contains("<span>Pusthakam</span>"));
+        assert!(!footer.contains("Melvin Varghese"));
+    }
 }

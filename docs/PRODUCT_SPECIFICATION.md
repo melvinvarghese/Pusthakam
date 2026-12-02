@@ -5,6 +5,12 @@
 ## Vision
 A premium, fully offline desktop library management system (Windows, macOS, Linux) that a librarian can install, configure and use daily — for school, college, university, public, special, research, institutional and private libraries — from a single configurable core.
 
+Built-in interface text is English across the desktop, browser staff pages, and public catalogue. Catalogue records, member information, search and reports support Unicode library data.
+
+## Pricing and creator support
+
+Pusthakam will be free to use. Optional contributions support ongoing development. The website’s “Support the creator” button will open a dedicated /support/ page on the same GitHub Pages site. The desktop About link will open that page in the system browser. The page will list separate buttons for the owner-approved Ko-fi, Gumroad, PayPal, Patreon, and UPI options. Only publish options with confirmed public payment details. Downloads remain directly accessible and contributions are optional. The previous paid-trial, purchase, and activation plans are retired. The software licence remains a separate decision.
+
 ## Users and roles
 Administrator · Librarian · Circulation Clerk · Viewer (built-in, permission-based; custom roles later).
 

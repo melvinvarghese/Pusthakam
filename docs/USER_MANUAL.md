@@ -310,7 +310,7 @@ Pusthakam provides an interactive, transactional migration wizard under **Settin
 
 ## 12. Backup, Restore & Disaster Recovery
 
-Located under **Settings** &rarr; **Backup & Restore**:
+Open **Database Backups** in the sidebar. A restore is queued and applied when the host app restarts.
 
 ```
 +-----------------------------------------------------------------------------+
@@ -322,7 +322,7 @@ Located under **Settings** &rarr; **Backup & Restore**:
 |           |                                                      |          |
 |  [ Checkpoint WAL & Terminate Active Tasks ]                     |          |
 |           |                                                      |          |
-|  [ Create Automatic Pre-Restore Safety Snapshot ]                |          |
+|  [ Restart App and Create Pre-Restore Snapshot ]                |          |
 |           |                                                      |          |
 |  [ Overwrite Database with Backup ]                              |          |
 |           |                                                      |          |
@@ -335,10 +335,14 @@ Located under **Settings** &rarr; **Backup & Restore**:
 ```
 
 - **Daily Backups:** the first time Pusthakam opens each day (or when the date changes while it is running) it saves a checked backup named with the date, for example `pusthakam-20261127-daily.sqlite3`. The last 7 daily backups are kept; when the 8th is made, the oldest is deleted. Manual backups are never deleted automatically.
+<<<<<<< Updated upstream
 - **Daily Backup Folder:** the Windows installer asks where to save daily backups. Choose a different drive or a USB drive if you can, so a disk failure does not take your backups with it. You can change the folder later on the **Database Backups** page. If the folder cannot be reached (for example the USB drive is unplugged), that day's backup is saved in Pusthakam's own data folder instead and the Database Backups page shows a warning. Without a chosen folder, daily backups go to `%APPDATA%\app.pusthakam.desktop\backups\` (Windows), `~/Library/Application Support/app.pusthakam.desktop/backups/` (macOS), or `~/.local/share/app.pusthakam.desktop/backups/` (Linux).
+=======
+- **Daily Backup Folder:** Choose the folder in the **Backups** step of first-run setup. Choose a different drive or a USB drive if you can, so a disk failure does not take your backups with it. You can change the folder later on the **Database Backups** page. If the folder cannot be reached (for example the USB drive is unplugged), that day's backup is saved in Pusthakam's own data folder instead and the Database Backups page shows a warning. Without a chosen folder, daily backups go to `%APPDATA%\app.pusthakam.desktop\backups\` (Windows), or `~/.local/share/app.pusthakam.desktop/backups/` (Linux).
+>>>>>>> Stashed changes
 - **Start with Windows:** after installation Pusthakam starts when you sign in to Windows and waits in the system tray (the taskbar's hidden icons, under the ^ arrow), so the daily backup happens even on days nobody opens it. Click the icon to open Pusthakam. Closing the window keeps it running in the tray; right-click the icon and choose **Quit** to close it. Turn this off under **Library Settings** &rarr; **Start with Windows**.
-- **Manual Backups:** Click **Create Backup Now** to produce a timestamped SQLite snapshot. Use **Copy to Folder** to save a copy to a USB flash drive or external backup drive.
-- **Exclusive Restore:** Restoring a database requires exclusive access. Pusthakam places an exclusive lock, safely terminates WAL checkpoints, creates an automatic pre-restore safety snapshot of the active database, applies the backup, and reloads state. If an issue occurs, the pre-restore snapshot ensures zero data loss.
+- **Manual Backups:** Click **Create backup** to produce a timestamped SQLite snapshot. Use **Copy to folder** to save a copy to a USB flash drive or external backup drive.
+- **Restore on next launch:** Select a saved backup, click **Restore…**, and choose **Queue restore**. Quit every running copy of Pusthakam, including from the Windows tray, then reopen it. Pusthakam snapshots the current database before applying the backup. If validation fails, it keeps or restores the previous database. From browser staff, ask the host operator to restart the app.
 
 ---
 
@@ -392,8 +396,8 @@ When multiple staff members need to work simultaneously from different computers
 ## 14. Code Signing & Application Upgrades
 
 ### Code Signing Architecture
-To ensure security and eliminate platform warnings:
-- **Windows:** Packages are signed using a standard Microsoft Authenticode certificate via `signtool.exe`:
+These procedures describe release signing. The current Windows test installer is unsigned.
+- **Windows:** When a signing certificate is available, sign the release installer with Authenticode using `signtool.exe`:
   ```powershell
   signtool sign /fd SHA256 /a /tr http://timestamp.digicert.com /td SHA256 Pusthakam-Setup.exe
   ```
@@ -426,10 +430,10 @@ Upgrading Pusthakam is seamless and non-destructive:
 
 ### Q: How do I move my library data to a new computer?
 **A:**
-1. On the old PC, open **Settings** &rarr; **Backup & Restore** and click **Create Backup Now**.
-2. Click **Copy to Folder** and choose a USB drive.
+1. On the old PC, open **Database Backups** and click **Create backup**.
+2. Click **Copy to folder** and choose a USB drive.
 3. Install Pusthakam on the new PC and complete initial setup.
-4. Go to **Settings** &rarr; **Backup & Restore**, select the backup file from your USB drive, and click **Restore**.
+4. On the new PC, open **Database Backups** and copy the snapshot from USB to the path shown under **Pusthakam data folder**. Reopen the page if needed, choose **Restore…** and **Queue restore**, then quit and reopen Pusthakam.
 
 ### Q: What barcode scanner hardware is supported?
 **A:** Any standard USB or Bluetooth barcode scanner operating in "Keyboard Wedge" (HID) mode. When scanned, it inputs the barcode characters followed by an Enter key.

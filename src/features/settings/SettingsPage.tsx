@@ -1,5 +1,4 @@
 import { useTranslation } from "@/lib/translations";
-import { LanguageSelect } from "@/components/LanguageSelect";
 import { useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/PageHeader";
@@ -130,7 +129,6 @@ export function SettingsPage() {
         description={canEdit ? "Everything about how your library works. Changes apply immediately." : "You can view these settings but not change them."}
       />
 
-      <Panel><div className="max-w-md p-4"><LanguageSelect /></div></Panel>
       <StartupPanel canEdit={canEdit} />
       <OnlineCoversPanel canEdit={canEdit} />
 

@@ -1,7 +1,4 @@
 import { MemoryRouter } from "react-router-dom";
-import { act } from "@testing-library/react";
-import { setLanguage } from "@/lib/language";
-import { translate } from "@/lib/translations";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -13,36 +10,32 @@ import { CirculationPage } from "./CirculationPage";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
 
-it("records a payment in Malayalam while retaining the cash API value", async () => {
+it("records a cash payment with the expected minor-unit payload", async () => {
   const fine = { id: 9, title: "Catalogue", memberName: "Members", memberNumber: "000101", amountMinor: 250, paidMinor: 0, waivedMinor: 0, outstandingMinor: 250, currency: "INR" };
   vi.mocked(invoke)
     .mockResolvedValueOnce({ page: 1, pageSize: 25, total: 1, rows: [fine] })
     .mockResolvedValueOnce(undefined)
     .mockResolvedValueOnce({ page: 1, pageSize: 25, total: 0, rows: [] });
-  act(() => setLanguage("ml"));
-  const ml = (text: string) => translate("ml", text);
   renderCirculation();
   const user = userEvent.setup();
-  await user.click(screen.getByRole("button", { name: ml("Fines") }));
-  await user.click(await screen.findByRole("button", { name: ml("Record payment") }));
-  const dialog = within(screen.getByRole("dialog", { name: ml("Record payment") }));
+  await user.click(screen.getByRole("button", { name: "Fines" }));
+  await user.click(await screen.findByRole("button", { name: "Record payment" }));
+  const dialog = within(screen.getByRole("dialog", { name: "Record payment" }));
   expect(dialog.getByText("Members (000101)")).toBeInTheDocument();
-  expect(dialog.getByRole("option", { name: ml("Cash") })).toHaveValue("cash");
+  expect(dialog.getByRole("option", { name: "Cash" })).toHaveValue("cash");
   const amount = dialog.getByRole("textbox", { name: "Amount (INR)" });
   await user.clear(amount);
   await user.type(amount, "1.25");
-  await user.click(dialog.getByRole("button", { name: ml("Record payment") }));
-  expect(await screen.findByText(ml("Payment recorded."))).toBeInTheDocument();
+  await user.click(dialog.getByRole("button", { name: "Record payment" }));
+  expect(await screen.findByText("Payment recorded.")).toBeInTheDocument();
   expect(invoke).toHaveBeenNthCalledWith(2, "circulation_settle_fine", {
     fineId: 9, amountMinor: 125, expectedBalance: 250, entry: { kind: "payment", method: "cash" },
   });
-  act(() => setLanguage("en"));
   expect(screen.getByText("Payment recorded.")).toBeInTheDocument();
 });
 beforeEach(() => { vi.spyOn(circulationApi, "listOpenLoans").mockResolvedValue({rows:[],page:1,pageSize:25,total:0}); });
 
 afterEach(() => {
-  setLanguage("en");
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.mocked(invoke).mockReset();
@@ -62,24 +55,21 @@ function renderCirculation(admin = false, catalogue = false) {
   );
 }
 
-it("renews in Malayalam without changing the barcode or confirmation payload", async () => {
+it("renews using the unchanged barcode and confirmation payload", async () => {
   const preview = { loanId: 17, memberName: "Members", title: "Catalogue", previousDueOn: "2026-11-20", dueOn: "2026-11-27" };
   vi.mocked(invoke).mockResolvedValueOnce(preview).mockResolvedValueOnce(undefined);
   renderCirculation();
   await userEvent.click(screen.getByRole("button", { name: "Renew" }));
   await userEvent.type(screen.getByRole("textbox", { name: "Book barcode or accession number" }), "000123");
-  act(() => setLanguage("ml"));
-  expect(screen.getByRole("textbox", { name: "പുസ്തകത്തിന്റെ ബാർകോഡ് അല്ലെങ്കിൽ അക്സഷൻ നമ്പർ" })).toHaveValue("000123");
-  await userEvent.click(screen.getByRole("button", { name: "നീട്ടേണ്ട കാലാവധി പരിശോധിക്കുക" }));
-  const dialog = within(await screen.findByRole("dialog", { name: "കാലാവധി നീട്ടുന്നത് ഉറപ്പാക്കുക" }));
+  expect(screen.getByRole("textbox", { name: "Book barcode or accession number" })).toHaveValue("000123");
+  await userEvent.click(screen.getByRole("button", { name: "Review renewal" }));
+  const dialog = within(await screen.findByRole("dialog", { name: "Confirm renewal" }));
   expect(dialog.getByText("Catalogue")).toBeInTheDocument();
   expect(dialog.getByText("Members")).toBeInTheDocument();
-  await userEvent.click(dialog.getByRole("button", { name: "കാലാവധി നീട്ടുക" }));
+  await userEvent.click(dialog.getByRole("button", { name: "Renew loan" }));
   expect(invoke).toHaveBeenCalledWith("circulation_prepare_renewal", { barcode: "000123" });
   expect(invoke).toHaveBeenLastCalledWith("circulation_renew", { confirmation: { loanId: 17, previousDueOn: "2026-11-20", dueOn: "2026-11-27" } });
-  expect(await screen.findByRole("status")).toHaveTextContent("Catalogue എന്ന പുസ്തകത്തിന്റെ കാലാവധി നീട്ടി.");
-  act(() => setLanguage("en"));
-  expect(screen.getByRole("status")).toHaveTextContent("Renewed Catalogue. Now due 2026-11-27.");
+  expect(await screen.findByRole("status")).toHaveTextContent("Renewed Catalogue. Now due 2026-11-27.");
 });
 
 it("returns keyboard focus to the member lookup button when dismissed", async () => {

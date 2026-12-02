@@ -433,11 +433,6 @@
   }
   $('#account-btn')?.addEventListener('click', openAccount);
   $('#close-account')?.addEventListener('click', () => $('#account-dialog')?.close());
-  const copyrightYearEl = $('#copyright-year');
-  if (copyrightYearEl) {
-    const year = new Date().getFullYear();
-    copyrightYearEl.textContent = year > 2026 ? `2026–${year}` : '2026';
-  }
   loadAccount();
   loadCategories();
   load();

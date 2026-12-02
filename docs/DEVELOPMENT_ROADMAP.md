@@ -15,7 +15,11 @@ Status key: NOT STARTED · IN PROGRESS · IMPLEMENTED · VERIFIED · BLOCKED
 | 7b | **Several computers, one library (LAN mode)**: owner request 2026-11-15 | NOT STARTED | Staff on multiple same-LAN computers see and change the same data using individual accounts and one host, with no internet required |
 | 8 | Installers, CI matrix, signing docs, user docs | NOT STARTED | Per-platform smoke tests passed |
 
+<<<<<<< Updated upstream
 > **Open work checklist (added 27 November 2026):** [PENDING_WORK.md](PENDING_WORK.md) lists everything still open apart from Malayalam translation, with the source of each item. Note: the phase statuses above for 6, 7, 7b and 8 are out of date (much of that work exists); see PENDING_WORK.md section 5.
+=======
+> **Open work checklist (added 27 November 2026):** [PENDING_WORK.md](PENDING_WORK.md) lists the open work, with the source of each item. See PROGRESS.json for the task evidence and release gates.
+>>>>>>> Stashed changes
 
 ## Deferred Koha-parity additions (owner direction, 28 November 2026)
 
@@ -242,7 +246,9 @@ Evidence inspected:
 - This is a handoff for a later authorized fix session; no code fix is claimed here.
 
 
-## Commercial release decision: 30-day free trial and perpetual licence — 27 November 2026
+## Superseded commercial release decision · 27 November 2026
+
+The free-use and optional creator support decision dated 2 December 2026 supersedes the following historical plan.
 
 Owner decisions:
 - Pusthakam's public commercial release should offer a **30-day free trial before payment**. A new user can try the software for 30 days without paying upfront. If satisfied during the trial, the user may purchase a licence.
@@ -483,3 +489,55 @@ Report documents use English for built-in titles, headings, column labels, and s
 2026-12-01T16:45:26.768Z
 
 Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained. See the [consolidated handoff](SESSION_HANDOFF.md) and [open checklist](PENDING_WORK.md).
+<<<<<<< Updated upstream
+=======
+
+## Windows installer rebuilt for member statements and reports
+
+2026-12-02T01:33:58.488Z
+
+The Windows NSIS rebuild succeeded from commit 71d71ba. The installer includes Member Profile Batch 3, polished and simple report designs, and browser-shaped Malayalam source text in report PDFs with English report headings. Installer at src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe, 8550644 bytes, SHA-256 154070112cdd6a70295d6ffa650a7f9f2271917f1316e368638255d8fa974347. All 6 approved icon frames match. The production build, 20 focused frontend tests, and both targeted desktop IPC checks passed. The native print dialog, installed-library walkthrough, and physical printer acceptance remain pending. Next: install on Windows, open the existing library, save a report with a Malayalam title using Export PDF and Save as PDF, and print a fine receipt and the full account statement. The weighted v1 milestone remains macOS and Linux package smoke testing.
+
+## Original report and release-plan gaps corrected in source
+
+2026-12-02T03:17:09.178Z
+
+Added dedicated Department, Catalogue, Available Copies, Issued Loans and Stock Verification reports using the existing English report and export workflows. Added the Phase 1 Playwright smoke tests and CI job, and made missing release packages fail CI. The tracker now leaves broader report-format, physical printer/scanner, hosted CI and large Koha benchmark acceptance open. Scores are recalculated from existing weights. Report and browser tests are running. Next: finish local verification and run the hosted matrix on an authorized CI change.
+
+## Original report coverage verified on desktop and staff HTTP
+
+2026-12-02T03:35:56.499Z
+
+Members by Department, Catalogue, Available Copies, Issued Loans and Stock Verification now appear in Reports with English headings and the shared export controls. Seventeen focused frontend report tests passed. The native data and permission regression passed through desktop IPC and staff HTTP. Workflow YAML checks passed. Both Edge smoke tests passed with exit code 0 on bundled Node 24 using the existing Vite server. An earlier Node 26 run passed both assertions but stalled before its final summary. The production frontend build and strict Rust Clippy passed. Clippy initially found an overly complex type annotation in the OPAC credential query. A local type alias resolved it. Physical print and scanner acceptance, full report-format acceptance, the large Koha benchmark, and hosted CI acceptance remain open. The next release milestone is the hosted package matrix, including macOS and Linux smoke tests. The previous Windows installer predates these changes.
+
+## Scaled Koha import verification
+
+The Koha IPC regression passed the representative MARCXML reconciliation and a scaled synthetic import of 10,000 titles and 20,000 copies. Preview and commit counts agreed with zero failed records. Preview took 17.04 seconds and commit took 107.42 seconds, for 124.46 seconds total. Windows reported a 160.61 MiB peak working set for the test process. The offline Windows installer build and full report-format acceptance review are in progress. Hosted CI for these changes requires approval to publish a branch.
+
+## Large catalogue search check
+
+Reconciled 10,000 Koha titles and 20,000 copies after the catalogue query fix. Preview took 25.71 seconds and commit took 117.36 seconds in the rerun. The title query returned the expected record and both copies in 84.17 ms. The separate memory run measured 160.61 MiB peak process working set. The Windows installer that includes both the print and search fixes is still building, and focused catalogue unit checks are in progress. Hosted CI stays pending under the owner's local-only decision.
+
+## Windows and Linux release scope · 2 December 2026
+
+The v1 desktop release targets Windows and Linux. macOS packaging and native acceptance are outside the release scope. Windows keeps its NSIS installer. Linux keeps Debian and AppImage packages, with native Ubuntu acceptance pending. The retired REL-MAC task and its four points were removed from the active score, with all other task weights preserved. The desktop release gate requires both in-scope platform tasks. The owner’s local-only instruction remains in effect.
+
+## English-only interface · 2 December 2026
+
+The owner retired the Malayalam interface translation initiative on 2 December 2026. Setup, sign-in, staff screens and the public OPAC use English interface text. Keep Malayalam and other Unicode library data searchable and printable. Preserve existing database locale values and historical translation review material. Existing language preferences are ignored. No roadmap weights changed.
+
+## Original phase audit · 2 December 2026
+
+- Phase 0: The first committed roadmap (0d0ad17) and the architecture, product specification, database design and decisions documents are present.
+- Phase 1: Search and keyboard navigation, theme, error states and offline restart evidence exist. The plan explicitly lists shared toasts and a reusable empty state. Current workflows use inline alerts and individual empty states. Decide whether to retain that implementation or deliver the originally listed components. Full hosted smoke and a clean local browser-runner exit remain open.
+- Phase 2: Setup, custom fields, roles and module visibility are implemented. The Optional modules panel incorrectly says Acquisitions and Periodicals are planned. The original specification lists sections alongside locations and shelves. Current storage uses collections, locations and shelves without a separate section hierarchy. Confirm intended meaning before adding another model.
+- Phases 3 and 4: Bulk archive is implemented and matches the existing archive-or-edit criterion. General bulk field editing is deferred. Representative Koha reconciliation and the scaled benchmark passed. Library-specific mapping and real export checks remain open. Circulation and history have regression evidence.
+- Phase 5: Printable inventory sheets are built under Accession Register. Physical printing and scan checks are still open.
+- Phase 8: The manual incorrectly places backup folder selection in the installer and describes restore without the required restart. Signing wording implies already-signed Windows packages. Keep documentation verification open until the manual matches the current app and release process.
+
+## Free use and optional creator support · 2 December 2026
+
+Pusthakam will be free to use. Optional contributions support ongoing development. The website’s “Support the creator” button will open a dedicated /support/ page on the same GitHub Pages site. The desktop About link will open that page in the system browser. The page will list separate buttons for the owner-approved Ko-fi, Gumroad, PayPal, Patreon, and UPI options. Only publish options with confirmed public payment details. Downloads remain directly accessible and contributions are optional. The previous paid-trial, purchase, and activation plans are retired. The software licence remains a separate decision.
+
+Keep installer, CI, security and pilot acceptance in the public release checklist. Build the support page once the owner supplies the public links and any UPI details they want displayed.
+>>>>>>> Stashed changes

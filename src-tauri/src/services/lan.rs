@@ -1894,7 +1894,7 @@ mod tests {
         assert!(html_resp.contains("<!DOCTYPE html>"));
         assert!(html_resp.contains("Test HTTP Server"));
         assert!(html_resp.contains("data:image/png;base64,"));
-        assert!(html_resp.contains("alt=\"Pusthakam\""));
+        assert!(html_resp.contains("<span>Pusthakam</span></footer>"));
 
         let mut cover_request = TcpStream::connect("127.0.0.1:4399").unwrap();
         cover_request

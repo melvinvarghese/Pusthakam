@@ -1,4 +1,8 @@
-# Malayalam interface
+# Malayalam interface translation archive
+
+The owner retired the Malayalam interface translation initiative on 2 December 2026. Setup, sign-in, staff screens and the public OPAC use English interface text. Keep Malayalam and other Unicode library data searchable and printable. Preserve existing database locale values and historical translation review material. Existing language preferences are ignored. No roadmap weights changed.
+
+The entries below describe the previous translation effort.
 
 ## Owner approved English report wording
 
