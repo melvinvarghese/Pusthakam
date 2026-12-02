@@ -808,13 +808,14 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
         .as_ref()
         .map(|v| serde_json::to_string(v).unwrap_or_else(|_| "[]".into()));
 
-    let join = if fts.is_some() {
-        "LEFT JOIN (SELECT rowid AS rid, rank FROM catalogue_fts WHERE catalogue_fts MATCH :fts) f ON f.rid = r.id"
+    // Materialize the hits so SQLite does not repeat the full-text lookup for each catalogue row.
+    let matches = if fts.is_some() {
+        "WITH matches AS MATERIALIZED (SELECT rowid AS rid, rank FROM catalogue_fts WHERE catalogue_fts MATCH :fts)"
     } else {
         ""
     };
-    let filter_fts = if fts.is_some() {
-        "AND f.rid IS NOT NULL"
+    let join = if fts.is_some() {
+        "JOIN matches f ON f.rid = r.id"
     } else {
         ""
     };
@@ -836,7 +837,7 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
         "AND {relation} AND EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.status <> 'withdrawn')"
     )).unwrap_or_default();
     let where_sql = format!(
-        "WHERE (:archived = 1 OR r.archived_at IS NULL) {filter_fts} {filter_ids} {nothing_clause} {scope_clause}
+        "WHERE (:archived = 1 OR r.archived_at IS NULL) {filter_ids} {nothing_clause} {scope_clause}
          AND (:collection IS NULL OR EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.collection_id = :collection))
          AND (:only_available = 0 OR EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.status = 'available'))"
     );
@@ -852,7 +853,7 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
 
     // Named parameters present in the SQL must all be bound; unused ones are fine to omit only if absent, so build the list.
     let sql_rows = format!(
-        "SELECT r.id, r.title, r.subtitle,
+        "{matches} SELECT r.id, r.title, r.subtitle,
                 COALESCE((SELECT group_concat(name, '; ') FROM (SELECT c.name AS name FROM record_contributors rc
                           JOIN contributors c ON c.id = rc.contributor_id WHERE rc.record_id = r.id AND rc.role = 'author'
                           ORDER BY rc.position)), ''),
@@ -862,7 +863,8 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
                 r.archived_at IS NOT NULL, r.classification_scheme_id
          FROM bibliographic_records r {join} {where_sql} ORDER BY {order} LIMIT :limit OFFSET :offset"
     );
-    let sql_count = format!("SELECT count(*) FROM bibliographic_records r {join} {where_sql}");
+    let sql_count =
+        format!("{matches} SELECT count(*) FROM bibliographic_records r {join} {where_sql}");
 
     let archived = q.include_archived as i64;
     let only_available = q.only_available as i64;

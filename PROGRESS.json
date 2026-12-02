@@ -1,30 +1,11 @@
 {
   "schemaVersion": 1,
-<<<<<<< Updated upstream
-  "lastUpdated": "2026-12-01T16:45:26.768Z",
-  "currentPhase": "5",
-  "currentTask": {
-    "title": "Malayalam report PDF rendering verified in Edge",
-    "status": "implemented",
-    "detail": "Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained."
-  },
-  "nextMilestone": {
-    "title": "macOS and Linux package smoke tests",
-    "detail": "Verify macOS DMG and Linux Debian/AppImage packaging and smoke testing workflows on target runners.",
-    "nextTaskId": "REL-MAC"
-  },
-  "totals": {
-    "overall": 96.7,
-    "implementation": 100,
-    "verification": 97,
-    "releaseReadiness": 76
-=======
-  "lastUpdated": "2026-12-02T14:39:43.923Z",
+  "lastUpdated": "2026-12-02T15:09:23.000Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Creator support page added to the local GitHub Pages site",
+    "title": "Consolidated work on local main",
     "status": "implemented",
-    "detail": "Created website/support/index.html with the existing site design and free-use/optional-contribution copy. Home and About now link to it, and the sitemap includes it. Local asset and link validation passed. The owner chose to keep the page local. Payment buttons await approved public Ko-fi, Gumroad, PayPal, Patreon or UPI details. The app About link can be connected once a public support page exists. The Ubuntu desktop walkthrough remains the release milestone. Edge passed navigation from Home and About and layout at 390px and 1366px. The owner ended work for the evening on 2 December 2026. Development is paused until the owner explicitly resumes. The checkout is on codex/ubuntu-test-package with local uncommitted documentation, English-only interface, Settings/manual, startup quote, OPAC branding and website support changes. Keep the support page local. The current milestone remains the Ubuntu desktop setup and restart walkthrough."
+    "detail": "Reconciled local main with the temporary Ubuntu build branch. The branch was originally used to build and test the Debian installer without publishing everything on main. Resolved conflict markers carried into local main and preserved Windows/Linux scope, offline sign-in, the English interface, OPAC changes and the local support page. The college PC had no internet, so the Debian file could not be transferred to it and desktop acceptance remains pending. The Ubuntu package passed automated runner checks. Main and the support page stay local. Feature development remains paused. TypeScript, conflict-marker scan, release-scope assertions, and both progress validation passes succeeded."
   },
   "nextMilestone": {
     "title": "Ubuntu desktop setup and restart walkthrough",
@@ -36,7 +17,6 @@
     "implementation": 100,
     "verification": 94,
     "releaseReadiness": 48
->>>>>>> Stashed changes
   },
   "phases": [
     {
@@ -615,7 +595,9 @@
         "src-tauri/src/services/import/marc.rs parsing Koha 952 fields (accession , barcode , call number , branch /, shelf , collection , item type , vendor , date , price , lost , withdrawn , damaged , not-for-loan )."
       ],
       "verificationEvidence": [
-        "koha-bibliographic-reconciliation-and-benchmark-2026-11-21"
+        "koha-bibliographic-reconciliation-and-benchmark-2026-11-21",
+        "pending-1796183727760-0",
+        "pending-1796185814112-0"
       ],
       "verificationNeeded": []
     },
@@ -1155,7 +1137,9 @@
         "batch3-check-1796131538326-0",
         "batch3-final-report-1796131617186",
         "ml-pdf-1796141574328-0",
-        "ml-pdf-1796141574328-3"
+        "ml-pdf-1796141574328-3",
+        "pending-1796185295932-0",
+        "pending-1796185295932-1"
       ],
       "verificationNeeded": [],
       "verificationNotes": "XLSX and PDF report generation automated in test_generate_xlsx / test_generate_pdf unit tests (144 lib tests pass). Polished design mode and owner visual verification deferred to future design sprint."
@@ -1221,7 +1205,7 @@
       "phase": "5",
       "module": "printing",
       "weight": 3,
-      "status": "verified",
+      "status": "implemented",
       "title": "Physical printer and USB scanner acceptance",
       "requirements": [
         "REQ-PRN"
@@ -1242,7 +1226,9 @@
         "fine-receipt-inventory-ui",
         "labels-heading-and-search-execution"
       ],
-      "verificationNeeded": []
+      "verificationNeeded": [
+        "Print a label, member card and due slip on a physical printer and scan the printed barcodes on a USB keyboard-wedge scanner."
+      ]
     },
     {
       "id": "ACQ-ORDER",
@@ -1677,31 +1663,6 @@
       "verificationNeeded": []
     },
     {
-      "id": "REL-MAC",
-      "phase": "8",
-      "module": "release",
-      "weight": 4,
-      "status": "implemented",
-      "title": "macOS package and native smoke test",
-      "requirements": [
-        "V1-RELEASE"
-      ],
-      "acceptanceCriteria": [
-        "Install, launch, configure, restart and uninstall the packaged app on macOS."
-      ],
-      "sourceEvidence": [
-        "src-tauri/tauri.conf.json configures macOS bundle with minimumSystemVersion 10.15 and icon.icns.",
-        ".github/workflows/ci.yml configures macos-latest release runner building macOS DMG and App bundle.",
-        "docs/USER_MANUAL.md Section 1.2 documents macOS installation (.dmg drag-to-Applications), Gatekeeper quarantine clearance, and uninstallation."
-      ],
-      "verificationEvidence": [
-        "baseline-build"
-      ],
-      "verificationNeeded": [
-        "Run native macOS launch, setup, restart and uninstallation walkthrough on macOS runner."
-      ]
-    },
-    {
       "id": "REL-LINUX",
       "phase": "8",
       "module": "release",
@@ -1717,16 +1678,17 @@
       "sourceEvidence": [
         "src-tauri/tauri.conf.json configures Linux Debian packaging with dependencies libwebkit2gtk-4.1-0, libssl3, and libayatana-appindicator3-1.",
         ".github/workflows/ci.yml configures ubuntu-22.04 runner building Debian (.deb) and AppImage packages.",
-        "docs/USER_MANUAL.md Section 1.3 documents Linux installation (apt/dpkg and AppImage), desktop integration, and uninstallation.",
+        "docs/USER_MANUAL.md documents Linux installation (apt/dpkg and AppImage), desktop integration, and uninstallation.",
         "tools/release/linux-package-smoke.sh requires a Debian package, verifies assets, runs isolated startup/restart and uninstalls.",
         "tools/release/linux-launch-smoke.py validates process survival and migrated database integrity using isolated XDG directories."
       ],
       "verificationEvidence": [
-        "baseline-build"
+        "baseline-build",
+        "ubuntu-hosted-deb-46813621076"
       ],
       "verificationNeeded": [
-        "Run native Linux installation, launch, restart and uninstallation walkthrough on Ubuntu 22.04 LTS runner.",
-        "Run the strict script on target Ubuntu and complete rendered setup, sign-in and persistence walkthrough."
+        "Complete the rendered Ubuntu desktop first-run setup, sign-in, restart and persistence walkthrough.",
+        "Build and run the AppImage on the target Linux platform."
       ]
     },
     {
@@ -1734,7 +1696,7 @@
       "phase": "8",
       "module": "release",
       "weight": 5,
-      "status": "verified",
+      "status": "implemented",
       "title": "Automated release quality checks",
       "requirements": [
         "V1-RELEASE"
@@ -1744,7 +1706,7 @@
         "Build the package matrix for the claimed operating systems."
       ],
       "sourceEvidence": [
-        ".github/workflows/ci.yml defines automated GitHub Actions pipeline executing frontend lint, typecheck, vitest tests, progress validation, Cargo Clippy with -D warnings, Rust unit and IPC integration tests, security tests, and multi-platform packaging matrix (Windows, macOS, Linux).",
+        ".github/workflows/ci.yml defines automated GitHub Actions pipeline executing frontend lint, typecheck, vitest tests, progress validation, Cargo Clippy with -D warnings, Rust unit and IPC integration tests, security tests, and multi-platform packaging matrix (Windows and Linux).",
         "npm scripts typecheck, lint, test, progress:validate, and cargo clippy are all tested and passing locally."
       ],
       "verificationEvidence": [
@@ -1754,7 +1716,9 @@
         "clippy-clean-and-ci-workflow-2026-11-20",
         "automated-ci-quality-pipeline-2026-11-20"
       ],
-      "verificationNeeded": []
+      "verificationNeeded": [
+        "Run the updated hosted quality and package jobs for Windows and Linux and confirm artifact enforcement."
+      ]
     },
     {
       "id": "REL-DOCS",
@@ -1799,7 +1763,6 @@
       "weight": 24,
       "taskIds": [
         "REL-WIN",
-        "REL-MAC",
         "REL-LINUX"
       ]
     },
@@ -1854,8 +1817,22 @@
   ],
   "verificationRuns": [
     {
-<<<<<<< Updated upstream
-=======
+      "id": "main-merge-1796224163011",
+      "at": "2026-12-02T15:09:23.000Z",
+      "title": "Local main consolidation checks",
+      "check": "npm.cmd run typecheck; progress:validate --write and read-only; YAML, release scope and conflict-marker checks; git diff --check",
+      "outcome": "passed",
+      "result": "TypeScript, conflict-marker scan, release-scope assertions, and both progress validation passes succeeded."
+    },
+    {
+      "id": "ubuntu-college-offline-transfer-1796224063086",
+      "at": "2026-12-02T15:07:42.887Z",
+      "title": "College Ubuntu transfer and desktop acceptance",
+      "check": "Owner reported college PC connectivity and file transfer status",
+      "outcome": "incomplete",
+      "result": "Could not transfer the Debian package because the college computer had no internet. Installation and desktop walkthrough did not run."
+    },
+    {
       "id": "support-page-edge-1796222221219",
       "at": "2026-12-02T14:37:01.155Z",
       "title": "Support page browser verification",
@@ -2216,7 +2193,6 @@
       "result": "TypeScript and Vite production build passed. Bundled assets contain the Malayalam font, PDF print workflow, and member account statement."
     },
     {
->>>>>>> Stashed changes
       "id": "report-language-ledger-1796141911970",
       "title": "Initial report decision ledger validation",
       "at": "2026-12-01T16:18:31.968Z",
@@ -5033,8 +5009,12 @@
   "recentActivity": [
     {
       "kind": "progress",
-<<<<<<< Updated upstream
-=======
+      "at": "2026-12-02T15:07:42.887Z",
+      "title": "Consolidated work on local main",
+      "detail": "Reconciled local main with the temporary Ubuntu build branch. The branch was originally used to build and test the Debian installer without publishing everything on main. Resolved conflict markers carried into local main and preserved Windows/Linux scope, offline sign-in, the English interface, OPAC changes and the local support page. The college PC had no internet, so the Debian file could not be transferred to it and desktop acceptance remains pending. The Ubuntu package passed automated runner checks. Main and the support page stay local. Feature development remains paused. TypeScript, conflict-marker scan, release-scope assertions, and both progress validation passes succeeded."
+    },
+    {
+      "kind": "progress",
       "at": "2026-12-02T14:39:43.923Z",
       "title": "Development paused at owner request",
       "detail": "The owner ended work for the evening on 2 December 2026. Development is paused until the owner explicitly resumes. The checkout is on codex/ubuntu-test-package with local uncommitted documentation, English-only interface, Settings/manual, startup quote, OPAC branding and website support changes. Keep the support page local. The current milestone remains the Ubuntu desktop setup and restart walkthrough."
@@ -5263,7 +5243,6 @@
     },
     {
       "kind": "progress",
->>>>>>> Stashed changes
       "at": "2026-12-01T16:45:26.768Z",
       "title": "Development backlog and release handoff saved",
       "detail": "Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained."

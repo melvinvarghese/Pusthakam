@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/app/AppShell";
@@ -17,8 +17,8 @@ import { MembersPage } from "@/features/members/MembersPage";
 import { NotAvailable } from "@/features/NotAvailable";
 import { SettingsPage } from "@/features/settings/SettingsPage";
 import { ThemeProvider } from "@/lib/theme";
+import { isDesktop } from "@/lib/api";
 
-const queryClient = new QueryClient();
 const PrintingPage = lazy(() => import("@/features/printing/PrintingPage"));
 const ReportsPage = lazy(() => import("@/features/reports/ReportsPage"));
 const AcquisitionsPage = lazy(() => import("@/features/acquisitions/AcquisitionsPage"));
@@ -63,6 +63,14 @@ export function AppRoutes() {
 }
 
 export default function App() {
+  const [queryClient] = useState(() => new QueryClient({
+    // Desktop queries and mutations use local IPC. Browser staff still needs the host connection.
+    defaultOptions: isDesktop() ? {
+      queries: { networkMode: "always" },
+      mutations: { networkMode: "always" },
+    } : undefined,
+  }));
+
   return (
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>

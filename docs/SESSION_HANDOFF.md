@@ -1,7 +1,11 @@
 # Development handoff
 
-<<<<<<< Updated upstream
-=======
+## Consolidated work on local main
+
+2026-12-02T15:07:42.887Z
+
+Reconciled local main with the temporary Ubuntu build branch. The branch was originally used to build and test the Debian installer without publishing everything on main. Resolved conflict markers carried into local main and preserved Windows/Linux scope, offline sign-in, the English interface, OPAC changes and the local support page. The college PC had no internet, so the Debian file could not be transferred to it and desktop acceptance remains pending. The Ubuntu package passed automated runner checks. Main and the support page stay local. Feature development remains paused. TypeScript, conflict-marker scan, release-scope assertions, and both progress validation passes succeeded.
+
 ## Development paused at owner request
 
 2026-12-02T14:39:43.923Z
@@ -211,7 +215,6 @@ The production frontend build and all 20 focused Reports and Member Fines tests 
 
 Resumed the recorded Windows package checkpoint for Member Profile Batch 3, report designs, and Malayalam source text in report PDFs. Started npm.cmd run build:windows from commit 71d71ba. The weighted v1 milestone remains macOS and Linux package smoke testing. Next: verify the NSIS artifact and run isolated report and member checks. Native print dialog and physical printer acceptance remain open.
 
->>>>>>> Stashed changes
 ## Development backlog and release handoff saved
 
 2026-12-01T16:45:26.768Z

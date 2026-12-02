@@ -31,16 +31,10 @@
 | KI-028 | High | Same-network staff pages and API use plain HTTP; staff passwords and session cookies cross Wi-Fi unencrypted. DECISIONS D-026 promised an encrypted LAN API. See S-R02. Added by review 2026-11-27. | Open: owner decision needed |
 | KI-029 | Medium | Retired pairing, bearer-token staff/circulation and unauthenticated fingerprint routes removed from embedded HTTP server; current staff gateway retained. See S-R03. | Resolved: verified 1 December 2026 with `test_embedded_http_server_serves_no_legacy_staff_api` and `browser_logins_rotate_cookies_and_keep_permissions_and_logout_separate`; invalid GET-body test fixture corrected, production code unchanged. |
 | KI-030 | Medium | No licence: no LICENSE file and no licence field in `package.json` or `Cargo.toml`. See S-R04. Added by review 2026-11-27. | Open |
-<<<<<<< Updated upstream
-| KI-031 | Medium | USER_MANUAL describes unbuilt packages (MSIX, Universal DMG), wrong macOS minimum (12 vs 10.15 in tauri.conf.json), an immediate restore (actual: queued for next start), "rolling" backups and placeholder signing commands. See S-R06. Added by review 2026-11-27. | Open |
-| KI-032 | Low | Status docs stale: README lists Acquisitions & serials as Planned; roadmap phases 6-8 NOT STARTED; KI-005 and KI-010 below are out of date; PROGRESS.md/PROGRESS.json/SESSION_HANDOFF.md are too large to use. See S-R07. Added by review 2026-11-27. | Open |
-| KI-033 | Low | CI Windows and macOS package smoke tests are skipped silently when no package is found (`if ($installer)`, `if [ -f "$DMG_FILE" ]`). See S-R10. Added by review 2026-11-27. | Open |
-=======
 | KI-031 | Medium | USER_MANUAL backup, queued-restore and signing wording corrected on 2 December 2026. Broader librarian guide revision remains open. See S-R06. Added by review 2026-11-27. | Open |
 | KI-032 | Low | README and roadmap statuses are current as of 2 December 2026. Trimming the progress and handoff history remains open. See S-R07. | Open |
 | KI-033 | Low | CI smoke steps now fail when the Windows NSIS installer or Linux Debian package is missing. A hosted run is pending. | Acceptance pending |
 | KI-034 | High | Desktop staff startup or sign-in can stall when the machine is disconnected. Desktop query and mutation scheduling corrected. The owner confirmed the installed Windows walkthrough passed on 2 December 2026. | Resolved |
->>>>>>> Stashed changes
 
 KI-024 live diagnosis 25 November 2026: host all-interface listener and both portals respond200. Active trusted Wi-Fi is still classified Public; explicit Public TCP Block matches the installed running executable, and its Allow rule is Private only. Administrator launch failed0xc0000142. Set trusted connection Private through Windows Settings and recheck actual second device; not yet resolved.
 

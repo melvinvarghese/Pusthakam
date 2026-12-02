@@ -81,19 +81,12 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] **[owner]** Native Save As dialogs for PDF/XLSX reports and catalogue exports. Source: KI-022.
 - [ ] **[owner]** Staff pages and OPAC on real phones, including Safari and the on-screen keyboard. Source: KI-026, MOBILE_BROWSER_ACCEPTANCE.md.
 - [ ] **[owner]** Host PC sleep, restart and Wi-Fi loss during an issue; two or more staff working at once. Source: TESTING_STRATEGY "Staff HTTP and console-host verification".
-<<<<<<< Updated upstream
-- [ ] Import 10,000+ records and time import and search. Source: KI-018.
-- [ ] Run the app with the network adapter disabled. Source: DEVELOPMENT_ROADMAP phase 1, TESTING_STRATEGY "Offline".
-- [ ] Add Playwright UI tests and run them in CI. Source: KI-010, TESTING_STRATEGY.
-- [ ] **[owner]** First run of macOS and Linux builds by a person, or state "Windows first" in README. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
-=======
 - [x] Import 10,000 records and time import and search. Done 2 December 2026. 10,000 titles and 20,000 copies reconciled, title search returned both copies in 84.17 ms after the SQLite query fix. Source: KI-018 and PROGRESS.json.
 - [x] Repeat desktop startup and staff sign-in with Wi-Fi/Ethernet disconnected, including disconnecting at the sign-in screen. Owner confirmed the Windows walkthrough passed on 2 December 2026. Source: DEVELOPMENT_ROADMAP phase 1, TESTING_STRATEGY "Offline".
 - [x] Add Playwright setup and catalogue smoke tests and configure the CI step. Done 2 December 2026. Both Edge tests passed locally. See `playwright.config.mjs` and `.github/workflows/ci.yml`.
 - [ ] Confirm Playwright and the quality checks pass in hosted CI when the owner publishes the changes. Source: KI-010, TESTING_STRATEGY.
 - [x] Build the Ubuntu amd64 Debian package and pass the automated install, restart and uninstall smoke. GitHub Actions run 46813621076.
-- [ ] **[owner]** Verify the first run, setup, restart and persistence on target Ubuntu. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
->>>>>>> Stashed changes
+- [ ] **[owner]** Verify the first run, setup, restart and persistence on target Ubuntu. The college PC had no internet, so the package could not be transferred and the walkthrough did not run. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
 - [ ] Recheck the class-8 label colour against overdue red with real data. Source: KI-009.
 
 ## 4. Release and distribution
@@ -102,7 +95,8 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] **[owner]** Confirm bundle identifier `app.pusthakam.desktop` is final. Source: DECISIONS D-015.
 - [ ] Sign the Windows installer (e.g. SignPath Foundation for open source). Source: S-R08.
 - [ ] Versioned GitHub Releases with checksums and notes; website download page; optional "new version available" notice. Source: S-R09.
-- [ ] Make CI fail when the Windows or macOS package is missing; align CI Node version. Source: S-R10, KI-033, KI-003.
+- [x] Configure Windows NSIS and Linux Debian package checks to fail if the package is missing.
+- [ ] Confirm package enforcement and Windows/Linux smokes in hosted CI.
 - [ ] Host-failure recovery guide; run `pusthakam-server` as a Windows service or at start-up. Source: S-R11, WEB_HOSTING.md.
 
 ### Free release and creator support

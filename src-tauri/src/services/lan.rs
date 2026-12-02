@@ -2,7 +2,6 @@
 
 use crate::error::{AppError, AppResult};
 use crate::services::auth::{self, Session};
-use base64::Engine;
 use rand_core::RngCore;
 use rusqlite::{params, Connection};
 use serde::{Deserialize, Serialize};
@@ -886,21 +885,6 @@ pub fn start_lan_listener_with_staff(
         thread: Some(thread),
         port,
     })
-}
-
-fn brand_browser_page(html: String) -> String {
-    let logo = base64::engine::general_purpose::STANDARD
-        .encode(include_bytes!("../../../src/assets/pusthakam-logo.png"));
-    let favicon = base64::engine::general_purpose::STANDARD
-        .encode(include_bytes!("../../../public/favicon.png"));
-    let icon_link = format!(
-        "<link rel=\"icon\" type=\"image/png\" href=\"data:image/png;base64,{favicon}\"></head>"
-    );
-    let mark = format!(
-        "<body><img src=\"data:image/png;base64,{logo}\" width=\"40\" height=\"40\" alt=\"Pusthakam\" style=\"display:block;object-fit:contain;margin:0 auto 16px\">"
-    );
-    html.replacen("</head>", &icon_link, 1)
-        .replacen("<body>", &mark, 1)
 }
 
 fn handle_http_connection(

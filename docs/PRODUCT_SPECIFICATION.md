@@ -3,7 +3,7 @@
 *A Better Way to Manage Libraries.* Pusthakam is the working name; no trademark/domain clearance is claimed.
 
 ## Vision
-A premium, fully offline desktop library management system (Windows, macOS, Linux) that a librarian can install, configure and use daily — for school, college, university, public, special, research, institutional and private libraries — from a single configurable core.
+A premium, fully offline desktop library management system (Windows and Linux) that a librarian can install, configure and use daily — for school, college, university, public, special, research, institutional and private libraries — from a single configurable core.
 
 Built-in interface text is English across the desktop, browser staff pages, and public catalogue. Catalogue records, member information, search and reports support Unicode library data.
 

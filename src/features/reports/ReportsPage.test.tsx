@@ -41,6 +41,19 @@ async function exportCsv(filename: RegExp) {
   });
 }
 
+it("exports department counts and an unassigned group with the displayed totals", async () => {
+  vi.mocked(invoke).mockImplementation(async command => command === "reports_department_summary" ? [
+    { department: "Science", current: 2, expired: 1, archived: 0, total: 3 },
+    { department: null, current: 0, expired: 0, archived: 1, total: 1 },
+  ] : command === "config_overview" ? { library: { name: "Library" } } : []);
+  renderReports();
+  await userEvent.selectOptions(screen.getByLabelText("Report"), "departments");
+  expect(await screen.findByRole("rowheader", { name: "No department" })).toBeVisible();
+  expect(await exportCsv(/^members-by-department-/)).toBe(
+    'Department,Current,Expired,Archived,Total\r\n"Science",2,1,0,3\r\n"No department",0,0,1,1\r\n"All departments",2,1,1,4\r\n',
+  );
+});
+
 it.each([false, true])("saves Malayalam report text through browser printing (simple: %s)", async (simple) => {
   vi.mocked(invoke).mockImplementation(async command => {
     if (command === "config_overview") return { library: { name: "പൊതുഗ്രന്ഥശാല" } };
@@ -206,6 +219,16 @@ it.each([
   renderReports();
   await userEvent.selectOptions(screen.getByRole("combobox", { name: "Report" }), kind);
   expect(await screen.findByRole("table", { name: table })).toBeInTheDocument();
+  if (kind === "overdues" || kind === "accession") {
+    const print = vi.spyOn(window, "print").mockImplementation(() => {
+      const output = document.querySelector("body > .report-print table");
+      expect(output).toHaveTextContent("B001");
+      if (kind === "overdues") expect(output).toHaveTextContent("M001");
+      window.dispatchEvent(new Event("afterprint"));
+    });
+    await userEvent.click(screen.getByRole("button", { name: "Print report" }));
+    expect(print).toHaveBeenCalledOnce();
+  }
   expect(await exportCsv(filename)).toBe(expected);
 });
 

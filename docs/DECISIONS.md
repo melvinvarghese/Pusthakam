@@ -64,8 +64,6 @@ Melvin asked for a demo staff account and an OPAC with a demo member login, so p
 2026-12-01T16:17:52.176Z
 
 Report documents use English for built-in titles, headings, column labels, and summaries in preview, print, PDF, XLSX, and CSV, regardless of the interface language. Library names, book titles, member names, and other source text retain their entered language. The on-screen Reports controls remain eligible for normal app localization. Keep generated report wording out of the Malayalam review queue. This is a documentation decision. Next: rebuild the Windows installer and verify a PDF report containing Malayalam source text in the desktop print dialog.
-<<<<<<< Updated upstream
-=======
 
 ## Windows and Linux release scope · 2 December 2026
 
@@ -82,4 +80,3 @@ Keep the top bar for the public catalogue and account controls. Display the Pust
 ## Free use and optional creator support · 2 December 2026
 
 Pusthakam will be free to use. Optional contributions support ongoing development. The website’s “Support the creator” button will open a dedicated /support/ page on the same GitHub Pages site. The desktop About link will open that page in the system browser. The page will list separate buttons for the owner-approved Ko-fi, Gumroad, PayPal, Patreon, and UPI options. Only publish options with confirmed public payment details. Downloads remain directly accessible and contributions are optional. The previous paid-trial, purchase, and activation plans are retired. The software licence remains a separate decision.
->>>>>>> Stashed changes

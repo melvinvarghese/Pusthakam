@@ -199,6 +199,90 @@ pub fn member_summary(conn: &Connection) -> AppResult<Vec<MemberSummary>> {
     Ok(rows)
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DepartmentSummary {
+    department: Option<String>,
+    current: i64,
+    expired: i64,
+    archived: i64,
+    total: i64,
+}
+
+pub fn department_summary(conn: &Connection) -> AppResult<Vec<DepartmentSummary>> {
+    let mut stmt = conn.prepare(
+        "WITH member_departments AS (
+            SELECT NULLIF(trim(department), '') AS department, archived_at, expires_on FROM members
+        )
+        SELECT min(department),
+               count(*) FILTER (WHERE archived_at IS NULL AND expires_on >= date('now','localtime')),
+               count(*) FILTER (WHERE archived_at IS NULL AND expires_on < date('now','localtime')),
+               count(*) FILTER (WHERE archived_at IS NOT NULL), count(*)
+        FROM member_departments
+        GROUP BY department COLLATE NOCASE
+        ORDER BY department IS NULL, min(department) COLLATE NOCASE",
+    )?;
+    let rows = stmt
+        .query_map([], |row| {
+            Ok(DepartmentSummary {
+                department: row.get(0)?,
+                current: row.get(1)?,
+                expired: row.get(2)?,
+                archived: row.get(3)?,
+                total: row.get(4)?,
+            })
+        })?
+        .collect::<Result<_, _>>()?;
+    Ok(rows)
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum SnapshotKind {
+    Catalogue,
+    Available,
+    Issued,
+    StockChecks,
+}
+
+pub fn snapshot(conn: &Connection, kind: SnapshotKind) -> AppResult<Vec<Vec<String>>> {
+    let sql = match kind {
+        SnapshotKind::Catalogue => "SELECT r.title, coalesce(r.isbn13, r.isbn10, ''),
+            coalesce(r.classification_number, ''), cast(count(i.id) AS TEXT)
+            FROM bibliographic_records r
+            LEFT JOIN physical_items i ON i.record_id = r.id AND i.status <> 'withdrawn'
+            WHERE r.archived_at IS NULL GROUP BY r.id ORDER BY r.title COLLATE NOCASE, r.id",
+        SnapshotKind::Available => "SELECT r.title, i.accession_no, i.barcode,
+            coalesce(loc.name, ''), coalesce(s.code, '')
+            FROM physical_items i JOIN bibliographic_records r ON r.id = i.record_id
+            LEFT JOIN locations loc ON loc.id = i.location_id LEFT JOIN shelves s ON s.id = i.shelf_id
+            WHERE r.archived_at IS NULL AND i.status = 'available'
+            ORDER BY r.title COLLATE NOCASE, i.id",
+        SnapshotKind::Issued => "SELECT r.title, i.accession_no, i.barcode, m.name, m.member_number,
+            date(l.issued_at,'localtime'), l.due_on
+            FROM loans l JOIN members m ON m.id = l.member_id
+            JOIN physical_items i ON i.id = l.item_id JOIN bibliographic_records r ON r.id = i.record_id
+            WHERE l.returned_at IS NULL ORDER BY l.due_on, r.title COLLATE NOCASE, l.id",
+        SnapshotKind::StockChecks => "WITH counts AS (
+            SELECT c.id, c.location_name, c.shelf_code, c.started_at, c.closed_at,
+                (SELECT count(*) FROM stock_check_expected e WHERE e.check_id = c.id) AS expected,
+                (SELECT count(*) FROM stock_check_scans s WHERE s.check_id = c.id AND s.matched = 1) AS matched,
+                (SELECT count(*) FROM stock_check_scans s WHERE s.check_id = c.id AND s.matched = 0) AS unexpected
+            FROM stock_checks c
+        )
+        SELECT location_name, coalesce(shelf_code, ''), date(started_at,'localtime'),
+            CASE WHEN closed_at IS NULL THEN 'Open' ELSE 'Closed' END,
+            cast(expected AS TEXT), cast(matched AS TEXT), cast(expected - matched AS TEXT), cast(unexpected AS TEXT)
+        FROM counts ORDER BY id DESC",
+    };
+    let mut stmt = conn.prepare(sql)?;
+    let columns = stmt.column_count();
+    let rows = stmt
+        .query_map([], |row| (0..columns).map(|i| row.get(i)).collect())?
+        .collect::<Result<_, _>>()?;
+    Ok(rows)
+}
+
 pub fn fine_summary(conn: &Connection) -> AppResult<Vec<FineSummary>> {
     let mut stmt = conn.prepare(
         "WITH settlements AS (

@@ -9,7 +9,6 @@ _Version 1.0 · Desktop Library Management System_
 1. [Introduction & System Principles](#1-introduction--system-principles)
 2. [Installation & Platform Setup](#2-installation--platform-setup)
    - [Windows (x64)](#windows-x64)
-   - [macOS (Apple Silicon & Intel)](#macos-apple-silicon--intel)
    - [Linux (Debian / Ubuntu / Fedora)](#linux-debian--ubuntu--fedora)
 3. [Quick-Start Guide (5-Minute Onboarding)](#3-quick-start-guide-5-minute-onboarding)
 4. [First-Run Setup Wizard](#4-first-run-setup-wizard)
@@ -74,18 +73,10 @@ Pusthakam is an offline-first desktop library management system engineered for s
 - **Minimum Requirements:** Windows 10 (version 1809 or higher) or Windows 11; 4 GB RAM; 250 MB disk space.
 - **Runtime Dependency:** Microsoft Edge WebView2 Evergreen Runtime (pre-installed on Windows 10/11; automatically verified on launch).
 - **Installation Procedure:**
-  1. Download `Pusthakam_0.1.0_x64-setup.exe` (or MSIX package).
+  1. Download `Pusthakam_0.1.0_x64-setup.exe`.
   2. Run the installer. If Windows SmartScreen displays a warning, click **More info** &rarr; **Run anyway**.
   3. The installer creates a desktop shortcut and registers Start Menu entries.
   4. Application data is stored securely in `%APPDATA%\app.pusthakam.desktop\`.
-
-### macOS (Apple Silicon & Intel)
-- **Minimum Requirements:** macOS 12 (Monterey) or later.
-- **Installation Procedure:**
-  1. Download `Pusthakam-Universal.dmg`.
-  2. Double-click the DMG and drag the Pusthakam icon into your **Applications** folder.
-  3. On initial launch, if prompted by Gatekeeper, right-click (or Control-click) Pusthakam in Applications and select **Open**.
-  4. Application data is located in `~/Library/Application Support/app.pusthakam.desktop/`.
 
 ### Linux (Debian / Ubuntu / Fedora)
 - **System Dependencies:** `libwebkit2gtk-4.1`, `libssl`, `libayatana-appindicator3`.
@@ -335,11 +326,7 @@ Open **Database Backups** in the sidebar. A restore is queued and applied when t
 ```
 
 - **Daily Backups:** the first time Pusthakam opens each day (or when the date changes while it is running) it saves a checked backup named with the date, for example `pusthakam-20261127-daily.sqlite3`. The last 7 daily backups are kept; when the 8th is made, the oldest is deleted. Manual backups are never deleted automatically.
-<<<<<<< Updated upstream
-- **Daily Backup Folder:** the Windows installer asks where to save daily backups. Choose a different drive or a USB drive if you can, so a disk failure does not take your backups with it. You can change the folder later on the **Database Backups** page. If the folder cannot be reached (for example the USB drive is unplugged), that day's backup is saved in Pusthakam's own data folder instead and the Database Backups page shows a warning. Without a chosen folder, daily backups go to `%APPDATA%\app.pusthakam.desktop\backups\` (Windows), `~/Library/Application Support/app.pusthakam.desktop/backups/` (macOS), or `~/.local/share/app.pusthakam.desktop/backups/` (Linux).
-=======
 - **Daily Backup Folder:** Choose the folder in the **Backups** step of first-run setup. Choose a different drive or a USB drive if you can, so a disk failure does not take your backups with it. You can change the folder later on the **Database Backups** page. If the folder cannot be reached (for example the USB drive is unplugged), that day's backup is saved in Pusthakam's own data folder instead and the Database Backups page shows a warning. Without a chosen folder, daily backups go to `%APPDATA%\app.pusthakam.desktop\backups\` (Windows), or `~/.local/share/app.pusthakam.desktop/backups/` (Linux).
->>>>>>> Stashed changes
 - **Start with Windows:** after installation Pusthakam starts when you sign in to Windows and waits in the system tray (the taskbar's hidden icons, under the ^ arrow), so the daily backup happens even on days nobody opens it. Click the icon to open Pusthakam. Closing the window keeps it running in the tray; right-click the icon and choose **Quit** to close it. Turn this off under **Library Settings** &rarr; **Start with Windows**.
 - **Manual Backups:** Click **Create backup** to produce a timestamped SQLite snapshot. Use **Copy to folder** to save a copy to a USB flash drive or external backup drive.
 - **Restore on next launch:** Select a saved backup, click **Restore…**, and choose **Queue restore**. Quit every running copy of Pusthakam, including from the Windows tray, then reopen it. Pusthakam snapshots the current database before applying the backup. If validation fails, it keeps or restores the previous database. From browser staff, ask the host operator to restart the app.
@@ -400,11 +387,6 @@ These procedures describe release signing. The current Windows test installer is
 - **Windows:** When a signing certificate is available, sign the release installer with Authenticode using `signtool.exe`:
   ```powershell
   signtool sign /fd SHA256 /a /tr http://timestamp.digicert.com /td SHA256 Pusthakam-Setup.exe
-  ```
-- **macOS:** Signed using Apple Developer ID Application credentials and notarized with Apple Notary Service:
-  ```bash
-  codesign --deep --force --options runtime --sign "Developer ID Application: Your Name (TEAM_ID)" Pusthakam.app
-  xcrun notarytool submit Pusthakam.dmg --keychain-profile "notary-profile" --wait
   ```
 - **Linux:** Distribute release tarballs and `.deb` files accompanied by SHA-256 checksums and GPG detached signatures.
 

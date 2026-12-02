@@ -5,21 +5,17 @@ Status key: NOT STARTED · IN PROGRESS · IMPLEMENTED · VERIFIED · BLOCKED
 | Phase | Scope | Status | Acceptance criteria |
 |---|---|---|---|
 | 0 | Discovery, docs, architecture | VERIFIED | Product scope and architecture documented. Migration and LAN decisions recorded. |
-| 1 | Tauri shell, React UI shell, SQLite + migrations, nav, design system, theme, errors, logging, settings | IMPLEMENTED (persistence verified; offline-with-network-off, fmt/clippy, Playwright, CI still open: see PROGRESS.md) | Launches offline; DB created in app-data and persists across restarts |
-| 2 | First-launch wizard, library profile, collections/locations/shelves, categories, circulation policies, admin login | IMPLEMENTED (50 Rust + 54 frontend tests pass; not yet clicked through inside the Tauri window) | Admin configures a new library with no code edits |
-| 3 | Catalogue, contributors, subjects, classification, copies, accession, barcodes, search, bulk import (CSV + MARC/Koha) | IMPLEMENTED (103 Rust + 81 frontend tests pass; Koha mapping unverified against a real export; not clicked through in the Tauri window) | One title → many independently managed copies |
-| 4 | Members, issue/return/renew/reserve, due dates, overdue, fines, history | IN PROGRESS (core circulation, cards, photos and Koha patron CSV workflow implemented; desktop verification pending) | Full borrow/return workflow on real records |
-| 5 | Dashboard analytics, reports, PDF/CSV/XLSX, labels, receipts | IN PROGRESS (live dashboard, circulation reports, CSV and due slips available) | Reports match DB; exports open in Excel/PDF readers |
-| 6 | Acquisitions, serials, stock verification, advanced classification, MARC21 | NOT STARTED | Receive PO → records + copies created |
-| 7 | Staff/roles, audit log UI, backup/restore, integrity checks | NOT STARTED | Backup → restore round-trip verified |
-| 7b | **Several computers, one library (LAN mode)**: owner request 2026-11-15 | NOT STARTED | Staff on multiple same-LAN computers see and change the same data using individual accounts and one host, with no internet required |
-| 8 | Installers, CI matrix, signing docs, user docs | NOT STARTED | Per-platform smoke tests passed |
+| 1 | Tauri shell, React UI shell, SQLite + migrations, nav, design system, theme, errors, logging, settings | IMPLEMENTED (hosted acceptance pending) | Launches offline; DB created in app-data and persists across restarts |
+| 2 | First-launch wizard, library profile, collections/locations/shelves, categories, circulation policies, admin login | VERIFIED | Admin configures a new library with no code edits |
+| 3 | Catalogue, contributors, subjects, classification, copies, accession, barcodes, search, bulk import (CSV + MARC/Koha) | VERIFIED | One title → many independently managed copies |
+| 4 | Members, issue/return/renew/reserve, due dates, overdue, fines, history | VERIFIED | Full borrow/return workflow on real records |
+| 5 | Dashboard analytics, reports, PDF/CSV/XLSX, labels, receipts | IMPLEMENTED (hardware acceptance pending) | Reports match DB; exports open in Excel/PDF readers |
+| 6 | Acquisitions, serials, stock verification, advanced classification, MARC21 | VERIFIED | Receive PO → records + copies created |
+| 7 | Staff/roles, audit log UI, backup/restore, integrity checks | VERIFIED | Backup → restore round-trip verified |
+| 7b | **Several computers, one library (LAN mode)**: owner request 2026-11-15 | IMPLEMENTED (real-device and LAN acceptance pending) | Staff on multiple same-LAN computers see and change the same data using individual accounts and one host, with no internet required |
+| 8 | Installers, CI matrix, signing docs, user docs | IMPLEMENTED (hosted Windows and target Ubuntu acceptance pending) | Per-platform smoke tests passed |
 
-<<<<<<< Updated upstream
-> **Open work checklist (added 27 November 2026):** [PENDING_WORK.md](PENDING_WORK.md) lists everything still open apart from Malayalam translation, with the source of each item. Note: the phase statuses above for 6, 7, 7b and 8 are out of date (much of that work exists); see PENDING_WORK.md section 5.
-=======
 > **Open work checklist (added 27 November 2026):** [PENDING_WORK.md](PENDING_WORK.md) lists the open work, with the source of each item. See PROGRESS.json for the task evidence and release gates.
->>>>>>> Stashed changes
 
 ## Deferred Koha-parity additions (owner direction, 28 November 2026)
 
@@ -489,8 +485,6 @@ Report documents use English for built-in titles, headings, column labels, and s
 2026-12-01T16:45:26.768Z
 
 Member Profile Batch 3, both report designs, and browser-generated PDF rendering for Malayalam report data are implemented. Generated report wording is English and source text stays in its entered language. Edge verified Malayalam visually in both designs. Exact PDF text extraction is limited. The current installer predates these changes. The immediate next step is npm.cmd run build:windows, then Windows acceptance for Malayalam PDF, fine receipts, the full fine statement, physical printing, and native Save As. The next weighted v1 milestone remains macOS and Linux smoke testing. The wider backlog includes Malayalam interface coverage, example-driven import improvements, a sample-data web demo, staff network protection and hosting, commercial release decisions, documentation, and pilots. Documentation checkpoint only. Prior verification evidence is retained. See the [consolidated handoff](SESSION_HANDOFF.md) and [open checklist](PENDING_WORK.md).
-<<<<<<< Updated upstream
-=======
 
 ## Windows installer rebuilt for member statements and reports
 
@@ -540,4 +534,3 @@ The owner retired the Malayalam interface translation initiative on 2 December 2
 Pusthakam will be free to use. Optional contributions support ongoing development. The website’s “Support the creator” button will open a dedicated /support/ page on the same GitHub Pages site. The desktop About link will open that page in the system browser. The page will list separate buttons for the owner-approved Ko-fi, Gumroad, PayPal, Patreon, and UPI options. Only publish options with confirmed public payment details. Downloads remain directly accessible and contributions are optional. The previous paid-trial, purchase, and activation plans are retired. The software licence remains a separate decision.
 
 Keep installer, CI, security and pilot acceptance in the public release checklist. Build the support page once the owner supplies the public links and any UPI details they want displayed.
->>>>>>> Stashed changes

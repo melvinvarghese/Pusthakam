@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { SelectField, TextField } from "@/components/ui/Field";
 import { Panel } from "@/components/ui/Panel";
 import { configApi, reportsApi, toApiError } from "@/lib/api";
-import type { AccessionRow, CatalogueGrowthDay, CirculationDay, ExpenditureRow, FineSummary, LossDamageRow, MemberSummary, OverdueRow, PopularTitle, StockRow } from "@/lib/api/types";
+import type { AccessionRow, CatalogueGrowthDay, CirculationDay, DepartmentSummary, ExpenditureRow, FineSummary, LossDamageRow, MemberSummary, OverdueRow, PopularTitle, ReportSnapshotKind, StockRow } from "@/lib/api/types";
 import { localDate } from "@/lib/dates";
 import { downloadBase64File, downloadCsvFile } from "@/lib/files";
 import { can, useSession } from "@/lib/session";
@@ -21,6 +21,12 @@ const STOCK_COLUMNS = [
 ] as const;
 const FINE_COLUMNS = [["assessed", "Assessed"], ["paid", "Paid"], ["waived", "Waived"], ["outstanding", "Outstanding"]] as const;
 const MEMBER_COLUMNS = [["current", "Current"], ["expired", "Expired"], ["archived", "Archived"], ["total", "Total"]] as const;
+const SNAPSHOTS: Record<ReportSnapshotKind, {title: string; headers: string[]; numeric: number[]}> = {
+  catalogue: { title: "Catalogue Snapshot", headers: ["Title", "ISBN", "Classification", "Copies"], numeric: [3] },
+  available: { title: "Available Copies", headers: ["Title", "Accession no", "Barcode", "Location", "Shelf"], numeric: [] },
+  issued: { title: "Issued Loans", headers: ["Title", "Accession no", "Barcode", "Member", "Member number", "Issue date", "Due date"], numeric: [] },
+  stockChecks: { title: "Stock Verification", headers: ["Location", "Shelf", "Start date", "Status", "Expected", "Matched", "Missing", "Unexpected"], numeric: [4, 5, 6, 7] },
+};
 
 function decimalAmount(minor: string) {
   const digits = minor.padStart(3, "0");
@@ -33,6 +39,8 @@ type Report =
   | { kind: "stock"; rows: StockRow[] }
   | { kind: "fines"; rows: FineSummary[] }
   | { kind: "members"; rows: MemberSummary[] }
+  | { kind: "departments"; rows: DepartmentSummary[] }
+  | { kind: ReportSnapshotKind; rows: string[][] }
   | { kind: "growth"; rows: CatalogueGrowthDay[] }
   | { kind: "overdues"; rows: OverdueRow[] }
   | { kind: "accession"; rows: AccessionRow[] }
@@ -70,6 +78,18 @@ function needsPdfShaping(value: string) {
 
 function formatReportData(report: Report, from: string, to: string): ReportData {
   switch (report.kind) {
+    case "catalogue":
+    case "available":
+    case "issued":
+    case "stockChecks": {
+      const {title, headers, numeric} = SNAPSHOTS[report.kind];
+      return {
+        title, headers, rows: report.rows,
+        subtitle: `${report.rows.length} records · as of ${localDate()}`,
+        alignments: headers.map((_, index) => numeric.includes(index) ? "right" : "left"),
+        baseFilename: `${title.toLowerCase().replaceAll(" ", "-")}-${localDate()}`,
+      };
+    }
     case "activity": {
       const headers = ["Date", ...COLUMNS.map(([, label]) => label)];
       const rows = report.rows.map((row) => [row.date, ...COLUMNS.map(([key]) => String(row[key]))]);
@@ -135,6 +155,18 @@ function formatReportData(report: Report, from: string, to: string): ReportData 
         rows,
         alignments: ["left", "right", "right"],
         baseFilename: `catalogue-growth-${from}-to-${to}`,
+      };
+    }
+    case "departments": {
+      const rows = report.rows.map(row => [row.department ?? "No department", ...MEMBER_COLUMNS.map(([key]) => String(row[key]))]);
+      rows.push(["All departments", ...MEMBER_COLUMNS.map(([key]) => String(countTotal(report.rows, key)))]);
+      return {
+        title: "Members by Department",
+        subtitle: `Member counts as of ${localDate()}`,
+        headers: ["Department", ...MEMBER_COLUMNS.map(([, label]) => label)],
+        rows,
+        alignments: ["left", "right", "right", "right", "right"],
+        baseFilename: `members-by-department-${localDate()}`,
       };
     }
     case "members": {
@@ -273,6 +305,17 @@ function downloadCsv(report: Report, from: string, to: string) {
       lines.push(["Total", countTotal(report.rows, "titlesAdded"), countTotal(report.rows, "copiesAdded")].join(","));
       filename = `catalogue-growth-${from}-to-${to}.csv`;
       break;
+    case "catalogue":
+    case "available":
+    case "issued":
+    case "stockChecks":
+    case "departments": {
+      const data = formatReportData(report, from, to);
+      header = data.headers.join(",");
+      lines = data.rows.map(row => row.map((cell, i) => data.alignments[i] === "right" ? cell : textCell(cell)).join(","));
+      filename = `${data.baseFilename}.csv`;
+      break;
+    }
     case "members":
       header = ["Category", "Category status", ...MEMBER_COLUMNS.map(([, label]) => label)].join(",");
       lines = report.rows.map((row) => [
@@ -335,6 +378,11 @@ export default function ReportsPage() {
         case "fines": return { kind, rows: await reportsApi.fineSummary() };
         case "growth": return { kind, rows: await reportsApi.catalogueGrowth(range.from, range.to) };
         case "members": return { kind, rows: await reportsApi.memberSummary() };
+        case "departments": return { kind, rows: await reportsApi.departmentSummary() };
+        case "catalogue":
+        case "available":
+        case "issued":
+        case "stockChecks": return { kind, rows: await reportsApi.snapshot(kind) };
         case "overdues": return { kind, rows: await reportsApi.overdueLoansList(range.from, range.to) };
         case "accession": return { kind, rows: await reportsApi.accessionList(range.from, range.to) };
         case "expenditure": return { kind, rows: await reportsApi.expenditureSummary(range.from, range.to) };
@@ -353,6 +401,8 @@ export default function ReportsPage() {
   const activity = result.data?.kind === "activity" ? result.data.rows : null;
   const stock = result.data?.kind === "stock" ? result.data.rows : null;
   const members = result.data?.kind === "members" ? result.data.rows : null;
+  const genericReport = result.data && (result.data.kind === "departments" || Object.hasOwn(SNAPSHOTS, result.data.kind));
+  const hasDepartmentTotals = result.data?.kind === "departments";
   const canOutput = result.isSuccess && !result.isFetching;
 
   if (!allowed) return <p role="alert" className="p-6">You do not have permission to view reports.</p>;
@@ -432,6 +482,11 @@ export default function ReportsPage() {
           <option value="fines">Fine summary</option>
           <option value="growth">Catalogue growth</option>
           <option value="members">Members by category</option>
+          <option value="departments">Members by department</option>
+          <option value="catalogue">Catalogue snapshot</option>
+          <option value="available">Available copies</option>
+          <option value="issued">Issued loans</option>
+          <option value="stockChecks">Stock verification</option>
           <option value="overdues">Overdue loans</option>
           <option value="accession">Accession list</option>
           <option value="expenditure">Expenditure summary</option>
@@ -532,6 +587,21 @@ export default function ReportsPage() {
               ))}
             </tbody>
           </table>
+        </Panel>
+      )}
+      {genericReport && preview && (
+        <Panel>
+          <div className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm">
+            <caption className="sr-only">{preview.title}</caption>
+            <thead><tr>{preview.headers.map((header, index) => <th key={header} scope="col" className={preview.alignments[index] === "right" ? "text-right" : undefined}>{header}</th>)}</tr></thead>
+            <tbody>{(hasDepartmentTotals ? preview.rows.slice(0, -1) : preview.rows).map(([name, ...cells], index) => <tr key={index} className="border-b border-line">
+              <th scope="row">{name}</th>{cells.map((cell, column) => <td key={column} className={preview.alignments[column + 1] === "right" ? "text-right font-mono" : undefined}>{cell}</td>)}
+            </tr>)}</tbody>
+            {hasDepartmentTotals && <tfoot>{preview.rows.slice(-1).map(([label, ...totals]) => <tr key={label} className="border-t border-line font-semibold">
+              <th scope="row">{label}</th>{totals.map((total, column) => <td key={column} className="text-right font-mono">{total}</td>)}
+            </tr>)}</tfoot>}
+          </table></div>
+          {!result.data?.rows.length && <p className="p-4 text-muted">No records found.</p>}
         </Panel>
       )}
       {members && (members.length === 0 ? <Panel className="p-6 text-muted">No members recorded.</Panel> : (
@@ -646,7 +716,9 @@ export default function ReportsPage() {
                     <th scope="col" className="px-4 py-2">Due date</th>
                     <th scope="col" className="px-4 py-2 text-right">Days overdue</th>
                     <th scope="col" className="px-4 py-2">Member</th>
+                    <th scope="col" className="px-4 py-2">Member barcode</th>
                     <th scope="col" className="px-4 py-2">Accession no</th>
+                    <th scope="col" className="px-4 py-2">Barcode</th>
                     <th scope="col" className="px-4 py-2">Title</th>
                   </tr></thead>
                   <tbody>{result.data.rows.map((row) => (
@@ -654,7 +726,9 @@ export default function ReportsPage() {
                       <th scope="row" className="whitespace-nowrap px-4 py-2 font-normal">{row.dueDate}</th>
                       <td className="px-4 py-2 text-right font-mono">{row.daysOverdue}</td>
                       <td className="px-4 py-2">{row.memberName}</td>
+                      <td className="px-4 py-2 font-mono">{row.memberBarcode}</td>
                       <td className="px-4 py-2 font-mono">{row.accessionNo}</td>
+                      <td className="px-4 py-2 font-mono">{row.barcode}</td>
                       <td className="px-4 py-2">{row.title}</td>
                     </tr>
                   ))}</tbody>
@@ -673,6 +747,7 @@ export default function ReportsPage() {
                   </caption>
                   <thead className="border-b border-line text-xs text-muted"><tr>
                     <th scope="col" className="px-4 py-2">Accession no</th>
+                    <th scope="col" className="px-4 py-2">Barcode</th>
                     <th scope="col" className="px-4 py-2">Title</th>
                     <th scope="col" className="px-4 py-2">Acq. date</th>
                     <th scope="col" className="px-4 py-2">Source</th>
@@ -683,6 +758,7 @@ export default function ReportsPage() {
                   <tbody>{result.data.rows.map((row) => (
                     <tr key={row.itemId} className="border-b border-line last:border-b-0">
                       <th scope="row" className="whitespace-nowrap px-4 py-2 font-mono font-normal">{row.accessionNo}</th>
+                      <td className="px-4 py-2 font-mono">{row.barcode}</td>
                       <td className="px-4 py-2">{row.title}</td>
                       <td className="whitespace-nowrap px-4 py-2">{row.acquisitionDate ?? "—"}</td>
                       <td className="px-4 py-2">{row.acquisitionSource}</td>
