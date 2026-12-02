@@ -72,9 +72,10 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] **[owner]** Staff pages and OPAC on real phones, including Safari and the on-screen keyboard. Source: KI-026, MOBILE_BROWSER_ACCEPTANCE.md.
 - [ ] **[owner]** Host PC sleep, restart and Wi-Fi loss during an issue; two or more staff working at once. Source: TESTING_STRATEGY "Staff HTTP and console-host verification".
 - [x] Import 10,000 records and time import and search. Done 2 December 2026. 10,000 titles and 20,000 copies reconciled, title search returned both copies in 84.17 ms after the SQLite query fix. Source: KI-018 and PROGRESS.json.
-- [ ] Run the app with the network adapter disabled. Source: DEVELOPMENT_ROADMAP phase 1, TESTING_STRATEGY "Offline".
+- [ ] Repeat desktop startup and staff sign-in with Wi-Fi/Ethernet disconnected, including disconnecting at the sign-in screen. Source: DEVELOPMENT_ROADMAP phase 1, TESTING_STRATEGY "Offline".
 - [x] Add Playwright setup and catalogue smoke tests and configure the CI step. Done 2 December 2026. Both Edge tests passed locally. See `playwright.config.mjs` and `.github/workflows/ci.yml`.
 - [ ] Confirm Playwright and the quality checks pass in hosted CI when the owner publishes the changes. Source: KI-010, TESTING_STRATEGY.
+- [x] Build the Ubuntu amd64 Debian package and pass the automated install, restart and uninstall smoke. GitHub Actions run 46813621076.
 - [ ] **[owner]** Verify the first run, setup, restart and persistence on target Ubuntu. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
 - [ ] Recheck the class-8 label colour against overdue red with real data. Source: KI-009.
 

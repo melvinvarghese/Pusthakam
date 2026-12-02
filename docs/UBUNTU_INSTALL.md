@@ -1,5 +1,11 @@
 # Pusthakam Ubuntu test installation
 
+## Install a built package
+
+On a college-managed computer, have IT approve or perform the installation. Copy the `.deb` from the Ubuntu build to the test computer. Open a terminal in the folder containing it and run `sudo apt install ./Pusthakam_0.1.0_amd64.deb` for the x86-64 package. APT installs any missing runtime libraries. Open **Pusthakam** from the application menu and follow the first-run check below.
+
+## Build from source on a separate Ubuntu computer
+
 Use an Ubuntu desktop with internet access and permission to install system packages. The script builds a native Debian package for the architecture and Ubuntu version of that computer. Ubuntu 22.04 is the release baseline. Record the actual version and architecture if you test on a different Ubuntu release.
 
 1. Install [Node.js 22 LTS (22.12 or later)](https://nodejs.org/en/download) and [stable Rust with rustup](https://rustup.rs/) in your user account. Open a new terminal and confirm that `node --version` and `cargo --version` work.

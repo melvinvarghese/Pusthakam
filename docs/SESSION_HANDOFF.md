@@ -1,5 +1,23 @@
 # Development handoff
 
+## Offline desktop sign-in regression reproduced and fixed in source
+
+2026-12-02T10:09:17.062Z
+
+Owner reported staff sign-in requires a network. Reproduced an offline cold-start splash hang and a sign-in submission paused after losing connectivity. The React Query client was gating desktop IPC on online status. Desktop queries and mutations now run regardless of connectivity, while browser staff retains connection-aware behavior. The offline release gate was reopened. Focused regression reruns and Windows packaging are underway.
+
+## Ubuntu Debian installer built and smoke-tested
+
+2026-12-02T05:06:09.061Z
+
+GitHub Actions run 46813621076 on codex/ubuntu-test-package at c5af237 built the Ubuntu 22.04 amd64 package. Debian installation, startup, restart with database integrity, and uninstall all passed on the runner. Downloaded and verified target/ubuntu-handoff/Pusthakam_0.1.0_amd64.deb, 14712624 bytes, SHA-256 43ab347079218db8ec5b155fa86809bdc9dcde2796b45ae167da901d24ac3993. The next step is a rendered first-run setup, sign-in and persistence walkthrough on the target Ubuntu desktop. AppImage runtime acceptance and the full hosted matrix remain pending. Main was not merged.
+
+## Hosted Ubuntu installer build running
+
+2026-12-02T04:58:33.269Z
+
+Owner approved publishing a separate branch for the Ubuntu installer. Pushed codex/ubuntu-test-package at c5af237 without merging to main. GitHub Actions run 46813621076 is in progress. The workflow builds an Ubuntu 22.04 Debian package, uploads the package and SHA-256, and runs install, startup, restart and uninstall checks. Next, inspect the result, download and verify the artifact, then arrange a rendered setup test on Ubuntu.
+
 ## Ubuntu source handoff prepared
 
 2026-12-02T04:52:16.643Z

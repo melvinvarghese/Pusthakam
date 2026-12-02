@@ -34,6 +34,7 @@
 | KI-031 | Medium | USER_MANUAL describes an immediate restore (actual: queued for next start), "rolling" backups and placeholder signing commands. See S-R06. Added by review 2026-11-27. | Open |
 | KI-032 | Low | README and roadmap statuses are current as of 2 December 2026. Trimming the progress and handoff history remains open. See S-R07. | Open |
 | KI-033 | Low | CI smoke steps now fail when the Windows NSIS installer or Linux Debian package is missing. A hosted run is pending. | Acceptance pending |
+| KI-034 | High | Desktop staff startup or sign-in can stall when the machine is disconnected. Desktop query and mutation scheduling corrected. Packaged offline acceptance pending. | Acceptance pending |
 
 KI-024 live diagnosis 25 November 2026: host all-interface listener and both portals respond200. Active trusted Wi-Fi is still classified Public; explicit Public TCP Block matches the installed running executable, and its Allow rule is Private only. Administrator launch failed0xc0000142. Set trusted connection Private through Windows Settings and recheck actual second device; not yet resolved.
 

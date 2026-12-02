@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-02T04:52:16.643Z",
-  "currentPhase": "8",
+  "lastUpdated": "2026-12-02T10:09:17.062Z",
+  "currentPhase": "1",
   "currentTask": {
-    "title": "Ubuntu source handoff prepared",
+    "title": "Offline desktop sign-in regression reproduced and fixed in source",
     "status": "implemented",
-    "detail": "Prepared target/ubuntu-handoff/Pusthakam-Ubuntu-source.tar.gz with the current local source, lockfiles, Ubuntu build/install script, and instructions. The archive contains 354 files and is 1,623,805 bytes. SHA-256 fbc40600a3e27b62efdf48d8b3ede9ffec027030a4155b6b15c3dacc1e4529e6. Bash syntax and the frontend build from a fresh archive extraction passed on Windows. No Debian artifact or Ubuntu build environment was available locally. Next, copy the archive to the Ubuntu desktop, install the toolchain described in docs/UBUNTU_INSTALL.md, run the script, and verify setup, sign-in and restart persistence. No changes were published.",
-    "taskId": "REL-LINUX"
+    "taskId": "CORE-OFF",
+    "detail": "Owner reported staff sign-in requires a network. Reproduced an offline cold-start splash hang and a sign-in submission paused after losing connectivity. The React Query client was gating desktop IPC on online status. Desktop queries and mutations now run regardless of connectivity, while browser staff retains connection-aware behavior. The offline release gate was reopened. Focused regression reruns and Windows packaging are underway."
   },
   "nextMilestone": {
-    "title": "Native Linux package smoke test",
-    "detail": "Build Debian and AppImage packages and verify rendered setup, sign-in, restart and persistence on target Ubuntu. Run the hosted Windows and Linux matrix when the owner publishes the workflow.",
+    "title": "Ubuntu desktop setup walkthrough",
+    "detail": "Install the tested Debian package on an authorized Ubuntu desktop, complete setup and sign-in, restart and confirm a test title persists. AppImage acceptance remains separate.",
     "nextTaskId": "REL-LINUX"
   },
   "totals": {
-    "overall": 93.4,
+    "overall": 91.1,
     "implementation": 100,
-    "verification": 95.5,
-    "releaseReadiness": 48
+    "verification": 93.7,
+    "releaseReadiness": 30
   },
   "phases": [
     {
@@ -229,7 +229,7 @@
       "phase": "1",
       "module": "foundation",
       "weight": 5,
-      "status": "verified",
+      "status": "implemented",
       "title": "Offline desktop acceptance",
       "requirements": [
         "REQ-OFF"
@@ -245,7 +245,9 @@
         "phase1-offline-production-assets",
         "phase1-offline-windows-walkthrough"
       ],
-      "verificationNeeded": []
+      "verificationNeeded": [
+        "Cold start and sign in to the corrected installed desktop app with Wi-Fi and Ethernet disconnected. Repeat by disconnecting at the sign-in screen. Confirm setup or sign-in, catalogue access and persistence."
+      ]
     },
     {
       "id": "CORE-A11Y",
@@ -1683,11 +1685,12 @@
         "tools/release/linux-launch-smoke.py validates process survival and migrated database integrity using isolated XDG directories."
       ],
       "verificationEvidence": [
-        "baseline-build"
+        "baseline-build",
+        "ubuntu-hosted-deb-46813621076"
       ],
       "verificationNeeded": [
-        "Run native Linux installation, launch, restart and uninstallation walkthrough on Ubuntu 22.04 LTS runner.",
-        "Run the strict script on target Ubuntu and complete rendered setup, sign-in and persistence walkthrough."
+        "Complete the rendered Ubuntu desktop first-run setup, sign-in, restart and persistence walkthrough.",
+        "Build and run the AppImage on the target Linux platform."
       ]
     },
     {
@@ -1813,6 +1816,30 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "offline-staff-1796206157144-0",
+      "at": "2026-12-02T10:09:17.062Z",
+      "title": "Offline desktop startup and sign-in baseline reproduction",
+      "check": "npm.cmd test -- src/App.test.tsx before desktop QueryClient fix",
+      "outcome": "failed",
+      "result": "Both regressions reproduced. Cold start remained on splash. Disconnecting after the sign-in screen appeared prevented invocation of the local login command."
+    },
+    {
+      "id": "ubuntu-hosted-deb-46813621076",
+      "at": "2026-12-02T05:06:09.061Z",
+      "title": "Ubuntu Debian build, package smoke and artifact verification",
+      "check": "GitHub Actions run 46813621076; linux-package-smoke.sh; locally check Debian archive signature and SHA-256",
+      "outcome": "passed",
+      "result": "GitHub Actions run 46813621076 on codex/ubuntu-test-package at c5af237 built the Ubuntu 22.04 amd64 package. Debian installation, startup, restart with database integrity, and uninstall all passed on the runner. Downloaded and verified target/ubuntu-handoff/Pusthakam_0.1.0_amd64.deb, 14712624 bytes, SHA-256 43ab347079218db8ec5b155fa86809bdc9dcde2796b45ae167da901d24ac3993. The next step is a rendered first-run setup, sign-in and persistence walkthrough on the target Ubuntu desktop. AppImage runtime acceptance and the full hosted matrix remain pending. Main was not merged."
+    },
+    {
+      "id": "pending-1796187513274-0",
+      "at": "2026-12-02T04:58:33.269Z",
+      "title": "Hosted build trigger",
+      "check": "git push origin codex/ubuntu-test-package; GitHub Actions workflow runs API",
+      "outcome": "incomplete",
+      "result": "Run 46813621076 is in progress for c5af237."
+    },
     {
       "id": "pending-1796187136652-0",
       "at": "2026-12-02T04:52:16.643Z",
@@ -4852,6 +4879,27 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-02T10:09:17.062Z",
+      "title": "Offline desktop sign-in regression reproduced and fixed in source",
+      "detail": "Owner reported staff sign-in requires a network. Reproduced an offline cold-start splash hang and a sign-in submission paused after losing connectivity. The React Query client was gating desktop IPC on online status. Desktop queries and mutations now run regardless of connectivity, while browser staff retains connection-aware behavior. The offline release gate was reopened. Focused regression reruns and Windows packaging are underway.",
+      "taskId": "CORE-OFF"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T05:06:09.061Z",
+      "title": "Ubuntu Debian installer built and smoke-tested",
+      "detail": "GitHub Actions run 46813621076 on codex/ubuntu-test-package at c5af237 built the Ubuntu 22.04 amd64 package. Debian installation, startup, restart with database integrity, and uninstall all passed on the runner. Downloaded and verified target/ubuntu-handoff/Pusthakam_0.1.0_amd64.deb, 14712624 bytes, SHA-256 43ab347079218db8ec5b155fa86809bdc9dcde2796b45ae167da901d24ac3993. The next step is a rendered first-run setup, sign-in and persistence walkthrough on the target Ubuntu desktop. AppImage runtime acceptance and the full hosted matrix remain pending. Main was not merged.",
+      "taskId": "REL-LINUX"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T04:58:33.269Z",
+      "title": "Hosted Ubuntu installer build running",
+      "detail": "Owner approved publishing a separate branch for the Ubuntu installer. Pushed codex/ubuntu-test-package at c5af237 without merging to main. GitHub Actions run 46813621076 is in progress. The workflow builds an Ubuntu 22.04 Debian package, uploads the package and SHA-256, and runs install, startup, restart and uninstall checks. Next, inspect the result, download and verify the artifact, then arrange a rendered setup test on Ubuntu.",
+      "taskId": "REL-LINUX"
+    },
     {
       "kind": "progress",
       "at": "2026-12-02T04:52:16.643Z",
