@@ -10,10 +10,11 @@ _Created 27 November 2026 by a review (Claude). Single checklist of what is stil
 
 Suggested order: section 1, then the [owner] tests in section 3, then section 4. Sections 2, 5 and 6 can run alongside.
 
-**Paused 2 December 2026.** Resume development when the owner explicitly asks. See [the handoff](SESSION_HANDOFF.md) for the saved state.
+**Import work resumed 2 December 2026.** The 100-book synthetic test pack passed a local service walkthrough. See [the handoff](SESSION_HANDOFF.md) for the installed-app walkthrough and export examples still needed.
 
 ## Current priorities · 2 December 2026
 
+- **Installed Windows import:** The owner reported that the sample imports failed. All five files passed through the isolated staff web UI. Get the first failed filename and exact dialog error, then reproduce in the installed app.
 - **Import workflow:** The owner reported that imports were too limiting. Inspect representative exports to pin down absent mappings, duplicate handling, corrections, and history requirements. The 10,000-record result covers throughput and reconciliation for the synthetic fixture.
 - **LAN staff:** Basic same-Wi-Fi reachability was confirmed earlier. Staff sign-in protection, concurrent use, Wi-Fi loss and real phone usability still need work.
 - **Installed Windows acceptance:** Recheck backup folder and tray startup behavior, native Save As, and physical labels, cards, slips, and USB scanning.
@@ -52,7 +53,7 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] **[owner]** Check the new OPAC category buttons and the default category list on a real catalogue; rename, add or archive categories to suit the library. Source: DECISIONS "OPAC browse categories".
 - [ ] Optional: a parent level for browse categories (Fiction → Malayalam Fiction), bulk "add category to selected books" in the catalogue. Source: DECISIONS "OPAC browse categories".
 - [ ] Import step that maps source codes (e.g. MAIN, BK) to proper location, collection and item-category names. Source: KI-019.
-- [ ] **Import workflow expansion:** Owner is not satisfied with the current import feature because it is too limiting. Before implementation, inspect the current CSV/XLSX/MARC/Koha import paths with real source files and define the missing mappings, field coverage, duplicate handling, error correction, preview/review and history/import requirements. Preserve transactional rollback and never silently discard unmatched data. Source: DEVELOPMENT_ROADMAP "Import workflow expansion requirement". Status: NOT STARTED; scope needs owner examples/acceptance criteria.
+- [ ] **Import workflow expansion:** Owner is not satisfied with the current import feature because it is too limiting. Before implementation, inspect the current CSV/XLSX/MARC/Koha import paths with real source files and define the missing mappings, field coverage, duplicate handling, error correction, preview/review and history/import requirements. Preserve transactional rollback and never silently discard unmatched data. Source: DEVELOPMENT_ROADMAP "Import workflow expansion requirement". Status: baseline checked 2 December 2026 with the 100-book test pack and the existing catalogue, member and circulation paths. Owner walkthrough and representative export examples are pending for expansion scope.
 - [ ] Preset layouts for common die-cut label sheets. Source: KI-020, KI-023.
 - [ ] MARC-8 encoded MARC import (UTF-8 MARC, MARCXML, JSON and XLSX already exist; update KI-016 text). Source: KI-016.
 - [ ] Currencies with other than 2 decimal places (e.g. JPY). Source: KI-012.
@@ -90,6 +91,8 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [ ] Recheck the class-8 label colour against overdue red with real data. Source: KI-009.
 
 ## 4. Release and distribution
+
+The first official release is pending. Prioritize reproducing the installed Windows import failure, then verify the candidate packages on both supported platforms. See the [readiness review](SESSION_HANDOFF.md#first-official-release-readiness-review).
 
 - [ ] **[owner]** Choose and add a licence (LICENSE file plus `license` in `package.json` and `src-tauri/Cargo.toml`). Source: S-R04, KI-030.
 - [ ] **[owner]** Confirm bundle identifier `app.pusthakam.desktop` is final. Source: DECISIONS D-015.

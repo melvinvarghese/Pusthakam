@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-02T15:26:53.043Z",
-  "currentPhase": "8",
+  "lastUpdated": "2026-12-02T16:29:23.506Z",
+  "currentPhase": "4",
   "currentTask": {
-    "title": "Consolidated work on local main",
-    "status": "implemented",
-    "detail": "Reconciled local main with the temporary Ubuntu build branch. The branch was originally used to build and test the Debian installer without publishing everything on main. Resolved conflict markers carried into local main and preserved Windows/Linux scope, offline sign-in, the English interface, OPAC changes and the local support page. The college PC had no internet, so the Debian file could not be transferred to it and desktop acceptance remains pending. The Ubuntu package passed automated runner checks. Main and the support page stay local. Feature development remains paused. TypeScript, conflict-marker scan, release-scope assertions, and both progress validation passes succeeded. The owner approved deletion if the temporary Ubuntu branch was redundant. Confirmed its exact tip was an ancestor of GitHub main at 0342638, deleted the branch with a lease on that tip, and confirmed only main remained locally and for the queried GitHub branches. The first post-delete read timed out resolving GitHub, then the retry succeeded. The corrected local Ubuntu installer remains present. Native Ubuntu desktop acceptance is pending. Feature development remains paused."
+    "title": "Import loans label and Windows import failure investigation",
+    "status": "in-progress",
+    "detail": "Renamed the Circulation action and dialog to Import loans. The CSV preview and confirmation remain steps inside the dialog. Corrected START-HERE.txt and rebuilt the local sample ZIP with exact controls, a default item category check, and instructions to stop at the first failure. The owner reported all imports failed in the installed Windows app. Replayed all five files through the real staff web screens in Edge on an isolated local Windows server. All five succeeded and fines reconciled to INR 208 outstanding. Native Windows failure remains open. Obtain the first failed filename and its full dialog message, then reproduce that step with the installed build using a disposable library."
   },
   "nextMilestone": {
     "title": "Ubuntu desktop setup and restart walkthrough",
@@ -1816,6 +1816,46 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "import-screen-replay-1796228247873",
+      "at": "2026-12-02T16:17:27.864Z",
+      "title": "Five-file migration replay through staff UI",
+      "check": "node target/verify-import-ui.mjs",
+      "outcome": "passed",
+      "result": "Initial automation stopped at a duplicate Catalogue link before importing. Scoped navigation to the primary menu and reran successfully. All five files committed and the fine summary showed INR 208 outstanding. The installed Windows WebView was not tested."
+    },
+    {
+      "id": "import-loans-label-1796228247873",
+      "at": "2026-12-02T16:17:27.864Z",
+      "title": "Import controls and label checks",
+      "check": "npm.cmd test -- CirculationPage.test.tsx LoanImport.test.tsx RenewalImport.test.tsx HistoryImport.test.tsx ImportDialog.test.tsx MembersPage.test.tsx (full paths); npm.cmd run typecheck",
+      "outcome": "passed",
+      "result": "47 tests passed across six files and TypeScript passed. Initial name-filtered command skipped all tests, then all six files ran without a name filter."
+    },
+    {
+      "id": "migration-pack-progress-1796227705979",
+      "at": "2026-12-02T16:08:25.980Z",
+      "title": "Initial progress validation",
+      "check": "npm.cmd run progress:validate -- --write and read-only",
+      "outcome": "failed",
+      "result": "Validator requires a weighted task ID for nextMilestone. Restored the outstanding Ubuntu release milestone and recorded the import expansion next step in currentTask and the handoff."
+    },
+    {
+      "id": "migration-pack-pass-1796227687106",
+      "at": "2026-12-02T16:08:07.087Z",
+      "title": "100-book migration test pack",
+      "check": "node target/verify-import-sample.mjs",
+      "outcome": "passed",
+      "result": "The five files imported into a disposable library through authenticated staff HTTP against the local Windows debug server. Confirmed 100 titles and copies, 20 members, 70 returned and 10 open loans, 8 renewals, 4 cancelled reservations, 10 fines, 6 payments and 4 waivers. The fine report reconciled INR 300 assessed, INR 72 paid, INR 20 waived and INR 208 outstanding. Installed desktop UI walkthrough remains pending."
+    },
+    {
+      "id": "migration-pack-first-1796227687107",
+      "at": "2026-12-02T16:08:07.087Z",
+      "title": "Initial migration pack harness",
+      "check": "node target/verify-import-sample.mjs",
+      "outcome": "failed",
+      "result": "Catalogue and members imported. The harness sent commit-only arguments to loan preview. Corrected the harness and reran with a fresh disposable library."
+    },
     {
       "id": "ubuntu-branch-cleanup-1796225213082",
       "at": "2026-12-02T15:26:53.043Z",
@@ -5015,6 +5055,24 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-02T16:29:23.506Z",
+      "title": "First official release readiness review",
+      "detail": "Public release remains pending. The first unresolved Windows import must be reproduced from the exact filename and dialog error. All five test files passed in the staff web interface and the revised sample ZIP is in target/Pusthakam-100-book-import-test.zip. The corrected loan label is in source. Remaining release work includes native Ubuntu setup and persistence, AppImage verification, hosted package CI, printer and scanner checks, the librarian guide, dependency audits, Windows signing, the software licence, a controlled pilot, and versioned downloads with checksums and release notes. The source retains 82 splash quotes after the relevance review. Original-source wording and attribution checks remain open, and the existing installers predate that review."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T16:17:27.864Z",
+      "title": "Import loans label and Windows import failure investigation",
+      "detail": "Renamed the Circulation action and dialog to Import loans. The CSV preview and confirmation remain steps inside the dialog. Corrected START-HERE.txt and rebuilt the local sample ZIP with exact controls, a default item category check, and instructions to stop at the first failure. The owner reported all imports failed in the installed Windows app. Replayed all five files through the real staff web screens in Edge on an isolated local Windows server. All five succeeded and fines reconciled to INR 208 outstanding. Native Windows failure remains open. Obtain the first failed filename and its full dialog message, then reproduce that step with the installed build using a disposable library."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-02T16:08:07.087Z",
+      "title": "100-book migration test pack",
+      "detail": "The owner resumed import work and asked to test a sample first. Created target/Pusthakam-100-book-import-test.zip with five ordered import files and START-HERE.txt. The five files imported into a disposable library through authenticated staff HTTP against the local Windows debug server. Confirmed 100 titles and copies, 20 members, 70 returned and 10 open loans, 8 renewals, 4 cancelled reservations, 10 fines, 6 payments and 4 waivers. The fine report reconciled INR 300 assessed, INR 72 paid, INR 20 waived and INR 208 outstanding. Installed desktop UI walkthrough remains pending. Review the owner walkthrough and an anonymized export from the source system the owner wants to import. Reproduce any unsupported fields, rejected or duplicate rows, and missing history before changing the importer."
+    },
     {
       "kind": "progress",
       "at": "2026-12-02T15:26:53.043Z",

@@ -18,7 +18,6 @@ Import catalogue copies and members first. Source database IDs are never treated
 
 ## Preview and confirmation
 
-Administrators with admin.settings can choose **Circulation > Preview loan import**. Rust checks the same permission for preview and commit. Preview shows total/open/closed/invalid counts and up to 100 record-numbered problems. No invalid records are silently skipped; any invalid record blocks commit.
 
 Preview reads one database snapshot. The fingerprint covers file bytes and relevant library tables. Confirmation rechecks the fingerprint, validates all rows and writes in an immediate transaction. Changes to members, copies, loans, categories, policies or import history require a new preview. This is deliberately conservative: an unrelated catalogue edit can also invalidate a preview.
 
@@ -58,7 +57,7 @@ Final checks passed: **122 Rust unit tests, 22 IPC tests, 17 focused frontend te
 
 Quit an older test build via its tray menu; X only hides it. Use the new loan-import build against the disposable verification library, never a production library for experiments. Schema 18 is newer than the member-fines build.
 
-1. Open Circulation > Preview loan import. Select a UTF-8 CSV whose member numbers and barcodes already exist in this test library.
+1. Open Circulation > Import loans. Select a UTF-8 CSV whose member numbers and barcodes already exist in this test library.
 2. Preview counts and problems. Invalid records disable confirmation.
 3. Enter a stable source name. For open loans, read and select the current-fine-policy choice.
 4. Confirm once. Check imported loans in Members > Loans, including original dates and source staff labels. An imported open copy appears on loan; importing closed history does not change its status.

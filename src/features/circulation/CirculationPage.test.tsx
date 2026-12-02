@@ -244,13 +244,13 @@ it("selects a reservation member from live name suggestions and uses the chosen 
 
 it("opens the admin loan preview and keeps it hidden for circulation staff", async () => {
   renderCirculation();
-  expect(screen.queryByRole("button", { name: "Preview loan import" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Import loans" })).not.toBeInTheDocument();
 });
 
 it("opens the loan CSV preview for an administrator", async () => {
   renderCirculation(true);
-  await userEvent.setup().click(screen.getByRole("button", { name: "Preview loan import" }));
-  expect(await screen.findByRole("dialog", { name: "Preview loan import" })).toBeInTheDocument();
+  await userEvent.setup().click(screen.getByRole("button", { name: "Import loans" }));
+  expect(await screen.findByRole("dialog", { name: "Import loans" })).toBeInTheDocument();
 });
 
 it("keeps renewal import hidden for circulation-only staff", () => {

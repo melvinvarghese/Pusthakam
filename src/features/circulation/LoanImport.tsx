@@ -29,7 +29,7 @@ export default function LoanImport({ onClose }: { onClose: () => void }) {
   });
   const busy = load.isPending || commit.isPending;
   const preview = load.data?.preview;
-  return <Modal title="Preview loan import" onClose={() => { if (!busy) onClose(); }} wide
+  return <Modal title="Import loans" onClose={() => { if (!busy) onClose(); }} wide
     footer={<Button disabled={busy} onClick={onClose}>Close</Button>}>
     {commit.isSuccess ? <p role="status">Imported {commit.data} loans. Original source labels and dates were preserved.</p> : <>
     <p>Review this loan-history CSV before confirming. All records are imported together; an error rolls back the entire batch.</p>

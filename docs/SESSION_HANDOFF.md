@@ -1,5 +1,23 @@
 # Development handoff
 
+## First official release readiness review
+
+2026-12-02T16:29:23.506Z
+
+Public release remains pending. The first unresolved Windows import must be reproduced from the exact filename and dialog error. All five test files passed in the staff web interface and the revised sample ZIP is in target/Pusthakam-100-book-import-test.zip. The corrected loan label is in source. Remaining release work includes native Ubuntu setup and persistence, AppImage verification, hosted package CI, printer and scanner checks, the librarian guide, dependency audits, Windows signing, the software licence, a controlled pilot, and versioned downloads with checksums and release notes. The source retains 82 splash quotes after the relevance review. Original-source wording and attribution checks remain open, and the existing installers predate that review.
+
+## Import loans label and Windows import failure investigation
+
+2026-12-02T16:17:27.864Z
+
+Renamed the Circulation action and dialog to Import loans. The CSV preview and confirmation remain steps inside the dialog. Corrected START-HERE.txt and rebuilt the local sample ZIP with exact controls, a default item category check, and instructions to stop at the first failure. The owner reported all imports failed in the installed Windows app. Replayed all five files through the real staff web screens in Edge on an isolated local Windows server. All five succeeded and fines reconciled to INR 208 outstanding. Native Windows failure remains open. Obtain the first failed filename and its full dialog message, then reproduce that step with the installed build using a disposable library.
+
+## 100-book migration test pack
+
+2026-12-02T16:08:07.087Z
+
+The owner resumed import work and asked to test a sample first. Created target/Pusthakam-100-book-import-test.zip with five ordered import files and START-HERE.txt. The five files imported into a disposable library through authenticated staff HTTP against the local Windows debug server. Confirmed 100 titles and copies, 20 members, 70 returned and 10 open loans, 8 renewals, 4 cancelled reservations, 10 fines, 6 payments and 4 waivers. The fine report reconciled INR 300 assessed, INR 72 paid, INR 20 waived and INR 208 outstanding. Installed desktop UI walkthrough remains pending. Review the owner walkthrough and an anonymized export from the source system the owner wants to import. Reproduce any unsupported fields, rejected or duplicate rows, and missing history before changing the importer.
+
 ## Temporary Ubuntu branch removed
 
 2026-12-02T15:26:53.043Z

@@ -140,7 +140,7 @@ export function CirculationPage() {
     <div className="mx-auto max-w-[1100px] space-y-4 p-6">
       <PageHeader title={t("Circulation")} />
       <div ref={actionGroup} className="flex flex-wrap gap-2" role="group" aria-label={t("Circulation action")}>
-        {can(session, "admin.settings") && <Button onClick={() => setImportOpen(true)}>{t("Preview loan import")}</Button>}
+        {can(session, "admin.settings") && <Button onClick={() => setImportOpen(true)}>{t("Import loans")}</Button>}
         {can(session, "admin.settings") && <Button onClick={() => setRenewalImportOpen(true)}>{t("Import renewal history")}</Button>}
         {can(session, "admin.settings") && <Button onClick={() => setHistoryImportOpen(true)}>{t("Import reservations and fines")}</Button>}
         {(["issue", "return", "renew"] as const).map((action) => (
