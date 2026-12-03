@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-02T16:29:23.506Z",
-  "currentPhase": "4",
+  "lastUpdated": "2026-12-03T05:45:14.615Z",
+  "currentPhase": "8",
   "currentTask": {
-    "title": "Import loans label and Windows import failure investigation",
-    "status": "in-progress",
-    "detail": "Renamed the Circulation action and dialog to Import loans. The CSV preview and confirmation remain steps inside the dialog. Corrected START-HERE.txt and rebuilt the local sample ZIP with exact controls, a default item category check, and instructions to stop at the first failure. The owner reported all imports failed in the installed Windows app. Replayed all five files through the real staff web screens in Edge on an isolated local Windows server. All five succeeded and fines reconciled to INR 208 outstanding. Native Windows failure remains open. Obtain the first failed filename and its full dialog message, then reproduce that step with the installed build using a disposable library."
+    "title": "Ubuntu Debian and AppImage packages built from main",
+    "status": "verified",
+    "taskId": "REL-CI",
+    "detail": "Hosted CI run 47042816186 passed at bd60cd546acd9e7db27649bdfe19a6f5fda4a8cf. Frontend and Rust gates passed. Windows NSIS installation and uninstall smoke and Ubuntu Debian install, launch, restart and uninstall smoke passed. Both Linux formats were included in artifact 15689647689. Downloaded it and verified the GitHub ZIP digest. Files and SHA256SUMS are in target/ubuntu-handoff/patched-main. Debian SHA-256 70b8b0e170f850d300a3eb6ebcf2e1f341753c79aa425d9460b9a622e366ce1e. AppImage SHA-256 c2dbe6418e1e0c7a7c008cb9fc85ef72f5bde9424a41643d28f0650568ea3883. AppImage execution and rendered Ubuntu setup, offline sign-in and restart persistence remain pending on target hardware. No GitHub Release or Pages deployment was made."
   },
   "nextMilestone": {
     "title": "Ubuntu desktop setup and restart walkthrough",
@@ -13,9 +14,9 @@
     "nextTaskId": "REL-LINUX"
   },
   "totals": {
-    "overall": 93,
+    "overall": 93.5,
     "implementation": 100,
-    "verification": 94,
+    "verification": 95.9,
     "releaseReadiness": 48
   },
   "phases": [
@@ -1684,11 +1685,12 @@
       ],
       "verificationEvidence": [
         "baseline-build",
-        "ubuntu-hosted-deb-46813621076"
+        "ubuntu-hosted-deb-46813621076",
+        "hosted-package-main-47042816186"
       ],
       "verificationNeeded": [
         "Complete the rendered Ubuntu desktop first-run setup, sign-in, restart and persistence walkthrough.",
-        "Build and run the AppImage on the target Linux platform."
+        "Run the built AppImage on the target Linux platform."
       ]
     },
     {
@@ -1696,7 +1698,7 @@
       "phase": "8",
       "module": "release",
       "weight": 5,
-      "status": "implemented",
+      "status": "verified",
       "title": "Automated release quality checks",
       "requirements": [
         "V1-RELEASE"
@@ -1714,11 +1716,10 @@
         "baseline-rust",
         "baseline-build",
         "clippy-clean-and-ci-workflow-2026-11-20",
-        "automated-ci-quality-pipeline-2026-11-20"
+        "automated-ci-quality-pipeline-2026-11-20",
+        "hosted-package-main-47042816186"
       ],
-      "verificationNeeded": [
-        "Run the updated hosted quality and package jobs for Windows and Linux and confirm artifact enforcement."
-      ]
+      "verificationNeeded": []
     },
     {
       "id": "REL-DOCS",
@@ -1816,6 +1817,190 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "ubuntu-doc-check-1796276714622",
+      "at": "2026-12-03T05:45:14.615Z",
+      "title": "Main package handoff and installation guide saved",
+      "check": "Recompute SHA-256 for the downloaded Debian package and AppImage and compare against SHA256SUMS",
+      "outcome": "passed",
+      "result": "Both hashes matched."
+    },
+    {
+      "id": "hosted-package-main-47042816186",
+      "at": "2026-12-03T05:43:45.622Z",
+      "title": "Ubuntu Debian and AppImage packages built from main",
+      "check": "GitHub Actions run 47042816186, Windows/Linux package matrix and package smokes; GitHub artifact digest verification and SHA-256 for each downloaded Linux package",
+      "outcome": "passed",
+      "result": "Hosted CI run 47042816186 passed at bd60cd546acd9e7db27649bdfe19a6f5fda4a8cf. Frontend and Rust gates passed. Windows NSIS installation and uninstall smoke and Ubuntu Debian install, launch, restart and uninstall smoke passed. Both Linux formats were included in artifact 15689647689. Downloaded it and verified the GitHub ZIP digest. Files and SHA256SUMS are in target/ubuntu-handoff/patched-main. Debian SHA-256 70b8b0e170f850d300a3eb6ebcf2e1f341753c79aa425d9460b9a622e366ce1e. AppImage SHA-256 c2dbe6418e1e0c7a7c008cb9fc85ef72f5bde9424a41643d28f0650568ea3883. AppImage execution and rendered Ubuntu setup, offline sign-in and restart persistence remain pending on target hardware. No GitHub Release or Pages deployment was made."
+    },
+    {
+      "id": "debian-main-1796275852197",
+      "at": "2026-12-03T05:30:52.197Z",
+      "title": "Patched Ubuntu Debian package built from main",
+      "check": "GitHub Actions 47042068386; verify GitHub artifact and package SHA-256; local cargo fmt and strict Clippy",
+      "outcome": "passed",
+      "result": "Dedicated Ubuntu 22.04 workflow 47042068386 succeeded from main at 5d23385. Debian install, launch, restart and uninstall smoke passed. Downloaded artifact 15688972274 and verified both the GitHub ZIP digest and the package checksum. Package path: target/ubuntu-handoff/patched-main-deb/Pusthakam_0.1.0_amd64.deb. SHA-256 0bf63949f80db9dce6a91a06bd9ce96ba603edf37e9d3593f351176b866f5238. Initial full CI 47041680127 failed because Playwright could not install Chromium on Ubuntu 26.04 and Clippy found five warnings under Rust 1.100. Pinned browser CI to Ubuntu 24.04 and made five equivalent lint corrections. Local formatting and strict Clippy passed. Pushed recovery commit bd60cd5 to main. Replacement CI 47042816186 is running for the AppImage and Windows package. Physical Ubuntu desktop acceptance remains open."
+    },
+    {
+      "id": "main-ci-first-1796275852197",
+      "at": "2026-12-03T05:30:52.197Z",
+      "title": "Initial hosted package matrix",
+      "check": "GitHub Actions 47041680127",
+      "outcome": "failed",
+      "result": "Chromium install failed on Ubuntu 26.04 and strict Rust Clippy found five lint errors. Package matrix skipped. Corrected the browser runner and lint findings."
+    },
+    {
+      "id": "support-upi-popup-1796275340001",
+      "at": "2026-12-03T05:22:19.544Z",
+      "title": "Support page UPI popup browser verification",
+      "check": "Local static server and built-in browser at 390px and 1366px in light and dark modes; real clicks and keys for open, Copy, Escape, Close and backdrop; amount cases checked through script; QR checked with a temporary stand-in image that was then removed",
+      "outcome": "passed",
+      "result": "The popup opens; Escape, Close and a backdrop click close it, and focus returns to the UPI button. Copy shows Copied; this embedded browser blocks the Clipboard API, so the built-in fallback did the copy. The values abc, -5, 0, 12.345 and 1e3 show the inline error and block Pay now. The values 150, 50.5 and an empty amount build the expected upi://pay link with am=150.00 or am=50.50, or without am. The QR area shows when the image exists and hides cleanly when it is missing. There is no horizontal overflow. The only console error is the expected 404 for the missing QR image."
+    },
+    {
+      "id": "support-buttons-1796274504474",
+      "at": "2026-12-03T05:08:24.472Z",
+      "title": "Support page payment buttons browser verification",
+      "check": "Local static server and built-in browser at 390px light and 1366px dark; fetched every relative link and asset; console error check",
+      "outcome": "passed",
+      "result": "Five buttons wrap without horizontal overflow at 390px and sit in two rows at 1366px. The four web payment links open in a new tab with noopener noreferrer. The UPI link uses upi://pay with the placeholder ID and the URL-encoded payee name. All relative links and assets returned 200 and there were no console errors. The placeholder links do not work until the owner replaces them."
+    },
+    {
+      "id": "tray-owner-1796273706179",
+      "at": "2026-12-03T04:55:06.122Z",
+      "title": "Owner verified Windows tray startup",
+      "check": "Owner walkthrough on Windows",
+      "outcome": "passed",
+      "result": "On 3 December 2026, the owner confirmed that Pusthakam starts in the Windows tray. This closes the tray startup walkthrough. Physical USB backup-folder selection, dated backup creation on that drive and the fallback warning after unplugging remain open."
+    },
+    {
+      "id": "native-backup-restore-1796273085545",
+      "at": "2026-12-03T04:44:45.535Z",
+      "title": "Installed Windows backup and restore walkthrough passed",
+      "check": "isolated installed Windows QA WebView; create, verify, copy, queue, cancel, re-queue, restart; read-only SQLite comparison; native IPC backup and restore regression filters",
+      "outcome": "passed",
+      "result": "On the isolated installed Windows QA build, created, verified and copied a manual library backup. Added one test member, queued a restore, cancelled it, and queued it again. The test member remained accessible until the app fully exited. Restart applied the restore, brought the library from 21 back to 20 members, and retained INR 208 outstanding. The automatic pre-restore recovery snapshot retained the 21st member. Read-only SQLite integrity and foreign-key checks passed for the restored database, copied backup and recovery snapshot. The copied backup matched the source logical dump. Three IPC tests also passed, covering permissions and retention, daily folder fallback, and waiting for other instances. The per-user QA build was uninstalled. Windows tray startup and physical USB folder checks remain pending. Initial copy lookup expected the original filename. Copy to folder creates a separately named snapshot. Located the actual snapshot and compared its logical contents."
+    },
+    {
+      "id": "native-nsis-import-1796272853027",
+      "at": "2026-12-03T04:40:53.027Z",
+      "title": "Installed Windows import walkthrough passed",
+      "check": "npm.cmd run build:windows with a QA identity; tauri bundle with installer hooks disabled; per-user NSIS install, WebView five-file walkthrough and uninstall; read-only SQLite counts and integrity",
+      "outcome": "passed",
+      "result": "Built and installed a current-user NSIS QA variant of the patched app. It used a separate app identity and disposable database and omitted production installer startup hooks. Drove library setup and the five imports through the installed Windows WebView and uninstalled the QA build afterward. Verified 100 titles, 100 copies, 20 members, 70 returned loans, 10 open loans, 8 renewal events, 4 cancelled reservations, 10 fines, 10 settlements and INR 208 outstanding. Database integrity and foreign-key checks passed. The previous Windows import failure did not reproduce in the QA variant. The production per-machine installer is unchanged and remains available for owner acceptance. The patched Ubuntu source archive is ready; an actual Ubuntu package build is blocked on access to a Linux builder or approval for GitHub Actions."
+    },
+    {
+      "id": "ubuntu-patched-handoff-1796272500906",
+      "at": "2026-12-03T04:35:00.884Z",
+      "title": "Patched Ubuntu source handoff",
+      "check": "archive tracked source from the working tree; verify four archived build and import files against originals; SHA-256",
+      "outcome": "passed",
+      "result": "Source archive contains the exact patched files. No .deb or AppImage was built on Windows."
+    },
+    {
+      "id": "rust-patched-package-1796272221550",
+      "at": "2026-12-03T04:30:21.544Z",
+      "title": "Rust advisory fixes verified and packaged for Windows",
+      "check": "native Windows IPC test binary --test-threads=2; node --input-type=module < target/verify-import-ui.mjs.txt (PowerShell pipe); npm.cmd run build:windows; Get-FileHash",
+      "outcome": "passed",
+      "result": "Patched lockfile reports zero vulnerability advisories. The Windows native suite passed 174 unit tests and 42 Tauri command tests. One optional report sample writer was ignored. The five-file migration replay in Edge against the patched server passed, with INR 208 outstanding. Rebuilt Windows x64 NSIS package in src-tauri/target/release/bundle/nsis, 8,636,854 bytes, SHA-256 e32817f3756ea6d7d8f73ac5392f958903afc35fbc94835b7c30c44f1b6b5595. The checksum sidecar matches. Linux dependencies resolve, but a patched Ubuntu package still needs a Linux build and desktop acceptance. Next, retry the import on the new installed Windows package in a disposable library and capture the first exact error if it fails. No hosted publication."
+    },
+    {
+      "id": "rust-patched-tests-1796271992577",
+      "at": "2026-12-03T04:26:32.557Z",
+      "title": "Patched Rust import and export checks passed",
+      "check": "native Windows lib test binary --test-threads=2; cargo test --locked --offline --test ipc xlsx_import_maps_previews_commits_and_rejects_unsafe_workbooks; cargo fmt -- --check",
+      "outcome": "passed",
+      "result": "The patched native Windows unit suite passed 174 tests with one optional report sample writer ignored. The suite includes all 38 import tests, catalogue export round trips, and XLSX report generation. The Tauri IPC Excel test passed preview, commit and invalid-workbook rejection. Rust formatting passed. The Rust advisory scan remains at zero vulnerability advisories. Linux locked dependencies resolve, but the Linux package requires a Linux build environment. Windows NSIS rebuild is running. Desktop import acceptance remains pending."
+    },
+    {
+      "id": "rust-zip-api-1796271576440",
+      "at": "2026-12-03T04:19:36.369Z",
+      "title": "Initial ZIP 9 regression compilation",
+      "check": "cargo test --locked --offline --lib xlsx_import; cargo test --locked --offline --test ipc xlsx_import_maps_previews_commits_and_rejects_unsafe_workbooks",
+      "outcome": "failed",
+      "result": "ZIP 9 changed name() to return a Result. Updated production error handling and the test helper, then queued both reruns."
+    },
+    {
+      "id": "rust-audit-patched-1796271220685",
+      "at": "2026-12-03T04:13:40.647Z",
+      "title": "Rust dependency advisory remediation",
+      "check": "target/audit-tools/bin/cargo-audit.exe audit --no-fetch --file src-tauri/Cargo.lock --db target/rustsec-advisory-db --json",
+      "outcome": "passed",
+      "result": "Zero vulnerability advisories against the same 1,596-advisory snapshot. Informational warnings remain visible in target/cargo-audit-patched.json."
+    },
+    {
+      "id": "frontend-full-1796269993482",
+      "at": "2026-12-03T03:53:13.482Z",
+      "title": "Full frontend regression rerun passed",
+      "check": "npm.cmd test -- --pool=threads --maxWorkers=2 --testTimeout=30000",
+      "outcome": "passed",
+      "result": "58 test files and 306 assertions passed."
+    },
+    {
+      "id": "rust-audit-1796269947146",
+      "at": "2026-12-03T03:52:27.146Z",
+      "title": "Rust dependency audit completed with findings",
+      "check": "target/audit-tools/bin/cargo-audit.exe audit --file src-tauri/Cargo.lock --db target/rustsec-advisory-db --json",
+      "outcome": "failed",
+      "result": "Tool initially unavailable and first scheduled run expired during compilation. Installed tool then completed the scan and exited 1 with 11 advisories plus informational warnings. Applicability and mitigation remain open."
+    },
+    {
+      "id": "npm-clean-1796269585140",
+      "at": "2026-12-03T03:46:25.140Z",
+      "title": "Patched npm lock independent verification",
+      "check": "npm.cmd ci --prefix target/npm-lock-check; npm.cmd audit --prefix target/npm-lock-check; patched ESLint on src and tests",
+      "outcome": "passed",
+      "result": "Clean install succeeded, audit reported zero vulnerabilities, and lint passed. Compared lockfile entries and confirmed existing Linux and Windows package entries remain."
+    },
+    {
+      "id": "frontend-pool-1796269585140",
+      "at": "2026-12-03T03:46:25.140Z",
+      "title": "Full Vitest verification attempts",
+      "check": "npm.cmd test; npm.cmd test -- --pool=vmThreads --maxWorkers=2 --testTimeout=30000",
+      "outcome": "failed",
+      "result": "Initial full run failed with worker and assertion timeouts. vmThreads reported 300 passing tests, one stale pager expectation, and two OPAC suites blocked by missing ReadableStream. Corrected the pager expectation and scheduled a threads-pool rerun."
+    },
+    {
+      "id": "release-nsis-1796269215200",
+      "at": "2026-12-03T03:40:15.200Z",
+      "title": "Windows installer rebuilt and focused checks passed",
+      "check": "npm.cmd run build:windows; Get-FileHash -Algorithm SHA256; npm.cmd test -- src/features/setup/SetupWizard.test.tsx src/App.test.tsx --pool=threads --maxWorkers=1 --testTimeout=30000",
+      "outcome": "passed",
+      "result": "Local Windows NSIS package Pusthakam_0.1.0_x64-setup.exe rebuilt on 3 December 2026. It includes the Import loans label and the current reports and member receipt features. SHA-256 1339d72f5ec9315405a93fa34d675a365016fc7792e0b45ebed5638539f37819, with a .sha256 sidecar beside the installer. The focused rerun passed all 12 setup and offline sign-in tests with one thread worker and a 30-second per-test timeout. The original broad run reported failures in those files. Desktop import, native Save As, receipt and statement printing, and clean Windows install acceptance remain pending."
+    },
+    {
+      "id": "npm-lock-audit-1796268773806",
+      "at": "2026-12-03T03:32:53.806Z",
+      "title": "npm audit and compatible lockfile repair",
+      "check": "npm.cmd audit --json; npm.cmd audit fix --package-lock-only --ignore-scripts --json",
+      "outcome": "passed",
+      "result": "Initial sandboxed audit could not reach registry. Registry retry reported eight findings. Compatible lockfile-only update reported zero advisories. Independent check pending."
+    },
+    {
+      "id": "setup-worker-1796268773806",
+      "at": "2026-12-03T03:32:53.806Z",
+      "title": "Focused SetupWizard rerun",
+      "check": "npm.cmd test -- src/features/setup/SetupWizard.test.tsx --maxWorkers=1",
+      "outcome": "failed",
+      "result": "Vitest timed out starting the forks worker. No assertions ran in this retry."
+    },
+    {
+      "id": "local-lint-1796268773806",
+      "at": "2026-12-03T03:32:53.806Z",
+      "title": "Repository lint",
+      "check": "npm.cmd run lint",
+      "outcome": "passed",
+      "result": "First lint run flagged two generated target/*.mjs harnesses. Renamed the temporary harness files to .mjs.txt, then the same lint command passed."
+    },
+    {
+      "id": "release-checks-1796268226403",
+      "at": "2026-12-03T03:23:46.391Z",
+      "title": "Local release checks and migration guide",
+      "check": "npm.cmd run build:windows frontend stage; python -m unittest discover -s tools/release -p test_*.py -v; bash -n tools/release/linux-package-smoke.sh; compare manual with React import entry points",
+      "outcome": "passed",
+      "result": "TypeScript and Vite built. First Python run skipped the Bash wrapper test because Bash was absent from PATH. With Git Bash available, all four runner tests and syntax check passed. Manual entry points match the application. NSIS packaging was still running."
+    },
     {
       "id": "import-screen-replay-1796228247873",
       "at": "2026-12-02T16:17:27.864Z",
@@ -5055,6 +5240,133 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-03T05:45:14.615Z",
+      "title": "Main package handoff and installation guide saved",
+      "detail": "Updated the Ubuntu install guide, unreleased changelog, and known issues with the main build outputs and CI acceptance. Recomputed SHA-256 for both downloaded files and matched the manifest. The next step is the physical Ubuntu Debian and AppImage acceptance. Documentation saved locally."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T05:43:45.622Z",
+      "title": "Ubuntu Debian and AppImage packages built from main",
+      "detail": "Hosted CI run 47042816186 passed at bd60cd546acd9e7db27649bdfe19a6f5fda4a8cf. Frontend and Rust gates passed. Windows NSIS installation and uninstall smoke and Ubuntu Debian install, launch, restart and uninstall smoke passed. Both Linux formats were included in artifact 15689647689. Downloaded it and verified the GitHub ZIP digest. Files and SHA256SUMS are in target/ubuntu-handoff/patched-main. Debian SHA-256 70b8b0e170f850d300a3eb6ebcf2e1f341753c79aa425d9460b9a622e366ce1e. AppImage SHA-256 c2dbe6418e1e0c7a7c008cb9fc85ef72f5bde9424a41643d28f0650568ea3883. AppImage execution and rendered Ubuntu setup, offline sign-in and restart persistence remain pending on target hardware. No GitHub Release or Pages deployment was made.",
+      "taskId": "REL-CI"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T05:30:52.197Z",
+      "title": "Patched Ubuntu Debian package built from main",
+      "detail": "Dedicated Ubuntu 22.04 workflow 47042068386 succeeded from main at 5d23385. Debian install, launch, restart and uninstall smoke passed. Downloaded artifact 15688972274 and verified both the GitHub ZIP digest and the package checksum. Package path: target/ubuntu-handoff/patched-main-deb/Pusthakam_0.1.0_amd64.deb. SHA-256 0bf63949f80db9dce6a91a06bd9ce96ba603edf37e9d3593f351176b866f5238. Initial full CI 47041680127 failed because Playwright could not install Chromium on Ubuntu 26.04 and Clippy found five warnings under Rust 1.100. Pinned browser CI to Ubuntu 24.04 and made five equivalent lint corrections. Local formatting and strict Clippy passed. Pushed recovery commit bd60cd5 to main. Replacement CI 47042816186 is running for the AppImage and Windows package. Physical Ubuntu desktop acceptance remains open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T05:22:19.544Z",
+      "title": "Support page UPI popup added",
+      "detail": "The Support via UPI button now opens a popup with the UPI ID and a Copy button, an optional rupee amount with validation, a Pay now upi://pay link, an optional QR image from website/assets/upi-qr.png that hides itself when missing, and a no-JavaScript fallback. The UPI ID is set once in the id=\"upi-id\" line and is still a placeholder for the owner. The page remains local and uncommitted."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T05:19:32.847Z",
+      "title": "Patched Ubuntu build queued from main",
+      "detail": "The owner directed the Ubuntu build to run from main. Pushed patch-only commit 5d233854a8c927a694887c754c9600eb9cd46493 to GitHub main. The commit contains dependency lockfiles, Rust manifest, XLSX compatibility code and the pager regression correction. The website files and local project notes remain uncommitted. CI run 47041680127 queued. Watch the build, download the Ubuntu Debian and AppImage artifacts, verify checksums, then complete physical desktop acceptance."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T05:08:24.472Z",
+      "title": "Support page payment buttons added with placeholder links",
+      "detail": "At the owner's request on 3 December 2026, website/support/index.html now lists Support on Ko-fi, Gumroad, PayPal, Patreon and UPI buttons. Their links are clearly marked REPLACE_WITH_ placeholders under an EDIT YOUR SUPPORT LINKS HERE comment, and the owner will fill them in. The UPI block shows a placeholder UPI ID and a commented-out QR image at website/assets/upi-qr.png. The free-use wording and the download button stay. The page remains local and uncommitted. Publishing and the desktop About link are pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:56:35.995Z",
+      "title": "Physical USB backup check deferred",
+      "detail": "The owner chose to proceed assuming USB backup behavior works. Automated tests cover writing to the configured daily backup folder and falling back when it is unavailable. A physical USB write and unplug walkthrough remains unverified and is deferred."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:55:06.122Z",
+      "title": "Owner verified Windows tray startup",
+      "detail": "On 3 December 2026, the owner confirmed that Pusthakam starts in the Windows tray. This closes the tray startup walkthrough. Physical USB backup-folder selection, dated backup creation on that drive and the fallback warning after unplugging remain open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:44:45.535Z",
+      "title": "Installed Windows backup and restore walkthrough passed",
+      "detail": "On the isolated installed Windows QA build, created, verified and copied a manual library backup. Added one test member, queued a restore, cancelled it, and queued it again. The test member remained accessible until the app fully exited. Restart applied the restore, brought the library from 21 back to 20 members, and retained INR 208 outstanding. The automatic pre-restore recovery snapshot retained the 21st member. Read-only SQLite integrity and foreign-key checks passed for the restored database, copied backup and recovery snapshot. The copied backup matched the source logical dump. Three IPC tests also passed, covering permissions and retention, daily folder fallback, and waiting for other instances. The per-user QA build was uninstalled. Windows tray startup and physical USB folder checks remain pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:40:53.027Z",
+      "title": "Installed Windows import walkthrough passed",
+      "detail": "Built and installed a current-user NSIS QA variant of the patched app. It used a separate app identity and disposable database and omitted production installer startup hooks. Drove library setup and the five imports through the installed Windows WebView and uninstalled the QA build afterward. Verified 100 titles, 100 copies, 20 members, 70 returned loans, 10 open loans, 8 renewal events, 4 cancelled reservations, 10 fines, 10 settlements and INR 208 outstanding. Database integrity and foreign-key checks passed. The previous Windows import failure did not reproduce in the QA variant. The production per-machine installer is unchanged and remains available for owner acceptance. The patched Ubuntu source archive is ready; an actual Ubuntu package build is blocked on access to a Linux builder or approval for GitHub Actions."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:35:00.884Z",
+      "title": "Patched Ubuntu package and isolated Windows import acceptance",
+      "detail": "This Windows host has no configured WSL distribution or Docker command. The patched Ubuntu source archive is in target/ubuntu-handoff/Patched-Pusthakam-Ubuntu-source.tar.gz with SHA-256 4899b883c21534711f6595f6c042f621f12455f99b73f88eb323ecf8f9b9a752. Verified the archived Rust manifest, lockfile, XLSX importer and Ubuntu install script byte for byte. An actual Ubuntu Debian/AppImage rebuild needs an approved Linux build host. Windows is building a per-user QA variant with a distinct app identifier and test database. Disable production installer hooks in the QA bundle before installing it. Run the five-file real WebView walkthrough and compare counts and fines."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:30:21.544Z",
+      "title": "Rust advisory fixes verified and packaged for Windows",
+      "detail": "Patched lockfile reports zero vulnerability advisories. The Windows native suite passed 174 unit tests and 42 Tauri command tests. One optional report sample writer was ignored. The five-file migration replay in Edge against the patched server passed, with INR 208 outstanding. Rebuilt Windows x64 NSIS package in src-tauri/target/release/bundle/nsis, 8,636,854 bytes, SHA-256 e32817f3756ea6d7d8f73ac5392f958903afc35fbc94835b7c30c44f1b6b5595. The checksum sidecar matches. Linux dependencies resolve, but a patched Ubuntu package still needs a Linux build and desktop acceptance. Next, retry the import on the new installed Windows package in a disposable library and capture the first exact error if it fails. No hosted publication."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:26:32.557Z",
+      "title": "Patched Rust import and export checks passed",
+      "detail": "The patched native Windows unit suite passed 174 tests with one optional report sample writer ignored. The suite includes all 38 import tests, catalogue export round trips, and XLSX report generation. The Tauri IPC Excel test passed preview, commit and invalid-workbook rejection. Rust formatting passed. The Rust advisory scan remains at zero vulnerability advisories. Linux locked dependencies resolve, but the Linux package requires a Linux build environment. Windows NSIS rebuild is running. Desktop import acceptance remains pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:19:36.369Z",
+      "title": "Adapt XLSX import to ZIP 9",
+      "detail": "Initial Rust unit and IPC builds caught the ZIP 9 API change: entry names now return a Result. The importer converts errors into its standard validation response before the existing duplicate and worksheet checks. Fixed the existing test fixture helper for the new API. Both regressions and the patched Windows build are running. The locked Windows and Linux metadata resolved and confirmed Rust 1.90 for the Tauri stack."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T04:13:40.647Z",
+      "title": "Rust dependency advisory remediation",
+      "detail": "Updated Calamine to 0.38.0 and ZIP to 9.9.0, removed the obsolete transitive Quick-XML 0.37.5, and updated Cookie to 0.18.3 and URL to 2.5.9. Raised the declared Rust minimum to 1.90 to match the resolved Tauri stack. Patched Calamine requires 1.88 and the selected ZIP version requires 1.89. Pusthakam reads ZIP entries in memory and writes XLSX files. No app import path extracts archive contents to disk. Locked audit against the same local RustSec snapshot reported zero vulnerability advisories, down from 11. Maintenance, soundness and yanked-version warnings are tracked separately. Native import regression is running. Existing installers predate the dependency updates."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T03:53:13.482Z",
+      "title": "Full frontend regression rerun passed",
+      "detail": "All 306 tests across 58 files passed using the threads pool with two workers and a 30-second test timeout. The updated pager test asserts the actual en dash and still checks the polite live region. Earlier worker errors and vmThreads ReadableStream incompatibility are retained in verification history. The next release work is to triage the Rust audit findings by platform and reproduce the Windows import issue on the rebuilt test installer."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T03:52:27.146Z",
+      "title": "Rust dependency audit completed with findings",
+      "detail": "Installed cargo-audit 0.23.0 locally and scanned src-tauri/Cargo.lock against the updated RustSec database on 3 December 2026. It reported 11 advisories across calamine, cookie, quick-xml, url and zip, plus informational warnings. Review Windows and Linux dependency paths and applicability, update compatible dependencies, validate spreadsheet imports with any parser upgrades, then re-audit and rebuild both packages. Full scan is in target/cargo-audit-dec03.json. The locally rebuilt Windows package is for acceptance testing."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T03:46:25.140Z",
+      "title": "Clean npm audit and frontend verification",
+      "detail": "Clean npm ci from the patched lockfile installed 266 packages in an isolated folder. Independent npm audit reported zero vulnerabilities. Patched-toolchain ESLint passed for src and tests. The first full Vitest run failed with test and worker timeouts. The vmThreads rerun passed 300 tests, exposed an outdated pager expectation using a hyphen where the rendered range uses an en dash, and could not load two OPAC suites because ReadableStream was missing in that pool. Updated the pager assertion to the exact rendered text and started a bounded threads-pool rerun. Both Edge smoke assertions passed but the process had not exited at this checkpoint. Rust audit tool compilation is still running."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T03:40:15.200Z",
+      "title": "Windows installer rebuilt and focused checks passed",
+      "detail": "Local Windows NSIS package Pusthakam_0.1.0_x64-setup.exe rebuilt on 3 December 2026. It includes the Import loans label and the current reports and member receipt features. SHA-256 1339d72f5ec9315405a93fa34d675a365016fc7792e0b45ebed5638539f37819, with a .sha256 sidecar beside the installer. The focused rerun passed all 12 setup and offline sign-in tests with one thread worker and a 30-second per-test timeout. The original broad run reported failures in those files. Desktop import, native Save As, receipt and statement printing, and clean Windows install acceptance remain pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T03:32:53.806Z",
+      "title": "npm advisory lockfile update",
+      "detail": "The initial npm audit reported one critical and seven moderate findings. A compatible lockfile-only update cleared all eight in the npm audit fix result. A clean install and independent re-audit are running. Lint passed after the two temporary import harnesses were moved outside ESLint discovery. Both Edge smoke assertions passed. The full Vitest run reported seven SetupWizard failures and the focused rerun timed out starting its worker. Native Windows packaging and the Rust audit remain in progress."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T03:23:46.391Z",
+      "title": "Local release checks and migration guide",
+      "detail": "Started the local Windows NSIS rebuild including the Import loans label and current report changes. Production TypeScript and Vite build passed. Corrected the librarian manual to show the five actual migration entry points and their prerequisites. Resolved the stale icon issue using prior owner acceptance and updated the CI issue to reflect configured jobs with hosted acceptance pending. Four Linux smoke-runner regression tests and Bash syntax passed locally. The Windows desktop import failure remains open pending the first failed filename and dialog error. Hosted CI, physical Windows and Ubuntu acceptance, signing and the pilot remain open."
+    },
     {
       "kind": "progress",
       "at": "2026-12-02T16:29:23.506Z",

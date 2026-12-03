@@ -1,5 +1,123 @@
 # Development handoff
 
+## Support page UPI popup added
+
+2026-12-03T05:22:19.544Z
+
+At the owner's request, the Support via UPI button on website/support/index.html now opens a popup instead of a UPI link. The popup shows the UPI ID with a Copy button, an optional amount in rupees, a Pay now button, an optional QR image and a short hint. Amounts must be above 0 with up to 2 decimal places, and an inline error appears otherwise. Pay now builds a upi://pay link with the UPI ID, payee name, INR, the amount when given and the note Support Pusthakam. The UPI ID is set once, in the id="upi-id" line, and remains a placeholder for the owner. The QR area hides itself until the owner adds website/assets/upi-qr.png. Without JavaScript, the button jumps to the visible UPI ID line. The script is website/js/support.js, and site.css has the popup styles. A local browser check passed at 390px and 1366px in light and dark modes. The page remains local and uncommitted.
+
+## Main package handoff and installation guide saved
+
+2026-12-03T05:45:14.615Z
+
+Updated the Ubuntu install guide, unreleased changelog, and known issues with the main build outputs and CI acceptance. Recomputed SHA-256 for both downloaded files and matched the manifest. The next step is the physical Ubuntu Debian and AppImage acceptance. Documentation saved locally. See docs/UBUNTU_INSTALL.md.
+
+## Ubuntu Debian and AppImage packages built from main
+
+2026-12-03T05:43:45.622Z
+
+Hosted CI run 47042816186 passed at bd60cd546acd9e7db27649bdfe19a6f5fda4a8cf. Frontend and Rust gates passed. Windows NSIS installation and uninstall smoke and Ubuntu Debian install, launch, restart and uninstall smoke passed. Both Linux formats were included in artifact 15689647689. Downloaded it and verified the GitHub ZIP digest. Files and SHA256SUMS are in target/ubuntu-handoff/patched-main. Debian SHA-256 70b8b0e170f850d300a3eb6ebcf2e1f341753c79aa425d9460b9a622e366ce1e. AppImage SHA-256 c2dbe6418e1e0c7a7c008cb9fc85ef72f5bde9424a41643d28f0650568ea3883. AppImage execution and rendered Ubuntu setup, offline sign-in and restart persistence remain pending on target hardware. No GitHub Release or Pages deployment was made.
+
+## Patched Ubuntu Debian package built from main
+
+2026-12-03T05:30:52.197Z
+
+Dedicated Ubuntu 22.04 workflow 47042068386 succeeded from main at 5d23385. Debian install, launch, restart and uninstall smoke passed. Downloaded artifact 15688972274 and verified both the GitHub ZIP digest and the package checksum. Package path: target/ubuntu-handoff/patched-main-deb/Pusthakam_0.1.0_amd64.deb. SHA-256 0bf63949f80db9dce6a91a06bd9ce96ba603edf37e9d3593f351176b866f5238. Initial full CI 47041680127 failed because Playwright could not install Chromium on Ubuntu 26.04 and Clippy found five warnings under Rust 1.100. Pinned browser CI to Ubuntu 24.04 and made five equivalent lint corrections. Local formatting and strict Clippy passed. Pushed recovery commit bd60cd5 to main. Replacement CI 47042816186 is running for the AppImage and Windows package. Physical Ubuntu desktop acceptance remains open.
+
+## Patched Ubuntu build queued from main
+
+2026-12-03T05:19:32.847Z
+
+The owner directed the Ubuntu build to run from main. Pushed patch-only commit 5d233854a8c927a694887c754c9600eb9cd46493 to GitHub main. The commit contains dependency lockfiles, Rust manifest, XLSX compatibility code and the pager regression correction. The website files and local project notes remain uncommitted. CI run 47041680127 queued. Watch the build, download the Ubuntu Debian and AppImage artifacts, verify checksums, then complete physical desktop acceptance.
+
+## Support page payment buttons added with placeholder links
+
+2026-12-03T05:08:24.472Z
+
+At the owner's request, website/support/index.html now lists Support on Ko-fi, Support on Gumroad, Support with PayPal, Support on Patreon and Support via UPI buttons. Their links are REPLACE_WITH_ placeholders under an EDIT YOUR SUPPORT LINKS HERE comment, and the owner will fill them in. The UPI block shows a placeholder UPI ID and a commented-out QR image at website/assets/upi-qr.png. The web payment links open in a new tab. The UPI button opens a UPI app on phones. The free-use wording and the download button stay, and no price is shown. A local browser check passed at 390px light and 1366px dark, all relative links resolved, and there were no console errors. The page remains local and uncommitted. Publishing and the desktop About link are pending.
+
+## Physical USB backup check deferred
+
+2026-12-03T04:56:35.995Z
+
+The owner chose to proceed assuming USB backup behavior works. Automated tests cover writing to the configured daily backup folder and falling back when it is unavailable. A physical USB write and unplug walkthrough remains unverified and is deferred.
+
+## Owner verified Windows tray startup
+
+2026-12-03T04:55:06.122Z
+
+On 3 December 2026, the owner confirmed that Pusthakam starts in the Windows tray. This closes the tray startup walkthrough. Physical USB backup-folder selection, dated backup creation on that drive and the fallback warning after unplugging remain open.
+
+## Installed Windows backup and restore walkthrough passed
+
+2026-12-03T04:44:45.535Z
+
+On the isolated installed Windows QA build, created, verified and copied a manual library backup. Added one test member, queued a restore, cancelled it, and queued it again. The test member remained accessible until the app fully exited. Restart applied the restore, brought the library from 21 back to 20 members, and retained INR 208 outstanding. The automatic pre-restore recovery snapshot retained the 21st member. Read-only SQLite integrity and foreign-key checks passed for the restored database, copied backup and recovery snapshot. The copied backup matched the source logical dump. Three IPC tests also passed, covering permissions and retention, daily folder fallback, and waiting for other instances. The per-user QA build was uninstalled. Windows tray startup and physical USB folder checks remain pending.
+
+## Installed Windows import walkthrough passed
+
+2026-12-03T04:40:53.027Z
+
+Built and installed a current-user NSIS QA variant of the patched app. It used a separate app identity and disposable database and omitted production installer startup hooks. Drove library setup and the five imports through the installed Windows WebView and uninstalled the QA build afterward. Verified 100 titles, 100 copies, 20 members, 70 returned loans, 10 open loans, 8 renewal events, 4 cancelled reservations, 10 fines, 10 settlements and INR 208 outstanding. Database integrity and foreign-key checks passed. The previous Windows import failure did not reproduce in the QA variant. The production per-machine installer is unchanged and remains available for owner acceptance. The patched Ubuntu source archive is ready; an actual Ubuntu package build is blocked on access to a Linux builder or approval for GitHub Actions.
+
+## Patched Ubuntu package and isolated Windows import acceptance
+
+2026-12-03T04:35:00.884Z
+
+This Windows host has no configured WSL distribution or Docker command. The patched Ubuntu source archive is in target/ubuntu-handoff/Patched-Pusthakam-Ubuntu-source.tar.gz with SHA-256 4899b883c21534711f6595f6c042f621f12455f99b73f88eb323ecf8f9b9a752. Verified the archived Rust manifest, lockfile, XLSX importer and Ubuntu install script byte for byte. An actual Ubuntu Debian/AppImage rebuild needs an approved Linux build host. Windows is building a per-user QA variant with a distinct app identifier and test database. Disable production installer hooks in the QA bundle before installing it. Run the five-file real WebView walkthrough and compare counts and fines.
+
+## Rust advisory fixes verified and packaged for Windows
+
+2026-12-03T04:30:21.544Z
+
+Patched lockfile reports zero vulnerability advisories. The Windows native suite passed 174 unit tests and 42 Tauri command tests. One optional report sample writer was ignored. The five-file migration replay in Edge against the patched server passed, with INR 208 outstanding. Rebuilt Windows x64 NSIS package in src-tauri/target/release/bundle/nsis, 8,636,854 bytes, SHA-256 e32817f3756ea6d7d8f73ac5392f958903afc35fbc94835b7c30c44f1b6b5595. The checksum sidecar matches. Linux dependencies resolve, but a patched Ubuntu package still needs a Linux build and desktop acceptance. Next, retry the import on the new installed Windows package in a disposable library and capture the first exact error if it fails. No hosted publication.
+
+## Patched Rust import and export checks passed
+
+2026-12-03T04:26:32.557Z
+
+The patched native Windows unit suite passed 174 tests with one optional report sample writer ignored. The suite includes all 38 import tests, catalogue export round trips, and XLSX report generation. The Tauri IPC Excel test passed preview, commit and invalid-workbook rejection. Rust formatting passed. The Rust advisory scan remains at zero vulnerability advisories. Linux locked dependencies resolve, but the Linux package requires a Linux build environment. Windows NSIS rebuild is running. Desktop import acceptance remains pending.
+
+## Rust dependency advisory remediation
+
+2026-12-03T04:13:40.647Z
+
+Updated Calamine to 0.38.0 and ZIP to 9.9.0, removed the obsolete transitive Quick-XML 0.37.5, and updated Cookie to 0.18.3 and URL to 2.5.9. Raised the declared Rust minimum to 1.90 to match the resolved Tauri stack. Patched Calamine requires 1.88 and the selected ZIP version requires 1.89. Pusthakam reads ZIP entries in memory and writes XLSX files. No app import path extracts archive contents to disk. Locked audit against the same local RustSec snapshot reported zero vulnerability advisories, down from 11. Maintenance, soundness and yanked-version warnings are tracked separately. Native import regression is running. Existing installers predate the dependency updates.
+
+Initial Rust unit and IPC builds caught the ZIP 9 API change: entry names now return a Result. The importer converts errors into its standard validation response before the existing duplicate and worksheet checks. Fixed the existing test fixture helper for the new API. Both regressions and the patched Windows build are running. The locked Windows and Linux metadata resolved and confirmed Rust 1.90 for the Tauri stack.
+
+## Full frontend regression rerun passed
+
+2026-12-03T03:53:13.482Z
+
+All 306 tests across 58 files passed using the threads pool with two workers and a 30-second test timeout. The updated pager test asserts the actual en dash and still checks the polite live region. Earlier worker errors and vmThreads ReadableStream incompatibility are retained in verification history. The next release work is to triage the Rust audit findings by platform and reproduce the Windows import issue on the rebuilt test installer.
+
+## Rust dependency audit completed with findings
+
+2026-12-03T03:52:27.146Z
+
+Installed cargo-audit 0.23.0 locally and scanned src-tauri/Cargo.lock against the updated RustSec database on 3 December 2026. It reported 11 advisories across calamine, cookie, quick-xml, url and zip, plus informational warnings. Review Windows and Linux dependency paths and applicability, update compatible dependencies, validate spreadsheet imports with any parser upgrades, then re-audit and rebuild both packages. Full scan is in target/cargo-audit-dec03.json. The locally rebuilt Windows package is for acceptance testing.
+
+## Clean npm audit and frontend verification
+
+2026-12-03T03:46:25.140Z
+
+Clean npm ci from the patched lockfile installed 266 packages in an isolated folder. Independent npm audit reported zero vulnerabilities. Patched-toolchain ESLint passed for src and tests. The first full Vitest run failed with test and worker timeouts. The vmThreads rerun passed 300 tests, exposed an outdated pager expectation using a hyphen where the rendered range uses an en dash, and could not load two OPAC suites because ReadableStream was missing in that pool. Updated the pager assertion to the exact rendered text and started a bounded threads-pool rerun. Both Edge smoke assertions passed but the process had not exited at this checkpoint. Rust audit tool compilation is still running.
+
+## Windows installer rebuilt and focused checks passed
+
+2026-12-03T03:40:15.200Z
+
+Local Windows NSIS package Pusthakam_0.1.0_x64-setup.exe rebuilt on 3 December 2026. It includes the Import loans label and the current reports and member receipt features. SHA-256 1339d72f5ec9315405a93fa34d675a365016fc7792e0b45ebed5638539f37819, with a .sha256 sidecar beside the installer. The focused rerun passed all 12 setup and offline sign-in tests with one thread worker and a 30-second per-test timeout. The original broad run reported failures in those files. Desktop import, native Save As, receipt and statement printing, and clean Windows install acceptance remain pending.
+
+## Local release checks and migration guide
+
+2026-12-03T03:23:46.391Z
+
+Started the local Windows NSIS rebuild including the Import loans label and current report changes. Production TypeScript and Vite build passed. Corrected the librarian manual to show the five actual migration entry points and their prerequisites. Resolved the stale icon issue using prior owner acceptance and updated the CI issue to reflect configured jobs with hosted acceptance pending. Four Linux smoke-runner regression tests and Bash syntax passed locally. The Windows desktop import failure remains open pending the first failed filename and dialog error. Hosted CI, physical Windows and Ubuntu acceptance, signing and the pilot remain open.
+
+The initial npm audit reported one critical and seven moderate findings. A compatible lockfile-only update cleared all eight in the npm audit fix result. A clean install and independent re-audit are running. Lint passed after the two temporary import harnesses were moved outside ESLint discovery. Both Edge smoke assertions passed. The full Vitest run reported seven SetupWizard failures and the focused rerun timed out starting its worker. Native Windows packaging and the Rust audit remain in progress.
+
 ## First official release readiness review
 
 2026-12-02T16:29:23.506Z

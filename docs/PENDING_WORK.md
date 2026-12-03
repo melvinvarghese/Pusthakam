@@ -14,10 +14,10 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 
 ## Current priorities · 2 December 2026
 
-- **Installed Windows import:** The owner reported that the sample imports failed. All five files passed through the isolated staff web UI. Get the first failed filename and exact dialog error, then reproduce in the installed app.
+- **Installed Windows import:** All five sample files passed in a separate installed Windows QA variant on 3 December 2026. The earlier failure did not reproduce. Owner production-installer acceptance remains open. Capture the exact filename and dialog error if it recurs.
 - **Import workflow:** The owner reported that imports were too limiting. Inspect representative exports to pin down absent mappings, duplicate handling, corrections, and history requirements. The 10,000-record result covers throughput and reconciliation for the synthetic fixture.
 - **LAN staff:** Basic same-Wi-Fi reachability was confirmed earlier. Staff sign-in protection, concurrent use, Wi-Fi loss and real phone usability still need work.
-- **Installed Windows acceptance:** Recheck backup folder and tray startup behavior, native Save As, and physical labels, cards, slips, and USB scanning.
+- **Installed Windows acceptance:** Recheck USB backup folder behavior, native Save As, and physical labels, cards, slips, and USB scanning.
 - **Development backlog:** Progress the staff/OPAC demo and recovery documentation, and keep advanced catalogue and periodical enhancements on the roadmap.
 - **Release:** Ubuntu desktop acceptance and AppImage, full CI, dependency audits, installer signing, and pilot and software licence decisions remain open.
 
@@ -33,12 +33,20 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [x] **[owner]** Verify the corrected Windows installer opens the existing library after the 30 November migration-checksum fix. Owner confirmed the app opens on 30 November 2026 and supplied sign-in screenshot. LF/CRLF compatibility implemented; 11 focused Rust checks passed, including upgrade/reopen/integrity checks on an isolated copy of the owner database. Startup display confirmed; successful sign-in and other installer acceptance checks remain separate. See KNOWN_ISSUES "Windows startup: migration line endings" and SESSION_HANDOFF.
 
 - [x] Keep 7 daily automatic backups instead of one day, in a folder chosen in the library setup wizard (another drive or USB suggested; moved out of the installer by owner decision 28 Nov 2026), with fallback and a warning when that folder is missing; start with Windows in the tray so the daily backup runs. Done 27 Nov 2026 (owner spec): IPC tests `daily_backups_use_the_chosen_folder_and_fall_back_when_it_is_missing` and the updated `manual_backups_are_permission_checked_complete_and_retained`; Vitest `BackupPage.test.tsx`, `StartupPanel.test.tsx`. Source: SUGGESTIONS S-R01, KNOWN_ISSUES KI-027.
-- [ ] **[owner]** Try the new Windows installer once (rebuilt 28 Nov 2026; installs for all users with default `C:\Program Files (x86)\Pusthakam`; first build did not install): administrator prompt, the setup wizard's Backups step and Choose folder button, Pusthakam starting with Windows in the tray (hidden icons), a dated daily file in the chosen folder, and the warning after unplugging the USB drive. Source: KI-027.
+- [x] **[owner]** Verify Pusthakam starts in the Windows tray. Owner confirmed on 3 December 2026.
+- [ ] **[owner]** Try the new Windows installer once (rebuilt 28 Nov 2026; installs for all users with default `C:\Program Files (x86)\Pusthakam`; first build did not install): administrator prompt, the setup wizard's Backups step and Choose folder button, a dated daily file in the chosen folder, and the warning after unplugging the USB drive. Physical USB walkthrough deferred by the owner on 3 December 2026. Source: KI-027.
+- [x] Verify installed Windows manual backup, copy, queued restore on restart, and automatic recovery copy. Done 3 December 2026 in an isolated QA installation. Native walkthrough and three IPC tests passed. See SESSION_HANDOFF.
 - [ ] Optional, if wanted later: weekly and monthly backup copies, and a "last backup copied off this computer" dashboard warning. Source: S-R01.
 - [ ] **[owner]** Decide how to protect staff sign-in on Wi-Fi: HTTPS on the LAN, or browser staff access off by default with a warning. Then implement and update DECISIONS D-026. Source: S-R02, KI-028.
 - [x] Remove the old LAN staff API and fingerprint endpoint; retain the current staff gateway. Verified 1 December 2026: native test `test_embedded_http_server_serves_no_legacy_staff_api` passes for retired routes, fingerprint and CORS; `browser_logins_rotate_cookies_and_keep_permissions_and_logout_separate` passes for current gateway access. Initial test GET-body fixture corrected without weakening assertions. Source: S-R03, KI-029.
 - [x] Add an on/off setting for online cover lookups and privacy documentation. Done 1 December 2026: Library Settings control persists `covers.online_enabled`, defaults on, admin-settings permission enforced, app/direct fallback and OPAC obey the policy; saved covers and manual uploads remain available.49 focused frontend tests and4 native checks passed (persistence, real HTTP policy/images, admin write and denied staff write); build/lint passed. Source: S-R15, README privacy section.
-- [ ] Review `npm audit` and run `cargo audit` before release. Source: KI-006.
+- [x] Run npm and Rust dependency audits. Done 3 December 2026. A clean npm install and audit reported zero findings after compatible lockfile updates. RustSec reported 11 advisories. Source: KI-006.
+- [x] Mitigate the 11 Rust vulnerability advisories and re-audit the lockfile. Done 3 December 2026. Same RustSec snapshot reported zero and native import/export regressions passed. Source: KI-006 and SESSION_HANDOFF.
+- [x] Rebuild the Windows NSIS package with the Rust dependency updates. Done 3 December 2026, with SHA-256 and native verification recorded in SESSION_HANDOFF.
+- [x] Verify all five sample imports in an isolated installed Windows QA build. Done 3 December 2026. Counts, INR 208 outstanding, database integrity and uninstall verified.
+- [x] Build the patched Ubuntu amd64 Debian package from main. Done 3 December 2026. GitHub Actions 47042068386 passed install, restart and uninstall smoke and the downloaded checksum matched.
+- [x] Build and download the patched Ubuntu AppImage. Done 3 December 2026. Hosted run 47042816186 succeeded and artifact checksums were verified.
+- [ ] Run the patched AppImage and complete Ubuntu desktop acceptance.
 
 ## 2. Features not built yet
 
@@ -74,7 +82,8 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 
 ## 3. Real-world testing
 
-- [ ] Rebuild the Windows installer to include Member Profile Batch 3 and the latest report work. Verify native **Export PDF → Save as PDF** in both designs with a Malayalam title and English report labels, plus receipt and full account statement printing. Source: REPORT_DESIGN_PLAN and SESSION_HANDOFF.
+- [x] Rebuild the Windows installer to include Member Profile Batch 3 and the latest report work. Done 3 December 2026, NSIS build passed and SHA-256 recorded in the handoff.
+- [ ] Verify native **Export PDF → Save as PDF** in both designs with a Malayalam title and English report labels, plus receipt and full account statement printing. Source: REPORT_DESIGN_PLAN and SESSION_HANDOFF.
 
 - [ ] **[owner]** Install from the NSIS installer on a clean Windows PC; click through setup, catalogue, circulation, fines, reports; uninstall and reinstall and confirm data survives. Source: DEVELOPMENT_ROADMAP phases 2-4, S-R05.
 - [ ] **[owner]** Import a real Koha export and reconcile record counts. Source: KI-015.
@@ -85,7 +94,7 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 - [x] Import 10,000 records and time import and search. Done 2 December 2026. 10,000 titles and 20,000 copies reconciled, title search returned both copies in 84.17 ms after the SQLite query fix. Source: KI-018 and PROGRESS.json.
 - [x] Repeat desktop startup and staff sign-in with Wi-Fi/Ethernet disconnected, including disconnecting at the sign-in screen. Owner confirmed the Windows walkthrough passed on 2 December 2026. Source: DEVELOPMENT_ROADMAP phase 1, TESTING_STRATEGY "Offline".
 - [x] Add Playwright setup and catalogue smoke tests and configure the CI step. Done 2 December 2026. Both Edge tests passed locally. See `playwright.config.mjs` and `.github/workflows/ci.yml`.
-- [ ] Confirm Playwright and the quality checks pass in hosted CI when the owner publishes the changes. Source: KI-010, TESTING_STRATEGY.
+- [x] Confirm Playwright and the quality checks pass in hosted CI. Done 3 December 2026, run 47042816186. Source: KI-010, TESTING_STRATEGY.
 - [x] Build the Ubuntu amd64 Debian package and pass the automated install, restart and uninstall smoke. GitHub Actions run 46813621076.
 - [ ] **[owner]** Verify the first run, setup, restart and persistence on target Ubuntu. The college PC had no internet, so the package could not be transferred and the walkthrough did not run. Source: TESTING_STRATEGY "Linux package acceptance", S-R05.
 - [ ] Recheck the class-8 label colour against overdue red with real data. Source: KI-009.
@@ -99,7 +108,7 @@ The first official release is pending. Prioritize reproducing the installed Wind
 - [ ] Sign the Windows installer (e.g. SignPath Foundation for open source). Source: S-R08.
 - [ ] Versioned GitHub Releases with checksums and notes; website download page; optional "new version available" notice. Source: S-R09.
 - [x] Configure Windows NSIS and Linux Debian package checks to fail if the package is missing.
-- [ ] Confirm package enforcement and Windows/Linux smokes in hosted CI.
+- [x] Confirm package enforcement and Windows/Linux smokes in hosted CI. Done 3 December 2026, run 47042816186.
 - [ ] Host-failure recovery guide; run `pusthakam-server` as a Windows service or at start-up. Source: S-R11, WEB_HOSTING.md.
 
 ### Free release and creator support
@@ -107,13 +116,16 @@ The first official release is pending. Prioritize reproducing the installed Wind
 - [x] Adopt free use with optional creator contributions. Owner decision recorded 2 December 2026 in DECISIONS.md.
 - [ ] **[owner]** Supply the public Ko-fi, Gumroad, PayPal, and Patreon links to enable, plus a public UPI ID or QR image if using UPI.
 - [x] Create the local GitHub Pages support page and link to it from Home and About. Done 2 December 2026. Relative links and sitemap validated.
-- [ ] Add confirmed payment buttons, publish when the owner approves, and connect the desktop About link. Keep downloads directly accessible.
+- [x] Add the payment buttons. Done 3 December 2026 with placeholder links in `website/support/index.html`. The owner will fill in the links. Browser check passed at 390px and 1366px.
+- [x] Make Support via UPI open a popup with the UPI ID, a Copy button, an optional amount, Pay now and an optional QR image. Done 3 December 2026 in `website/support/index.html` and `website/js/support.js`. Browser check passed at 390px and 1366px in light and dark modes.
+- [ ] **[owner]** Replace the `REPLACE_WITH_` placeholders in `website/support/index.html` (the UPI ID is set once, in the `id="upi-id"` line), delete any unused button, and optionally add `website/assets/upi-qr.png`.
+- [ ] Publish when the owner approves, and connect the desktop About link. Keep downloads directly accessible.
 - [ ] Complete CI, security, installer and supported-platform acceptance, then run a controlled library pilot before public release.
 
 ## 5. Documentation
 
 - [ ] Rewrite `docs/USER_MANUAL.md` as a short, accurate librarian guide with screenshots; move developer material elsewhere. Source: S-R06, KI-031.
-- [ ] Update README status table, DEVELOPMENT_ROADMAP phase table (6, 7, 7b, 8 are marked NOT STARTED but largely built), and close or update KI-005 and KI-010. Source: S-R07, KI-032.
+- [x] Reconcile the README and roadmap status tables and update KI-005 and KI-010. Status tables updated 2 December 2026 (KI-032). On 3 December, confirmed packaged icon acceptance in branding/README.md and verified the configured quality jobs in .github/workflows/ci.yml. Hosted acceptance remains tracked above. Source: S-R07.
 - [ ] Archive old entries from `PROGRESS.md`, `PROGRESS.json` and `docs/SESSION_HANDOFF.md`; keep a one-page current status. Source: S-R07.
 - [ ] Printable quick start, first-week checklist and demo library. Source: S-R13. (The online demo's sample library in WEB_DEMO_PLAN.md can be reused for this.)
 

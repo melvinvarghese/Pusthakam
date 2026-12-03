@@ -29,7 +29,52 @@
   <section class="section" aria-labelledby="contributions">
     <div class="wrap prose">
       <h2 id="contributions">Contribute to Pusthakam</h2>
-      <p>Contribution links will appear here when they’re ready.</p>
+      <p>Contributions are optional. Pusthakam stays free to download and use either way.</p>
+      <!--
+        ============================================================
+        EDIT YOUR SUPPORT LINKS HERE
+        - Replace each REPLACE_WITH_..._URL value with your public link.
+        - Delete any button (one <a> line) you do not want to show.
+        - UPI ID: replace the placeholder in the "UPI ID" line just below
+          the buttons (id="upi-id"). That is the only place it is set;
+          the UPI popup reads it from there.
+        - UPI QR (optional): save your bank or UPI app QR image as
+          website/assets/upi-qr.png. The popup shows it automatically
+          and hides the QR area if the file is missing.
+        - No UPI: delete the "Support via UPI" button, the "UPI ID" line
+          and the <dialog id="upi-dialog"> block further down.
+        ============================================================
+      -->
+      <div class="actions">
+        <a class="btn btn-quiet" href="REPLACE_WITH_KOFI_URL" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a>
+        <a class="btn btn-quiet" href="REPLACE_WITH_GUMROAD_URL" target="_blank" rel="noopener noreferrer">Support on Gumroad</a>
+        <a class="btn btn-quiet" href="REPLACE_WITH_PAYPAL_URL" target="_blank" rel="noopener noreferrer">Support with PayPal</a>
+        <a class="btn btn-quiet" href="REPLACE_WITH_PATREON_URL" target="_blank" rel="noopener noreferrer">Support on Patreon</a>
+        <a class="btn btn-quiet" href="#upi" id="upi-open" aria-haspopup="dialog">Support via UPI</a>
+      </div>
+      <p class="upi" id="upi">UPI ID: <span class="mono" id="upi-id">REPLACE_WITH_UPI_ID</span></p>
+      <dialog class="upi-dialog" id="upi-dialog" aria-labelledby="upi-title">
+        <div class="upi-dialog-body">
+          <h2 id="upi-title">Support via UPI</h2>
+          <div class="upi-id-row">
+            <span>UPI ID: <span class="mono" data-upi-id-text></span></span>
+            <button type="button" class="btn btn-quiet btn-small" id="upi-copy">Copy</button>
+          </div>
+          <div class="upi-field">
+            <label for="upi-amount">Amount in rupees (optional)</label>
+            <input id="upi-amount" type="text" inputmode="decimal" autocomplete="off" aria-describedby="upi-amount-error">
+            <p class="upi-error" id="upi-amount-error" hidden>Enter an amount above 0 with up to 2 decimal places, like 100 or 50.50.</p>
+          </div>
+          <figure class="upi-qr" id="upi-qr"><img src="../assets/upi-qr.png" alt="UPI QR code" width="200" height="200"></figure>
+          <p class="upi-hint">Pay now works on a phone with a UPI app. On a computer, <span data-qr-hint>scan the QR code or </span>use the UPI ID in your UPI app.</p>
+          <div class="upi-dialog-actions">
+            <a class="btn btn-primary" id="upi-pay" href="#">Pay now</a>
+            <button type="button" class="btn btn-quiet" id="upi-close">Close</button>
+          </div>
+        </div>
+      </dialog>
+      <h2>Get Pusthakam</h2>
+      <p>The download does not depend on a contribution.</p>
       <div class="actions"><a class="btn btn-primary" href="../download/">Get Pusthakam</a></div>
     </div>
   </section>
@@ -51,5 +96,6 @@
     <div class="legal"><span>© 2026 Melvin Varghese</span><span>This website uses no cookies, analytics or third-party services.</span></div>
   </div>
 </footer>
+<script src="../js/support.js" defer></script>
 </body>
 </html>

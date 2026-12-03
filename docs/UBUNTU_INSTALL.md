@@ -1,5 +1,21 @@
 # Pusthakam Ubuntu test installation
 
+## Current Ubuntu test packages
+
+The Windows checkout stores the Ubuntu 22.04 amd64 builds under `target/ubuntu-handoff/patched-main/`. Both were built from main at `bd60cd546`. The runner passed Debian install, launch, restart and uninstall. The first-run desktop walkthrough and an AppImage launch on Ubuntu are still pending. [GitHub Actions build](https://github.com/melvinvarghese/Pusthakam/actions/runs/47042816186)
+
+- `deb/Pusthakam_0.1.0_amd64.deb` is the installer to try first.
+- `appimage/Pusthakam_0.1.0_amd64.AppImage` is the portable build.
+- `SHA256SUMS` lists both checksums. From the copied package folder, run `sha256sum -c SHA256SUMS` if you copied both subfolders.
+
+Copy the installer to the college PC using a USB drive. APT can install it from disk when its runtime dependencies are already available. If Ubuntu reports missing dependencies while offline, ask college IT to install them.
+
+## First-run acceptance
+
+1. Install the Debian package and open Pusthakam. Set up a disposable library and add one test title.
+2. Quit Pusthakam fully. Disconnect networking, reopen it, sign in as staff, and confirm the title is still there.
+3. To check the portable build, use a separate test account or data directory. Run `chmod +x Pusthakam_0.1.0_amd64.AppImage`, then `./Pusthakam_0.1.0_amd64.AppImage`. Confirm it opens to the setup or sign-in screen.
+
 ## Install a built package
 
 On a college-managed computer, have IT approve or perform the installation. Copy the `.deb` from the Ubuntu build to the test computer. Open a terminal in the folder containing it and run `sudo apt install ./Pusthakam_0.1.0_amd64.deb` for the x86-64 package. APT installs any missing runtime libraries. Open **Pusthakam** from the application menu and follow the first-run check below.

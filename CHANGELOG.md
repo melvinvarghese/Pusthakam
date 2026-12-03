@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 ### Fixed
+- Updated audited Rust and npm dependencies. Updated XLSX import for the new ZIP reader and verified import and export regressions.
+- Restored hosted browser checks on Ubuntu 24.04 and completed the Windows and Ubuntu package matrix.
 - Windows installer and uninstaller now use the approved teal Pusthakam logo instead of the default setup icon.
 - Existing libraries now open across Windows, macOS and Linux builds when migration files differ only in LF/CRLF line endings. Historical checksums remain unchanged, and actual SQL changes are still rejected.
 

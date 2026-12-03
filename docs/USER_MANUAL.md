@@ -285,17 +285,15 @@ Pusthakam includes built-in reporting and vector document generation:
 
 ## 11. Data Migration (Koha, MARC, CSV, XLSX)
 
-Pusthakam provides an interactive, transactional migration wizard under **Settings** &rarr; **Import / Export**:
+Import into a test library first. Use the sections below in order because loan and financial history refer to the existing member numbers and copy barcodes.
 
-1. **Supported Formats:**
-   - **Koha 952 MARC / MARCXML:** Imports bibliographic records and extracts Koha item holdings (952 tags: barcode `$p`, call number `$o`, location `$c`, item type `$y`).
-   - **Standard MARC21 / ISO 2709 & MARCXML:** Full bibliographic record import.
-   - **CSV & XLSX Workbooks:** Interactive column mapper mapping title, author, ISBN, barcode, and category.
-   - **Patron CSV:** Migrates member rosters with existing card numbers.
-   - **Circulation History Bundles:** Imports historical closed loans, active checkouts, and fine balances.
-2. **Safety Guarantees:**
-   - **Preview Phase:** Validates records, detects duplicates, and identifies formatting errors before writing to disk.
-   - **Transactional Rollback:** Any database failure during import triggers a complete rollback, leaving existing data untouched.
+1. In **Catalogue → Import**, select the catalogue file. Supported formats include CSV, Excel (.xlsx), JSON, MARC and MARCXML. Choose the Koha format if the export includes holdings in MARC field 952. For CSV and Excel, review the column mapping. Check the preview and confirm the record and copy counts after importing.
+2. In **Members → Import Koha patrons**, select the patron CSV. Preview it and map each source category code to an active member category before importing.
+3. In **Circulation → Import loans**, preview the loan-history CSV and enter a source name. For open loans, confirm which fine policy applies by accepting the current library policies. Review and confirm the batch.
+4. In **Circulation → Import renewal history**, enter the same source name before previewing the renewal CSV. Confirm after checking the valid and invalid counts.
+5. In **Circulation → Import reservations and fines**, preview the history JSON file. Verify reservation, fine, payment and waiver counts and currency totals before confirming.
+
+After each step, compare the saved counts against the source. Resolve rejected rows before moving to files that reference them. See the [loan and renewal formats](CIRCULATION_MIGRATION.md) and [reservation and fine format](FIVE_FEATURE_MIGRATION.md).
 
 ---
 

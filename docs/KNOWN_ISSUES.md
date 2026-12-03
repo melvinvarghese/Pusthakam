@@ -6,12 +6,12 @@
 | KI-002 | Low | `git` not on PATH. GitHub Desktop's bundled git works (path in CLAUDE.md). | Workaround |
 | KI-003 | Info | Node v26 is very new; everything passes with it. | Monitoring |
 | KI-004 | Medium | Commands were unauthenticated. Now every data command checks the signed-in user's permission in Rust (verified by IPC tests). Only `setup_status`, `complete_setup` (works once), `login`, `logout`, `current_session` and `app_info` work signed out. | RESOLVED 2026-11-15 |
-| KI-005 | Low | App icon is a generated placeholder and does not match the Spine Label brand mark. Needs a final icon before release. | Open |
-| KI-006 | Low | `npm audit` reports moderate advisories in dev dependencies; review before release. | Open |
+| KI-005 | Low | The approved teal P is used in the desktop bundle and NSIS setup and uninstall icons. The packaged ICO frames matched the approved assets and the owner accepted the branded installer on 30 November 2026. | Resolved |
+| KI-006 | Low | On 3 December 2026 npm reported one critical and seven moderate dependency findings. Compatible lockfile updates reduced the npm audit-fix report to zero. An independent audit after clean install also reported zero findings. RustSec initially flagged 11 advisories. After updating Calamine, ZIP, Cookie and URL and removing the old transitive Quick-XML, the same RustSec snapshot reported zero vulnerability advisories. Informational warnings remain for chrono, proc-macro-error, zbus_names, zvariant, zvariant_derive and glib. | Advisory remediation verified; package acceptance pending |
 | KI-007 | Low | `C:` has under 10 GB free; build output goes to D: via `CARGO_TARGET_DIR`. | Monitoring |
 | KI-008 | Low | Without `?preview`, a plain browser shows "Open Pusthakam as an app" (backend only exists in the desktop app). Intended. | Accepted |
 | KI-009 | Low | Vermilion class-8 label band sits near the red overdue colour; re-check when real catalogue data arrives. | Watch |
-| KI-010 | Low | `cargo fmt`/`clippy`, Playwright tests and CI are not set up yet. | Open |
+| KI-010 | Low | Hosted CI is configured for Rust formatting, Clippy, automated tests, Playwright browser smoke tests, and Windows/Linux packages. Hosted run 47042816186 passed the configured quality gates and both package jobs on 3 December 2026. | Resolved |
 | KI-011 | Medium | Staff management and account unlock are implemented. Administrator recovery requires a one-use code generated while signed in. | Implemented |
 | KI-012 | Low | Currency amounts assume 2 decimal places (minor units = 1/100). Currencies with other exponents (e.g. JPY) are not handled. | Open |
 | KI-013 | Low | Account lockout is per account (5 failures, 5 minutes). There is no separate rate limit for unknown usernames; acceptable for a local desktop app. | Accepted |
@@ -33,7 +33,7 @@
 | KI-030 | Medium | No licence: no LICENSE file and no licence field in `package.json` or `Cargo.toml`. See S-R04. Added by review 2026-11-27. | Open |
 | KI-031 | Medium | USER_MANUAL backup, queued-restore and signing wording corrected on 2 December 2026. Broader librarian guide revision remains open. See S-R06. Added by review 2026-11-27. | Open |
 | KI-032 | Low | README and roadmap statuses are current as of 2 December 2026. Trimming the progress and handoff history remains open. See S-R07. | Open |
-| KI-033 | Low | CI smoke steps now fail when the Windows NSIS installer or Linux Debian package is missing. A hosted run is pending. | Acceptance pending |
+| KI-033 | Low | CI smoke steps now fail when the Windows NSIS installer or Linux Debian package is missing. Hosted run 47042816186 passed and uploaded both package artifacts on 3 December 2026. | Resolved |
 | KI-034 | High | Desktop staff startup or sign-in can stall when the machine is disconnected. Desktop query and mutation scheduling corrected. The owner confirmed the installed Windows walkthrough passed on 2 December 2026. | Resolved |
 
 KI-024 live diagnosis 25 November 2026: host all-interface listener and both portals respond200. Active trusted Wi-Fi is still classified Public; explicit Public TCP Block matches the installed running executable, and its Allow rule is Private only. Administrator launch failed0xc0000142. Set trusted connection Private through Windows Settings and recheck actual second device; not yet resolved.
@@ -41,6 +41,8 @@ KI-024 live diagnosis 25 November 2026: host all-interface listener and both por
 KI-024 update 2026-11-25T12:14:58.549Z: owner explicitly confirmed the full OPAC URL with port4318 works on an actual second same-network device. OPAC reachability is confirmed by owner; staff login, capacity and outside-network access are not inferred. Earlier firewall/profile diagnoses describe prior observations and must not be treated as current failure evidence.
 
 KI-024 owner confirmation 2026-11-25T12:17:30.108Z: both OPAC and staff now work on another device on the same network. Original same-network reachability issue resolved by owner observation. Public deployment, capacity and exhaustive workflow checks remain separate.
+
+KI-027 update, 3 December 2026: the owner confirmed Windows tray startup. Physical USB backup-folder acceptance remains open.
 
 ## KI-026: mobile browser usability
 
