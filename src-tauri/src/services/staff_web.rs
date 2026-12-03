@@ -443,7 +443,7 @@ impl StaffWeb {
         if head.header("x-csrf-token") != Some(session.csrf.as_str())
             || head
                 .header("content-type")
-                .map_or(true, |value| !value.starts_with("application/json"))
+                .is_none_or(|value| !value.starts_with("application/json"))
         {
             return Self::json(
                 stream,

@@ -88,7 +88,7 @@ pub fn write_chosen(
         || path
             .extension()
             .and_then(|v| v.to_str())
-            .map_or(true, |ext| !ext.eq_ignore_ascii_case(&payload.extension))
+            .is_none_or(|ext| !ext.eq_ignore_ascii_case(&payload.extension))
     {
         return Err(AppError::Validation(format!(
             "Choose a filename ending in .{}.",

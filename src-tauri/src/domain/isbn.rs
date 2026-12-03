@@ -22,7 +22,7 @@ pub fn is_valid_isbn10(s: &str) -> bool {
         };
         sum += v * (10 - i as u32);
     }
-    sum % 11 == 0
+    sum.is_multiple_of(11)
 }
 
 pub fn is_valid_isbn13(s: &str) -> bool {
@@ -35,7 +35,7 @@ pub fn is_valid_isbn13(s: &str) -> bool {
         .enumerate()
         .map(|(i, &c)| (c - b'0') as u32 * if i % 2 == 0 { 1 } else { 3 })
         .sum();
-    sum % 10 == 0
+    sum.is_multiple_of(10)
 }
 
 fn check13(first12: &str) -> char {

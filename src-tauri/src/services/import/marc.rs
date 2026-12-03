@@ -121,7 +121,7 @@ fn parse_record(rec: &[u8]) -> Result<MarcRecord, String> {
         base
     };
     let dir = &rec[24..dir_end];
-    if dir.len() % 12 != 0 {
+    if !dir.len().is_multiple_of(12) {
         return Err("the directory is damaged.".into());
     }
     let mut note: Option<String> = None;
