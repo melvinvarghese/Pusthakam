@@ -22,11 +22,11 @@
     <description>What the Dewey Decimal Classification is, the ten main classes, how to read a call number like 641.5 NAI, and how far a small library needs to go.</description>
   </item>
   <item>
-    <title>The accession register: what it is and how to keep one</title>
+    <title>Accession register and accession number: what they are and how to keep them</title>
     <link>https://melvinvarghese.github.io/Pusthakam/blog/accession-register-guide/</link>
     <guid>https://melvinvarghese.github.io/Pusthakam/blog/accession-register-guide/</guid>
     <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
-    <description>What a library accession register is, the columns it needs, how to number books, and how to record lost, withdrawn and donated copies.</description>
+    <description>What an accession number and an accession register are in a library, the register format and columns, how to number books, and how to record lost, withdrawn and donated copies.</description>
   </item>
   <item>
     <title>How to catalogue books in a small library</title>
@@ -55,6 +55,48 @@
     <guid>https://melvinvarghese.github.io/Pusthakam/blog/organising-malayalam-books-in-a-library/</guid>
     <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
     <description>How to classify, catalogue and shelve Malayalam books: Dewey numbers for Malayalam literature, author names, typing in Unicode Malayalam and search.</description>
+  </item>
+  <item>
+    <title>What is a library management system? A plain guide for librarians</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/what-is-a-library-management-system/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/what-is-a-library-management-system/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>What a library management system (LMS) does, the modules it has, how library automation works, and how to tell if your library is ready for one.</description>
+  </item>
+  <item>
+    <title>What is OPAC? The library catalogue readers search themselves</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/what-is-opac/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/what-is-opac/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>OPAC full form, what an online public access catalogue does, how it differs from a web OPAC, and how a small library can offer one without the internet.</description>
+  </item>
+  <item>
+    <title>Ranganathan&#x27;s five laws of library science, explained with examples</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/five-laws-of-library-science/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/five-laws-of-library-science/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>The five laws of library science by S. R. Ranganathan, what each law means, and how to apply them in a small school or community library today.</description>
+  </item>
+  <item>
+    <title>Vayana Dinam (Reading Day, 19 June): P. N. Panicker and ideas for your library</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/vayana-dinam-reading-day/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/vayana-dinam-reading-day/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>Why 19 June is Vayana Dinam (Reading Day) in Kerala, who P. N. Panicker was, and practical Reading Week activities for school and village libraries.</description>
+  </item>
+  <item>
+    <title>Library rules and regulations: a ready-to-use template</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/library-rules-and-regulations/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/library-rules-and-regulations/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>A clear, ready-to-adapt set of library rules and regulations for schools, colleges and community libraries: membership, borrowing, fines, conduct and lost books.</description>
+  </item>
+  <item>
+    <title>Library classification schemes compared: Dewey, Colon, UDC and LC</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/library-classification-schemes/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/library-classification-schemes/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>What library classification is, and how the Dewey Decimal, Colon, Universal Decimal and Library of Congress schemes compare, with advice for small libraries.</description>
   </item>
 </channel>
 </rss>
