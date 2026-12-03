@@ -52,7 +52,10 @@ fn preflight(bytes: &[u8]) -> AppResult<()> {
         let mut file = zip
             .by_index(i)
             .map_err(|_| invalid("The XLSX archive is damaged or encrypted."))?;
-        let name = file.name().to_owned();
+        let name = file
+            .name()
+            .map_err(|_| invalid("The workbook contains an invalid part name."))?
+            .into_owned();
         if !names.insert(name.clone()) {
             return Err(invalid("The workbook contains duplicate parts."));
         }
@@ -208,7 +211,7 @@ mod tests {
         let mut output = zip::ZipWriter::new(Cursor::new(Vec::new()));
         for i in 0..input.len() {
             let mut file = input.by_index(i).unwrap();
-            let name = file.name().to_owned();
+            let name = file.name().unwrap().into_owned();
             let mut bytes = Vec::new();
             file.read_to_end(&mut bytes).unwrap();
             if name == "xl/worksheets/sheet1.xml" {
