@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-03T05:45:14.615Z",
+  "lastUpdated": "2026-12-03T14:56:45.168Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Ubuntu Debian and AppImage packages built from main",
+    "title": "Four source-backed books and reading posts added",
     "status": "verified",
-    "taskId": "REL-CI",
-    "detail": "Hosted CI run 47042816186 passed at bd60cd546acd9e7db27649bdfe19a6f5fda4a8cf. Frontend and Rust gates passed. Windows NSIS installation and uninstall smoke and Ubuntu Debian install, launch, restart and uninstall smoke passed. Both Linux formats were included in artifact 15689647689. Downloaded it and verified the GitHub ZIP digest. Files and SHA256SUMS are in target/ubuntu-handoff/patched-main. Debian SHA-256 70b8b0e170f850d300a3eb6ebcf2e1f341753c79aa425d9460b9a622e366ce1e. AppImage SHA-256 c2dbe6418e1e0c7a7c008cb9fc85ef72f5bde9424a41643d28f0650568ea3883. AppImage execution and rendered Ubuntu setup, offline sign-in and restart persistence remain pending on target hardware. No GitHub Release or Pages deployment was made."
+    "detail": "Added four original posts in a Books and reading group: Shetland adult print fiction loans in 2025, the 2025 U.S. print BookScan chart, the 2024 UK LibScan print author chart, and five novels adapted for the screen more than once. Each post identifies its scope and links the source. Used the owner decision to keep the website focused on the app and library reading topics without republishing story texts. The local blog now has 152 articles with matching index, RSS, sitemap and structured data. All four new pages passed canonical and related-link checks and rendered at 390px and 1366px in Edge with JavaScript disabled. Publication remains pending."
   },
   "nextMilestone": {
     "title": "Ubuntu desktop setup and restart walkthrough",
@@ -1817,6 +1816,46 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "books-and-reading-blog-1796309805180",
+      "at": "2026-12-03T14:56:45.168Z",
+      "title": "Four source-backed books and reading posts added",
+      "check": "Compare ranks against published charts and adaptations against BFI and Focus Features; HTML/XML/JSON-LD parity; Playwright Edge at 390px and 1366px without JavaScript",
+      "outcome": "passed",
+      "result": "Added four original posts in a Books and reading group: Shetland adult print fiction loans in 2025, the 2025 U.S. print BookScan chart, the 2024 UK LibScan print author chart, and five novels adapted for the screen more than once. Each post identifies its scope and links the source. Used the owner decision to keep the website focused on the app and library reading topics without republishing story texts. The local blog now has 152 articles with matching index, RSS, sitemap and structured data. All four new pages passed canonical and related-link checks and rendered at 390px and 1366px in Edge with JavaScript disabled. Publication remains pending."
+    },
+    {
+      "id": "blog-100-guides-1796308610900",
+      "at": "2026-12-03T14:36:50.900Z",
+      "title": "One hundred concise library guides added",
+      "check": "Python HTML/XML/JSON-LD parity, metadata and local link checks across 148 articles; duplicate paragraph check; Playwright Edge grouped index and 15 article renders at 390px and 1366px without JavaScript",
+      "outcome": "passed",
+      "result": "Added 100 original short-form guides, bringing the local blog to 148 articles. Grouped the index around reader services, collection work, circulation, systems, programmes, and earlier guides. Each added guide gives a direct answer, two grounded sections and a related link. Verified 148 unique titles and descriptions, complete index/RSS/sitemap/schema parity, canonical URLs and local links, and no verbatim reuse among the 200 new body paragraphs. The new articles run 89 to 112 words including headings and the opening answer. Edge rendered the grouped index and 15 representative new guides at 390px and 1366px with JavaScript disabled. The changes remain local. Live indexing, rankings, AI citations and host-level crawler configuration remain unverified."
+    },
+    {
+      "id": "blog-answer-first-1796307707120",
+      "at": "2026-12-03T14:21:47.113Z",
+      "title": "Twenty answer-first library guides added",
+      "check": "Python HTML, XML, JSON-LD and local-link parity for all 48 posts; Playwright Edge at 390px and 1366px with JavaScript disabled",
+      "outcome": "passed",
+      "result": "Added 20 original static blog articles, bringing the local total to 48. The new guides use question-led titles, direct opening answers, practical scenarios, related links, and official references where applicable. The blog index, RSS, sitemap, and BlogPosting metadata list all 48. Checked unique titles, descriptions, canonical URLs, author/date schema and local links across all article pages. Edge loaded each new article at 390px and 1366px with JavaScript disabled and no horizontal overflow. The local site remains unpublished, and live indexing and host-root crawler configuration remain unverified."
+    },
+    {
+      "id": "blog-reader-questions-1796307397864",
+      "at": "2026-12-03T14:16:37.859Z",
+      "title": "Five reader questions answered on the blog",
+      "check": "HTML, XML, JSON-LD and relative-link checks; Edge article renders at 390px and 1366px with JavaScript disabled",
+      "outcome": "passed",
+      "result": "Added five original library guides prompted by indexed Quora questions: fiction shelving, collection selection, college visitor access, missing-book requests, and moving beyond a spreadsheet. Linked official library sources where they support factual claims. The local blog now has 28 articles with matching index, RSS, sitemap and structured data. The five new pages passed canonical and internal link checks and loaded in Edge at 390px and 1366px with JavaScript disabled. Publication remains pending."
+    },
+    {
+      "id": "blog-ten-guides-1796306589395",
+      "at": "2026-12-03T14:03:09.369Z",
+      "title": "Ten practical library guides added to the blog",
+      "check": "Python HTML/XML/JSON-LD index and link checks; Playwright Edge on local static HTTP server at 390px and 1366px with JavaScript disabled",
+      "outcome": "passed",
+      "result": "Added ten static articles covering backup and restore drills, migration, stock checks, offline desk operation, membership records, holds, donations, weeding, monthly reports and periodicals. The local blog now has 23 articles. Updated the blog index, structured data, RSS feed and sitemap. Local checks matched all 23 URLs across those surfaces and verified the new pages’ canonical URLs and local links. Edge loaded all ten article URLs at 390px and 1366px with JavaScript disabled and without horizontal overflow. Publishing remains a separate step."
+    },
     {
       "id": "ubuntu-doc-check-1796276714622",
       "at": "2026-12-03T05:45:14.615Z",
@@ -5240,6 +5279,36 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-03T14:56:45.168Z",
+      "title": "Four source-backed books and reading posts added",
+      "detail": "Added four original posts in a Books and reading group: Shetland adult print fiction loans in 2025, the 2025 U.S. print BookScan chart, the 2024 UK LibScan print author chart, and five novels adapted for the screen more than once. Each post identifies its scope and links the source. Used the owner decision to keep the website focused on the app and library reading topics without republishing story texts. The local blog now has 152 articles with matching index, RSS, sitemap and structured data. All four new pages passed canonical and related-link checks and rendered at 390px and 1366px in Edge with JavaScript disabled. Publication remains pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T14:36:50.900Z",
+      "title": "One hundred concise library guides added",
+      "detail": "Added 100 original short-form guides, bringing the local blog to 148 articles. Grouped the index around reader services, collection work, circulation, systems, programmes, and earlier guides. Each added guide gives a direct answer, two grounded sections and a related link. Verified 148 unique titles and descriptions, complete index/RSS/sitemap/schema parity, canonical URLs and local links, and no verbatim reuse among the 200 new body paragraphs. The new articles run 89 to 112 words including headings and the opening answer. Edge rendered the grouped index and 15 representative new guides at 390px and 1366px with JavaScript disabled. The changes remain local. Live indexing, rankings, AI citations and host-level crawler configuration remain unverified."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T14:21:47.113Z",
+      "title": "Twenty answer-first library guides added",
+      "detail": "Added 20 original static blog articles, bringing the local total to 48. The new guides use question-led titles, direct opening answers, practical scenarios, related links, and official references where applicable. The blog index, RSS, sitemap, and BlogPosting metadata list all 48. Checked unique titles, descriptions, canonical URLs, author/date schema and local links across all article pages. Edge loaded each new article at 390px and 1366px with JavaScript disabled and no horizontal overflow. The local site remains unpublished, and live indexing and host-root crawler configuration remain unverified."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T14:16:37.859Z",
+      "title": "Five reader questions answered on the blog",
+      "detail": "Added five original library guides prompted by indexed Quora questions: fiction shelving, collection selection, college visitor access, missing-book requests, and moving beyond a spreadsheet. Linked official library sources where they support factual claims. The local blog now has 28 articles with matching index, RSS, sitemap and structured data. The five new pages passed canonical and internal link checks and loaded in Edge at 390px and 1366px with JavaScript disabled. Publication remains pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-03T14:03:09.369Z",
+      "title": "Ten practical library guides added to the blog",
+      "detail": "Added ten static articles covering backup and restore drills, migration, stock checks, offline desk operation, membership records, holds, donations, weeding, monthly reports and periodicals. The local blog now has 23 articles. Updated the blog index, structured data, RSS feed and sitemap. Local checks matched all 23 URLs across those surfaces and verified the new pages’ canonical URLs and local links. Edge loaded all ten article URLs at 390px and 1366px with JavaScript disabled and without horizontal overflow. Publishing remains a separate step."
+    },
     {
       "kind": "progress",
       "at": "2026-12-03T05:45:14.615Z",

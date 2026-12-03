@@ -2,6 +2,36 @@
 
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
+## Four source-backed books and reading posts added
+
+2026-12-03T14:56:45.168Z
+
+Added four original posts in a Books and reading group: Shetland adult print fiction loans in 2025, the 2025 U.S. print BookScan chart, the 2024 UK LibScan print author chart, and five novels adapted for the screen more than once. Each post identifies its scope and links the source. Used the owner decision to keep the website focused on the app and library reading topics without republishing story texts. The local blog now has 152 articles with matching index, RSS, sitemap and structured data. All four new pages passed canonical and related-link checks and rendered at 390px and 1366px in Edge with JavaScript disabled. Publication remains pending.
+
+## One hundred concise library guides added
+
+2026-12-03T14:36:50.900Z
+
+Added 100 original short-form guides, bringing the local blog to 148 articles. Grouped the index around reader services, collection work, circulation, systems, programmes, and earlier guides. Each added guide gives a direct answer, two grounded sections and a related link. Verified 148 unique titles and descriptions, complete index/RSS/sitemap/schema parity, canonical URLs and local links, and no verbatim reuse among the 200 new body paragraphs. The new articles run 89 to 112 words including headings and the opening answer. Edge rendered the grouped index and 15 representative new guides at 390px and 1366px with JavaScript disabled. The changes remain local. Live indexing, rankings, AI citations and host-level crawler configuration remain unverified.
+
+## Twenty answer-first library guides added
+
+2026-12-03T14:21:47.113Z
+
+Added 20 original static blog articles, bringing the local total to 48. The new guides use question-led titles, direct opening answers, practical scenarios, related links, and official references where applicable. The blog index, RSS, sitemap, and BlogPosting metadata list all 48. Checked unique titles, descriptions, canonical URLs, author/date schema and local links across all article pages. Edge loaded each new article at 390px and 1366px with JavaScript disabled and no horizontal overflow. The local site remains unpublished, and live indexing and host-root crawler configuration remain unverified.
+
+## Five reader questions answered on the blog
+
+2026-12-03T14:16:37.859Z
+
+Added five original library guides prompted by indexed Quora questions: fiction shelving, collection selection, college visitor access, missing-book requests, and moving beyond a spreadsheet. Linked official library sources where they support factual claims. The local blog now has 28 articles with matching index, RSS, sitemap and structured data. The five new pages passed canonical and internal link checks and loaded in Edge at 390px and 1366px with JavaScript disabled. Publication remains pending.
+
+## Ten practical library guides added to the blog
+
+2026-12-03T14:03:09.369Z
+
+Added ten static articles covering backup and restore drills, migration, stock checks, offline desk operation, membership records, holds, donations, weeding, monthly reports and periodicals. The local blog now has 23 articles. Updated the blog index, structured data, RSS feed and sitemap. Local checks matched all 23 URLs across those surfaces and verified the new pages’ canonical URLs and local links. Edge loaded all ten article URLs at 390px and 1366px with JavaScript disabled and without horizontal overflow. Publishing remains a separate step.
+
 ## Support page UPI popup added
 
 2026-12-03T05:22:19.544Z
