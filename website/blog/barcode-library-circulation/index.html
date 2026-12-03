@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode scanners in a library: how issue and return by barcode works | Pusthakam</title>
+<meta name="description" content="How libraries use barcodes to issue and return books, which barcode scanner to buy, what to print on labels, and how to barcode an existing collection.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://melvinvarghese.github.io/Pusthakam/blog/barcode-library-circulation/">
+<meta property="og:title" content="Barcode scanners in a library: how issue and return by barcode works | Pusthakam">
+<meta property="og:site_name" content="Pusthakam Library Management System">
+<meta property="og:description" content="How libraries use barcodes to issue and return books, which barcode scanner to buy, what to print on labels, and how to barcode an existing collection.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://melvinvarghese.github.io/Pusthakam/blog/barcode-library-circulation/">
+<meta property="og:image" content="https://melvinvarghese.github.io/Pusthakam/assets/screens/catalogue.webp">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="author" content="Melvin Varghese">
+<link rel="alternate" type="application/rss+xml" title="Pusthakam library guides" href="https://melvinvarghese.github.io/Pusthakam/blog/feed.xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="preload" href="../../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://melvinvarghese.github.io/Pusthakam/blog/barcode-library-circulation/#post",
+   "headline": "Barcode scanners in a library: how issue and return by barcode works",
+   "description": "How libraries use barcodes to issue and return books, which barcode scanner to buy, what to print on labels, and how to barcode an existing collection.",
+   "datePublished": "2026-12-03",
+   "dateModified": "2026-12-03",
+   "inLanguage": "en",
+   "url": "https://melvinvarghese.github.io/Pusthakam/blog/barcode-library-circulation/",
+   "mainEntityOfPage": "https://melvinvarghese.github.io/Pusthakam/blog/barcode-library-circulation/",
+   "image": "https://melvinvarghese.github.io/Pusthakam/assets/screens/catalogue.webp",
+   "keywords": "library barcode scanner, barcode library system, book barcode labels, library circulation, issue and return books",
+   "wordCount": 667,
+   "author": {
+    "@type": "Person",
+    "name": "Melvin Varghese",
+    "url": "https://melvinvarghese.github.io/Pusthakam/about/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Pusthakam",
+    "url": "https://melvinvarghese.github.io/Pusthakam/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://melvinvarghese.github.io/Pusthakam/assets/pusthakam-logo.png"
+    }
+   },
+   "isPartOf": {
+    "@id": "https://melvinvarghese.github.io/Pusthakam/blog/#blog"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Pusthakam",
+     "item": "https://melvinvarghese.github.io/Pusthakam/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://melvinvarghese.github.io/Pusthakam/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Barcodes for library circulation",
+     "item": "https://melvinvarghese.github.io/Pusthakam/blog/barcode-library-circulation/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/pusthakam-logo.png" alt="" width="30" height="30">Pusthakam</a>
+    <nav class="site-nav" aria-label="Main"><a href="../../features/">Features</a><a href="../../status/">Status</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../faq/">FAQ</a><a href="../../about/">About</a></nav>
+    <a class="btn btn-light btn-small" href="../../download/">Get Pusthakam</a>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="page-head post-head"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../blog/">Library guides</a></nav>
+<div class="shelved"><span class="label c000" aria-hidden="true"><span>025.6</span><span>CIR</span></span><h1>Barcode scanners in a library: how issue and return by barcode works</h1></div>
+<p class="lead">How libraries use barcodes to issue and return books, which barcode scanner to buy, what to print on labels, and how to barcode an existing collection.</p>
+<p class="post-meta">By Melvin Varghese<time datetime="2026-12-03">3 December 2026</time><span>3 min read</span></p>
+</div></header>
+<div class="section post-body"><div class="wrap prose">
+<p>Issuing a book from a register takes a minute or two: find the page, write the date, the accession number, the title and the member's name, and work out the due date. With barcodes it takes a few seconds and two beeps. This guide explains what you need, what to buy and how to barcode books you already own.</p>
+
+<h2>How it works</h2>
+<p>Each book gets a barcode label carrying its number, usually the accession number. Each member gets a card with a barcode for their member number. At the desk:</p>
+<ol>
+<li>Scan the member card. The software shows the member and the books they already have.</li>
+<li>Scan the book. The software checks the loan rules, shows the due date, and records the loan.</li>
+<li>On return, scan the book again. The loan is closed and any late days are counted.</li>
+</ol>
+<p>Because the computer does the writing and the date arithmetic, mistakes in the loan record largely disappear, and finding overdue books becomes a list instead of an afternoon with the register.</p>
+
+<h2>Which barcode scanner to buy</h2>
+<p>Almost any <strong>USB barcode scanner</strong> works. These scanners act like a keyboard: when you scan, they "type" the number followed by Enter. That means no drivers and no setup in most cases.</p>
+<ul>
+<li><strong>1D or 2D:</strong> an inexpensive 1D scanner reads ordinary library barcodes. A 2D scanner also reads QR codes and works better on screens and crumpled labels.</li>
+<li><strong>Wired or wireless:</strong> wired is cheapest and never needs charging. Wireless helps for stock checks at the shelves.</li>
+<li><strong>Test it in Notepad:</strong> plug it in, open Notepad, scan a barcode. If the number appears, it will work in any software that accepts typing.</li>
+</ul>
+
+<h2>Which barcode type and number to use</h2>
+<ul>
+<li><strong>Code 128</strong> and <strong>Code 39</strong> are the common types for library labels. Both are read by every standard scanner.</li>
+<li><strong>Use your own number, not the ISBN.</strong> The ISBN identifies the edition, not the copy. Five copies of a book share one ISBN, but each needs its own barcode. Using the accession number keeps one number per copy.</li>
+<li><strong>Keep numbers short.</strong> A short number with a small prefix, such as <span class="mono">B00125</span>, prints clearly on small labels.</li>
+</ul>
+
+<h2>Printing labels</h2>
+<p>You do not need a special printer to start. Barcode labels print well on ordinary A4 sticker sheets on a laser printer. Dedicated label printers are faster for large batches. Whatever you use:</p>
+<ul>
+<li>Print the library name and the number in readable text under the barcode, so a label can be typed in by hand if it gets damaged.</li>
+<li>Stick the label in the same place on every book, flat and away from the spine fold.</li>
+<li>Cover it with clear tape in busy libraries.</li>
+</ul>
+
+<h2>Barcoding an existing collection</h2>
+<p>For a library that already has hundreds or thousands of books, do it in stages instead of closing for weeks:</p>
+<ol>
+<li>Make sure every book is in the catalogue with its accession number. Import from a spreadsheet if you already have one.</li>
+<li>Print labels in batches, one shelf at a time, in shelf order.</li>
+<li>Label the books shelf by shelf. Label returned books at the desk as they come back.</li>
+<li>Do the most borrowed sections first; the rest can follow over a few weeks.</li>
+</ol>
+
+<h2>Member cards</h2>
+<p>Member cards carry the member number as a barcode, plus the library name and the member's name. Printed on thick paper and laminated, they last a school year or longer. A member who forgets the card can still be found by name at the desk.</p>
+
+<h2>Barcodes in Pusthakam</h2>
+<p>Pusthakam is built around a USB barcode scanner, with nothing to install or configure. You scan the member and the book, see a check screen with the title, member and due date, and confirm. Due dates follow your own loan rules and skip closed days and holidays. It prints barcode labels, spine labels, member cards and due slips through the normal printer dialog. Testing with real label printers and label sheets is still in progress, so if you try it, tell us how your equipment behaves.</p>
+<aside class="notice post-cta" aria-label="About Pusthakam">
+<strong>Pusthakam: library software that stays in your library</strong>
+<p>Catalogue your books, issue and return them with a barcode scanner, and keep every record on your own computer. No subscription, no internet needed. Version 0.1 is being tested now; the first public release will be for Windows.</p>
+<p class="actions" style="margin-top:16px"><a class="btn btn-primary" href="../../features/">See what it does</a><a class="btn btn-quiet" href="../../download/">Follow the first release</a></p>
+</aside>
+</div></div>
+</article>
+<section class="section band" aria-labelledby="more"><div class="wrap">
+<h2 id="more" class="more-title">More library guides</h2>
+<ul class="post-list">
+<li class="post-card"><span class="label c000" aria-hidden="true"><span>025.04</span><span>SOF</span></span><div><h2><a href="../../blog/choosing-library-management-software/">Choosing library management software for a small library</a></h2><p>What a small library should look for in library management software: offline use, where data is kept, cost, barcodes, imports, backups and who will support it.</p><p class="post-meta"><time datetime="2026-12-03">3 December 2026</time><span>3 min read</span></p></div></li><li class="post-card"><span class="label c800" aria-hidden="true"><span>894.812</span><span>MAL</span></span><div><h2><a href="../../blog/organising-malayalam-books-in-a-library/">Organising Malayalam books in a library</a></h2><p>How to classify, catalogue and shelve Malayalam books: Dewey numbers for Malayalam literature, author names, typing in Unicode Malayalam and search.</p><p class="post-meta"><time datetime="2026-12-03">3 December 2026</time><span>3 min read</span></p></div></li><li class="post-card"><span class="label c000" aria-hidden="true"><span>027</span><span>LIB</span></span><div><h2><a href="../../blog/how-to-start-a-small-library/">How to start a small library: a practical step-by-step guide</a></h2><p>Starting a library for a school, church, office, club or village? A practical guide to space, books, rules, records and the first day at the desk.</p><p class="post-meta"><time datetime="2026-12-03">3 December 2026</time><span>4 min read</span></p></div></li>
+</ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/pusthakam-logo.png" alt="" width="30" height="30">Pusthakam</a>
+      <p>A Better Way to Manage Libraries. Library software that keeps your records on your own computer.</p>
+    </div>
+    <div>
+      <h2>Pusthakam</h2>
+      <ul><li><a href="../../features/">Features</a></li><li><a href="../../download/">Get Pusthakam</a></li><li><a href="../../status/">Status</a></li><li><a href="../../blog/">Blog</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../about/">About</a></li></ul>
+    </div>
+    <div>
+      <h2>On GitHub</h2>
+      <ul><li><a href="https://github.com/melvinvarghese/pusthakam/releases">Releases</a></li><li><a href="https://github.com/melvinvarghese/pusthakam/issues">Report a problem</a></li></ul>
+    </div>
+    <div class="legal"><span>© 2026 Melvin Varghese</span><span>This website uses no cookies, analytics or third-party services.</span></div>
+  </div>
+</footer>
+</body>
+</html>

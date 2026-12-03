@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Pusthakam library guides</title>
+  <link>https://melvinvarghese.github.io/Pusthakam/blog/</link>
+  <atom:link href="https://melvinvarghese.github.io/Pusthakam/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Practical guides for people who run small libraries.</description>
+  <language>en</language>
+  <lastBuildDate>Thu, 03 Dec 2026 06:00:00 +0000</lastBuildDate>
+  <item>
+    <title>How to start a small library: a practical step-by-step guide</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/how-to-start-a-small-library/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/how-to-start-a-small-library/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>Starting a library for a school, church, office, club or village? A practical guide to space, books, rules, records and the first day at the desk.</description>
+  </item>
+  <item>
+    <title>The Dewey Decimal Classification explained for small libraries</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/dewey-decimal-classification-explained/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/dewey-decimal-classification-explained/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>What the Dewey Decimal Classification is, the ten main classes, how to read a call number like 641.5 NAI, and how far a small library needs to go.</description>
+  </item>
+  <item>
+    <title>The accession register: what it is and how to keep one</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/accession-register-guide/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/accession-register-guide/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>What a library accession register is, the columns it needs, how to number books, and how to record lost, withdrawn and donated copies.</description>
+  </item>
+  <item>
+    <title>How to catalogue books in a small library</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/how-to-catalogue-books/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/how-to-catalogue-books/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>A plain guide to cataloguing books in a small library: what to record, titles versus copies, ISBNs, author names, subjects, call numbers and spine labels.</description>
+  </item>
+  <item>
+    <title>Barcode scanners in a library: how issue and return by barcode works</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/barcode-library-circulation/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/barcode-library-circulation/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>How libraries use barcodes to issue and return books, which barcode scanner to buy, what to print on labels, and how to barcode an existing collection.</description>
+  </item>
+  <item>
+    <title>Choosing library management software for a small library</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/choosing-library-management-software/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/choosing-library-management-software/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>What a small library should look for in library management software: offline use, where data is kept, cost, barcodes, imports, backups and who will support it.</description>
+  </item>
+  <item>
+    <title>Organising Malayalam books in a library</title>
+    <link>https://melvinvarghese.github.io/Pusthakam/blog/organising-malayalam-books-in-a-library/</link>
+    <guid>https://melvinvarghese.github.io/Pusthakam/blog/organising-malayalam-books-in-a-library/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+    <description>How to classify, catalogue and shelve Malayalam books: Dewey numbers for Malayalam literature, author names, typing in Unicode Malayalam and search.</description>
+  </item>
+</channel>
+</rss>

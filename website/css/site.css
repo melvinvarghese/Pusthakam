@@ -247,3 +247,30 @@ details.faq > div p + p { margin-top: 10px; }
 .site-footer .brand { margin-bottom: 12px; }
 .site-footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--shelf-edge); padding-top: 20px; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 @media (max-width: 720px) { .site-footer .wrap { grid-template-columns: 1fr 1fr; } .site-footer .wrap > :first-child { grid-column: 1 / -1; } }
+
+/* Blog: guides listed like catalogue cards, each with its own call-number label. */
+.post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.post-card { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-top: 1px solid var(--line); }
+.post-card:last-child { border-bottom: 1px solid var(--line); }
+.post-card .label { justify-self: start; align-self: start; }
+.post-card h2 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); letter-spacing: -0.02em; }
+.post-card h2 a { color: var(--ink); text-decoration: none; }
+.post-card h2 a:hover { color: var(--teal-ink); text-decoration: underline; }
+.post-card p { margin-top: 8px; color: var(--muted); max-width: 44rem; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.92rem; color: var(--muted); }
+.post-card .post-meta { margin-top: 10px; }
+.page-head .post-meta { margin-top: 18px; }
+.crumbs { font-size: 0.95rem; margin-bottom: 18px; }
+.crumbs a::before { content: "\2190\00a0"; }
+.post-head .shelved h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
+.post-head .shelved { gap: 18px; }
+.post-body { padding-top: 48px; }
+.post-body .prose h2:first-child { margin-top: 0; }
+.post-cta { margin-top: 56px; }
+.post-cta p { color: var(--ink); }
+.more-title { font-size: clamp(1.5rem, 2.2vw, 1.9rem); margin-bottom: 24px; }
+.band .post-card { border-color: var(--line-strong); }
+@media (max-width: 560px) {
+  .post-card { grid-template-columns: 1fr; gap: 12px; }
+  .post-head .shelved { flex-direction: column; gap: 12px; }
+}
