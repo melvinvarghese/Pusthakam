@@ -2,6 +2,18 @@
 
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
+## Surreal library sharing posters created
+
+2026-12-08T15:11:58.492Z
+
+Created three standalone ImageGen sharing posters using the approved teal mark reference. The set includes a square keyhole library, a wide cyanotype-style book river, and a portrait bookshelf in orbit. Visually verified the wording and composition, saved the three PNGs under branding, and checked dimensions and PNG integrity with Pillow. Branding README lists the outputs. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## Three library viewpoint sharing images created
+
+2026-12-08T15:05:43.903Z
+
+Created three standalone ImageGen sharing images using the approved teal mark reference. The set includes a square first-person gouache reading scene, a wide Kerala library exterior at dusk, and a portrait clay-style library cutaway. Visually checked copy and composition, saved the PNGs under branding, and verified dimensions and PNG integrity with Pillow. Branding README documents the three assets. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
 ## Cleaned up the website 404 page links
 
 2026-12-08T15:02:09.734Z

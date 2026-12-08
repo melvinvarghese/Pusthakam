@@ -68,3 +68,19 @@ The three ImageGen prompts used the approved teal book mark as a reference.
 - **pusthakam-featured-spine-wall.png** is a portrait geometric poster inspired by library book spines, captioned “Order on every shelf.”
 
 The standalone PNGs were made with ImageGen using the approved teal book mark as a reference.
+
+### Three library viewpoints
+
+- **pusthakam-featured-readers-view.png** is a square gouache-style illustration from a reader’s perspective, captioned “The next chapter is yours.”
+- **pusthakam-featured-library-dusk.png** is a wide street-level view of a Kerala library at dusk, captioned “For the libraries we love.”
+- **pusthakam-featured-library-cutaway.png** is a portrait clay-style miniature cutaway showing library life, captioned “One library. Many stories.”
+
+The images were generated with ImageGen using the approved teal book mark as a reference.
+
+### Surreal library posters
+
+- **pusthakam-featured-keyhole-library.png** is a square brass keyhole framing a hidden library, captioned “Open to possibility.”
+- **pusthakam-featured-story-river.png** is a wide handmade-paper illustration of a book becoming a river, captioned “Let stories travel.”
+- **pusthakam-featured-orbiting-books.png** is a portrait retro sci-fi bookshelf in orbit, captioned “A world within reach.”
+
+The three standalone PNGs were generated with ImageGen using the approved teal book mark as a reference.
