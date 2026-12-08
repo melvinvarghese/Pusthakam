@@ -1,5 +1,17 @@
 # Development handoff
 
+## Simplified the 404 page and prepared replacement poster options
+
+2026-12-08T15:18:58.446Z
+
+Redesigned the existing local 404 page with one clear heading, homepage and features links, and email help. Removed repeated navigation and added noindex. Retained root-relative recovery links, UTM tags, and the GoatCounter disclosure. The live page could not be retrieved by the web reader. Local Edge requested a nested missing URL and confirmed the custom body, status 404 and working recovery links at 390px and 1366px. Visually inspected the rendered page. The static audit passed across 162 HTML pages and 2,847 tagged links. Also generated three replacement sharing options using the built-in ImageGen tool and the approved mark as reference. The square book shadow, portrait book iris and wide folded shelves were visually checked, copied into branding, and verified for dimensions and PNG integrity. No push or deployment was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## Second surreal library poster set created
+
+2026-12-08T15:14:35.524Z
+
+Extended the surreal series with three ImageGen sharing cards using the approved mark reference. The new assets are a wide floating book island, a square library hourglass, and a portrait staircase made of books. Visually checked the wording and composition, copied the PNGs into branding, and checked dimensions and PNG integrity with Pillow. Branding README lists the files. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
 ## Surreal library sharing posters created
 
 2026-12-08T15:11:58.492Z

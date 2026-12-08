@@ -84,3 +84,15 @@ The images were generated with ImageGen using the approved teal book mark as a r
 - **pusthakam-featured-orbiting-books.png** is a portrait retro sci-fi bookshelf in orbit, captioned “A world within reach.”
 
 The three standalone PNGs were generated with ImageGen using the approved teal book mark as a reference.
+
+- **pusthakam-featured-book-island.png** is a wide floating book island topped by a library and a banyan, captioned “A place for stories to land.”
+- **pusthakam-featured-library-hourglass.png** is a square hourglass with books falling into a reading room, captioned “Make time for stories.”
+- **pusthakam-featured-book-staircase.png** is a portrait staircase of books climbing toward the sky, captioned “Take the next step into a story.”
+
+### Minimal surreal studies
+
+- **pusthakam-featured-book-shadow.png** is a square study of a single book casting a library-shaped shadow.
+- **pusthakam-featured-book-iris.png** is a portrait composition in which book pages form an optical iris.
+- **pusthakam-featured-folded-aisle.png** is a wide fold of cobalt paper that reveals library shelves underneath.
+
+The ImageGen prompts use one visual idea per card and retain the Pusthakam name and mark.

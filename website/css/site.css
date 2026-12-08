@@ -210,6 +210,11 @@ figcaption, .caption { margin-top: 12px; font-size: 0.88rem; color: var(--muted)
 .page-head { padding-block: clamp(48px, 7vw, 88px) clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line); }
 .page-head h1 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); letter-spacing: -0.03em; }
 .page-head .lead { margin-top: 18px; }
+
+.error-page { min-height: 100vh; display: flex; flex-direction: column; }
+.error-page main { flex: 1; display: grid; align-content: center; padding-block: clamp(48px, 9vw, 112px); }
+.error-page .site-footer { padding-block: 24px; }
+.error-page .site-footer .legal { margin: 0; padding: 0; border: 0; }
 .about-illustration { width: 100%; max-width: 28rem; margin: 0 auto; }
 .about-illustration img { width: 100%; border-radius: 8px; }
 .prose { max-width: 44rem; }

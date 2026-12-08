@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-08T15:11:58.492Z",
+  "lastUpdated": "2026-12-08T15:18:58.446Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Surreal library sharing posters created",
+    "title": "Simplified the 404 page and prepared replacement poster options",
     "status": "verified",
-    "detail": "Created three standalone ImageGen sharing posters using the approved teal mark reference. The set includes a square keyhole library, a wide cyanotype-style book river, and a portrait bookshelf in orbit. Visually verified the wording and composition, saved the three PNGs under branding, and checked dimensions and PNG integrity with Pillow. Branding README lists the outputs. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    "detail": "Redesigned the existing local 404 page with one clear heading, homepage and features links, and email help. Removed repeated navigation and added noindex. Retained root-relative recovery links, UTM tags, and the GoatCounter disclosure. The live page could not be retrieved by the web reader. Local Edge requested a nested missing URL and confirmed the custom body, status 404 and working recovery links at 390px and 1366px. Visually inspected the rendered page. The static audit passed across 162 HTML pages and 2,847 tagged links. Also generated three replacement sharing options using the built-in ImageGen tool and the approved mark as reference. The square book shadow, portrait book iris and wide folded shelves were visually checked, copied into branding, and verified for dimensions and PNG integrity. No push or deployment was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
   },
   "nextMilestone": {
     "title": "Windows physical printer and scanner acceptance",
@@ -1817,6 +1817,22 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "brand-contact-20261208151858446",
+      "at": "2026-12-08T15:18:58.446Z",
+      "title": "Simplified the 404 page and prepared replacement poster options",
+      "check": "python target/check-branding-links.py; node target/verify-redesigned-404.mjs; Edge screenshot review; ImageGen visual review and Pillow PNG dimensions and integrity",
+      "outcome": "passed",
+      "result": "Redesigned the existing local 404 page with one clear heading, homepage and features links, and email help. Removed repeated navigation and added noindex. Retained root-relative recovery links, UTM tags, and the GoatCounter disclosure. The live page could not be retrieved by the web reader. Local Edge requested a nested missing URL and confirmed the custom body, status 404 and working recovery links at 390px and 1366px. Visually inspected the rendered page. The static audit passed across 162 HTML pages and 2,847 tagged links. Also generated three replacement sharing options using the built-in ImageGen tool and the approved mark as reference. The square book shadow, portrait book iris and wide folded shelves were visually checked, copied into branding, and verified for dimensions and PNG integrity. No push or deployment was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    },
+    {
+      "id": "brand-contact-20261208151435524",
+      "at": "2026-12-08T15:14:35.524Z",
+      "title": "Second surreal library poster set created",
+      "check": "Built-in ImageGen visual review and Pillow PNG integrity and dimensions",
+      "outcome": "passed",
+      "result": "Extended the surreal series with three ImageGen sharing cards using the approved mark reference. The new assets are a wide floating book island, a square library hourglass, and a portrait staircase made of books. Visually checked the wording and composition, copied the PNGs into branding, and checked dimensions and PNG integrity with Pillow. Branding README lists the files. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    },
     {
       "id": "brand-contact-20261208151158492",
       "at": "2026-12-08T15:11:58.492Z",
@@ -5448,6 +5464,18 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "verification",
+      "at": "2026-12-08T15:18:58.446Z",
+      "title": "Simplified the 404 page and prepared replacement poster options",
+      "detail": "Redesigned the existing local 404 page with one clear heading, homepage and features links, and email help. Removed repeated navigation and added noindex. Retained root-relative recovery links, UTM tags, and the GoatCounter disclosure. The live page could not be retrieved by the web reader. Local Edge requested a nested missing URL and confirmed the custom body, status 404 and working recovery links at 390px and 1366px. Visually inspected the rendered page. The static audit passed across 162 HTML pages and 2,847 tagged links. Also generated three replacement sharing options using the built-in ImageGen tool and the approved mark as reference. The square book shadow, portrait book iris and wide folded shelves were visually checked, copied into branding, and verified for dimensions and PNG integrity. No push or deployment was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-08T15:14:35.524Z",
+      "title": "Second surreal library poster set created",
+      "detail": "Extended the surreal series with three ImageGen sharing cards using the approved mark reference. The new assets are a wide floating book island, a square library hourglass, and a portrait staircase made of books. Visually checked the wording and composition, copied the PNGs into branding, and checked dimensions and PNG integrity with Pillow. Branding README lists the files. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    },
     {
       "kind": "verification",
       "at": "2026-12-08T15:11:58.492Z",
