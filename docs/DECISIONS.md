@@ -89,4 +89,4 @@ Use utm_source=melvinvarghese.in on authored website links and public product li
 
 ### Website analytics
 
-The owner approved GoatCounter page-view analytics on the public Pusthakam website. The public HTML pages load the asynchronous HTTPS script from gc.zgo.at and send page views to the project endpoint at pusthakam.goatcounter.com. Redirect-only pages skip the counter so the destination records the visit. The website footer discloses the counter. The desktop app and its local staff and catalogue interfaces remain outside this integration.
+The owner approved GoatCounter page-view analytics on the public Pusthakam website. The public HTML pages load the asynchronous HTTPS script from gc.zgo.at and send page views to the project endpoint at pusthakam.goatcounter.com. Redirect-only pages skip the counter so the destination records the visit. The homepage privacy section discloses the counter. The desktop app and its local staff and catalogue interfaces remain outside this integration.

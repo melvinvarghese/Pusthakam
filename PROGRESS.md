@@ -2,6 +2,12 @@
 
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
+## Website footer credits updated and live 404 diagnosed
+
+2026-12-08T15:26:41.151Z
+
+Changed 161 public content page footers to Made with a heart symbol and linked the author name in all 160 copyright footers to the owner website with UTM attribution. GoatCounter remains configured and the homepage privacy section still discloses analytics. The static website audit passed. An HTTPS check returned HTTP 200 for the Download URL with and without the UTM tag, while the live custom 404 response still contained merge markers. Public GitHub Actions data showed the last successful Pages run at 87fb544 and failures after the clean 404 was committed at ef20e7a and on bab31a2. In the latest failed run, checkout, setup and upload succeeded and Deploy to GitHub Pages failed. The underlying deploy error remains unverified. Next inspect the failed Deploy to GitHub Pages step and publish the clean website. No push or deploy was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
 ## Simplified the 404 page and prepared replacement poster options
 
 2026-12-08T15:18:58.446Z

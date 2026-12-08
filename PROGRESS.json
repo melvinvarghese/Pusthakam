@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-08T15:18:58.446Z",
+  "lastUpdated": "2026-12-08T15:26:41.151Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Simplified the 404 page and prepared replacement poster options",
+    "title": "Website footer credits updated and live 404 diagnosed",
     "status": "verified",
-    "detail": "Redesigned the existing local 404 page with one clear heading, homepage and features links, and email help. Removed repeated navigation and added noindex. Retained root-relative recovery links, UTM tags, and the GoatCounter disclosure. The live page could not be retrieved by the web reader. Local Edge requested a nested missing URL and confirmed the custom body, status 404 and working recovery links at 390px and 1366px. Visually inspected the rendered page. The static audit passed across 162 HTML pages and 2,847 tagged links. Also generated three replacement sharing options using the built-in ImageGen tool and the approved mark as reference. The square book shadow, portrait book iris and wide folded shelves were visually checked, copied into branding, and verified for dimensions and PNG integrity. No push or deployment was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    "detail": "Changed 161 public content page footers to Made with a heart symbol and linked the author name in all 160 copyright footers to the owner website with UTM attribution. GoatCounter remains configured and the homepage privacy section still discloses analytics. The static website audit passed. An HTTPS check returned HTTP 200 for the Download URL with and without the UTM tag, while the live custom 404 response still contained merge markers. Public GitHub Actions data showed the last successful Pages run at 87fb544 and failures after the clean 404 was committed at ef20e7a and on bab31a2. In the latest failed run, checkout, setup and upload succeeded and Deploy to GitHub Pages failed. The underlying deploy error remains unverified. Next inspect the failed Deploy to GitHub Pages step and publish the clean website. No push or deploy was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
   },
   "nextMilestone": {
     "title": "Windows physical printer and scanner acceptance",
@@ -1817,6 +1817,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "brand-contact-20261208152641151",
+      "at": "2026-12-08T15:26:41.151Z",
+      "title": "Website footer credits updated and live 404 diagnosed",
+      "check": "Python footer and link audit; public HTTPS status/body verification; public GitHub Actions workflow and job status",
+      "outcome": "passed",
+      "result": "Changed 161 public content page footers to Made with a heart symbol and linked the author name in all 160 copyright footers to the owner website with UTM attribution. GoatCounter remains configured and the homepage privacy section still discloses analytics. The static website audit passed. An HTTPS check returned HTTP 200 for the Download URL with and without the UTM tag, while the live custom 404 response still contained merge markers. Public GitHub Actions data showed the last successful Pages run at 87fb544 and failures after the clean 404 was committed at ef20e7a and on bab31a2. In the latest failed run, checkout, setup and upload succeeded and Deploy to GitHub Pages failed. The underlying deploy error remains unverified. Next inspect the failed Deploy to GitHub Pages step and publish the clean website. No push or deploy was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    },
     {
       "id": "brand-contact-20261208151858446",
       "at": "2026-12-08T15:18:58.446Z",
@@ -5464,6 +5472,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "verification",
+      "at": "2026-12-08T15:26:41.151Z",
+      "title": "Website footer credits updated and live 404 diagnosed",
+      "detail": "Changed 161 public content page footers to Made with a heart symbol and linked the author name in all 160 copyright footers to the owner website with UTM attribution. GoatCounter remains configured and the homepage privacy section still discloses analytics. The static website audit passed. An HTTPS check returned HTTP 200 for the Download URL with and without the UTM tag, while the live custom 404 response still contained merge markers. Public GitHub Actions data showed the last successful Pages run at 87fb544 and failures after the clean 404 was committed at ef20e7a and on bab31a2. In the latest failed run, checkout, setup and upload succeeded and Deploy to GitHub Pages failed. The underlying deploy error remains unverified. Next inspect the failed Deploy to GitHub Pages step and publish the clean website. No push or deploy was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    },
     {
       "kind": "verification",
       "at": "2026-12-08T15:18:58.446Z",
