@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-08T14:58:53.369Z",
+  "lastUpdated": "2026-12-08T15:02:09.734Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Local download page updated and verified",
+    "title": "Cleaned up the website 404 page links",
     "status": "verified",
-    "detail": "Reworked the existing local Download page to clearly show that Pusthakam 0.1 is in testing and the public Windows installer is pending. Replaced the stale release checklist and stack copy with release status, screenshot gallery, Windows requirements and the approved email contact. Kept the existing GoatCounter configuration and UTM attribution. Edge verified the page with JavaScript disabled at 390px and 1366px, including release status, all main links, screenshot gallery navigation and no horizontal overflow. Visual review passed. The site-wide link audit stopped at an existing untagged link on the 404 page. The Download page passed its scoped links check. No installer was published and the owner will push. Ubuntu remains paused and clean Windows production acceptance remains pending."
+    "detail": "Removed four leftover conflict blocks from the committed custom 404 page, keeping the existing GoatCounter script, UTM-tagged navigation and email contact. The audit passed for 162 HTML pages and 2,859 tagged links, with no broken local links or missing required assets. The code remains local for the owner to push. Ubuntu remains paused and clean Windows production acceptance remains pending."
   },
   "nextMilestone": {
     "title": "Windows physical printer and scanner acceptance",
@@ -1817,6 +1817,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "brand-contact-20261208150209734",
+      "at": "2026-12-08T15:02:09.734Z",
+      "title": "Cleaned up the website 404 page links",
+      "check": "Python conflict-marker and document structure assertions; python target/check-branding-links.py; git diff --check",
+      "outcome": "passed",
+      "result": "Removed four leftover conflict blocks from the committed custom 404 page, keeping the existing GoatCounter script, UTM-tagged navigation and email contact. The audit passed for 162 HTML pages and 2,859 tagged links, with no broken local links or missing required assets. The code remains local for the owner to push. Ubuntu remains paused and clean Windows production acceptance remains pending."
+    },
     {
       "id": "brand-contact-20261208145853369",
       "at": "2026-12-08T14:58:53.369Z",
@@ -5424,6 +5432,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "verification",
+      "at": "2026-12-08T15:02:09.734Z",
+      "title": "Cleaned up the website 404 page links",
+      "detail": "Removed four leftover conflict blocks from the committed custom 404 page, keeping the existing GoatCounter script, UTM-tagged navigation and email contact. The audit passed for 162 HTML pages and 2,859 tagged links, with no broken local links or missing required assets. The code remains local for the owner to push. Ubuntu remains paused and clean Windows production acceptance remains pending."
+    },
     {
       "kind": "verification",
       "at": "2026-12-08T14:58:53.369Z",

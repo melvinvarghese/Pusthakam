@@ -1,5 +1,11 @@
 # Development handoff
 
+## Cleaned up the website 404 page links
+
+2026-12-08T15:02:09.734Z
+
+Removed four leftover conflict blocks from the committed custom 404 page, keeping the existing GoatCounter script, UTM-tagged navigation and email contact. The audit passed for 162 HTML pages and 2,859 tagged links, with no broken local links or missing required assets. The code remains local for the owner to push. Ubuntu remains paused and clean Windows production acceptance remains pending.
+
 ## Local download page updated and verified
 
 2026-12-08T14:58:53.369Z
