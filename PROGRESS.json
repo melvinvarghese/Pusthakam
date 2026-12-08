@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-08T14:31:42.691Z",
+  "lastUpdated": "2026-12-08T14:58:53.369Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Local About page updated and verified",
+    "title": "Local download page updated and verified",
     "status": "verified",
-    "detail": "Revised the existing local About page with a plain description of the app, a concrete library-desk story, accurate backup and loan-history wording, a link to the screenshot gallery, the existing blueprint artwork as an optimized WebP, and separate help and contribution sections. Preserved the owner credit with UTM parameters and the sole email contact. Edge rendered and visually checked the page at 390px and 1366px and verified the artwork, contact address, UTM links and screenshot destination. The site-wide link audit stopped on the pre-existing unresolved merge conflict in website/404.html. The About page tests passed independently. The owner will push the local work. Ubuntu remains paused and production Windows acceptance still needs an isolated environment."
+    "detail": "Reworked the existing local Download page to clearly show that Pusthakam 0.1 is in testing and the public Windows installer is pending. Replaced the stale release checklist and stack copy with release status, screenshot gallery, Windows requirements and the approved email contact. Kept the existing GoatCounter configuration and UTM attribution. Edge verified the page with JavaScript disabled at 390px and 1366px, including release status, all main links, screenshot gallery navigation and no horizontal overflow. Visual review passed. The site-wide link audit stopped at an existing untagged link on the 404 page. The Download page passed its scoped links check. No installer was published and the owner will push. Ubuntu remains paused and clean Windows production acceptance remains pending."
   },
   "nextMilestone": {
     "title": "Windows physical printer and scanner acceptance",
@@ -1817,6 +1817,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "brand-contact-20261208145853369",
+      "at": "2026-12-08T14:58:53.369Z",
+      "title": "Local download page updated and verified",
+      "check": "node target/verify-download-local.mjs; visual review; site-wide link audit stopped at existing untagged 404 link",
+      "outcome": "passed",
+      "result": "Reworked the existing local Download page to clearly show that Pusthakam 0.1 is in testing and the public Windows installer is pending. Replaced the stale release checklist and stack copy with release status, screenshot gallery, Windows requirements and the approved email contact. Kept the existing GoatCounter configuration and UTM attribution. Edge verified the page with JavaScript disabled at 390px and 1366px, including release status, all main links, screenshot gallery navigation and no horizontal overflow. Visual review passed. The site-wide link audit stopped at an existing untagged link on the 404 page. The Download page passed its scoped links check. No installer was published and the owner will push. Ubuntu remains paused and clean Windows production acceptance remains pending."
+    },
     {
       "id": "brand-contact-20261208143142691",
       "at": "2026-12-08T14:31:42.691Z",
@@ -5416,6 +5424,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "verification",
+      "at": "2026-12-08T14:58:53.369Z",
+      "title": "Local download page updated and verified",
+      "detail": "Reworked the existing local Download page to clearly show that Pusthakam 0.1 is in testing and the public Windows installer is pending. Replaced the stale release checklist and stack copy with release status, screenshot gallery, Windows requirements and the approved email contact. Kept the existing GoatCounter configuration and UTM attribution. Edge verified the page with JavaScript disabled at 390px and 1366px, including release status, all main links, screenshot gallery navigation and no horizontal overflow. Visual review passed. The site-wide link audit stopped at an existing untagged link on the 404 page. The Download page passed its scoped links check. No installer was published and the owner will push. Ubuntu remains paused and clean Windows production acceptance remains pending."
+    },
     {
       "kind": "verification",
       "at": "2026-12-08T14:31:42.691Z",

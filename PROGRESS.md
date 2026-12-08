@@ -2,6 +2,12 @@
 
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
+## Local download page updated and verified
+
+2026-12-08T14:58:53.369Z
+
+Reworked the existing local Download page to clearly show that Pusthakam 0.1 is in testing and the public Windows installer is pending. Replaced the stale release checklist and stack copy with release status, screenshot gallery, Windows requirements and the approved email contact. Kept the existing GoatCounter configuration and UTM attribution. Edge verified the page with JavaScript disabled at 390px and 1366px, including release status, all main links, screenshot gallery navigation and no horizontal overflow. Visual review passed. The site-wide link audit stopped at an existing untagged link on the 404 page. The Download page passed its scoped links check. No installer was published and the owner will push. Ubuntu remains paused and clean Windows production acceptance remains pending.
+
 ## Local About page updated and verified
 
 2026-12-08T14:31:42.691Z
