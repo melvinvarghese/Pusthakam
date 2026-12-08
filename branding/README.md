@@ -27,3 +27,44 @@ Reconnected and saved previously interrupted final build record. The 30 November
 Installer: `D:/Pusthakam/src-tauri/target/release/bundle/nsis/Pusthakam_0.1.0_x64-setup.exe`
 
 Owner acceptance recorded 2026-11-30T23:38:50.329Z: tried the latest branded installer and reported it is good. Sign-in/data and wider installer acceptance remain separate.
+
+## Featured images for sharing
+
+- **pusthakam-featured-library-desk.png** is a wide social card with the Pusthakam name, the established tagline and a Kerala library circulation desk.
+- **pusthakam-featured-library-shelf.png** is a square social card with the Pusthakam name, the website headline and library books with colour-coded spine labels.
+
+Both illustrations were generated with built-in ImageGen using the approved teal book-shaped mark as a reference. Use the standalone logo file for exact brand-mark reproduction.
+
+Additional ImageGen sharing cards use the same approved mark reference.
+
+- **pusthakam-featured-circulation.png** is a wide photo of a librarian scanning a book, captioned “Scan. Issue. Return.”
+- **pusthakam-featured-catalogue.png** is a square overhead still life of three books and a catalogue card, captioned “A place for every book.”
+- **pusthakam-featured-local-library.png** is a square view of a desktop at a library desk, captioned “Your library. On your computer.”
+
+- **pusthakam-featured-reports.png** is a wide illustration of a printed report, captioned “See your library at a glance.”
+- **pusthakam-featured-members.png** is a square library card handoff, captioned “Every reader belongs.”
+- **pusthakam-featured-public-catalogue.png** is a portrait of a reader holding a phone in the stacks, captioned “Browse the library from your phone.”
+
+### Illustrated print series
+
+- **pusthakam-featured-print-bookplate.png** is a square linocut bookplate with an open book that doubles as library doors.
+- **pusthakam-featured-print-card-index.png** is a portrait cobalt-and-orange risograph-style card index, captioned “Find the right book.”
+- **pusthakam-featured-print-books-in-motion.png** is a wide screenprint-style graphic of books in motion, captioned “Keep books moving.”
+
+The three ImageGen prompts used warm ivory paper, limited print inks, and the approved teal mark as a reference.
+
+### Cut paper, blueprint and typography
+
+- **pusthakam-featured-paper-library.png** is a square cut-paper library shaped like an open book, captioned “Room for every reader.”
+- **pusthakam-featured-library-plan.png** is a portrait blueprint-style Kerala library, captioned “Built for libraries.”
+- **pusthakam-featured-shelf-to-search.png** is a wide lilac-and-orange typographic poster, captioned “From shelf to search.”
+
+The three ImageGen prompts used the approved teal book mark as a reference.
+
+### Library slips, stamps and spines
+
+- **pusthakam-featured-due-slip.png** is a wide due-date slip resting on violet book cloth, captioned “Good books come back.”
+- **pusthakam-featured-lending-stamp.png** is a square vermilion lending-stamp poster, captioned “Borrow. Read. Return.”
+- **pusthakam-featured-spine-wall.png** is a portrait geometric poster inspired by library book spines, captioned “Order on every shelf.”
+
+The standalone PNGs were made with ImageGen using the approved teal book mark as a reference.

@@ -12,7 +12,7 @@ export interface OnlineTool {
 }
 
 /** Marks visits as coming from Pusthakam. The only thing added to a link; no library data is ever sent. */
-const UTM_SOURCE = "pusthakam";
+const UTM_SOURCE = "melvinvarghese.in";
 
 export const ONLINE_TOOLS: OnlineTool[] = [
   {
@@ -29,7 +29,7 @@ export const ONLINE_TOOLS: OnlineTool[] = [
   },
 ];
 
-/** The address to open: the tool's link plus `utm_source=pusthakam`. */
+/** The address to open: the tool's link plus `utm_source=melvinvarghese.in`. */
 export function toolUrl(tool: OnlineTool): string {
   const u = new URL(tool.url);
   u.searchParams.set("utm_source", UTM_SOURCE);

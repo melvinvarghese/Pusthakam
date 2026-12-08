@@ -164,6 +164,12 @@ code, .mono { font-family: var(--mono); font-size: 0.95em; }
 figcaption, .caption { margin-top: 12px; font-size: 0.88rem; color: var(--muted); }
 .phone { margin: 0 auto; max-width: 300px; border: 10px solid var(--shelf); border-radius: 34px; overflow: hidden; background: var(--shelf); box-shadow: 0 24px 48px -12px rgb(22 32 46 / 0.3); }
 .phone img { border-radius: 22px; }
+.screenshot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); margin-top: 32px; }
+.screenshot-grid figure { margin: 0; }
+.screenshot-link { display: block; }
+.screenshot-link.phone { max-width: 230px; margin-inline: 0; }
+@media (max-width: 720px) { .screenshot-grid { grid-template-columns: 1fr; } }
+
 
 /* Your data: the dark shelf-ink section. */
 .dark { background: var(--shelf); color: var(--rail-text); }
@@ -243,6 +249,7 @@ details.faq > div p + p { margin-top: 10px; }
 .site-footer h2 { font-size: 0.9rem; color: #fff; letter-spacing: 0; margin-bottom: 10px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .site-footer a { color: var(--rail-text); text-decoration: none; }
+.site-footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .site-footer .brand { margin-bottom: 12px; }
 .site-footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--shelf-edge); padding-top: 20px; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }

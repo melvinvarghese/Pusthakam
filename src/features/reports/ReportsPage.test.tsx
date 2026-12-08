@@ -54,7 +54,7 @@ it("exports department counts and an unassigned group with the displayed totals"
   );
 });
 
-it.each([false, true])("saves Malayalam report text through browser printing (simple: %s)", async (simple) => {
+it("saves Malayalam report text through browser printing", async () => {
   vi.mocked(invoke).mockImplementation(async command => {
     if (command === "config_overview") return { library: { name: "പൊതുഗ്രന്ഥശാല" } };
     if (command === "reports_popular_titles") return [{ title: "ബാല്യകാലസഖി", issues: 3, archived: false }];
@@ -63,7 +63,7 @@ it.each([false, true])("saves Malayalam report text through browser printing (si
   });
   const print = vi.spyOn(window, "print").mockImplementation(() => {
     const documentCopy = document.querySelector("body > .report-print");
-    expect(documentCopy).toHaveClass(simple ? "report-simple" : "report-polished");
+    expect(documentCopy).toHaveClass("report-polished");
     expect(documentCopy).toHaveTextContent("പൊതുഗ്രന്ഥശാല");
     expect(documentCopy).toHaveTextContent("ബാല്യകാലസഖി");
     window.dispatchEvent(new Event("afterprint"));
@@ -71,7 +71,6 @@ it.each([false, true])("saves Malayalam report text through browser printing (si
   renderReports();
   await userEvent.selectOptions(screen.getByLabelText("Report"), "popular");
   await screen.findByText("ബാല്യകാലസഖി");
-  if (simple) await userEvent.click(screen.getByRole("checkbox", { name: "Use simple report design" }));
   await userEvent.click(screen.getByRole("button", { name: "Export PDF" }));
   expect(print).toHaveBeenCalledOnce();
   expect(vi.mocked(invoke).mock.calls.some(([command]) => command === "reports_export_file")).toBe(false);
@@ -274,14 +273,14 @@ it("exports report to XLSX and PDF matching row counts and totals", async () => 
   expect(downloads[1]).toMatch(/^circulation-.*\.pdf$/);
 });
 
-it("supports toggling simple report design mode for preview, printing and export", async () => {
+it("uses the default design for preview, printing and export", async () => {
   vi.mocked(invoke).mockImplementation(async (cmd, args) => {
     if (cmd === "reports_circulation_activity") {
       return [{ date: "2026-11-16", issued: 3, returned: 2, lost: 0, renewed: 1, reservations: 4 }];
     }
     if (cmd === "reports_export_file") {
       const a = args as { format: string; simpleDesign?: boolean };
-      expect(a.simpleDesign).toBe(true);
+      expect(a.simpleDesign).toBe(false);
       return { fileName: "report.pdf", mimeType: "application/pdf", dataBase64: "JVBERi0xLjQK" };
     }
     return [];
@@ -294,27 +293,19 @@ it("supports toggling simple report design mode for preview, printing and export
   const { container } = renderReports();
   expect(await screen.findByRole("rowheader", { name: "2026-11-16" })).toBeInTheDocument();
 
-  const checkbox = screen.getByRole("checkbox", { name: "Use simple report design" });
-  expect(checkbox).not.toBeChecked();
+  expect(screen.queryByRole("checkbox", { name: "Use simple report design" })).not.toBeInTheDocument();
   expect(container.querySelector(".report-polished")).toBeInTheDocument();
 
-  // Toggle simple report design
-  await userEvent.click(checkbox);
-  expect(checkbox).toBeChecked();
-  expect(container.querySelector(".report-simple")).toBeInTheDocument();
-
-  // Print in simple design mode
   const print = vi.spyOn(window, "print").mockImplementation(() => {
     const printEl = document.querySelector("body > .report-print");
-    expect(printEl).toHaveClass("report-simple");
+    expect(printEl).toHaveClass("report-polished");
     window.dispatchEvent(new Event("afterprint"));
   });
   await userEvent.click(screen.getByRole("button", { name: "Print report" }));
   expect(print).toHaveBeenCalledOnce();
 
-  // Export PDF with simpleDesign
   await userEvent.click(screen.getByRole("button", { name: "Export PDF" }));
-  expect(vi.mocked(invoke)).toHaveBeenCalledWith("reports_export_file", expect.objectContaining({ simpleDesign: true }));
+  expect(vi.mocked(invoke)).toHaveBeenCalledWith("reports_export_file", expect.objectContaining({ simpleDesign: false }));
 });
 
 it("saves reports through native Save As, including cancellation without a browser download", async () => {

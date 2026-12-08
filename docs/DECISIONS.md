@@ -22,7 +22,7 @@
 | D-017 | Theme preference currently in `localStorage` (per-viewer convenience); move to `application_settings` once the settings UI exists. | Accepted |
 | D-018 | Unbuilt modules stay visible in navigation but open an honest "not available yet (phase N)" page, so the product's shape is visible without fake functionality. | Accepted |
 
-| D-020 | "Online Tools" menu (owner-approved 2026-11-15): a rail-footer item listing optional web tools (DDC list, Library Toolkit). Links open in the system browser via `tauri-plugin-opener`, restricted by `capabilities/default.json` to `melvinvarghese.in` and `melvinvarghese.github.io`; every link carries `utm_source=pusthakam`. Only the address is opened; no library data is sent. Core functions never depend on it. New tools need an entry in `src/features/online-tools/tools.ts` and a capability entry. The permanent "Offline" text was removed from the UI at the owner's request. | Accepted |
+| D-020 | "Online Tools" menu (owner-approved 2026-11-15): a rail-footer item listing optional web tools (DDC list, Library Toolkit). Links open in the system browser via `tauri-plugin-opener`, restricted by `capabilities/default.json` to `melvinvarghese.in` and `melvinvarghese.github.io`; every link carries `utm_source=melvinvarghese.in`. Only the address is opened; no library data is sent. Core functions never depend on it. New tools need an entry in `src/features/online-tools/tools.ts` and a capability entry. The permanent "Offline" text was removed from the UI at the owner's request. | Accepted |
 
 | D-021 | Sign-in session is held only in Rust memory (`AppState.session`); closing the app signs everyone out. No token is stored in the browser. Permission checks live in the command layer (`AppState::require`). Lockout: 5 failed attempts lock the account for 5 minutes. | Accepted |
 | D-022 | Setup wizard creates everything in one `BEGIN IMMEDIATE` transaction and can run once. Library-profile defaults are plain data (`domain/profiles.rs`), editable afterwards; an item category without a policy row for a member category means "not lendable". Fine defaults to 0 (no fines) so no currency is assumed. | Accepted |
@@ -80,3 +80,13 @@ Keep the top bar for the public catalogue and account controls. Display the Pust
 ## Free use and optional creator support · 2 December 2026
 
 Pusthakam will be free to use. Optional contributions support ongoing development. The website’s “Support the creator” button will open a dedicated /support/ page on the same GitHub Pages site. The desktop About link will open that page in the system browser. The page will list separate buttons for the owner-approved Ko-fi, Gumroad, PayPal, Patreon, and UPI options. Only publish options with confirmed public payment details. Downloads remain directly accessible and contributions are optional. The previous paid-trial, purchase, and activation plans are retired. The software licence remains a separate decision.
+
+### Public contact and link attribution · 8 December 2026
+
+The owner designated pusthakam@melvinvarghese.in as the sole public contact address. The website uses email for support and feedback and omits pilot recruitment and GitHub repository, issue, and release-index links. Direct release asset links may be added when public artifacts exist. The About page credits Melvin Varghese and links to his website. Linked credits in the app display © Pusthakam and open the Pusthakam support page.
+
+Use utm_source=melvinvarghese.in on authored website links and public product links in the app. Preserve other query parameters and fragments. Keep mailto links, on-page anchors, canonical and feed metadata, and library operations such as local service URLs in their respective formats.
+
+### Website analytics
+
+The owner approved GoatCounter page-view analytics on the public Pusthakam website. The public HTML pages load the asynchronous HTTPS script from gc.zgo.at and send page views to the project endpoint at pusthakam.goatcounter.com. Redirect-only pages skip the counter so the destination records the visit. The website footer discloses the counter. The desktop app and its local staff and catalogue interfaces remain outside this integration.

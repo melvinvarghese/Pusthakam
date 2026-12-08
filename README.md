@@ -61,9 +61,9 @@ Pusthakam is built around local ownership of your library's records:
 
 ## Support & Creator
 
-Pusthakam is created and maintained by **[Melvin Varghese](https://melvinvarghese.in/support/?utm_source=pusthakam&utm_medium=readme&utm_campaign=github_readme)** and named after the Malayalam word for *book*.
+Pusthakam is created and maintained by **[Melvin Varghese](https://pusthakam.melvinvarghese.in/support/?utm_source=melvinvarghese.in&utm_medium=readme&utm_campaign=github_readme)** and named after the Malayalam word for *book*.
 
-For support, licensing inquiries, or documentation, visit **[melvinvarghese.in/support](https://melvinvarghese.in/support/?utm_source=pusthakam&utm_medium=readme&utm_campaign=github_readme)**.
+For support or licensing inquiries, email **[pusthakam@melvinvarghese.in](mailto:pusthakam@melvinvarghese.in)**.
 
 ---
 

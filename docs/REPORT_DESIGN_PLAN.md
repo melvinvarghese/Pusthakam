@@ -1,6 +1,6 @@
 # Report presentation work plan
 
-Owner requirement recorded 20 November 2026. Linked to REQ-RPT and Phase 5 report-format work (RPT-FORMATS). **Planned only: no report renderer or checkbox has been changed by this documentation update.** Existing export implementation does not imply this design requirement is complete.
+Owner requirement recorded 20 November 2026. Linked to REQ-RPT and Phase 5 report-format work (RPT-FORMATS). The November plan and acceptance notes below are historical. The December update removed the design choice from the Reports screen.
 
 ## Default: polished reports
 
@@ -10,9 +10,9 @@ Design a consistent report family that fits Pusthakam's visual identity. Use del
 
 Apply this to the report preview and designed output formats: PDF, printing and styled XLSX exports. XLSX should remain useful for analysis, including readable column widths, correct number/date/currency formats and sensible header treatment. CSV is a data format and retains the same plain data; it has no visual design mode.
 
-## Optional: simple report design
+## Original optional design plan
 
-Provide a clearly labeled **Use simple report design** checkbox in the report preview/export flow.
+The original plan included a **Use simple report design** checkbox. The owner removed this choice on 8 December 2026. Reports now use the existing default design for preview, print, PDF and XLSX. The export command still accepts the legacy design option.
 
 - Unchecked by default: the polished design is shown and used for output.
 - Checked: show a conventional, restrained library-management report layout, with straightforward headings and tables, minimal decoration and economical printing.
@@ -20,13 +20,13 @@ Provide a clearly labeled **Use simple report design** checkbox in the report pr
 - Both designs contain the same selected records, filters, counts, calculations, currencies and totals. Choosing simple design changes presentation only.
 - Retain readable typography, useful headings, pagination and clear errors in the simple mode; it must remain accessible and usable.
 
-## Implementation approach
+## Original implementation approach
 
 Before designing, review the existing report screens, export generators, current design tokens and representative outputs. Consult the relevant installed design, PDF, spreadsheet, document and visualization skills for the formats being changed. Use their layout, rendering and visual-quality workflows as appropriate; do not treat skill availability as a reason to add unnecessary graphics. These are development resources, not application runtime dependencies. Bundle required fonts/assets locally and preserve offline report generation.
 
 Create representative polished and simple templates, then apply the same standards across report types. Keep one underlying report dataset/calculation path for both designs. The current development checkpoint remains BAK-RESTORE; this request is added to the report work plan, without reordering unrelated phases or claiming implementation credit.
 
-## Acceptance checklist
+## Original acceptance checklist
 
 1. Polished mode is the default for a newly opened report, and the simple-design checkbox is visible and keyboard accessible.
 2. Toggling the checkbox updates preview and relevant exported/printed presentation consistently.
@@ -72,7 +72,7 @@ Report documents use English for built-in titles, headings, column labels, and s
 
 ### Remaining desktop report acceptance
 
-Rebuild the Windows installer. Check both report designs with a Malayalam library name or book title and English report labels. Confirm Save as PDF, native export saving, and physical printing on Windows. Edge verified Malayalam rendering in both designs. Exact text extraction remains limited. See the [session handoff](SESSION_HANDOFF.md).
+Rebuild the Windows installer. Check the default report design with a Malayalam library name or book title and English report labels. Confirm Save as PDF, native export saving, and physical printing on Windows. Edge verified Malayalam rendering in both designs. Exact text extraction remains limited. See the [session handoff](SESSION_HANDOFF.md).
 
 ## Windows installer rebuild in progress
 

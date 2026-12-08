@@ -275,7 +275,7 @@ Pusthakam includes built-in reporting and vector document generation:
   - Lost and damaged stock audit.
 - **Visual Presentation & "Simple Report Design" Mode:**
   - By default, reports display with rich typography, shaded headers, alternating zebra striping, and accented totals.
-  - Check the **Use simple report design** box for economical black-and-white printing and minimal styling. Both modes retain identical calculations and data.
+  - Preview, printing, PDF and XLSX use the default report design.
 - **Export Formats:**
   - **Vector PDF 1.4:** Multi-page formatted tables with page numbering and headers (no third-party PDF tools needed).
   - **OpenXML XLSX:** Clean spreadsheet tables with formatted columns compatible with Microsoft Excel and LibreOffice Calc.
@@ -425,7 +425,7 @@ _Pusthakam — A better way to manage libraries._
 ## November 2026 workflow updates
 
 - **Circulation > Issue:** enter the member number or use Find member by name. Scan the copy barcode/accession number or choose **Find book by name**, type a title, choose the matching author/edition, then choose the physical copy. Copies on loan or otherwise unavailable cannot be selected. A reserved copy still requires the borrower to satisfy reservation rules. **Review loan** and **Issue copy** remain required; selecting a book does not issue it.
-- **Reports:** PDF and XLSX exports open Windows **Save As**. Choose a folder and filename, confirm an overwrite if applicable, or cancel without saving. The report page displays the saved path. Other platforms retain their browser download fallback. Report design and the simple-design checkbox are unchanged.
+- **Reports:** PDF and XLSX exports open Windows **Save As**. Choose a folder and filename, confirm an overwrite if applicable, or cancel without saving. The report page displays the saved path. Other platforms retain their browser download fallback.
 - **Barcode & Printing:** Book labels supports searching/selecting copies and previewing a label sheet. Choose **Barcode and call number** or **Spine label** in the preview. Use **Member cards** to find and preview a member card. Use **Loan due slips** to enter a copy barcode/accession number and reprint the current due slip for its open loan. Slip preview does not return or renew the book. Each tool requires its corresponding catalogue, member or circulation permission. Physical printer alignment must still be checked on the actual label stock.
 - **LAN access:** enable hosting in Library Settings. The status reflects listener startup rather than only the saved setting; an occupied port or invalid binding is shown as an error. Copy the **/staff** address for staff access or **/opac** for public catalogue search. On another device, use the host’s network address, not 127.0.0.1, and connect to the same network. If the host can open its address but another device cannot, check Windows firewall access and Wi-Fi client isolation. Recheck with the updated installer; cross-device access is not established merely by an Active status.
 

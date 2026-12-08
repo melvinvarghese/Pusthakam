@@ -1,5 +1,107 @@
 # Development handoff
 
+## Library ephemera sharing cards created
+
+2026-12-08T14:19:27.517Z
+
+Generated a wide vintage due-date slip, a square vermilion lending-stamp design, and a portrait geometric book-spine poster inspired by library ephemera. Used built-in ImageGen with the approved teal book mark reference. Visually inspected wording and composition, saved all three PNG files under branding, and verified file dimensions and PNG integrity with Pillow. Branding README documents the three standalone sharing files. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## GoatCounter added to the public website
+
+2026-12-08T14:15:00.850Z
+
+Owner supplied and approved GoatCounter analytics. Added one async HTTPS script to each of 161 public content pages, including the 404 page, using the supplied project endpoint. The redirect-only page relies on its destination for counting. Updated footer and homepage disclosures. Static validation checked every page, and the 2,857-link audit passed. Edge requested and ran a local substitute for the analytics script across four pages and rendered the homepage with the script blocked. No test pageviews were sent to the live dashboard. The desktop app and its LAN interfaces were outside the integration. Next, deploy the authorized website source and confirm a live pageview in GoatCounter. Ubuntu remains paused and clean Windows NSIS acceptance remains pending.
+
+## Cut-paper, blueprint and typographic posters created
+
+2026-12-08T14:09:52.553Z
+
+Generated three standalone Pusthakam sharing posters in contrasting styles using built-in ImageGen and the approved teal mark reference. The three new PNGs are a square cut-paper library, a portrait architectural blueprint, and a wide lilac typography card. Visually inspected wording and compositions and verified dimensions and PNG integrity for the fourteen featured images with Pillow. Branding README records the new files. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## Illustrated print-style sharing series created
+
+2026-12-08T14:06:12.881Z
+
+Created three standalone ImageGen sharing posters in a new ivory-paper print direction with the approved mark as reference. The set includes a square linocut bookplate, a portrait risograph-style index drawer, and a wide screenprint-style books-in-motion card. Visually checked the artwork wording and composition, copied the three PNGs into branding, and checked integrity and dimensions with Pillow. Branding README records the assets. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## Reports, members and public catalogue sharing cards created
+
+2026-12-08T14:01:39.512Z
+
+Created three standalone ImageGen sharing cards using the approved mark as reference: wide printed reports, square library membership, and portrait public catalogue. Visually checked the supplied headlines and illustrative scenes, copied all three into branding, and verified dimensions and PNG integrity for the eight featured graphics. Branding README lists the new images. Website deployment was not requested. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## Three more Pusthakam sharing cards created
+
+2026-12-08T13:58:30.198Z
+
+Generated three new standalone PNGs with built-in ImageGen and the approved mark reference. Visually checked the circulation wide card, square catalogue still life and square local-library desktop card for readable wording and composition. Copied all three into branding and verified dimensions and PNG integrity with Pillow. Branding README lists the new sharing assets. Website deployment was not requested. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## Featured sharing images created
+
+2026-12-08T13:53:55.679Z
+
+Generated and visually checked a wide circulation-desk social card and a square library-shelf social card with built-in ImageGen using the approved teal book mark as reference. Copied both PNGs into branding and verified their dimensions and integrity with Pillow read-only checks. Branding README records the two files and their intended use. The images are standalone sharing assets. The website was not deployed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## Website screenshot gallery verified
+
+2026-12-08T13:48:58.360Z
+
+Added a Screenshots section on the Features page with all seven sample-data captures and linked it from the home page. The grid presents two columns on desktop and one on phones, with UTM-tagged links to the full-size WebP files. The latest Reports capture has no design checkbox. Python audited 162 HTML pages and 2,857 tagged links. The first Edge run found the Windows Python test server served WebP as application/octet-stream. Registered image/webp on the local server and reran at 390px dark and 1366px light with JavaScript disabled. Both runs verified the home link, seven decoded images, seven full-size asset responses and no horizontal overflow. Reviewed browser captures. Source is ready locally. Deployment was not performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment.
+
+## Reports now use one design
+
+2026-12-08T13:32:32.990Z
+
+Owner removed the Use simple report design checkbox. Reports keep the existing default design for preview, print, PDF and XLSX, and the legacy export command option is preserved. All 16 Reports tests and the production build passed. The first Edge screenshot attempt was refused before Vite was ready. The second hit the navigation timeout. The retry passed and confirmed the checkbox was absent and all four output controls were enabled. Refreshed and visually checked the website Reports screenshot. Native Save As and the physical print walkthrough remain open. Ubuntu remains paused.
+
+## Report design checkbox removed
+
+2026-12-08T13:27:17.844Z
+
+At the owner request, removed the Reports design checkbox and kept the existing default design for preview, print, PDF and XLSX. Updated the report documentation and tests. Focused verification and website screenshot refresh are running. Ubuntu remains paused.
+
+## Website contact, app credits and seven screenshots verified
+
+2026-12-08T13:16:23.473Z
+
+The website now uses pusthakam@melvinvarghese.in as the sole public contact, removes GitHub navigation and pilot recruitment, and links the About author credit with UTM attribution. The app sign-in, sidebar and bundle use © Pusthakam, and linked credits open the tagged support page. Captured seven screenshots in Edge from the updated app preview and public catalogue with synthetic data. Added sign-in to Features and refreshed the dashboard in both themes, catalogue, circulation, reports and mobile OPAC captures. The first local link audit flagged 15 obsolete /Pusthakam/ routes on the 404 page. Corrected them and the final audit passed for all 162 HTML pages and 2,849 tagged links. Required assets resolved. Edge verified eight pages at both 390px and 1366px without JavaScript. Production frontend build, seven focused tests, scoped ESLint and native Rust cargo check passed. No live deployment, Windows installer rebuild, or mailbox delivery test was performed. Ubuntu remains paused. The next Windows release step remains clean production NSIS acceptance in an isolated environment.
+
+## App credits and website contact updated
+
+2026-12-08T13:10:05.088Z
+
+Owner resumed app and website branding work. Public contact is pusthakam@melvinvarghese.in. Website GitHub contact and pilot invitations were removed and published site metadata now uses the Pusthakam domain. App sign-in and sidebar use © Pusthakam with the tracked support link. Production frontend build and seven focused tests passed. Website screenshot capture and verification are in progress. No deployment or installer rebuild. Ubuntu and Windows production acceptance are still pending as previously recorded.
+
+## Expanded real-edition ISBN test pack verified
+
+2026-12-08T12:51:59.248Z
+
+Created target/Pusthakam-Expanded-ISBN-Test-Pack.zip with 21 published titles, 24 copies, 10 fictional members, and publisher links for the 11 new edition ISBNs. Python confirmed unique valid ISBN-13s, unique barcodes and ZIP integrity. The adapted target/verify-import-sample.mjs.txt replay via node --input-type=module imported 21 titles and 24 copies with zero skips or failures, and 10 members, in a disposable local staff gateway database. Live ISBN cover rendering remains pending on a connection that reaches Open Library. Windows production acceptance still needs an isolated desktop. Ubuntu remains paused.
+
+## ISBN editions checked against Open Library
+
+2026-12-08T12:49:51.957Z
+
+Open Library lists the exact ISBNs and cover links for Pride and Prejudice (9780141439518) and 1984 (9780451524935). Direct requests to the same ISBN image endpoint used by Pusthakam returned no HTTP response for all ten test ISBNs. curl could not connect in the sandbox and timed out outside it. The web reader could open edition records but could not open the ISBN image endpoint. Live cover rendering remains unverified. The next cover check is to open both test records in Pusthakam on a connection that reaches covers.openlibrary.org. Windows production acceptance still needs an isolated desktop. Ubuntu remains paused.
+
+## ISBN catalogue and member test pack verified
+
+2026-12-08T12:40:03.162Z
+
+Created target/Pusthakam-ISBN-Test-Pack.zip with 10 real titles with edition ISBN-13s, 13 barcode-labelled copies, 10 fictional members, and import instructions. Checked ISBN uniqueness and check digits and ZIP integrity in Python. Adapted target/verify-import-sample.mjs.txt and ran it with node --input-type=module against the localhost staff gateway and a disposable database. Catalogue commit returned 10 records and 13 copies with zero skips or failures. Patron preview and commit each returned 10. Live cover rendering and production Windows NSIS acceptance were not run. For Windows production acceptance, the next step is to open a clean Windows Sandbox or disposable VM. Ubuntu work remains paused.
+
+## Windows production acceptance awaiting a clean test environment
+
+2026-12-07T11:28:04.930Z
+
+The Windows preflight found a production installation under Program Files (x86) and the production app identity in both Roaming and Local AppData. Windows Sandbox was absent and no Hyper-V, VirtualBox or VMware management command was found. The installer checksum matched and the five-import sample archive was present. Production install, import replay, uninstall/reinstall persistence and native Save As were not run because this per-machine installer would affect the existing installation. Next, use a clean Windows PC or disposable VM and replay the five sample imports before checking reinstall persistence and Save As. Physical printer and scanner testing still needs hardware. Ubuntu remains paused.
+
+## Ubuntu work paused by owner
+
+2026-12-07T11:25:17.792Z
+
+Ubuntu packaging and desktop acceptance are paused until the owner resumes them. The built Debian and AppImage candidates remain available. Windows next step is clean production NSIS acceptance with a disposable library and the five sample imports. Hosted NSIS smoke and isolated installed import and backup/restore tests previously passed. The local Windows installer SHA-256 matched the recorded digest on 7 December. Production acceptance, native Save As, and physical printer and scanner checks remain open. Physical USB backup testing remains deferred.
+
 ## Four source-backed books and reading posts added
 
 2026-12-03T14:56:45.168Z

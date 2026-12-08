@@ -12,6 +12,28 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 
 **Import work resumed 2 December 2026.** The 100-book synthetic test pack passed a local service walkthrough. See [the handoff](SESSION_HANDOFF.md) for the installed-app walkthrough and export examples still needed.
 
+- [x] Prepare a catalogue and member test pack for ISBN cover lookup. Done 2026-12-08. 10 titles, 13 copies and 10 fictional members imported in a disposable staff gateway run. Live cover rendering remains unchecked. See SESSION_HANDOFF.
+
+- [x] Expand the ISBN import sample. Done 2026-12-08. Disposable gateway import passed for 21 titles, 24 copies and 10 members. See SESSION_HANDOFF.
+
+- [x] Apply the owner-approved website email contact, GitHub-link removal, About cleanup, app copyright, UTM attribution, and screenshot refresh. Done 8 December 2026 in source. Verified 162 website pages and 2,849 tagged web links, Edge at 390px and 1366px, and seven focused frontend tests. Publication and Windows installer rebuild remain separate. See SESSION_HANDOFF.
+
+- [x] Remove the report design checkbox. Done 8 December 2026. Default preview, printing and exports verified with 16 Reports tests and Edge. Website Reports screenshot refreshed.
+
+- [x] Add a website gallery for all seven current screenshots. Done 8 December 2026. Home-to-gallery navigation, image decoding, and full-size links passed Edge checks at desktop and mobile widths. Website publication remains pending.
+
+## Windows production acceptance awaiting a clean test environment
+
+2026-12-07T11:28:04.930Z
+
+The Windows preflight found a production installation under Program Files (x86) and the production app identity in both Roaming and Local AppData. Windows Sandbox was absent and no Hyper-V, VirtualBox or VMware management command was found. The installer checksum matched and the five-import sample archive was present. Production install, import replay, uninstall/reinstall persistence and native Save As were not run because this per-machine installer would affect the existing installation. Next, use a clean Windows PC or disposable VM and replay the five sample imports before checking reinstall persistence and Save As. Physical printer and scanner testing still needs hardware. Ubuntu remains paused.
+
+## Ubuntu work paused by owner
+
+2026-12-07T11:25:17.792Z
+
+Ubuntu packaging and desktop acceptance are paused until the owner resumes them. The built Debian and AppImage candidates remain available. Windows next step is clean production NSIS acceptance with a disposable library and the five sample imports. Hosted NSIS smoke and isolated installed import and backup/restore tests previously passed. The local Windows installer SHA-256 matched the recorded digest on 7 December. Production acceptance, native Save As, and physical printer and scanner checks remain open. Physical USB backup testing remains deferred.
+
 ## Current priorities · 2 December 2026
 
 - **Installed Windows import:** All five sample files passed in a separate installed Windows QA variant on 3 December 2026. The earlier failure did not reproduce. Owner production-installer acceptance remains open. Capture the exact filename and dialog error if it recurs.
@@ -83,7 +105,7 @@ Suggested order: section 1, then the [owner] tests in section 3, then section 4.
 ## 3. Real-world testing
 
 - [x] Rebuild the Windows installer to include Member Profile Batch 3 and the latest report work. Done 3 December 2026, NSIS build passed and SHA-256 recorded in the handoff.
-- [ ] Verify native **Export PDF → Save as PDF** in both designs with a Malayalam title and English report labels, plus receipt and full account statement printing. Source: REPORT_DESIGN_PLAN and SESSION_HANDOFF.
+- [ ] Verify native **Export PDF → Save as PDF** in the default design with a Malayalam title and English report labels, plus receipt and full account statement printing. Source: REPORT_DESIGN_PLAN and SESSION_HANDOFF.
 
 - [ ] **[owner]** Install from the NSIS installer on a clean Windows PC; click through setup, catalogue, circulation, fines, reports; uninstall and reinstall and confirm data survives. Source: DEVELOPMENT_ROADMAP phases 2-4, S-R05.
 - [ ] **[owner]** Import a real Koha export and reconcile record counts. Source: KI-015.

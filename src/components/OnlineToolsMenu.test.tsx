@@ -17,16 +17,16 @@ describe("OnlineToolsMenu", () => {
     expect(screen.getByText(/need an internet connection/i)).toBeInTheDocument();
   });
 
-  it("lists the DDC list and the Library Toolkit, each tagged utm_source=pusthakam", () => {
+  it("lists the DDC list and the Library Toolkit, each tagged utm_source=melvinvarghese.in", () => {
     expect(ONLINE_TOOLS.map(toolUrl)).toEqual([
-      "https://melvinvarghese.in/dewey-decimal-classification-list-ddc-codes/?utm_source=pusthakam",
-      "https://melvinvarghese.github.io/Library-Toolkit/?utm_source=pusthakam",
+      "https://melvinvarghese.in/dewey-decimal-classification-list-ddc-codes/?utm_source=melvinvarghese.in",
+      "https://melvinvarghese.github.io/Library-Toolkit/?utm_source=melvinvarghese.in",
     ]);
   });
 
   it("adds the tag without disturbing an existing query string", () => {
     expect(toolUrl({ id: "x", name: "X", description: "", url: "https://example.org/a?q=1" })).toBe(
-      "https://example.org/a?q=1&utm_source=pusthakam",
+      "https://example.org/a?q=1&utm_source=melvinvarghese.in",
     );
   });
 
@@ -36,7 +36,7 @@ describe("OnlineToolsMenu", () => {
     await userEvent.click(screen.getByRole("button", { name: "Online Tools" }));
     await userEvent.click(screen.getByRole("link", { name: /Library Toolkit/ }));
     expect(open).toHaveBeenCalledWith(
-      "https://melvinvarghese.github.io/Library-Toolkit/?utm_source=pusthakam",
+      "https://melvinvarghese.github.io/Library-Toolkit/?utm_source=melvinvarghese.in",
       "_blank",
       "noopener,noreferrer",
     );
