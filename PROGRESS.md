@@ -2,6 +2,12 @@
 
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
+## Local About page updated and verified
+
+2026-12-08T14:31:42.691Z
+
+Revised the existing local About page with a plain description of the app, a concrete library-desk story, accurate backup and loan-history wording, a link to the screenshot gallery, the existing blueprint artwork as an optimized WebP, and separate help and contribution sections. Preserved the owner credit with UTM parameters and the sole email contact. Edge rendered and visually checked the page at 390px and 1366px and verified the artwork, contact address, UTM links and screenshot destination. The site-wide link audit stopped on the pre-existing unresolved merge conflict in website/404.html. The About page tests passed independently. The owner will push the local work. Ubuntu remains paused and production Windows acceptance still needs an isolated environment.
+
 ## Library ephemera sharing cards created
 
 2026-12-08T14:19:27.517Z

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-08T14:19:27.517Z",
+  "lastUpdated": "2026-12-08T14:31:42.691Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Library ephemera sharing cards created",
+    "title": "Local About page updated and verified",
     "status": "verified",
-    "detail": "Generated a wide vintage due-date slip, a square vermilion lending-stamp design, and a portrait geometric book-spine poster inspired by library ephemera. Used built-in ImageGen with the approved teal book mark reference. Visually inspected wording and composition, saved all three PNG files under branding, and verified file dimensions and PNG integrity with Pillow. Branding README documents the three standalone sharing files. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    "detail": "Revised the existing local About page with a plain description of the app, a concrete library-desk story, accurate backup and loan-history wording, a link to the screenshot gallery, the existing blueprint artwork as an optimized WebP, and separate help and contribution sections. Preserved the owner credit with UTM parameters and the sole email contact. Edge rendered and visually checked the page at 390px and 1366px and verified the artwork, contact address, UTM links and screenshot destination. The site-wide link audit stopped on the pre-existing unresolved merge conflict in website/404.html. The About page tests passed independently. The owner will push the local work. Ubuntu remains paused and production Windows acceptance still needs an isolated environment."
   },
   "nextMilestone": {
     "title": "Windows physical printer and scanner acceptance",
@@ -1817,6 +1817,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "brand-contact-20261208143142691",
+      "at": "2026-12-08T14:31:42.691Z",
+      "title": "Local About page updated and verified",
+      "check": "node target/verify-about-local.mjs; visual review of both local Edge captures; site-wide audit stopped at pre-existing 404 merge conflict",
+      "outcome": "passed",
+      "result": "Revised the existing local About page with a plain description of the app, a concrete library-desk story, accurate backup and loan-history wording, a link to the screenshot gallery, the existing blueprint artwork as an optimized WebP, and separate help and contribution sections. Preserved the owner credit with UTM parameters and the sole email contact. Edge rendered and visually checked the page at 390px and 1366px and verified the artwork, contact address, UTM links and screenshot destination. The site-wide link audit stopped on the pre-existing unresolved merge conflict in website/404.html. The About page tests passed independently. The owner will push the local work. Ubuntu remains paused and production Windows acceptance still needs an isolated environment."
+    },
     {
       "id": "brand-contact-20261208141927517",
       "at": "2026-12-08T14:19:27.517Z",
@@ -5408,6 +5416,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "verification",
+      "at": "2026-12-08T14:31:42.691Z",
+      "title": "Local About page updated and verified",
+      "detail": "Revised the existing local About page with a plain description of the app, a concrete library-desk story, accurate backup and loan-history wording, a link to the screenshot gallery, the existing blueprint artwork as an optimized WebP, and separate help and contribution sections. Preserved the owner credit with UTM parameters and the sole email contact. Edge rendered and visually checked the page at 390px and 1366px and verified the artwork, contact address, UTM links and screenshot destination. The site-wide link audit stopped on the pre-existing unresolved merge conflict in website/404.html. The About page tests passed independently. The owner will push the local work. Ubuntu remains paused and production Windows acceptance still needs an isolated environment."
+    },
     {
       "kind": "verification",
       "at": "2026-12-08T14:19:27.517Z",

@@ -210,6 +210,8 @@ figcaption, .caption { margin-top: 12px; font-size: 0.88rem; color: var(--muted)
 .page-head { padding-block: clamp(48px, 7vw, 88px) clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line); }
 .page-head h1 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); letter-spacing: -0.03em; }
 .page-head .lead { margin-top: 18px; }
+.about-illustration { width: 100%; max-width: 28rem; margin: 0 auto; }
+.about-illustration img { width: 100%; border-radius: 8px; }
 .prose { max-width: 44rem; }
 .prose h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); margin: 56px 0 14px; }
 .prose h3 { font-size: 1.15rem; margin: 32px 0 8px; letter-spacing: -0.01em; }
