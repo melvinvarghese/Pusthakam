@@ -1,5 +1,294 @@
 # Development handoff
 
+
+## Windows Store MSIX packaging evaluated
+
+2026-12-09T15:22:17.550Z
+
+Windows SDK MakeAppx 10.0.26100.9457 packed and unpacked an unsigned x64 evaluation MSIX under the provisional Pusthakam.Evaluation identity. The unpacked executable and approved terms matched their source files by SHA-256. Evaluation file: src-tauri/target/Pusthakam_0.1.0.0_x64-evaluation.msix, SHA-256 EFA7969A6E571FB1541A2E9BAF14B5AB8F62E39BD4D2A7989342E1B30CFA5887. No installation or certification was performed. Next: obtain the reserved name and exact package name, publisher and publisher display name from Partner Center. Then verify packaged startup, backup and restore, data persistence, and LAN access in a disposable Windows environment before submission. NSIS startup hooks do not run in MSIX.
+
+## No-spend Windows distribution constraint recorded
+
+2026-12-09T15:20:40.062Z
+
+The owner selected Melvin Varghese as the individual publisher and ruled out paid signing for this free, closed-source project. Microsoft documents free individual Store registration and Store signing for certified MSIX packages. Existing EXE or MSI Store submissions need a publisher signature. The existing unsigned NSIS build remains available for a controlled pilot. Store packaging is a candidate for evaluation and has not been selected for release.
+
+[Microsoft Store distribution options](https://learn.microsoft.com/windows/apps/package-and-deploy/choose-distribution-path)
+
+## Publisher signing credential required
+
+2026-12-09T15:19:00.403Z
+
+The owner confirmed they do not have a signing certificate or account. Microsoft’s Windows code signing options identify a public-trust certificate from a certificate authority as the direct-download route when Azure Artifact Signing is unavailable. Microsoft currently lists Public Trust individual eligibility for the US and Canada. For an India-based publisher distributing through the official download page, confirm local eligibility with a certificate authority before purchase. The current installer remains unsigned and available for local testing. Next: choose the publisher identity and obtain an eligible credential.
+
+[Microsoft Windows code signing options](https://learn.microsoft.com/windows/apps/package-and-deploy/code-signing-options)
+
+## Owner confirmed the Windows installer licence page
+
+2026-12-09T15:18:16.269Z
+
+The owner opened the updated Windows installer and confirmed seeing the License Agreement page. The packaging check separately verified that the bundled licence text matches the approved terms. The installer remains unsigned. Publisher signing, release licence metadata and the broader librarian guide review remain open.
+
+## Approved terms packaged in the Windows installer
+
+2026-12-09T15:15:09.286Z
+
+Windows x64 NSIS was repackaged from the previously built application binary with the approved terms. Confirmed the generated NSIS script enables its licence page and the generated licence text matches the approved terms. New SHA-256 DA248C9262E220863C48BB01F7F9B0AC0D05D98E6AE3C88E2FFE9AE02D0567DF, Authenticode NotSigned. Interactive licence-page verification and signing remain open.
+
+## Owner approved the revised end-user terms
+
+2026-12-09T15:12:49.718Z
+
+Confirmed the owner removed the optional-contribution sentence and approved the revised text. Promoted the approved wording to docs/END_USER_TERMS.md, removing only the draft status line. Release packaging, publication and Windows signing remain pending.
+
+## Closed-source end-user terms drafted for review
+
+2026-12-09T15:10:07.984Z
+
+Drafted docs/END_USER_TERMS_DRAFT.md with free personal and organisational use, installer backups for own use and official download link sharing. The draft awaits owner approval before packaging or publication. Windows signing still requires a publisher credential.
+
+## Owner selected official download link sharing
+
+2026-12-09T15:06:44.869Z
+
+For free closed-source distribution, the owner chose sharing the official download page link instead of redistributing the installer. Use this policy in the draft end-user terms and download instructions. End-user terms approval and Windows signing remain open.
+
+## Owner chose closed-source Windows distribution
+
+2026-12-09T14:58:30.033Z
+
+The owner chose closed source in response to the choice between a free closed-source download and an open-source release. Pusthakam remains free to use. The npm package is marked private and the Rust package disables publishing. End-user distribution terms remain to be approved. Windows signing still needs a publisher credential suitable for closed-source distribution. No publishing or repository visibility changes were made.
+
+## Librarian quick-start and Personal library instructions updated
+
+2026-12-09T14:55:52.279Z
+
+Replaced outdated first-run steps and password minimum, added an illustrated catalogue quick-start and documented Personal library lending, wish list and Excel imports. Compared the guide edits with SetupWizard, CataloguePage, ImportDialog, navigation and CirculationPage. The catalogue screenshot path exists and git diff --check passed. Broader illustrated guide review remains open. No code signing certificate in the local Windows personal stores and no project licence file or package licence metadata were found. Next: obtain the owner's distribution model and signing credential.
+
+## Owner confirmed Windows candidate acceptance
+
+2026-12-09T14:50:54.898Z
+
+After confirming a clean install of Pusthakam 0.1.0 x64, the owner confirmed that the remaining Windows checks passed: sample imports, data persistence after reinstall, and the native Save As dialog. This is owner-reported acceptance. Installer signing and the software licence decision remain open.
+
+## Owner confirmed clean Windows candidate installation
+
+2026-12-09T14:48:18.014Z
+
+The owner reported a successful clean install of the Pusthakam 0.1.0 Windows x64 candidate. This records the installation walkthrough. The report did not specify five-file import replay, uninstall/reinstall persistence, or native Save As. Signing and the software licence decision remain open.
+
+## Windows release candidate packaged
+
+2026-12-09T14:36:47.862Z
+
+Windows x64 NSIS built from the current working tree. Pusthakam_0.1.0_x64-setup.exe is 10878554 bytes, SHA-256 CD9044550CC03FDE05BD7C9685B9E05C245FDC9AC4C24CBC94B5703F4009367C, Authenticode NotSigned. Verified product metadata and production app identity. All 318 frontend tests passed in 60 files. The candidate has not been installed on this PC. Next, use a clean Windows PC or VM with a disposable library for installation, five sample imports and persistence checks. Configure a signing credential and settle the software licence before distribution.
+
+## Windows release documentation and candidate build
+
+2026-12-09T14:28:59.906Z
+
+Corrected Windows installation, backup and upgrade instructions and replaced obsolete LAN pairing instructions with the shipped staff sign-in flow. Added Personal library, photo ISBN scanning and password visibility to the unreleased notes. The local unsigned production-identity candidate is building. No clean VM or Windows Sandbox and no code-signing certificates in the Windows personal stores were found. Software licence and distribution approval remain open.
+
+## Owner confirmed the updated Personal Library Preview
+
+2026-12-09T14:22:24.840Z
+
+The owner replied "works fine" after receiving the updated preview and instructions to try Show password and barcode photo scanning on the phone. Recorded as owner acceptance of the preview update. A separate live-camera walkthrough over trusted HTTPS and physical USB scanner acceptance remain open. Next milestone is Windows public distribution preparation.
+
+## Updated Personal Library Preview installer built
+
+2026-12-09T14:13:47.189Z
+
+Rebuilt the isolated Windows x64 preview (10893704 bytes, SHA-256 CC53FC3B26C056995F9E5A3FD9DEB11F6877375D5671863ABB4904B9F1C6F403, signature NotSigned). Confirmed preview installer metadata and embedded app identifier app.pusthakam.personalpreview. Focused tests and Edge smoke passed. The updated installer was not run. Next: owner updates the preview, reopens Home Test, and checks Show password and barcode photo capture on the phone at the existing /staff address.
+
+## Password and ISBN regression tests passed
+
+2026-12-09T14:10:44.436Z
+
+All 19 focused Vitest tests passed. An Edge smoke test decoded the generated ISBN both from a simulated video stream and from a local photo with secure context disabled, then opened book review after duplicate checking. Initial targeted ESLint flagged undeclared browser test globals and Buffer; targeted ESLint and OPAC JavaScript syntax check passed after fixing the declarations. Frontend production build passed. Windows preview packaging is running. Physical phone photo selection and capture remain open.
+
+## Password visibility and phone photo scanning added
+
+2026-12-09T14:07:44.824Z
+
+Owner reached the Personal library staff app on a phone over LAN HTTP. Live camera remained blocked by the browser. Added a rear-camera/photo picker in the ISBN dialog that decodes locally and retains manual entry and duplicate checking. Added default-masked Show password checkboxes to the shared staff and desktop input and the separate OPAC sign-in/change forms. Rebuilding the same isolated preview installer so it can update the installed Home Test library. Build, focused regressions and browser photo decoding are running. Next: verify the rebuilt installer and provide its path for the physical phone retest.
+
+## Installed preview staff portal verified on port 4320
+
+2026-12-09T13:50:25.636Z
+
+Owner installed the isolated preview and showed the 4318 bind conflict. Changed only the preview LAN port to 4320 using the installed UI. netstat confirmed the preview listener on 4320 and production still on 4318. A same-PC request to the Wi-Fi address /staff returned HTTP 200. Physical same-Wi-Fi phone access and camera testing over trusted HTTPS remain pending.
+
+## Personal library Windows phone-test installer built
+
+2026-12-09T13:13:16.052Z
+
+Built the unsigned current-user Windows x64 Personal Library Preview installer at src-tauri/target/release/bundle/nsis/Pusthakam Personal Library Preview_0.1.0_x64-setup.exe (10,888,256 bytes, SHA-256 332AB0FCEC271981B149E9CCD474C3FD52DD1BF6C2C9947C07CF6F08D04B3A5B). Checked installer metadata and confirmed app.pusthakam.personalpreview in the executable. The existing production installer hash is unchanged. No installation was performed. Production is listening on 4318; use port 4320 for the preview. Next: owner installs the preview, creates a disposable Personal library, enables browser staff access and opens the displayed /staff address on the same Wi-Fi. Camera checks require a configured trusted HTTPS address.
+
+## Packaging Personal library phone-test installer
+
+2026-12-09T12:59:32.369Z
+
+Owner requested an installer for physical phone testing. The existing NSIS bundles were dated 3 December and predated the Personal library changes. Started a current-user Windows x64 preview package with app identifier app.pusthakam.personalpreview, a distinct executable/install name and production installer hooks removed. It uses separate application data and is intended for disposable phone testing. Build and final package checks pending. Next: collect the bundle, verify identity, checksum and signature status, and give the owner the install and browser test paths.
+
+## Personal library feature checks passed
+
+2026-12-09T12:21:18.199Z
+
+Wish list acquisition creates its first copy and safely reuses the result after retry. My books filters by shelf, reading status and lending status, and shows dated loans due in the next seven days or overdue. Public links show selected active titles, authors and publishers and revoke immediately. The general public catalogue is disabled for Personal library to protect unselected books. The bundled camera decoder scanned a simulated EAN-13 stream in Edge, checked the ISBN and opened the review form, and released the camera. Desktop IPC passed 51 tests, the focused staff HTTP suite passed 9, and 46 focused frontend tests, targeted ESLint and the Vite production build passed. The Edge scanner smoke test also passed a repeat run with exit code 0. The first run passed and exited after its Vite process was stopped. Clean Windows and physical Android/iPhone acceptance remain pending. Physical Android/iPhone, deployed HTTPS and clean Windows installer acceptance remain pending. Next: run the physical-phone scanner and configured HTTPS share/sync checks with a disposable library.
+
+## Personal library wish list, reminders, sharing and scanning added
+
+2026-12-09T12:15:08.672Z
+
+Added wish list with transactional move into My books, seven-day return reminders, shelf/reading/lending filters, revocable public links for selected titles, and in-browser ISBN scanning with manual entry and duplicate lookup. The public page renders only title, author and publisher. ZXing is bundled locally. The initial npm install hit sandbox EACCES; the reviewed retry succeeded and reported zero vulnerabilities. An initial Windows Rust check and frontend typecheck passed before final integration. Native, frontend and browser regression checks are running. Next: collect verification, fix any regressions, and validate real phone scanning and sharing over configured HTTPS before distribution.
+
+## Desktop HTTPS sync controls implemented and locally verified
+
+2026-12-09T09:38:48.581Z
+
+Cloud sync is available in Personal library Settings for desktop administrators. It connects an empty library to a configured HTTPS staff host, queues new books durably, and transfers them on Connect and sync or Sync now. The app stores the host and device link and clears the entered password. The final Windows IPC suite passed 49 tests, all 3 focused sync tests passed under the loopback staff suite, and 12 Settings tests, typecheck and targeted ESLint passed. Hosted certificate, account sign-in and transfer remain unverified without an operator-configured Pusthakam HTTPS host. Existing collections, edits, loans and notes, background transfer, installer packaging and clean Windows acceptance remain pending. Next: run an end-to-end connection and new-book round trip against a configured HTTPS host with a disposable library before distribution.
+
+## Opt-in HTTPS desktop sync controls wired
+
+2026-12-09T09:31:36.138Z
+
+Added a desktop Personal library Cloud sync panel and an HTTPS client for the existing authenticated staff gateway. Connect links an empty device, remembers only the host and device identity, and pulls new-book changes; Sync now uploads queued books and downloads pages using fresh host credentials. HTTPS origins are validated, redirects disabled, passwords are not persisted, and each applied page commits its cursor atomically. Initial Rust dependency and compilation checks progressed on Windows; all-target offline metadata was missing an Android-only crate. An initial frontend typecheck caught an undefined-status narrowing issue, corrected before the rerun. Targeted Settings tests, final native checks and frontend checks are in progress. A configured HTTPS host, real certificate acceptance, existing-library upload and other entity synchronization remain pending.
+
+## New-book sync backend verified on linked devices
+
+2026-12-09T09:02:55.956Z
+
+Verified persistent new-book sync through the production commands. An authoritative host and two separate replica databases converged after a duplicate upload; applying a broken feed page rolled back the whole page, acknowledging the original operation cleared its outbox entry, and revocation rejected later requests. All 48 desktop IPC tests and both focused loopback staff HTTP sync tests passed. This backend slice syncs newly added books and the first-copy price. Initial transfer of existing collections, other entities and edits, automatic HTTPS transport, Settings controls and hosted acceptance are pending. Next: implement the authenticated HTTPS client and Settings workflow without exposing a control before transport is working.
+
+## Authenticated new-book sync backend implemented
+
+2026-12-09T09:01:04.860Z
+
+Added opt-in Personal library device links bound to authenticated staff accounts, link revocation, a durable transactional outbox for new books, authoritative replay receipts, and an ordered pull feed with atomic replica apply. The synchronized fields are title, first author, publisher, ISBN and first-copy price. This is a backend slice with no automatic HTTPS transport or Settings controls. An initial build caught an unsupported usize SQL parameter, corrected to i64. Desktop and loopback staff HTTP tests are running for multiple databases, retry, rollback, cursor progress and revocation. Next: collect the results, then wire authenticated transport and device setup UI before exposing sync.
+
+## Cloud sync replay and loan conflict trial verified
+
+2026-12-09T08:54:45.583Z
+
+The local two-device protocol trial passed over desktop IPC and loopback staff HTTP. A queued Arabic title survived reopening the device store. The authoritative transaction created one book and copy after a simulated lost acknowledgement and retry, and rejected reuse of the same operation key with a different payload. The first of two prepared loans took effect; the server rejected the second and that device retained the conflicting entry. This verifies the test protocol and existing loan guard, with production cloud sync still pending. Next: implement authenticated device linking, production transactional outbox and receipt storage, and a versioned pull feed. No hosted endpoint or real device account is configured.
+
+## Cloud sync replay and loan conflict trial added
+
+2026-12-09T08:54:19.808Z
+
+Added a local two-device protocol trial to the existing IPC integration harness. It reopens a queued book after device restart, uses one authoritative transaction for the book, physical copy and replay receipt, checks retries, and submits two prepared loans for the same copy through real circulation commands. Desktop and loopback staff HTTP verification are pending. No production sync endpoint, cloud account, hosted deployment or user data transfer is configured. Next: collect both test results, then implement the authenticated linking and durable outbox contract before exposing sync in the app. See [the plan](PERSONAL_LIBRARY_PLAN.md).
+
+## Borrower display, personal Excel and private reading verified
+
+2026-12-09T08:34:03.110Z
+
+Book detail shows the current borrower and due date to users with circulation permission, and clears the borrower after return. My books exports selected titles in the matching five-column import layout. The workbook reopened in the importer with Japanese, Arabic and accented Latin text and paid, zero and blank prices. My reading saves status and notes separately from lending; the catalogue-only viewer was denied notes and borrower data. Final desktop IPC passed 46 tests, focused staff HTTP passed 4, and frontend passed 17 plus typecheck and targeted ESLint. Remaining release work includes wish list, reminders, catalogue filters, cloud sync, public sharing, phone scanning, clean Windows and device acceptance, and release signing. Next: implement wish-list promotion to a physical copy within a single transaction. A clean Windows acceptance environment is still required.
+
+## Personal book metadata verification in progress
+
+2026-12-09T08:32:20.193Z
+
+The final app frontend passed 17 export and shell tests, typecheck and targeted ESLint. The first native attempt combined an older binary with newer assertions, and the next compile caught a missing Rust macro qualifier. The qualifier is fixed and the final native/HTTP run is in progress. A release preflight confirmed that the production installation is present and Windows Sandbox, Hyper-V, VirtualBox and VMware commands are unavailable here. Clean installer and physical hardware acceptance remain pending.
+
+## Personal book page and Excel export extended
+
+2026-12-09T08:28:25.233Z
+
+The book page now displays the current borrower and optional due date per copy to staff with circulation permission. My books offers the matching Personal library Excel layout for selected titles. A new My reading section stores reading status and private notes separately from lending and export data. The first 16 frontend tests and typecheck passed before the reading changes. Native borrower and mixed-language export checks and final reading verification are pending. Next: collect the desktop and browser checks, then finish the remaining Personal library and release gates.
+
+## Loan upgrade regression and final frontend checks passed
+
+2026-12-09T08:21:40.687Z
+
+Rust upgrade regression preserved open and closed dated loans and their fine terms. The final frontend typecheck and changed-file ESLint passed. Personal library remains in progress. Next: show the current borrower on the book page, followed by personal Excel export, reading features and connected workflows.
+
+## Optional personal lending passes desktop and browser checks
+
+2026-12-09T08:21:17.401Z
+
+Personal library can lend the selected copy with a specific return date or no date. Undated loans remain visible in current loans and member history, can be returned, and are excluded from overdue and fine calculations. The personal lending flow records no fine terms. Desktop IPC passed all 45 tests; loopback staff HTTP passed all 3 focused Personal library tests; 27 frontend tests passed. An in-memory v31 to v32 upgrade preserved dated loans and links to renewals and fine terms with no foreign key violations. The full Personal library release is still in progress. Next: show the current borrower directly on the book page, then finish personal Excel export, reading features and connected workflows. Installed-app and physical phone verification are pending.
+
+## Optional return dates in Personal library
+
+2026-12-09T08:18:21.825Z
+
+Added a nullable loan due date migration, an optional personal return date on the book-to-lending path, and null-safe handling in open loans, member history, reports, fines, renewals and OPAC. Dated institutional confirmation stays policy-based. The first 26 frontend tests and typecheck passed. Added exact payload regression for lending without a date; final frontend and native IPC checks are running. Next: verify the loan migration and personal lend/return end to end before extending the remaining release workflows.
+
+## Global catalogue scope confirmed
+
+2026-12-09T08:10:22.517Z
+
+Owner confirmed Personal library is for global use. The plan now requires mixed-language catalogue data, Unicode import and export, and library-configured currency. The focused frontend suite passed six tests, including exact title preservation without ISBN for English, French, Malayalam, Japanese and Arabic. Mixed-language XLSX round-trip and installed-app acceptance remain pending. Next implementation step remains optional due dates across circulation, fines, reports and member history.
+
+## Personal library catalogue and template checks passed
+
+2026-12-09T07:39:54.574Z
+
+Native and loopback staff HTTP tests both passed for title and first-copy creation, invalid-price rollback, and XLSX template permissions and headings. The template parser check preserved Malayalam, a paid price and a blank price, creating one copy per row. Final frontend typecheck, changed-file ESLint and the 32-test navigation/circulation rerun passed. The implementation batch remains open. Next: design and implement optional due dates across circulation, fines, reports and member history while retaining dated historical loans. Personal Excel export workflow, reading features, cloud sync, sharing, camera scanning and installed-app acceptance remain pending.
+
+## Personal library Excel template and copy actions wired
+
+2026-12-09T07:38:23.861Z
+
+Personal Import books now opens on XLSX and can download the five-column template. The template columns are recognized and each book row yields a physical copy even when the price is blank. Book details link an available or loaned copy to the corresponding existing circulation form. Date-free lending, borrower details on the book page, personal export presentation, reading and wish-list features, cloud sync, public sharing, phone scanning and installed acceptance remain open. Next: collect the template IPC and final frontend checks, then implement the no-due-date data path.
+
+## Personal library first-copy transaction implemented
+
+2026-12-09T07:32:29.255Z
+
+Add a book now submits optional shelf and price with the title. The Rust catalogue command creates the initial copy and assigns its accession number within the same transaction as the book, using existing catalogue permission checks. A native IPC regression covers invalid-price rollback and saved copy values. Two focused frontend tests and targeted ESLint passed. Native IPC and final typecheck were running at this checkpoint. Next: collect those checks, then implement personal lending and the Excel template flow. Reading features, connected features and installed acceptance remain pending.
+
+## Personal library landing and entry forms implemented
+
+2026-12-09T07:29:15.887Z
+
+Personal libraries open My books and show Family & friends and Borrowed books in navigation. The personal add-book form supports title-only entry, optional author and publisher, ISBN autofill and existing duplicate review. Add a person uses the existing member save path with generated internal number and the Reader category when available. The add-book action currently creates a catalogue record; creating its first physical copy atomically is the next implementation step. Book-page lending, no-date loans, XLSX round trip, reading features, cloud sync, public sharing, camera scanning and installed-app acceptance are still pending. Seven focused frontend files passed all 64 tests; typecheck and changed-file ESLint passed.
+
+## Personal library setup implemented
+
+2026-12-09T07:22:37.386Z
+
+Setup and Settings now display Personal library with the approved setup description. Personal setup skips loan rules in both directions, seeds the existing private profile defaults and submits zero fines. The stored private profile code stays compatible. Two focused Vitest files passed all 22 tests. The first typecheck was still running at this checkpoint. Existing loans require a due date in SQLite. Next: wire the personal landing and navigation from the saved profile, then implement the simplified book and lending paths. Connected features and installed acceptance are pending.
+
+## Personal library scope expanded to connected features
+
+2026-12-09T07:20:17.864Z
+
+Owner added cloud sync, public catalogue sharing and phone camera scanning to the same Personal library release batch. Planning defaults are opt-in authenticated cloud sync, owner-controlled read-only sharing and browser-based ISBN scanning. Existing internet portal is a reuse candidate. Next: audit the server and local data contracts, then specify sync identity, change tracking, conflict handling and hosting before implementation. App and hosted acceptance remain pending. See [the plan](PERSONAL_LIBRARY_PLAN.md).
+
+## Personal library consolidated release plan
+
+2026-12-09T07:17:56.349Z
+
+Owner directed one implementation batch and release. The plan combines personal setup, simplified catalogue and lending, XLSX round trip, shelf location, duplicate review, ISBN autofill, reading status, private notes, wish list and local reminders. Next: audit existing setup, catalogue, XLSX and lending entry points against the plan before implementing the combined change. Application implementation and acceptance are pending. Windows public distribution preparation remains the release milestone. See [the plan](PERSONAL_LIBRARY_PLAN.md).
+
+## Additional Personal library features researched
+
+2026-12-09T07:16:30.369Z
+
+Compared Handy Library, LibraryThing and StoryGraph. Recommend optional shelf location, duplicate review and Excel export alongside the proposed release core. Treat ISBN autofill, reading status, private notes, wish lists and reminders as follow-up candidates. Confirm the first-release scope and check which existing catalogue, import and lending workflows can serve it. Application verification is pending implementation.
+
+Handy Library documents shelf and location sorting, wishlist, scanning and Excel export (https://play.google.com/store/apps/details?id=com.handylibrary.main). LibraryThing documents collections and tags (https://www.librarything.com/tour/7). StoryGraph documents reading journals and ownership filters (https://thestorygraph.com/).
+
+For duplicate review, preserve deliberate extra copies and different editions. Match ISBN first and use title plus author for possible matches when ISBN is missing. An optional shelf location applies to each physical copy. Excel export lets owners reopen or share their inventory. Existing catalogue code has Fill from ISBN; reuse is a candidate, with manual entry available offline. Keep wish-list titles separate from owned stock, and keep reading status independent of lending status.
+
+## Personal library release scope research
+
+2026-12-09T07:14:35.826Z
+
+Reviewed official BookBuddy, LibraryThing, Libib and CLZ Books documentation and inspected Pusthakam setup profiles, import specification and copy price schema. Draft scope for owner review: plain-language personal setup, My books, Family & friends, lending and returns, and a downloadable Excel template with preview. Next for this proposal: confirm release scope and audit title-only imports and loans without a due date against existing validation. Windows public distribution preparation remains the recorded product milestone. Application verification was outside this research pass.
+
+- [BookBuddy](https://www.kimicoapps.com/bookbuddy) documents barcode entry and borrowed/lent tracking. [LibraryThing](https://www.librarything.com/import_export.php) documents spreadsheet import and Excel export.
+
+- [Libib](https://www.libib.com/pricing) offers collection import/export and reserves full lending and holds management for Pro. [CLZ Books](https://clz.com/books/mobile) offers barcode entry, shelf location, purchase price/date and multiple collections.
+
+- Proposed first release: Personal library setup with “For your own books or a collection you share with family and friends.” Start at My books. Let users add a book with its title, search their collection, add a person by name and lend or mark a book returned from its page. Show who has each book. Keep fines and formal member categories out of everyday personal workflows. Keep local backup accessible.
+
+- Excel template: Serial No., Book title, Author, Publisher, Price paid. Book title is required. Serial No. is a row number. Paste existing rows into the template, upload the saved XLSX, preview valid rows and row errors, and confirm the import. Check repeated uploads and intentional duplicate copies. Optional shelf location and reuse of ISBN lookup can follow the core acceptance checks. Defer reading logs, wish lists, cloud sync and online sharing.
+
+- Reuse candidates: existing private setup profile, catalogue and copy price, member and circulation services, staged XLSX import. Audit required fields, internal identifiers and due-date rules before promising a simpler workflow. Smoke test offline setup, Malayalam titles, blank optional fields, Excel import, lending and return, restart persistence, and ordinary school/public setup before packaging.
+
 ## Completed ten Pusthakam design style sets
 
 2026-12-09T01:46:43.312Z

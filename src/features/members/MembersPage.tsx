@@ -3,6 +3,7 @@ import { lazy, Suspense, useDeferredValue, useState, type FormEvent } from "reac
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { PageHeader } from "@/components/PageHeader";
+import { usePersonalLibrary } from "@/app/nav";
 import { Pager } from "@/components/Pager";
 import { Button } from "@/components/ui/Button";
 import { SelectField, TextField } from "@/components/ui/Field";
@@ -24,6 +25,11 @@ function MemberForm({ member, categories, onClose }: {
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const personal = usePersonalLibrary();
+  const simple = personal && !member;
+  const [personalNumber] = useState(() => simple
+    ? `P-${Array.from(crypto.getRandomValues(new Uint32Array(4)), (part) => part.toString(16).padStart(8, "0")).join("")}`
+    : "");
   const client = useQueryClient();
   const save = useMutation({
     mutationFn: membersApi.save,
@@ -33,14 +39,16 @@ function MemberForm({ member, categories, onClose }: {
     },
   });
   const choices = categories.filter((category) => !category.archived || category.id === member?.categoryId);
+  const personalCategory = choices.find((category) => category.name === "Reader") ?? choices[0];
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (simple && !personalCategory) return;
     const form = new FormData(event.currentTarget);
     const input: MemberInput = {
       id: member?.id ?? null,
-      memberNumber: String(form.get("number") ?? ""),
+      memberNumber: simple ? personalNumber : String(form.get("number") ?? ""),
       name: String(form.get("name") ?? ""),
-      categoryId: Number(form.get("category")),
+      categoryId: personalCategory && simple ? personalCategory.id : Number(form.get("category")),
       email: String(form.get("email") ?? "") || null,
       phone: String(form.get("phone") ?? "") || null,
       expiresOn: String(form.get("expiry") ?? "") || null,
@@ -53,36 +61,38 @@ function MemberForm({ member, categories, onClose }: {
   }
 
   return (
-    <Modal title={member ? t("Edit member") : t("Register member")} onClose={save.isPending ? () => {} : onClose}>
+    <Modal title={t(member ? "Edit member" : simple ? "Add a person" : "Register member")} onClose={save.isPending ? () => {} : onClose}>
       <form onSubmit={submit} className="space-y-4">
         <fieldset disabled={save.isPending} className="space-y-4">
           <TextField label={t("Name")} name="name" defaultValue={member?.name} maxLength={160} required />
-          <TextField label={t("Member number")} name="number" defaultValue={member?.memberNumber} maxLength={64} required />
-          <SelectField label={t("Category")} name="category" defaultValue={member?.categoryId ?? ""} required>
-            <option value="" disabled>{t("Choose a category")}</option>
-            {choices.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-          </SelectField>
-          <div className="grid grid-cols-2 gap-3">
-            <TextField label={t("Email")} name="email" type="email" defaultValue={member?.email ?? ""} maxLength={254} />
-            <TextField label={t("Phone")} name="phone" type="tel" defaultValue={member?.phone ?? ""} maxLength={40} />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <TextField label={t("Start date")} name="joinedOn" type="date" defaultValue={member?.joinedOn ?? ""} />
-            <TextField label={t("Expiry date")} name="expiry" type="date" defaultValue={member?.expiresOn}
-              required={!!member} hint={member ? undefined : t("Leave blank to use the category’s membership period.")} />
-          </div>
-          <TextField label={t("Department / Class")} name="department" defaultValue={member?.department ?? ""} maxLength={120} />
-          <TextField label={t("Address")} name="address" defaultValue={member?.address ?? ""} maxLength={500} />
-          <div className="space-y-1">
-            <label htmlFor="member-notes" className="block text-[13px] font-medium">{t("Internal librarian notes")}</label>
-            <textarea id="member-notes" name="notes" rows={2} maxLength={2000} defaultValue={member?.notes ?? ""}
-              className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[13px]" />
-          </div>
+          {!simple && <>
+            <TextField label={t("Member number")} name="number" defaultValue={member?.memberNumber} maxLength={64} required />
+            <SelectField label={t("Category")} name="category" defaultValue={member?.categoryId ?? ""} required>
+              <option value="" disabled>{t("Choose a category")}</option>
+              {choices.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+            </SelectField>
+            <div className="grid grid-cols-2 gap-3">
+              <TextField label={t("Email")} name="email" type="email" defaultValue={member?.email ?? ""} maxLength={254} />
+              <TextField label={t("Phone")} name="phone" type="tel" defaultValue={member?.phone ?? ""} maxLength={40} />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <TextField label={t("Start date")} name="joinedOn" type="date" defaultValue={member?.joinedOn ?? ""} />
+              <TextField label={t("Expiry date")} name="expiry" type="date" defaultValue={member?.expiresOn}
+                required={!!member} hint={member ? undefined : t("Leave blank to use the category’s membership period.")} />
+            </div>
+            <TextField label={t("Department / Class")} name="department" defaultValue={member?.department ?? ""} maxLength={120} />
+            <TextField label={t("Address")} name="address" defaultValue={member?.address ?? ""} maxLength={500} />
+            <div className="space-y-1">
+              <label htmlFor="member-notes" className="block text-[13px] font-medium">{t("Internal librarian notes")}</label>
+              <textarea id="member-notes" name="notes" rows={2} maxLength={2000} defaultValue={member?.notes ?? ""}
+                className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[13px]" />
+            </div>
+          </>}
         </fieldset>
         {save.error && <p role="alert" className="text-danger">{toApiError(save.error).message}</p>}
         <div className="flex justify-end gap-2">
           <Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>{t("Cancel")}</Button>
-          <Button type="submit" disabled={save.isPending}>{save.isPending ? t("Saving…") : t("Save member")}</Button>
+          <Button type="submit" disabled={save.isPending || (simple && choices.length === 0)}>{t(save.isPending ? "Saving…" : simple ? "Save person" : "Save member")}</Button>
         </div>
       </form>
     </Modal>
@@ -90,6 +100,7 @@ function MemberForm({ member, categories, onClose }: {
 }
 
 export function MembersPage() {
+  const personal = usePersonalLibrary();
   const { t } = useTranslation();
   const { session } = useSession();
   const canRead = can(session, "members.read");
@@ -124,7 +135,7 @@ export function MembersPage() {
   const hasCategory = categories.some((category) => !category.archived);
   return (
     <div className="mx-auto max-w-[1100px] space-y-4 p-6">
-      <PageHeader title={t("Members")} />
+      <PageHeader title={t(personal ? "Family & friends" : "Members")} />
       <div className="staff-member-toolbar flex items-end gap-3">
         <TextField label={t("Search members")} type="search" placeholder={t("Name or member number")} value={filter.search}
           onChange={(event) => setFilter({ ...filter, search: event.target.value, page: 1 })} />
@@ -135,7 +146,7 @@ export function MembersPage() {
         </SelectField>
         {canEdit && <div className="ml-auto flex gap-2">
           <Button disabled={!hasCategory} onClick={() => setImportOpen(true)}>{t("Import Koha patrons")}</Button>
-          <Button disabled={!hasCategory} onClick={() => setForm({})}>{t("Register member")}</Button>
+          <Button disabled={!hasCategory} onClick={() => setForm({})}>{t(personal ? "Add a person" : "Register member")}</Button>
         </div>}
       </div>
       {canEdit && config.isError && <p role="alert" className="text-danger">{toApiError(config.error).message}</p>}

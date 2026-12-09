@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { SessionContext } from "@/lib/session";
+import { LibraryProfileContext } from "@/app/nav";
 import { circulationApi } from "@/lib/api";
 import { CirculationPage } from "./CirculationPage";
 
@@ -41,7 +42,7 @@ afterEach(() => {
   vi.mocked(invoke).mockReset();
 });
 
-function renderCirculation(admin = false, catalogue = false) {
+function renderCirculation(admin = false, catalogue = false, personal = false) {
   vi.stubGlobal("__TAURI_INTERNALS__", {});
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -49,11 +50,34 @@ function renderCirculation(admin = false, catalogue = false) {
         session: { userId: 1, username: "clerk", displayName: "Clerk", role: "circulation", permissions: ["circulation.issue", "members.read", ...(catalogue ? ["catalogue.read"] : []), ...(admin ? ["admin.settings"] : [])] },
         signOut: async () => {},
       }}>
-        <MemoryRouter><CirculationPage /></MemoryRouter>
+        <LibraryProfileContext.Provider value={personal ? "private" : null}>
+          <MemoryRouter initialEntries={personal ? ["/circulation?view=issue&book=COPY-1"] : ["/"]}>
+            <CirculationPage />
+          </MemoryRouter>
+        </LibraryProfileContext.Provider>
       </SessionContext.Provider>
     </QueryClientProvider>,
   );
 }
+
+it("carries the selected book and blank return date into personal loan confirmation", async () => {
+  vi.mocked(invoke).mockResolvedValueOnce({
+    memberId: 2, itemId: 4, memberName: "Amal", title: "العصفور", dueOn: null,
+  }).mockResolvedValueOnce(undefined);
+  renderCirculation(false, false, true);
+  const user = userEvent.setup();
+  expect(screen.getByLabelText("Book barcode or accession number")).toHaveValue("COPY-1");
+  expect(screen.getByLabelText("Return date (optional)")).toHaveValue("");
+  await user.type(screen.getByLabelText("Member number"), "FRIEND-1");
+  await user.click(screen.getByRole("button", { name: "Review loan" }));
+  const dialog = within(await screen.findByRole("dialog", { name: "Review lending" }));
+  expect(dialog.getByText("No return date")).toBeInTheDocument();
+  await user.click(dialog.getByRole("button", { name: "Lend this copy" }));
+  expect(await screen.findByText("Lent العصفور.")).toBeInTheDocument();
+  expect(invoke).toHaveBeenLastCalledWith("circulation_issue", {
+    memberNumber: "FRIEND-1", barcode: "COPY-1", memberId: 2, itemId: 4, dueOn: null, personal: { dueOn: null },
+  });
+});
 
 it("renews using the unchanged barcode and confirmation payload", async () => {
   const preview = { loanId: 17, memberName: "Members", title: "Catalogue", previousDueOn: "2026-11-20", dueOn: "2026-11-27" };

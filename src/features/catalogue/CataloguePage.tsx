@@ -6,11 +6,13 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CallNumberLabel } from "@/components/CallNumberLabel";
 import { PageHeader } from "@/components/PageHeader";
+import { usePersonalLibrary } from "@/app/nav";
 import { Pager } from "@/components/Pager";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Panel } from "@/components/ui/Panel";
 import { Modal } from "@/components/ui/Modal";
+import { SelectField } from "@/components/ui/Field";
 import { ApiError, catalogueApi, toApiError } from "@/lib/api";
 import { catalogueScopeKinds, type SearchQuery } from "@/lib/api/types";
 import { announce } from "@/lib/announcer";
@@ -18,6 +20,9 @@ import { can, useSession } from "@/lib/session";
 import { ExportDialog } from "./ExportDialog";
 import { ImportDialog } from "./ImportDialog";
 import { RecordFormDialog } from "./RecordFormDialog";
+import { PersonalReminders } from "./PersonalReminders";
+import { ShareBooksDialog } from "./ShareBooksDialog";
+import { ScanIsbnDialog } from "./ScanIsbnDialog";
 import { useConfig } from "./shared";
 
 const PAGE_SIZE = 25;
@@ -27,6 +32,7 @@ const SCOPE_LABELS = {
 };
 
 export function CataloguePage() {
+  const personal = usePersonalLibrary();
   const { t } = useTranslation();
   const { session } = useSession();
   const canWrite = can(session, "catalogue.write");
@@ -47,11 +53,14 @@ export function CataloguePage() {
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [includeArchived, setIncludeArchived] = useState(false);
   const [sort, setSort] = useState<NonNullable<SearchQuery["sort"]>>("relevance");
+  const [personalFilters, setPersonalFilters] = useState<NonNullable<SearchQuery["personal"]>>({});
   const [page, setPage] = useState(1);
   const [searchRun, setSearchRun] = useState(0);
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState<{ isbn?: string } | null>(null);
+  const [scanning, setScanning] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [importing, setImporting] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [selected, setSelected] = useState<number[]>([]);
   const [confirmArchive, setConfirmArchive] = useState<{ id: number; title: string }[] | null>(null);
   const client = useQueryClient();
@@ -64,10 +73,12 @@ export function CataloguePage() {
     },
   });
 
-  useEffect(() => setPage(1), [debounced, collectionId, onlyAvailable, includeArchived, sort, scopeKind, scopeId]);
+  useEffect(() => setPage(1), [debounced, collectionId, onlyAvailable, includeArchived, sort, scopeKind, scopeId, personalFilters]);
 
   const query: SearchQuery = { text: debounced, collectionId, onlyAvailable, includeArchived, sort, page, pageSize: PAGE_SIZE,
-    ...(scope ? { scope } : {}) };
+    ...(scope ? { scope } : {}),
+    ...(personal ? { personal: { ...personalFilters, readingStatus: canWrite ? personalFilters.readingStatus : undefined } } : {}),
+  };
   const result = useQuery({
     queryKey: ["catalogue", "search", query, searchRun],
     queryFn: () => catalogueApi.search(query),
@@ -87,16 +98,20 @@ export function CataloguePage() {
   return (
     <div className="mx-auto max-w-[1100px] space-y-5 p-6">
       <PageHeader
-        title={t("Catalogue")}
+        title={t(personal ? "My books" : "Catalogue")}
         description={t("Search every title, author, subject, ISBN, accession number or barcode.")}
         actions={(
           <>
             <Button disabled={selected.length === 0} onClick={() => setExporting(true)}>{t("Export selected ({count})", { count: selected.length })}</Button>
-            {canWrite && <Button onClick={() => setImporting(true)}>{t("Import")}</Button>}
-            {canWrite && <Button variant="primary" onClick={() => setAdding(true)}>{t("Add record")}</Button>}
+            {personal && can(session, "admin.settings") && <Button onClick={() => setSharing(true)}>Share books</Button>}
+            {canWrite && <Button onClick={() => setImporting(true)}>{t(personal ? "Import books" : "Import")}</Button>}
+            {personal && canWrite && <Button onClick={() => setScanning(true)}>Scan ISBN</Button>}
+            {canWrite && <Button variant="primary" onClick={() => setAdding({})}>{t(personal ? "Add a book" : "Add record")}</Button>}
           </>
         )}
       />
+
+      {personal && can(session, "circulation.issue") && <PersonalReminders />}
 
       {scope && <div className="flex flex-wrap items-center gap-3 text-sm">
         <p className="min-w-0 break-words"><strong>{t(SCOPE_LABELS[scope.kind])}</strong> · {scopeName}</p>
@@ -149,8 +164,33 @@ export function CataloguePage() {
             {t("Include archived")}</label>
         </div>
 
+        {personal && <div className="grid gap-3 px-4 pb-3 sm:grid-cols-3">
+          <SelectField label="Shelf" value={personalFilters.shelfId ?? ""}
+            onChange={(event) => setPersonalFilters((old) => ({ ...old, shelfId: Number(event.target.value) || null }))}>
+            <option value="">All shelves</option>
+            {(config.data?.shelves ?? []).filter((shelf) => !shelf.archived).map((shelf) => (
+              <option key={shelf.id} value={shelf.id}>
+                {[config.data?.locations.find((location) => location.id === shelf.locationId)?.name, shelf.code].filter(Boolean).join(" · ")}
+              </option>
+            ))}
+          </SelectField>
+          {canWrite && <SelectField label="Reading status" value={personalFilters.readingStatus ?? ""}
+            onChange={(event) => setPersonalFilters((old) => ({ ...old, readingStatus: (event.target.value || null) as typeof old.readingStatus }))}>
+            <option value="">All reading statuses</option>
+            <option value="to_read">To read</option>
+            <option value="reading">Reading</option>
+            <option value="finished">Finished</option>
+          </SelectField>}
+          <SelectField label="Lending status" value={personalFilters.lendingStatus ?? ""}
+            onChange={(event) => setPersonalFilters((old) => ({ ...old, lendingStatus: (event.target.value || null) as typeof old.lendingStatus }))}>
+            <option value="">All lending statuses</option>
+            <option value="available">Available</option>
+            <option value="on_loan">Lent out</option>
+          </SelectField>
+        </div>}
+
         {!scope && <SavedSearches key={session.userId} userId={session.userId}
-          filter={{ text, collectionId, onlyAvailable, includeArchived, sort }}
+          filter={{ text, collectionId, onlyAvailable, includeArchived, sort, personal: query.personal }}
           onApply={(filter) => {
             setText(filter.text ?? "");
             setDebounced(filter.text ?? "");
@@ -158,6 +198,7 @@ export function CataloguePage() {
             setOnlyAvailable(filter.onlyAvailable ?? false);
             setIncludeArchived(filter.includeArchived ?? false);
             setSort(filter.sort ?? "relevance");
+            setPersonalFilters(filter.personal ?? {});
             setPage(1);
             setSearchRun((run) => run + 1);
           }} />}
@@ -237,6 +278,7 @@ export function CataloguePage() {
 
       {exporting && <ExportDialog ids={selected} onClose={() => setExporting(false)} />}
       {importing && <ImportDialog onClose={() => setImporting(false)} />}
+      {sharing && <ShareBooksDialog ids={selected} onClose={() => setSharing(false)} />}
       {canWrite && confirmArchive && (
         <Modal title={t("Archive selected catalogue records")} onClose={() => { if (!archive.isPending) setConfirmArchive(null); }}
           footer={<>
@@ -249,7 +291,8 @@ export function CataloguePage() {
           {archive.isError && <p role="alert" className="text-danger">{toApiError(archive.error).message}</p>}
         </Modal>
       )}
-      {adding && <RecordFormDialog onClose={() => setAdding(false)} onSaved={(id) => navigate(`/catalogue/${id}`)} />}
+      {adding && <RecordFormDialog initialIsbn={adding.isbn} onClose={() => setAdding(null)} onSaved={(id) => navigate(`/catalogue/${id}`)} />}
+      {scanning && <ScanIsbnDialog onClose={() => setScanning(false)} onAdd={(isbn) => { setScanning(false); setAdding({ isbn }); }} />}
     </div>
   );
 }

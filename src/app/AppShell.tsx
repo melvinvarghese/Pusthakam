@@ -6,7 +6,7 @@ import { configApi } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { Menu, Search } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
-import { useVisibleNavGroups } from "./nav";
+import { LibraryProfileContext, useVisibleNavGroups } from "./nav";
 import { BrandMark } from "@/components/BrandMark";
 import { CommandPalette } from "@/components/CommandPalette";
 import { OnlineToolsMenu } from "@/components/OnlineToolsMenu";
@@ -104,7 +104,7 @@ export function AppShell() {
   }, []);
 
   return (
-    <>
+    <LibraryProfileContext.Provider value={config.data?.library?.profile ?? null}>
     <div className="staff-shell grid h-full grid-cols-[232px_minmax(0,1fr)] grid-rows-[56px_minmax(0,1fr)]">
       <a
         href="#main"
@@ -157,6 +157,6 @@ export function AppShell() {
       <p className="text-sm text-muted">{session.displayName} · {t(session.role)}</p>
       <NavRail mobile libraryName={config.data?.library?.name} onNavigate={closeMobileMenu} />
     </Modal>}
-    </>
+    </LibraryProfileContext.Provider>
   );
 }

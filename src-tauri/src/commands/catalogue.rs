@@ -4,7 +4,8 @@
 use crate::error::AppResult;
 use crate::services::catalogue::{
     self, AccessionFormat, Copy, CopyBatchInput, CopyPage, CopyQuery, CopyUpdateInput,
-    DuplicateHit, DuplicateProbe, RecordDetail, RecordInput, SearchQuery, SearchResult,
+    DuplicateHit, DuplicateProbe, PersonalCopyInput, PersonalReading, RecordDetail, RecordInput,
+    SearchQuery, SearchResult,
 };
 use crate::services::reservations;
 use crate::state::AppState;
@@ -33,7 +34,10 @@ pub fn catalogue_set_cover(
 crate::shared_command! {
 
 pub fn catalogue_search(state: State<'_, AppState>, query: SearchQuery) -> AppResult<SearchResult> {
-    state.require("catalogue.read")?;
+    let actor = state.require("catalogue.read")?;
+    if query.personal.as_ref().is_some_and(|filter| filter.reading_status.is_some()) {
+        actor.require("catalogue.write")?;
+    }
     let mut conn = state.conn()?;
     reservations::refresh(&mut conn)?;
     catalogue::search(&conn, &query)
@@ -43,21 +47,51 @@ pub fn catalogue_search(state: State<'_, AppState>, query: SearchQuery) -> AppRe
 crate::shared_command! {
 
 pub fn catalogue_get_record(state: State<'_, AppState>, id: i64) -> AppResult<RecordDetail> {
-    state.require("catalogue.read")?;
+    let actor = state.require("catalogue.read")?;
     let mut conn = state.conn()?;
     reservations::refresh(&mut conn)?;
-    catalogue::get_record(&conn, id)
+    let mut record = catalogue::get_record(&conn, id)?;
+    if actor.can("circulation.issue") {
+        record.current_borrowers = catalogue::current_personal_borrowers(&conn, id)?;
+    }
+    if actor.can("catalogue.write") {
+        record.personal_reading = catalogue::personal_reading(&conn, id)?;
+    }
+    Ok(record)
 }
 }
 
 crate::shared_command! {
 
-pub fn catalogue_save_record(state: State<'_, AppState>, input: RecordInput) -> AppResult<i64> {
+pub fn catalogue_save_personal_reading(
+    state: State<'_, AppState>,
+    id: i64,
+    reading: PersonalReading,
+) -> AppResult<()> {
+    state.require("catalogue.write")?;
+    state.with_conn(|conn| catalogue::save_personal_reading(conn, id, &reading))
+}
+}
+
+crate::shared_command! {
+
+pub fn catalogue_save_record(
+    state: State<'_, AppState>,
+    input: RecordInput,
+    personal_copy: Option<PersonalCopyInput>,
+) -> AppResult<i64> {
     let who = state.require("catalogue.write")?;
+    if personal_copy.is_some() && input.id.is_some() {
+        return Err(crate::error::AppError::Validation("Add a copy from the existing book instead.".into()));
+    }
     // One transaction so the record, its people, subjects and search entry are saved together or not at all.
     let mut conn = state.conn()?;
     let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
     let id = catalogue::save_record(&tx, Some(&who), &input)?;
+    if let Some(copy) = personal_copy {
+        catalogue::add_first_personal_copy(&tx, &who, id, &copy)?;
+        crate::services::personal_sync::record_new_book(&tx, id, &input, &copy)?;
+    }
     tx.commit()?;
     Ok(id)
 }

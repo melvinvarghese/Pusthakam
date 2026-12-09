@@ -24,6 +24,17 @@ function renderApp(path = "/", qc = new QueryClient({ defaultOptions: { queries:
 }
 
 describe("AppShell", () => {
+  it("lands on My books and uses personal library labels for the saved private profile", async () => {
+    const client = new QueryClient();
+    client.setQueryData(["config"], { library: { name: "Our books", profile: "private" }, collections: [] });
+    renderApp("/", client);
+    expect(await screen.findByRole("heading", { name: "My books" })).toBeInTheDocument();
+    const rail = within(screen.getByRole("navigation", { name: "Primary" }));
+    expect(rail.getByRole("link", { name: "My books" })).toHaveAttribute("aria-current", "page");
+    expect(rail.getByRole("link", { name: "Family & friends" })).toBeInTheDocument();
+    expect(rail.getByRole("link", { name: "Borrowed books" })).toBeInTheDocument();
+  });
+
   it("hides optional modules throughout navigation when disabled", async () => {
     const client = new QueryClient();
     client.setQueryData(["module-visibility", "/acquisitions"], false);

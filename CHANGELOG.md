@@ -8,6 +8,9 @@
 - Existing libraries now open across Windows, macOS and Linux builds when migration files differ only in LF/CRLF line endings. Historical checksums remain unchanged, and actual SQL changes are still rejected.
 
 ### Added
+- Personal libraries have My books, Family & friends, Borrowed books and a Wish list, with an Excel template for adding an existing collection.
+- Scan ISBN can read a barcode photo on a phone over local Wi-Fi. A live camera view requires HTTPS in the browser.
+- Password fields have a visibility checkbox and start masked.
 - Membership renewal with a selected end date, optional photo on printed member cards, a staff-contact Forgot password popup in OPAC, and persistent admin dashboard notifications for new OPAC holds.
 - Other library type in setup and Library Settings, with editable general borrowing defaults.
 - Library-wide online ISBN cover lookup switch in Library Settings, shared by desktop, browser staff and OPAC; saved covers and manual uploads remain available when disabled.

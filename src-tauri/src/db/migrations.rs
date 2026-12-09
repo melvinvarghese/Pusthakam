@@ -171,6 +171,36 @@ pub const MIGRATIONS: &[Migration] = &[
         name: "opac_acquisition_requests",
         sql: include_str!("../../migrations/0031_opac_acquisition_requests.sql"),
     },
+    Migration {
+        version: 32,
+        name: "optional_loan_due_date",
+        sql: include_str!("../../migrations/0032_optional_loan_due_date.sql"),
+    },
+    Migration {
+        version: 33,
+        name: "personal_reading",
+        sql: include_str!("../../migrations/0033_personal_reading.sql"),
+    },
+    Migration {
+        version: 34,
+        name: "personal_sync_books",
+        sql: include_str!("../../migrations/0034_personal_sync_books.sql"),
+    },
+    Migration {
+        version: 35,
+        name: "personal_sync_origin",
+        sql: include_str!("../../migrations/0035_personal_sync_origin.sql"),
+    },
+    Migration {
+        version: 36,
+        name: "personal_wish_list",
+        sql: include_str!("../../migrations/0036_personal_wish_list.sql"),
+    },
+    Migration {
+        version: 37,
+        name: "personal_shares",
+        sql: include_str!("../../migrations/0037_personal_shares.sql"),
+    },
 ];
 
 pub fn checksum(sql: &str) -> String {
@@ -239,13 +269,29 @@ pub fn run(conn: &mut Connection, migrations: &[Migration]) -> AppResult<i64> {
                 )))
             }
             None => {
-                let tx = conn.transaction()?;
-                tx.execute_batch(m.sql)?;
-                tx.execute(
-                    "INSERT INTO schema_migrations (version, name, checksum) VALUES (?1, ?2, ?3)",
-                    (m.version, m.name, &sum),
-                )?;
-                tx.commit()?;
+                // The loan rebuild preserves IDs referenced by fine, renewal and import history.
+                let rebuild = m.name == "optional_loan_due_date";
+                let foreign_keys: bool = conn.pragma_query_value(None, "foreign_keys", |r| r.get(0))?;
+                if rebuild {
+                    conn.pragma_update(None, "foreign_keys", false)?;
+                }
+                let result = (|| -> AppResult<()> {
+                    let tx = conn.transaction()?;
+                    tx.execute_batch(m.sql)?;
+                    if rebuild && tx.prepare("PRAGMA foreign_key_check")?.exists([])? {
+                        return Err(AppError::Internal("Loan migration failed its foreign key check.".into()));
+                    }
+                    tx.execute(
+                        "INSERT INTO schema_migrations (version, name, checksum) VALUES (?1, ?2, ?3)",
+                        (m.version, m.name, &sum),
+                    )?;
+                    tx.commit()?;
+                    Ok(())
+                })();
+                if rebuild {
+                    conn.pragma_update(None, "foreign_keys", foreign_keys)?;
+                }
+                result?;
                 tracing::info!(version = m.version, name = m.name, "applied migration");
             }
         }

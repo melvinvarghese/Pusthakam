@@ -6,6 +6,8 @@ use crate::domain::{isbn, validate};
 use crate::services::catalogue::ContributorDto;
 use std::collections::HashMap;
 
+pub const PERSONAL_TEMPLATE_HEADERS: [&str; 5] = ["Serial No.", "Book title", "Author", "Publisher", "Price paid"];
+
 /// (field key, recognised column names). Names are compared lower-cased with only letters and digits.
 pub const FIELDS: &[(&str, &[&str])] = &[
     ("title", &["title", "booktitle", "name", "titleproper"]),
@@ -95,7 +97,7 @@ pub const FIELDS: &[(&str, &[&str])] = &[
             "accessionnum",
         ],
     ),
-    ("price", &["price", "cost", "amount", "mrp"]),
+    ("price", &["price", "pricepaid", "cost", "amount", "mrp"]),
     ("location", &["location", "branch", "library", "section"]),
     ("shelf", &["shelf", "shelfcode", "shelflocation", "rack"]),
     ("collection", &["collection", "collectioncode"]),
@@ -249,6 +251,8 @@ fn parse_delimited(
             }
         }
     };
+    let personal_template = headers.len() == PERSONAL_TEMPLATE_HEADERS.len()
+        && headers.iter().zip(PERSONAL_TEMPLATE_HEADERS).all(|(actual, expected)| norm(actual) == norm(expected));
     let mapping = match mapping_override {
         Some(m) => m
             .iter()
@@ -340,7 +344,8 @@ fn parse_delimited(
             .and_then(|c| c.parse::<usize>().ok())
             .unwrap_or(1)
             .clamp(1, 500);
-        let has_copy_data = barcode.is_some()
+        let has_copy_data = personal_template
+            || barcode.is_some()
             || accession.is_some()
             || get("copies").is_some()
             || get("callNumber").is_some()

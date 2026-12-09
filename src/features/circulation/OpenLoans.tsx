@@ -27,8 +27,8 @@ export function OpenLoans({ action, busy, onSelect }: { action: "return" | "rene
         <tbody>{result.data.rows.map(loan => <tr key={loan.loanId} className="border-t border-line">
           <td className="px-3 py-2">{loan.title}<div className="font-mono text-xs text-muted">{loan.accessionNo} / {loan.barcode}</div></td>
           <td className="px-3 py-2">{loan.memberName}<div className="text-xs text-muted">{loan.memberNumber}</div></td>
-          <td className="whitespace-nowrap px-3 py-2">{loan.dueOn}</td>
-          <td className="px-3 py-2"><Button size="sm" disabled={busy || result.isFetching} aria-label={t(action === "return" ? "Review return for copy {barcode}" : "Review renew for copy {barcode}", { barcode: loan.barcode })} onClick={() => onSelect(loan.barcode)}>{action === "return" ? t("Review return") : t("Review renewal")}</Button></td>
+          <td className="whitespace-nowrap px-3 py-2">{loan.dueOn ?? t("No return date")}</td>
+          <td className="px-3 py-2"><Button size="sm" disabled={busy || result.isFetching || (action === "renew" && !loan.dueOn)} aria-label={t(action === "return" ? "Review return for copy {barcode}" : "Review renew for copy {barcode}", { barcode: loan.barcode })} onClick={() => onSelect(loan.barcode)}>{action === "return" ? t("Review return") : t("Review renewal")}</Button></td>
         </tr>)}</tbody>
       </table></div>}
       <Pager page={result.data.page} pageSize={result.data.pageSize} total={result.data.total} onPage={setPage} />

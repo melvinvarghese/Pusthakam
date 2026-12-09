@@ -7,6 +7,14 @@ use tauri::State;
 
 crate::shared_command! {
 
+pub fn import_personal_template(state: State<'_, AppState>) -> AppResult<crate::services::catalogue_export::ExportFile> {
+    state.require("catalogue.write")?;
+    crate::services::catalogue_export::personal_template()
+}
+}
+
+crate::shared_command! {
+
 pub fn import_preview(state: State<'_, AppState>, request: PreviewRequest) -> AppResult<Preview> {
     state.require("catalogue.write")?;
     let (pending, preview) = state.with_conn(|c| import::prepare(c, &request))?;

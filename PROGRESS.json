@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-09T01:46:43.312Z",
+  "lastUpdated": "2026-12-09T15:22:17.550Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Completed ten Pusthakam design style sets",
-    "status": "verified",
-    "detail": "Saved 20 new standalone ImageGen posters in branding/style-series with generation prompts. Visually reviewed both five-theme contact sheets for branding, copy and style. Pillow verified all PNGs and aspect ratios, and ZipFile.testzip verified the downloadable archive. The next step for the series is owner selection for sharing. Windows public distribution preparation remains the product milestone and Ubuntu remains paused."
+    "title": "Windows Store MSIX packaging evaluated",
+    "status": "in-progress",
+    "detail": "Windows SDK MakeAppx 10.0.26100.9457 packed and unpacked an unsigned x64 evaluation MSIX under the provisional Pusthakam.Evaluation identity. The unpacked executable and approved terms matched their source files by SHA-256. Evaluation file: src-tauri/target/Pusthakam_0.1.0.0_x64-evaluation.msix, SHA-256 EFA7969A6E571FB1541A2E9BAF14B5AB8F62E39BD4D2A7989342E1B30CFA5887. No installation or certification was performed. Next: obtain the reserved name and exact package name, publisher and publisher display name from Partner Center. Then verify packaged startup, backup and restore, data persistence, and LAN access in a disposable Windows environment before submission. NSIS startup hooks do not run in MSIX."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
-    "detail": "Review the librarian guide and release instructions, then settle licence terms and prepare the signed Windows release. Physical scanner acceptance remains open.",
+    "detail": "Obtain the Partner Center Product identity values for Melvin Varghese and verify the Store package in disposable Windows. The no-spend constraint remains in effect.",
     "nextTaskId": "REL-DOCS"
   },
   "totals": {
@@ -1661,7 +1661,8 @@
         "phase2-windows-settings-restart",
         "windows-interactive-setup-completed",
         "windows-issue-return",
-        "phase1-offline-windows-walkthrough"
+        "phase1-offline-windows-walkthrough",
+        "windows-candidate-owner-remaining-checks"
       ],
       "verificationNeeded": []
     },
@@ -1741,7 +1742,8 @@
       "sourceEvidence": [
         "docs/USER_MANUAL.md provides comprehensive installation, setup, catalogue, circulation, periodicals, acquisitions, reporting, migration, backup, restore, LAN, code signing, upgrades, and troubleshooting documentation.",
         "docs/LAN_OPERATION_RUNBOOK.md provides operational deployment, firewall configuration, and daily opening/closing procedures.",
-        "README.md provides developer setup, architecture overview, and launch commands."
+        "README.md provides developer setup, architecture overview, and launch commands.",
+        "Windows install, update, staff sign-in and barcode photo instructions reviewed against the current UI, and Personal library changes added to CHANGELOG.md."
       ],
       "verificationEvidence": [
         "user-manual-comprehensive-walkthrough-2026-11-20"
@@ -1819,6 +1821,446 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "windows-msix-evaluation-pack",
+      "title": "Windows Store MSIX packaging evaluated",
+      "at": "2026-12-09T15:22:17.550Z",
+      "check": "MakeAppx pack and unpack; Get-FileHash of extracted executable and terms",
+      "outcome": "passed",
+      "result": "Windows SDK MakeAppx 10.0.26100.9457 packed and unpacked an unsigned x64 evaluation MSIX under the provisional Pusthakam.Evaluation identity. The unpacked executable and approved terms matched their source files by SHA-256. Evaluation file: src-tauri/target/Pusthakam_0.1.0.0_x64-evaluation.msix, SHA-256 EFA7969A6E571FB1541A2E9BAF14B5AB8F62E39BD4D2A7989342E1B30CFA5887. No installation or certification was performed. Next: obtain the reserved name and exact package name, publisher and publisher display name from Partner Center. Then verify packaged startup, backup and restore, data persistence, and LAN access in a disposable Windows environment before submission. NSIS startup hooks do not run in MSIX."
+    },
+    {
+      "id": "windows-owner-licence-page",
+      "title": "Owner confirmed the Windows installer licence page",
+      "at": "2026-12-09T15:18:16.269Z",
+      "check": "Owner opened the updated Windows installer and confirmed seeing the License Agreement page",
+      "outcome": "passed",
+      "result": "The owner opened the updated Windows installer and confirmed seeing the License Agreement page. The packaging check separately verified that the bundled licence text matches the approved terms. The installer remains unsigned. Publisher signing, release licence metadata and the broader librarian guide review remain open."
+    },
+    {
+      "id": "windows-approved-terms-bundle",
+      "title": "Approved terms packaged in the Windows installer",
+      "at": "2026-12-09T15:15:09.286Z",
+      "check": "npm run tauri -- bundle --bundles nsis; compare NSIS licence page and licence file with approved text; verify SHA-256 and Authenticode status",
+      "outcome": "passed",
+      "result": "Windows x64 NSIS was repackaged from the previously built application binary with the approved terms. Confirmed the generated NSIS script enables its licence page and the generated licence text matches the approved terms. New SHA-256 DA248C9262E220863C48BB01F7F9B0AC0D05D98E6AE3C88E2FFE9AE02D0567DF, Authenticode NotSigned. Interactive licence-page verification and signing remain open."
+    },
+    {
+      "id": "librarian-quick-start-source-review",
+      "title": "Librarian quick-start and Personal library instructions updated",
+      "at": "2026-12-09T14:55:52.279Z",
+      "check": "Compare revised labels and flows with current source, confirm the screenshot file path and run git diff --check",
+      "outcome": "passed",
+      "result": "Replaced outdated first-run steps and password minimum, added an illustrated catalogue quick-start and documented Personal library lending, wish list and Excel imports. Compared the guide edits with SetupWizard, CataloguePage, ImportDialog, navigation and CirculationPage. The catalogue screenshot path exists and git diff --check passed. Broader illustrated guide review remains open. No code signing certificate in the local Windows personal stores and no project licence file or package licence metadata were found. Next: obtain the owner's distribution model and signing credential."
+    },
+    {
+      "id": "windows-candidate-owner-remaining-checks",
+      "title": "Owner confirmed Windows candidate acceptance",
+      "at": "2026-12-09T14:50:54.898Z",
+      "check": "Owner Windows acceptance walkthrough following a successful clean install: sample imports, persistence after reinstall and native Save As",
+      "outcome": "passed",
+      "result": "After confirming a clean install of Pusthakam 0.1.0 x64, the owner confirmed that the remaining Windows checks passed: sample imports, data persistence after reinstall, and the native Save As dialog. This is owner-reported acceptance. Installer signing and the software licence decision remain open."
+    },
+    {
+      "id": "windows-candidate-owner-clean-install",
+      "title": "Owner confirmed clean Windows candidate installation",
+      "at": "2026-12-09T14:48:18.014Z",
+      "check": "Owner reported clean installation of the supplied Windows x64 NSIS release candidate",
+      "outcome": "passed",
+      "result": "The owner reported a successful clean install of the Pusthakam 0.1.0 Windows x64 candidate. This records the installation walkthrough. The report did not specify five-file import replay, uninstall/reinstall persistence, or native Save As. Signing and the software licence decision remain open."
+    },
+    {
+      "id": "windows-candidate-clean-install-preflight",
+      "title": "Clean install and Windows signing preflight",
+      "at": "2026-12-09T14:36:47.862Z",
+      "check": "Check Windows Sandbox path, VM commands and Windows certificate stores",
+      "outcome": "incomplete",
+      "result": "No Windows Sandbox, VM management commands or code-signing certificates found locally. No clean install or signing performed."
+    },
+    {
+      "id": "windows-personal-candidate-build",
+      "title": "Windows release candidate packaged",
+      "at": "2026-12-09T14:36:47.862Z",
+      "check": "npm run build:windows; installer metadata, production executable identity, SHA-256 and Authenticode; npm test",
+      "outcome": "passed",
+      "result": "Windows x64 NSIS built from the current working tree. Pusthakam_0.1.0_x64-setup.exe is 10878554 bytes, SHA-256 CD9044550CC03FDE05BD7C9685B9E05C245FDC9AC4C24CBC94B5703F4009367C, Authenticode NotSigned. Verified product metadata and production app identity. All 318 frontend tests passed in 60 files. The candidate has not been installed on this PC. Next, use a clean Windows PC or VM with a disposable library for installation, five sample imports and persistence checks. Configure a signing credential and settle the software licence before distribution."
+    },
+    {
+      "id": "personal-password-photo-owner-confirmation",
+      "title": "Owner confirmed the updated Personal Library Preview",
+      "at": "2026-12-09T14:22:24.840Z",
+      "check": "Owner follow-up after handoff of the updated preview installer and phone test instructions",
+      "outcome": "passed",
+      "result": "The owner replied \"works fine\" after receiving the updated preview and instructions to try Show password and barcode photo scanning on the phone. Recorded as owner acceptance of the preview update. A separate live-camera walkthrough over trusted HTTPS and physical USB scanner acceptance remain open."
+    },
+    {
+      "id": "personal-password-photo-preview-nsis",
+      "title": "Updated Personal Library Preview installer built",
+      "at": "2026-12-09T14:13:47.189Z",
+      "check": "npm run build:windows with the isolated preview config; SHA-256, Authenticode, product metadata and executable identity checks",
+      "outcome": "passed",
+      "result": "Rebuilt the isolated Windows x64 preview (10893704 bytes, SHA-256 CC53FC3B26C056995F9E5A3FD9DEB11F6877375D5671863ABB4904B9F1C6F403, signature NotSigned). Confirmed preview installer metadata and embedded app identifier app.pusthakam.personalpreview. Focused tests and Edge smoke passed. The updated installer was not run. Next: owner updates the preview, reopens Home Test, and checks Show password and barcode photo capture on the phone at the existing /staff address."
+    },
+    {
+      "id": "personal-password-photo-regression",
+      "title": "Password and ISBN regression tests passed",
+      "at": "2026-12-09T14:10:44.436Z",
+      "check": "npm test -- --run with Field, SetupWizard, RecoverAccount, PersonalSyncPanel, and ScanIsbnDialog; Edge npm run test:browser -- personal-library.smoke.mjs",
+      "outcome": "passed",
+      "result": "19 Vitest tests and 1 Playwright test passed."
+    },
+    {
+      "id": "personal-password-photo-initial-lint",
+      "title": "Initial browser test lint",
+      "at": "2026-12-09T14:10:44.436Z",
+      "check": "Targeted ESLint including tests/browser/personal-library.smoke.mjs",
+      "outcome": "failed",
+      "result": "Undeclared browser globals and Buffer. Corrected test declarations; targeted ESLint and node --check subsequently passed."
+    },
+    {
+      "id": "personal-phone-http-owner-1796825264839",
+      "title": "Owner phone LAN walkthrough",
+      "at": "2026-12-09T14:07:44.824Z",
+      "check": "Owner screenshot of Scan or enter ISBN in phone Chrome at the preview address",
+      "outcome": "passed",
+      "result": "Physical phone reached Staff and opened the ISBN dialog over HTTP. Live camera unavailable on that origin, as expected. Photo fallback not yet tested on hardware."
+    },
+    {
+      "id": "personal-preview-lan-1796824225641",
+      "title": "Installed preview staff portal verified on port 4320",
+      "at": "2026-12-09T13:50:25.636Z",
+      "check": "Installed Windows UI port change; netstat -ano -p TCP; curl.exe to preview Wi-Fi /staff address",
+      "outcome": "passed",
+      "result": "Preview PID 25156 listening on 4320, production PID 4376 listening on 4318; preview staff route returned 200 from the host PC."
+    },
+    {
+      "id": "personal-preview-nsis-1796821996061",
+      "title": "Personal library Windows phone-test installer built",
+      "at": "2026-12-09T13:13:16.052Z",
+      "check": "CARGO_NET_OFFLINE=true npm.cmd run build:windows -- --config src-tauri/target/personal-library-preview.conf.json; Get-FileHash; Get-AuthenticodeSignature; executable identifier check",
+      "outcome": "passed",
+      "result": "Vite and optimized x64 Rust build completed and NSIS created one preview installer. Checked product metadata, file length, SHA-256 and isolated app identifier; unsigned as expected. Older production installer SHA-256 unchanged. Installed and physical-phone acceptance pending."
+    },
+    {
+      "id": "personal-edge-final-1796818953939",
+      "title": "Edge scanner smoke rerun passed",
+      "at": "2026-12-09T12:22:33.925Z",
+      "check": "PUSTHAKAM_SMOKE_EDGE=1 npm.cmd run test:browser -- personal-library.smoke.mjs",
+      "outcome": "passed",
+      "result": "Both Edge runs exited 0. The repeat run completed in 16.2 seconds and confirmed local ZXing decoding, stream release, duplicate check, and prefilled ISBN review."
+    },
+    {
+      "id": "personal-feature-verification-1796818878214-0",
+      "title": "Personal library feature checks passed",
+      "at": "2026-12-09T12:21:18.199Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --offline --test ipc; repeat with PUSTHAKAM_TEST_TRANSPORT=http and personal_ filter",
+      "outcome": "passed",
+      "result": "51/51 desktop IPC and 9/9 focused tests in the loopback HTTP run. Verified wish promotion, copy filters, reminders, selected public fields, revocation and the general OPAC guard."
+    },
+    {
+      "id": "personal-feature-verification-1796818878214-1",
+      "title": "Personal library feature checks passed",
+      "at": "2026-12-09T12:21:18.199Z",
+      "check": "npm.cmd run build; npm.cmd test -- --run for AppShell, SavedSearches, RecordFormDialog.isbn, CirculationPage and ScanIsbnDialog; targeted ESLint",
+      "outcome": "passed",
+      "result": "Vite production build, 46 focused frontend tests and changed-source lint passed. Build emitted the existing-sized main bundle warning."
+    },
+    {
+      "id": "personal-feature-verification-1796818878214-2",
+      "title": "Personal library feature checks passed",
+      "at": "2026-12-09T12:21:18.199Z",
+      "check": "PUSTHAKAM_SMOKE_EDGE=1 npm.cmd run test:browser -- personal-library.smoke.mjs",
+      "outcome": "passed",
+      "result": "The Edge test passed the real decoder with a synthetic stream, including camera track release. Runner shutdown was still pending. Physical phones and hosted HTTPS were outside this run."
+    },
+    {
+      "id": "personal-camera-npm-first-1796818508704",
+      "title": "Personal library wish list, reminders, sharing and scanning added",
+      "at": "2026-12-09T12:15:08.672Z",
+      "check": "npm.cmd install @zxing/browser @zxing/library --fetch-retries=0 --fetch-timeout=15000",
+      "outcome": "failed",
+      "result": "Registry request was denied by sandbox EACCES. Retried with approval."
+    },
+    {
+      "id": "personal-camera-npm-retry-1796818508704",
+      "title": "Personal library wish list, reminders, sharing and scanning added",
+      "at": "2026-12-09T12:15:08.672Z",
+      "check": "npm.cmd install @zxing/browser @zxing/library --ignore-scripts --fetch-retries=0 --fetch-timeout=15000",
+      "outcome": "passed",
+      "result": "Installed ZXing browser and core decoders and locked their dependencies. npm reported zero vulnerabilities."
+    },
+    {
+      "id": "personal-https-check-1796809128620-0",
+      "title": "Desktop HTTPS sync controls implemented and locally verified",
+      "at": "2026-12-09T09:38:48.581Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --offline --test ipc; rerun personal_sync_trial with PUSTHAKAM_TEST_TRANSPORT=http",
+      "outcome": "passed",
+      "result": "49/49 native IPC tests and 3/3 focused tests passed with the staff HTTP suite enabled. Native command rejects insecure or malformed host origins. Positive HTTPS deployment remains unverified."
+    },
+    {
+      "id": "personal-https-check-1796809128620-1",
+      "title": "Desktop HTTPS sync controls implemented and locally verified",
+      "at": "2026-12-09T09:38:48.581Z",
+      "check": "npm.cmd test -- --run src/features/settings/SettingsPage.test.tsx src/features/settings/PersonalSyncPanel.test.tsx; npm.cmd run typecheck; targeted ESLint",
+      "outcome": "passed",
+      "result": "12/12 Settings tests plus typecheck and lint passed. Connect and Sync now controls and password clearing covered."
+    },
+    {
+      "id": "personal-https-check-1796809128620-2",
+      "title": "Desktop HTTPS sync controls implemented and locally verified",
+      "at": "2026-12-09T09:38:48.581Z",
+      "check": "npm.cmd test -- --run src/features/settings/SettingsPage.test.tsx src/features/settings/PersonalSyncPanel.test.tsx",
+      "outcome": "failed",
+      "result": "Initial Settings form test timed out during native compilation. Switched to direct input events while preserving submit, result and credential assertions; rerun passed."
+    },
+    {
+      "id": "personal-sync-cargo-offline-1796808696215",
+      "title": "Opt-in HTTPS desktop sync controls wired",
+      "at": "2026-12-09T09:31:36.138Z",
+      "check": "cargo metadata --manifest-path src-tauri/Cargo.toml --offline --format-version 1",
+      "outcome": "failed",
+      "result": "All-platform metadata requested uncached Android JNI sources. Windows-only offline cargo check resolved local target dependencies."
+    },
+    {
+      "id": "personal-sync-ui-initial-1796808696215",
+      "title": "Opt-in HTTPS desktop sync controls wired",
+      "at": "2026-12-09T09:31:36.138Z",
+      "check": "npm.cmd run typecheck",
+      "outcome": "failed",
+      "result": "TypeScript caught optional query status narrowing in the panel. Corrected the guard and reran."
+    },
+    {
+      "id": "personal-sync-persistent-feed-1796806975963",
+      "title": "New-book sync backend verified on linked devices",
+      "at": "2026-12-09T09:02:55.956Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc; PUSTHAKAM_TEST_TRANSPORT=http cargo test --manifest-path src-tauri/Cargo.toml --test ipc personal_sync_trial",
+      "outcome": "passed",
+      "result": "48/48 desktop IPC and 2/2 focused loopback HTTP passed. Auth, retry, conflicting receipt, atomic replica apply, outbox acknowledgement and revocation covered."
+    },
+    {
+      "id": "personal-sync-initial-compile-1796806864871",
+      "title": "Authenticated new-book sync backend implemented",
+      "at": "2026-12-09T09:01:04.860Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc personal_sync_trial",
+      "outcome": "failed",
+      "result": "First compile rejected usize as a rusqlite parameter. Corrected SQL page size to i64 and restarted checks."
+    },
+    {
+      "id": "personal-sync-local-trial-1796806485590",
+      "title": "Cloud sync replay and loan conflict trial verified",
+      "at": "2026-12-09T08:54:45.583Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc offline_personal_sync_trial, then rerun with PUSTHAKAM_TEST_TRANSPORT=http",
+      "outcome": "passed",
+      "result": "1/1 test passed on each transport with disposable device stores and an isolated authoritative database. Hosted cloud acceptance remains pending."
+    },
+    {
+      "id": "personal-metadata-final-1796805243126",
+      "title": "Borrower display, personal Excel and private reading verified",
+      "at": "2026-12-09T08:34:03.110Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc; PUSTHAKAM_TEST_TRANSPORT=http cargo test --manifest-path src-tauri/Cargo.toml --test ipc personal_",
+      "outcome": "passed",
+      "result": "46/46 desktop IPC and 4/4 loopback staff HTTP tests passed. Verified borrower permission and return, private reading and denied viewer write, and mixed-language XLSX round-trip."
+    },
+    {
+      "id": "personal-release-check-1796805140268-0",
+      "at": "2026-12-09T08:32:20.193Z",
+      "title": "Final frontend checks",
+      "check": "npm.cmd test -- --run src/features/catalogue/ExportDialog.test.tsx src/app/AppShell.test.tsx; npm.cmd run typecheck; targeted ESLint",
+      "outcome": "passed",
+      "result": "17/17 frontend tests passed. Typecheck and lint exited 0."
+    },
+    {
+      "id": "personal-release-check-1796805140268-1",
+      "at": "2026-12-09T08:32:20.193Z",
+      "title": "Intermediate native checks",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc",
+      "outcome": "failed",
+      "result": "One assertion called a command added during the first build; the following build failed to resolve unqualified params!. Qualified the macro and restarted the suite."
+    },
+    {
+      "id": "personal-release-check-1796805140268-2",
+      "at": "2026-12-09T08:32:20.193Z",
+      "title": "Clean Windows installer preflight",
+      "check": "Get-Command WindowsSandbox,Get-VM,VBoxManage,vmrun; Test-Path Program Files (x86) Pusthakam",
+      "outcome": "failed",
+      "result": "No listed isolation tool was available and an existing production installation was present. The installer acceptance run was left pending."
+    },
+    {
+      "id": "personal-book-export-reading-1796804905252",
+      "title": "Personal book page and Excel export extended",
+      "at": "2026-12-09T08:28:25.233Z",
+      "check": "npm.cmd run typecheck; npm.cmd test -- --run src/features/catalogue/ExportDialog.test.tsx src/app/AppShell.test.tsx",
+      "outcome": "passed",
+      "result": "Initial export and shell pass: typecheck and 16 frontend tests passed. Final reading and native checks pending."
+    },
+    {
+      "id": "personal-loan-upgrade-1796804500693",
+      "title": "Loan upgrade regression and final frontend checks passed",
+      "at": "2026-12-09T08:21:40.687Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --lib upgrade_preserves_open_and_closed_loans_and_snapshots_only_open_fine_terms; npm.cmd run typecheck; changed-file ESLint",
+      "outcome": "passed",
+      "result": "One Rust migration regression passed; typecheck and targeted lint exited 0."
+    },
+    {
+      "id": "personal-lending-verified-1796804477412-0",
+      "title": "Optional personal lending passes desktop and browser checks",
+      "at": "2026-12-09T08:21:17.401Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc",
+      "outcome": "passed",
+      "result": "45/45 desktop IPC tests passed. Existing issue, renewals, fines, reports, import and return regressions passed."
+    },
+    {
+      "id": "personal-lending-verified-1796804477412-1",
+      "title": "Optional personal lending passes desktop and browser checks",
+      "at": "2026-12-09T08:21:17.401Z",
+      "check": "PUSTHAKAM_TEST_TRANSPORT=http cargo test --manifest-path src-tauri/Cargo.toml --test ipc personal_",
+      "outcome": "passed",
+      "result": "3/3 focused loopback HTTP tests passed, including null return date, no overdue count and successful return."
+    },
+    {
+      "id": "personal-lending-verified-1796804477412-2",
+      "title": "Optional personal lending passes desktop and browser checks",
+      "at": "2026-12-09T08:21:17.401Z",
+      "check": "npm.cmd test -- --run src/features/circulation/CirculationPage.test.tsx src/features/circulation/OpenLoans.test.tsx src/features/members/MembersPage.test.tsx",
+      "outcome": "passed",
+      "result": "27/27 passed. This included the selected-copy payload, a null return date and the personal confirmation labels."
+    },
+    {
+      "id": "personal-lending-verified-1796804477412-3",
+      "title": "Optional personal lending passes desktop and browser checks",
+      "at": "2026-12-09T08:21:17.401Z",
+      "check": "Python sqlite3 in-memory v31 to v32 migration walkthrough",
+      "outcome": "passed",
+      "result": "Preserved dated loan ID, renewal and fine-term links; foreign_key_check returned no rows. Added an undated loan and confirmed it did not enter an overdue comparison."
+    },
+    {
+      "id": "personal-optional-date-1796804301837",
+      "title": "Optional return dates in Personal library",
+      "at": "2026-12-09T08:18:21.825Z",
+      "check": "npm.cmd run typecheck; npm.cmd test -- --run CirculationPage, OpenLoans and MembersPage test files",
+      "outcome": "passed",
+      "result": "Typecheck and initial 26 frontend tests passed. Added a personal confirmation test for the final rerun. Native IPC test running."
+    },
+    {
+      "id": "personal-catalogue-scripts-1796803822524",
+      "title": "Global catalogue scope confirmed",
+      "at": "2026-12-09T08:10:22.517Z",
+      "check": "npm.cmd test -- --run src/features/catalogue/RecordFormDialog.isbn.test.tsx",
+      "outcome": "passed",
+      "result": "6/6 tests passed. English, French, Malayalam, Japanese and Arabic titles were sent unchanged to duplicate checking and saving with no ISBN."
+    },
+    {
+      "id": "personal-template-verification-1796801994590-0",
+      "title": "Personal library catalogue and template checks passed",
+      "at": "2026-12-09T07:39:54.574Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc personal_ using desktop IPC and PUSTHAKAM_TEST_TRANSPORT=http",
+      "outcome": "passed",
+      "result": "Both personal library cases passed on each transport. Generated XLSX reopened with expected headings. The title and copy transaction rolled back on an invalid price."
+    },
+    {
+      "id": "personal-template-verification-1796801994590-1",
+      "title": "Personal library catalogue and template checks passed",
+      "at": "2026-12-09T07:39:54.574Z",
+      "check": "npm.cmd run typecheck; targeted ESLint; npm.cmd test -- --run src/features/circulation/CirculationPage.test.tsx src/app/AppShell.test.tsx",
+      "outcome": "passed",
+      "result": "Typecheck and ESLint passed for changed app files. 32/32 tests passed in the final two-file rerun."
+    },
+    {
+      "id": "personal-template-verification-1796801994590-2",
+      "title": "Personal library catalogue and template checks passed",
+      "at": "2026-12-09T07:39:54.574Z",
+      "check": "npm.cmd test -- --run src/features/circulation/CirculationPage.test.tsx src/app/AppShell.test.tsx",
+      "outcome": "failed",
+      "result": "One existing loan-import dialog wait timed out during concurrent native compilation. Reran after native compilation and all 32 tests passed."
+    },
+    {
+      "id": "personal-first-copy-ipc-1796801903876",
+      "title": "First physical copy IPC verification",
+      "at": "2026-12-09T07:38:23.861Z",
+      "check": "cargo test --manifest-path src-tauri/Cargo.toml --test ipc personal_book_creation_saves_its_copy_and_rolls_back_an_invalid_price",
+      "outcome": "passed",
+      "result": "Native test passed. Invalid price rolled back the bibliographic row; valid Malayalam title saved one physical copy and retained the exact price in minor units."
+    },
+    {
+      "id": "personal-first-copy-1796801549265",
+      "title": "Personal library first-copy transaction implemented",
+      "at": "2026-12-09T07:32:29.255Z",
+      "check": "npm.cmd test -- --run src/features/catalogue/RecordFormDialog.isbn.test.tsx and targeted ESLint",
+      "outcome": "passed",
+      "result": "2/2 frontend tests passed, including exact optional first-copy payload. Native test running."
+    },
+    {
+      "id": "personal-entry-1796801355894-0",
+      "title": "Personal library landing and entry forms implemented",
+      "at": "2026-12-09T07:29:15.887Z",
+      "check": "npm.cmd test -- --run with the seven App, AppShell, SetupWizard, SettingsPage, CirculationPage, MembersPage and RecordFormDialog.isbn test files; npm.cmd run typecheck; targeted ESLint",
+      "outcome": "passed",
+      "result": "64/64 frontend tests passed. Typecheck and changed-file ESLint passed. Native acceptance pending."
+    },
+    {
+      "id": "personal-entry-1796801355894-1",
+      "title": "Personal library landing and entry forms implemented",
+      "at": "2026-12-09T07:29:15.887Z",
+      "check": "npm.cmd test -- --run with the four App, AppShell, CirculationPage and MembersPage test files (two intermediate attempts)",
+      "outcome": "failed",
+      "result": "Initial per-page profile fetching disturbed standalone IPC fixtures. Shared the existing shell profile through context. Removed the loading gate that delayed ordinary dashboard rendering. Rerun passed."
+    },
+    {
+      "id": "personal-entry-1796801355894-2",
+      "title": "Personal library landing and entry forms implemented",
+      "at": "2026-12-09T07:29:15.887Z",
+      "check": "npm.cmd run lint",
+      "outcome": "failed",
+      "result": "Existing target capture scripts and website/js/support.js failed no-undef. ESLint passed for the changed app files."
+    },
+    {
+      "id": "personal-setup-1796800957396",
+      "title": "Personal library setup implemented",
+      "at": "2026-12-09T07:22:37.386Z",
+      "check": "npm.cmd test -- --run src/features/setup/SetupWizard.test.tsx src/features/settings/SettingsPage.test.tsx",
+      "outcome": "passed",
+      "result": "22 tests in 2 files passed, including personal setup skip, back, stable profile, defaults and zero fines."
+    },
+    {
+      "id": "personal-library-connected-scope-1796800817913",
+      "title": "Personal library scope expanded to connected features",
+      "at": "2026-12-09T07:20:17.864Z",
+      "check": "Review owner scope against web architecture, product specification and browser camera source search",
+      "outcome": "passed",
+      "result": "Found existing hosted portal and authoritative database model. No camera API references found in src. Connected features need implementation and release acceptance."
+    },
+    {
+      "id": "personal-library-plan-1796800676361",
+      "title": "Personal library consolidated release plan",
+      "at": "2026-12-09T07:17:56.349Z",
+      "check": "Review plan against owner direction, profile code, and catalogue copy schema",
+      "outcome": "passed",
+      "result": "All previously proposed personal workflows are in the consolidated plan. Confirmed the existing private profile and copy-level shelf and price fields. App verification remains pending."
+    },
+    {
+      "id": "personal-library-options-1796800590377",
+      "title": "Additional Personal library features researched",
+      "at": "2026-12-09T07:16:30.369Z",
+      "check": "Publisher feature pages and local product specification and catalogue form",
+      "outcome": "passed",
+      "result": "Confirmed shelf location, wish list, tags and reading journal references. Found existing ISBN fill and documented duplicate and export capabilities. Feature behavior was outside this research check."
+    },
+    {
+      "id": "personal-library-progress-1796800506579",
+      "title": "Personal library research progress record",
+      "at": "2026-12-09T07:15:06.578Z",
+      "check": "npm.cmd run progress:validate -- --write and npm.cmd run progress:validate",
+      "outcome": "failed",
+      "result": "Initial record used an underscore in the task status. Corrected to the validator’s hyphenated status and reran both checks."
+    },
+    {
+      "id": "personal-library-research-1796800475861",
+      "title": "Personal library release scope research",
+      "at": "2026-12-09T07:14:35.826Z",
+      "check": "Official product documentation and local setup, import specification and catalogue schema walkthrough",
+      "outcome": "passed",
+      "result": "Confirmed competitor features and local reuse candidates. No app implementation or acceptance check in this research pass."
+    },
     {
       "id": "brand-contact-20261209014643312",
       "at": "2026-12-09T01:46:43.312Z",
@@ -5666,6 +6108,280 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-09T15:22:17.550Z",
+      "title": "Windows Store MSIX packaging evaluated",
+      "detail": "Windows SDK MakeAppx 10.0.26100.9457 packed and unpacked an unsigned x64 evaluation MSIX under the provisional Pusthakam.Evaluation identity. The unpacked executable and approved terms matched their source files by SHA-256. Evaluation file: src-tauri/target/Pusthakam_0.1.0.0_x64-evaluation.msix, SHA-256 EFA7969A6E571FB1541A2E9BAF14B5AB8F62E39BD4D2A7989342E1B30CFA5887. No installation or certification was performed. Next: obtain the reserved name and exact package name, publisher and publisher display name from Partner Center. Then verify packaged startup, backup and restore, data persistence, and LAN access in a disposable Windows environment before submission. NSIS startup hooks do not run in MSIX."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T15:20:40.062Z",
+      "title": "No-spend Windows distribution constraint recorded",
+      "detail": "The owner selected Melvin Varghese as the individual publisher and ruled out paid signing for this free, closed-source project. Microsoft documents free individual Store registration and Store signing for certified MSIX packages. Existing EXE or MSI Store submissions need a publisher signature. The existing unsigned NSIS build remains available for a controlled pilot. Store packaging is a candidate for evaluation and has not been selected for release."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T15:19:00.403Z",
+      "title": "Publisher signing credential required",
+      "detail": "The owner confirmed they do not have a signing certificate or account. Microsoft’s Windows code signing options identify a public-trust certificate from a certificate authority as the direct-download route when Azure Artifact Signing is unavailable. Microsoft currently lists Public Trust individual eligibility for the US and Canada. For an India-based publisher distributing through the official download page, confirm local eligibility with a certificate authority before purchase. The current installer remains unsigned and available for local testing. Next: choose the publisher identity and obtain an eligible credential."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T15:18:16.269Z",
+      "title": "Owner confirmed the Windows installer licence page",
+      "detail": "The owner opened the updated Windows installer and confirmed seeing the License Agreement page. The packaging check separately verified that the bundled licence text matches the approved terms. The installer remains unsigned. Publisher signing, release licence metadata and the broader librarian guide review remain open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T15:15:09.286Z",
+      "title": "Approved terms packaged in the Windows installer",
+      "detail": "Windows x64 NSIS was repackaged from the previously built application binary with the approved terms. Confirmed the generated NSIS script enables its licence page and the generated licence text matches the approved terms. New SHA-256 DA248C9262E220863C48BB01F7F9B0AC0D05D98E6AE3C88E2FFE9AE02D0567DF, Authenticode NotSigned. Interactive licence-page verification and signing remain open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T15:12:49.718Z",
+      "title": "Owner approved the revised end-user terms",
+      "detail": "Confirmed the owner removed the optional-contribution sentence and approved the revised text. Promoted the approved wording to docs/END_USER_TERMS.md, removing only the draft status line. Release packaging, publication and Windows signing remain pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T15:10:07.984Z",
+      "title": "Closed-source end-user terms drafted for review",
+      "detail": "Drafted docs/END_USER_TERMS_DRAFT.md with free personal and organisational use, installer backups for own use and official download link sharing. The draft awaits owner approval before packaging or publication. Windows signing still requires a publisher credential."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T15:06:44.869Z",
+      "title": "Owner selected official download link sharing",
+      "detail": "For free closed-source distribution, the owner chose sharing the official download page link instead of redistributing the installer. Use this policy in the draft end-user terms and download instructions. End-user terms approval and Windows signing remain open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:58:30.033Z",
+      "title": "Owner chose closed-source Windows distribution",
+      "detail": "The owner chose closed source in response to the choice between a free closed-source download and an open-source release. Pusthakam remains free to use. The npm package is marked private and the Rust package disables publishing. End-user distribution terms remain to be approved. Windows signing still needs a publisher credential suitable for closed-source distribution. No publishing or repository visibility changes were made."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:55:52.279Z",
+      "title": "Librarian quick-start and Personal library instructions updated",
+      "detail": "Replaced outdated first-run steps and password minimum, added an illustrated catalogue quick-start and documented Personal library lending, wish list and Excel imports. Compared the guide edits with SetupWizard, CataloguePage, ImportDialog, navigation and CirculationPage. The catalogue screenshot path exists and git diff --check passed. Broader illustrated guide review remains open. No code signing certificate in the local Windows personal stores and no project licence file or package licence metadata were found. Next: obtain the owner's distribution model and signing credential.",
+      "taskId": "REL-DOCS"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:50:54.898Z",
+      "title": "Owner confirmed Windows candidate acceptance",
+      "detail": "After confirming a clean install of Pusthakam 0.1.0 x64, the owner confirmed that the remaining Windows checks passed: sample imports, data persistence after reinstall, and the native Save As dialog. This is owner-reported acceptance. Installer signing and the software licence decision remain open.",
+      "taskId": "REL-WIN"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:48:18.014Z",
+      "title": "Owner confirmed clean Windows candidate installation",
+      "detail": "The owner reported a successful clean install of the Pusthakam 0.1.0 Windows x64 candidate. This records the installation walkthrough. The report did not specify five-file import replay, uninstall/reinstall persistence, or native Save As. Signing and the software licence decision remain open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:36:47.862Z",
+      "title": "Windows release candidate packaged",
+      "detail": "Windows x64 NSIS built from the current working tree. Pusthakam_0.1.0_x64-setup.exe is 10878554 bytes, SHA-256 CD9044550CC03FDE05BD7C9685B9E05C245FDC9AC4C24CBC94B5703F4009367C, Authenticode NotSigned. Verified product metadata and production app identity. All 318 frontend tests passed in 60 files. The candidate has not been installed on this PC. Next, use a clean Windows PC or VM with a disposable library for installation, five sample imports and persistence checks. Configure a signing credential and settle the software licence before distribution.",
+      "taskId": "REL-DOCS"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:28:59.906Z",
+      "title": "Windows release documentation and candidate build",
+      "detail": "Corrected Windows installation, backup and upgrade instructions and replaced obsolete LAN pairing instructions with the shipped staff sign-in flow. Added Personal library, photo ISBN scanning and password visibility to the unreleased notes. The local unsigned production-identity candidate is building. No clean VM or Windows Sandbox and no code-signing certificates in the Windows personal stores were found. Software licence and distribution approval remain open.",
+      "taskId": "REL-DOCS"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:22:24.840Z",
+      "title": "Owner confirmed the updated Personal Library Preview",
+      "detail": "The owner replied \"works fine\" after receiving the updated preview and instructions to try Show password and barcode photo scanning on the phone. Recorded as owner acceptance of the preview update. A separate live-camera walkthrough over trusted HTTPS and physical USB scanner acceptance remain open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:13:47.189Z",
+      "title": "Updated Personal Library Preview installer built",
+      "detail": "Rebuilt the isolated Windows x64 preview (10893704 bytes, SHA-256 CC53FC3B26C056995F9E5A3FD9DEB11F6877375D5671863ABB4904B9F1C6F403, signature NotSigned). Confirmed preview installer metadata and embedded app identifier app.pusthakam.personalpreview. Focused tests and Edge smoke passed. The updated installer was not run. Next: owner updates the preview, reopens Home Test, and checks Show password and barcode photo capture on the phone at the existing /staff address."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:10:44.436Z",
+      "title": "Password and ISBN regression tests passed",
+      "detail": "All 19 focused Vitest tests passed. An Edge smoke test decoded the generated ISBN both from a simulated video stream and from a local photo with secure context disabled, then opened book review after duplicate checking. Initial targeted ESLint flagged undeclared browser test globals and Buffer; targeted ESLint and OPAC JavaScript syntax check passed after fixing the declarations. Frontend production build passed. Windows preview packaging is running. Physical phone photo selection and capture remain open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T14:07:44.824Z",
+      "title": "Password visibility and phone photo scanning added",
+      "detail": "Owner reached the Personal library staff app on a phone over LAN HTTP. Live camera remained blocked by the browser. Added a rear-camera/photo picker in the ISBN dialog that decodes locally and retains manual entry and duplicate checking. Added default-masked Show password checkboxes to the shared staff and desktop input and the separate OPAC sign-in/change forms. Rebuilding the same isolated preview installer so it can update the installed Home Test library. Build, focused regressions and browser photo decoding are running. Next: verify the rebuilt installer and provide its path for the physical phone retest."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T13:50:25.636Z",
+      "title": "Installed preview staff portal verified on port 4320",
+      "detail": "Owner installed the isolated preview and showed the 4318 bind conflict. Changed only the preview LAN port to 4320 using the installed UI. netstat confirmed the preview listener on 4320 and production still on 4318. A same-PC request to the Wi-Fi address /staff returned HTTP 200. Physical same-Wi-Fi phone access and camera testing over trusted HTTPS remain pending."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T13:13:16.052Z",
+      "title": "Personal library Windows phone-test installer built",
+      "detail": "Built the unsigned current-user Windows x64 Personal Library Preview installer at src-tauri/target/release/bundle/nsis/Pusthakam Personal Library Preview_0.1.0_x64-setup.exe (10,888,256 bytes, SHA-256 332AB0FCEC271981B149E9CCD474C3FD52DD1BF6C2C9947C07CF6F08D04B3A5B). Checked installer metadata and confirmed app.pusthakam.personalpreview in the executable. The existing production installer hash is unchanged. No installation was performed. Production is listening on 4318; use port 4320 for the preview. Next: owner installs the preview, creates a disposable Personal library, enables browser staff access and opens the displayed /staff address on the same Wi-Fi. Camera checks require a configured trusted HTTPS address."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T12:59:32.369Z",
+      "title": "Packaging Personal library phone-test installer",
+      "detail": "Owner requested an installer for physical phone testing. The existing NSIS bundles were dated 3 December and predated the Personal library changes. Started a current-user Windows x64 preview package with app identifier app.pusthakam.personalpreview, a distinct executable/install name and production installer hooks removed. It uses separate application data and is intended for disposable phone testing. Build and final package checks pending. Next: collect the bundle, verify identity, checksum and signature status, and give the owner the install and browser test paths."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T12:22:33.925Z",
+      "title": "Edge scanner smoke rerun passed",
+      "detail": "The Edge scanner smoke test also passed a repeat run with exit code 0. The first run passed and exited after its Vite process was stopped. Clean Windows and physical Android/iPhone acceptance remain pending."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T12:21:18.199Z",
+      "title": "Personal library feature checks passed",
+      "detail": "Wish list acquisition creates its first copy and safely reuses the result after retry. My books filters by shelf, reading status and lending status, and shows dated loans due in the next seven days or overdue. Public links show selected active titles, authors and publishers and revoke immediately. The general public catalogue is disabled for Personal library to protect unselected books. The bundled camera decoder scanned a simulated EAN-13 stream in Edge, checked the ISBN and opened the review form, and released the camera. Desktop IPC passed 51 tests, the focused staff HTTP suite passed 9, and 46 focused frontend tests, targeted ESLint and the Vite production build passed. The Edge test reported success; Playwright shutdown was still in progress at this record. Physical Android/iPhone, deployed HTTPS and clean Windows installer acceptance remain pending. Next: run the physical-phone scanner and configured HTTPS share/sync checks with a disposable library."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T12:15:08.672Z",
+      "title": "Personal library wish list, reminders, sharing and scanning added",
+      "detail": "Added wish list with transactional move into My books, seven-day return reminders, shelf/reading/lending filters, revocable public links for selected titles, and in-browser ISBN scanning with manual entry and duplicate lookup. The public page renders only title, author and publisher. ZXing is bundled locally. The initial npm install hit sandbox EACCES; the reviewed retry succeeded and reported zero vulnerabilities. An initial Windows Rust check and frontend typecheck passed before final integration. Native, frontend and browser regression checks are running. Next: collect verification, fix any regressions, and validate real phone scanning and sharing over configured HTTPS before distribution."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T09:38:48.581Z",
+      "title": "Desktop HTTPS sync controls implemented and locally verified",
+      "detail": "Cloud sync is available in Personal library Settings for desktop administrators. It connects an empty library to a configured HTTPS staff host, queues new books durably, and transfers them on Connect and sync or Sync now. The app stores the host and device link and clears the entered password. The final Windows IPC suite passed 49 tests, all 3 focused sync tests passed under the loopback staff suite, and 12 Settings tests, typecheck and targeted ESLint passed. Hosted certificate, account sign-in and transfer remain unverified without an operator-configured Pusthakam HTTPS host. Existing collections, edits, loans and notes, background transfer, installer packaging and clean Windows acceptance remain pending. Next: run an end-to-end connection and new-book round trip against a configured HTTPS host with a disposable library before distribution."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T09:31:36.138Z",
+      "title": "Opt-in HTTPS desktop sync controls wired",
+      "detail": "Added a desktop Personal library Cloud sync panel and an HTTPS client for the existing authenticated staff gateway. Connect links an empty device, remembers only the host and device identity, and pulls new-book changes; Sync now uploads queued books and downloads pages using fresh host credentials. HTTPS origins are validated, redirects disabled, passwords are not persisted, and each applied page commits its cursor atomically. Initial Rust dependency and compilation checks progressed on Windows; all-target offline metadata was missing an Android-only crate. An initial frontend typecheck caught an undefined-status narrowing issue, corrected before the rerun. Targeted Settings tests, final native checks and frontend checks are in progress. A configured HTTPS host, real certificate acceptance, existing-library upload and other entity synchronization remain pending."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T09:02:55.956Z",
+      "title": "New-book sync backend verified on linked devices",
+      "detail": "Verified persistent new-book sync through the production commands. An authoritative host and two separate replica databases converged after a duplicate upload; applying a broken feed page rolled back the whole page, acknowledging the original operation cleared its outbox entry, and revocation rejected later requests. All 48 desktop IPC tests and both focused loopback staff HTTP sync tests passed. This backend slice syncs newly added books and the first-copy price. Initial transfer of existing collections, other entities and edits, automatic HTTPS transport, Settings controls and hosted acceptance are pending. Next: implement the authenticated HTTPS client and Settings workflow without exposing a control before transport is working."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T09:01:04.860Z",
+      "title": "Authenticated new-book sync backend implemented",
+      "detail": "Added opt-in Personal library device links bound to authenticated staff accounts, link revocation, a durable transactional outbox for new books, authoritative replay receipts, and an ordered pull feed with atomic replica apply. The synchronized fields are title, first author, publisher, ISBN and first-copy price. This is a backend slice with no automatic HTTPS transport or Settings controls. An initial build caught an unsupported usize SQL parameter, corrected to i64. Desktop and loopback staff HTTP tests are running for multiple databases, retry, rollback, cursor progress and revocation. Next: collect the results, then wire authenticated transport and device setup UI before exposing sync."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T08:54:45.583Z",
+      "title": "Cloud sync replay and loan conflict trial verified",
+      "detail": "The local two-device protocol trial passed over desktop IPC and loopback staff HTTP. A queued Arabic title survived reopening the device store. The authoritative transaction created one book and copy after a simulated lost acknowledgement and retry, and rejected reuse of the same operation key with a different payload. The first of two prepared loans took effect; the server rejected the second and that device retained the conflicting entry. This verifies the test protocol and existing loan guard, with production cloud sync still pending. Next: implement authenticated device linking, production transactional outbox and receipt storage, and a versioned pull feed. No hosted endpoint or real device account is configured."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T08:54:19.808Z",
+      "title": "Cloud sync replay and loan conflict trial added",
+      "detail": "Added a local two-device protocol trial to the existing IPC integration harness. It reopens a queued book after device restart, uses one authoritative transaction for the book, physical copy and replay receipt, checks retries, and submits two prepared loans for the same copy through real circulation commands. Desktop and loopback staff HTTP verification are pending. No production sync endpoint, cloud account, hosted deployment or user data transfer is configured. Next: collect both test results, then implement the authenticated linking and durable outbox contract before exposing sync in the app."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T08:34:03.110Z",
+      "title": "Borrower display, personal Excel and private reading verified",
+      "detail": "Book detail shows the current borrower and due date to users with circulation permission, and clears the borrower after return. My books exports selected titles in the matching five-column import layout. The workbook reopened in the importer with Japanese, Arabic and accented Latin text and paid, zero and blank prices. My reading saves status and notes separately from lending; the catalogue-only viewer was denied notes and borrower data. Final desktop IPC passed 46 tests, focused staff HTTP passed 4, and frontend passed 17 plus typecheck and targeted ESLint. Remaining release work includes wish list, reminders, catalogue filters, cloud sync, public sharing, phone scanning, clean Windows and device acceptance, and release signing. Next: implement wish-list promotion to a physical copy within a single transaction. A clean Windows acceptance environment is still required."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T08:28:25.233Z",
+      "title": "Personal book page and Excel export extended",
+      "detail": "The book page now displays the current borrower and optional due date per copy to staff with circulation permission. My books offers the matching Personal library Excel layout for selected titles. A new My reading section stores reading status and private notes separately from lending and export data. The first 16 frontend tests and typecheck passed before the reading changes. Native borrower and mixed-language export checks and final reading verification are pending. Next: collect the desktop and browser checks, then finish the remaining Personal library and release gates."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T08:21:40.687Z",
+      "title": "Loan upgrade regression and final frontend checks passed",
+      "detail": "Rust upgrade regression preserved open and closed dated loans and their fine terms. The final frontend typecheck and changed-file ESLint passed. Personal library remains in progress. Next: show the current borrower on the book page, followed by personal Excel export, reading features and connected workflows."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T08:21:17.401Z",
+      "title": "Optional personal lending passes desktop and browser checks",
+      "detail": "Personal library can lend the selected copy with a specific return date or no date. Undated loans remain visible in current loans and member history, can be returned, and are excluded from overdue and fine calculations. The personal lending flow records no fine terms. Desktop IPC passed all 45 tests; loopback staff HTTP passed all 3 focused Personal library tests; 27 frontend tests passed. An in-memory v31 to v32 upgrade preserved dated loans and links to renewals and fine terms with no foreign key violations. The full Personal library release is still in progress. Next: show the current borrower directly on the book page, then finish personal Excel export, reading features and connected workflows. Installed-app and physical phone verification are pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T08:18:21.825Z",
+      "title": "Optional return dates in Personal library",
+      "detail": "Added a nullable loan due date migration, an optional personal return date on the book-to-lending path, and null-safe handling in open loans, member history, reports, fines, renewals and OPAC. Dated institutional confirmation stays policy-based. The first 26 frontend tests and typecheck passed. Added exact payload regression for lending without a date; final frontend and native IPC checks are running. Next: verify the loan migration and personal lend/return end to end before extending the remaining release workflows."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T08:10:22.517Z",
+      "title": "Global catalogue scope confirmed",
+      "detail": "Owner confirmed Personal library is for global use. The plan now requires mixed-language catalogue data, Unicode import and export, and library-configured currency. The focused frontend suite passed six tests, including exact title preservation without ISBN for English, French, Malayalam, Japanese and Arabic. Mixed-language XLSX round-trip and installed-app acceptance remain pending. Next implementation step remains optional due dates across circulation, fines, reports and member history."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T07:39:54.574Z",
+      "title": "Personal library catalogue and template checks passed",
+      "detail": "Native and loopback staff HTTP tests both passed for title and first-copy creation, invalid-price rollback, and XLSX template permissions and headings. The template parser check preserved Malayalam, a paid price and a blank price, creating one copy per row. Final frontend typecheck, changed-file ESLint and the 32-test navigation/circulation rerun passed. The implementation batch remains open. Next: design and implement optional due dates across circulation, fines, reports and member history while retaining dated historical loans. Personal Excel export workflow, reading features, cloud sync, sharing, camera scanning and installed-app acceptance remain pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T07:38:23.861Z",
+      "title": "Personal library Excel template and copy actions wired",
+      "detail": "Personal Import books now opens on XLSX and can download the five-column template. The template columns are recognized and each book row yields a physical copy even when the price is blank. Book details link an available or loaned copy to the corresponding existing circulation form. Date-free lending, borrower details on the book page, personal export presentation, reading and wish-list features, cloud sync, public sharing, phone scanning and installed acceptance remain open. Next: collect the template IPC and final frontend checks, then implement the no-due-date data path."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T07:32:29.255Z",
+      "title": "Personal library first-copy transaction implemented",
+      "detail": "Add a book now submits optional shelf and price with the title. The Rust catalogue command creates the initial copy and assigns its accession number within the same transaction as the book, using existing catalogue permission checks. A native IPC regression covers invalid-price rollback and saved copy values. Two focused frontend tests and targeted ESLint passed. Native IPC and final typecheck were running at this checkpoint. Next: collect those checks, then implement personal lending and the Excel template flow. Reading features, connected features and installed acceptance remain pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T07:29:15.887Z",
+      "title": "Personal library landing and entry forms implemented",
+      "detail": "Personal libraries open My books and show Family & friends and Borrowed books in navigation. The personal add-book form supports title-only entry, optional author and publisher, ISBN autofill and existing duplicate review. Add a person uses the existing member save path with generated internal number and the Reader category when available. The add-book action currently creates a catalogue record; creating its first physical copy atomically is the next implementation step. Book-page lending, no-date loans, XLSX round trip, reading features, cloud sync, public sharing, camera scanning and installed-app acceptance are still pending. Seven focused frontend files passed all 64 tests; typecheck and changed-file ESLint passed."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T07:22:37.386Z",
+      "title": "Personal library setup implemented",
+      "detail": "Setup and Settings now display Personal library with the approved setup description. Personal setup skips loan rules in both directions, seeds the existing private profile defaults and submits zero fines. The stored private profile code stays compatible. Two focused Vitest files passed all 22 tests. The first typecheck was still running at this checkpoint. Existing loans require a due date in SQLite. Next: wire the personal landing and navigation from the saved profile, then implement the simplified book and lending paths. Connected features and installed acceptance are pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T07:20:17.864Z",
+      "title": "Personal library scope expanded to connected features",
+      "detail": "Owner added cloud sync, public catalogue sharing and phone camera scanning to the same Personal library release batch. Planning defaults are opt-in authenticated cloud sync, owner-controlled read-only sharing and browser-based ISBN scanning. Existing internet portal is a reuse candidate. Next: audit the server and local data contracts, then specify sync identity, change tracking, conflict handling and hosting before implementation. App and hosted acceptance remain pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T07:17:56.349Z",
+      "title": "Personal library consolidated release plan",
+      "detail": "Owner directed one implementation batch and release. The plan combines personal setup, simplified catalogue and lending, XLSX round trip, shelf location, duplicate review, ISBN autofill, reading status, private notes, wish list and local reminders. Next: audit existing setup, catalogue, XLSX and lending entry points against the plan before implementing the combined change. Application implementation and acceptance are pending. Windows public distribution preparation remains the release milestone."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T07:16:30.369Z",
+      "title": "Additional Personal library features researched",
+      "detail": "Compared Handy Library, LibraryThing and StoryGraph. Recommend optional shelf location, duplicate review and Excel export alongside the proposed release core. Treat ISBN autofill, reading status, private notes, wish lists and reminders as follow-up candidates. Confirm the first-release scope and check which existing catalogue, import and lending workflows can serve it. Application verification is pending implementation."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-09T07:14:35.826Z",
+      "title": "Personal library release scope research",
+      "detail": "Reviewed official BookBuddy, LibraryThing, Libib and CLZ Books documentation and inspected Pusthakam setup profiles, import specification and copy price schema. Draft scope for owner review: plain-language personal setup, My books, Family & friends, lending and returns, and a downloadable Excel template with preview. Next for this proposal: confirm release scope and audit title-only imports and loans without a due date against existing validation. Windows public distribution preparation remains the recorded product milestone. Application verification was outside this research pass."
+    },
     {
       "kind": "verification",
       "at": "2026-12-09T01:46:43.312Z",

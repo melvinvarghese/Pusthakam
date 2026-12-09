@@ -11,7 +11,7 @@ pub struct IssuePreview {
     pub item_id: i64,
     pub member_name: String,
     pub title: String,
-    pub due_on: String,
+    pub due_on: Option<String>,
     #[serde(skip)]
     pub item_category_id: i64,
     #[serde(skip)]
@@ -26,7 +26,7 @@ pub struct ReturnPreview {
     pub loan_id: i64,
     pub member_name: String,
     pub title: String,
-    pub due_on: String,
+    pub due_on: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub estimated_fine: Option<fines::FineAmount>,
 }
@@ -70,7 +70,7 @@ pub struct OpenLoan {
     accession_no: String,
     member_name: String,
     member_number: String,
-    due_on: String,
+    due_on: Option<String>,
 }
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -171,20 +171,32 @@ pub struct RenewalConfirmation {
     pub due_on: String,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PersonalLoanTerms {
+    pub due_on: Option<String>,
+}
+
 pub fn prepare_issue(
     conn: &mut Connection,
     member_number: &str,
     barcode: &str,
+    personal: Option<&PersonalLoanTerms>,
 ) -> AppResult<IssuePreview> {
     let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
     let item_id = reservations::copy_id(&tx, barcode)?;
     reservations::refresh_copy(&tx, item_id)?;
-    let preview = issue_terms(&tx, member_number, item_id);
+    let preview = issue_terms(&tx, member_number, item_id, personal);
     tx.commit()?;
     preview
 }
 
-fn issue_terms(conn: &Connection, member_number: &str, item_id: i64) -> AppResult<IssuePreview> {
+fn issue_terms(
+    conn: &Connection,
+    member_number: &str,
+    item_id: i64,
+    personal: Option<&PersonalLoanTerms>,
+) -> AppResult<IssuePreview> {
     let number = validate::required("Member number", member_number, 64)?;
     let (member_id, member_name, category_id, eligible): (i64, String, i64, bool) = conn.query_row(
         "SELECT m.id, m.name, m.category_id,
@@ -232,7 +244,23 @@ fn issue_terms(conn: &Connection, member_number: &str, item_id: i64) -> AppResul
             "This member has reached the loan limit for this type of copy.".into(),
         ));
     }
-    let due_on = crate::services::calendar::next_open_date(conn, &due_on)?;
+    let due_on = if let Some(terms) = personal {
+        let (private, today): (bool, String) = conn.query_row(
+            "SELECT profile = 'private', date('now','localtime') FROM libraries WHERE id = 1",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )?;
+        if !private {
+            return Err(AppError::Validation("Custom return dates are available in Personal library.".into()));
+        }
+        let date = terms.due_on.as_deref().map(|date| validate::date("Return date", date)).transpose()?;
+        if date.as_ref().is_some_and(|date| date < &today) {
+            return Err(AppError::Validation("The return date must be today or later.".into()));
+        }
+        date
+    } else {
+        Some(crate::services::calendar::next_open_date(conn, &due_on)?)
+    };
     Ok(IssuePreview {
         member_id,
         item_id,
@@ -277,11 +305,11 @@ pub fn prepare_renewal(conn: &Connection, barcode: &str) -> AppResult<RenewalPre
 
 fn renewal_terms(conn: &Connection, loan_id: i64) -> AppResult<RenewalPreview> {
     let (member_name, title, previous_due_on, due_on, eligible, overdue, allowed, item_id, member_id):
-        (String, String, String, Option<String>, bool, bool, bool, i64, i64) = conn.query_row(
+        (String, String, Option<String>, Option<String>, bool, bool, bool, i64, i64) = conn.query_row(
         "SELECT m.name, r.title, l.due_on, date(l.due_on, '+' || p.renewal_days || ' days'),
                 m.archived_at IS NULL AND m.expires_on >= date('now','localtime') AND mc.archived_at IS NULL
                     AND ic.archived_at IS NULL AND r.archived_at IS NULL AND i.status = 'on_loan',
-                l.due_on < date('now','localtime'),
+                COALESCE(l.due_on < date('now','localtime'), 0),
                 COALESCE(p.max_renewals > (SELECT count(*) FROM loan_renewals WHERE loan_id = l.id), 0),
                 l.item_id, l.member_id
          FROM loans l JOIN members m ON m.id = l.member_id
@@ -291,6 +319,9 @@ fn renewal_terms(conn: &Connection, loan_id: i64) -> AppResult<RenewalPreview> {
          WHERE l.id = ?1 AND l.returned_at IS NULL",
         [loan_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?, r.get(7)?, r.get(8)?)),
     ).optional()?.ok_or_else(|| AppError::Conflict("This loan is no longer open.".into()))?;
+    let previous_due_on = previous_due_on.ok_or_else(|| {
+        AppError::Validation("This loan has no return date to extend.".into())
+    })?;
     if !eligible {
         return Err(AppError::Conflict(
             "This membership or copy is no longer eligible for renewal.".into(),
@@ -363,13 +394,14 @@ pub fn issue(
     actor: &Session,
     member_number: &str,
     barcode: &str,
-    expected: (i64, i64, &str),
+    expected: (i64, i64, Option<&str>),
+    personal: Option<&PersonalLoanTerms>,
 ) -> AppResult<()> {
     let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
     let item_id = reservations::copy_id(&tx, barcode)?;
     reservations::refresh_copy(&tx, item_id)?;
-    let preview = issue_terms(&tx, member_number, item_id)?;
-    if (preview.member_id, preview.item_id, preview.due_on.as_str()) != expected {
+    let preview = issue_terms(&tx, member_number, item_id, personal)?;
+    if (preview.member_id, preview.item_id, preview.due_on.as_deref()) != expected {
         return Err(AppError::Conflict(
             "Issue details changed. Review the loan again.".into(),
         ));
@@ -379,12 +411,9 @@ pub fn issue(
         params![preview.item_id, preview.member_id, preview.item_category_id, actor.user_id, preview.due_on],
     )?;
     let loan_id = tx.last_insert_rowid();
-    fines::snapshot(
-        &tx,
-        loan_id,
-        preview.member_category_id,
-        preview.item_category_id,
-    )?;
+    if personal.is_none() {
+        fines::snapshot(&tx, loan_id, preview.member_category_id, preview.item_category_id)?;
+    }
     let from = if let Some(id) = preview.reservation_id {
         reservations::fulfill(&tx, actor, id)?;
         "reserved_hold"

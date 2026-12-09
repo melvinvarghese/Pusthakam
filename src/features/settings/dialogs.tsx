@@ -19,7 +19,7 @@ export const LIST_LABELS: Record<ListKind, { singular: string; plural: string }>
 
 export const PROFILE_LABELS: Record<ProfileCode, string> = {
   school: "School library", college: "College library", university: "University library", public: "Public library",
-  special: "Special library", research: "Research library", institutional: "Institutional library", private: "Private collection",
+  special: "Special library", research: "Research library", institutional: "Institutional library", private: "Personal library",
   other: "Other",
 };
 

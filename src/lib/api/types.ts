@@ -740,6 +740,13 @@ export interface RecordDetail extends Omit<RecordInput, "id" | "isbn" | "contrib
   subjects: string[];
   categories: CategoryRef[];
   copies: CopyRecord[];
+  currentBorrowers?: { copyId: number; name: string; dueOn: string | null }[];
+  personalReading?: PersonalReading;
+}
+
+export interface PersonalReading {
+  status: "to_read" | "reading" | "finished";
+  notes: string | null;
 }
 
 export interface RecordSummary {
@@ -766,9 +773,30 @@ export interface SearchQuery {
   onlyAvailable?: boolean;
   includeArchived?: boolean;
   scope?: CatalogueScope;
+  personal?: {
+    shelfId?: number | null;
+    readingStatus?: PersonalReading["status"] | null;
+    lendingStatus?: "available" | "on_loan" | null;
+  };
   sort?: "relevance" | "title" | "year" | "recent";
   page: number;
   pageSize: number;
+}
+
+export interface WishBook {
+  id: number;
+  title: string;
+  author: string | null;
+  isbn: string | null;
+}
+
+export interface LoanReminder {
+  recordId: number;
+  copyId: number;
+  title: string;
+  borrower: string;
+  dueOn: string;
+  overdue: boolean;
 }
 
 export interface SearchResult { total: number; page: number; pageSize: number; rows: RecordSummary[] }
@@ -972,7 +1000,7 @@ export interface MemberLoan {
   title: string;
   barcode: string;
   issuedOn: string;
-  dueOn: string;
+  dueOn: string | null;
   returnedOn: string | null;
   overdue: boolean;
   returnCondition: ReturnCondition | null;
@@ -1001,7 +1029,11 @@ export interface KohaPatronPreview {
 export interface LoanDetails {
   memberName: string;
   title: string;
-  dueOn: string;
+  dueOn: string | null;
+}
+
+export interface PersonalLoanTerms {
+  dueOn: string | null;
 }
 
 export interface IssuePreview extends LoanDetails {
@@ -1018,9 +1050,11 @@ export type ReturnCondition = "available" | "damaged" | "lost";
 
 export interface RenewalPreview extends ReturnPreview {
   previousDueOn: string;
+  dueOn: string;
 }
 
 export interface OverdueLoan extends ReturnPreview {
+  dueOn: string;
   barcode: string;
   memberNumber: string;
   memberEmail?: string | null;
@@ -1221,7 +1255,7 @@ export interface FineHistoryPage {
   total: number;
 }
 
-export type CatalogueExportFormat = "json" | "csv" | "xlsx" | "marc" | "marcxml";
+export type CatalogueExportFormat = "json" | "csv" | "xlsx" | "personal-xlsx" | "marc" | "marcxml";
 export interface CatalogueExportFile {
   fileName: string; mimeType: string; dataBase64: string; records: number; copies: number; warnings: string[];
 }
@@ -1366,7 +1400,7 @@ export interface PublicOpacSearchResult {
 
 export interface OpenLoan {
   loanId: number; title: string; barcode: string; accessionNo: string;
-  memberName: string; memberNumber: string; dueOn: string;
+  memberName: string; memberNumber: string; dueOn: string | null;
 }
 export interface OpenLoanPage { rows: OpenLoan[]; page: number; pageSize: number; total: number }
 

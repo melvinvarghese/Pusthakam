@@ -70,6 +70,11 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 - [x] Build and download the patched Ubuntu AppImage. Done 3 December 2026. Hosted run 47042816186 succeeded and artifact checksums were verified.
 - [ ] Run the patched AppImage and complete Ubuntu desktop acceptance.
 
+- [x] Build an isolated Windows x64 Personal library installer for owner phone testing. Done 9 December 2026. NSIS, metadata, app identifier and SHA-256 checked. See SESSION_HANDOFF.
+- [x] Verify the updated Personal Library Preview with the owner. Done 9 December 2026. Owner confirmed the update after receiving the phone test instructions for Show password and ISBN photo scanning. See SESSION_HANDOFF.
+- [x] Clean-install the Windows 0.1.0 release candidate. Owner confirmed success on 9 December 2026. See SESSION_HANDOFF.
+- [ ] Implement and verify Personal library as one release batch. Feature source and local regression checks passed 9 December 2026. The owner confirmed clean Windows installation on 9 December 2026. The owner also confirmed sample imports, reinstall persistence and native Save As. Remaining physical phone coverage and deployed HTTPS sharing/sync are tracked separately. Source: [Personal library release plan](PERSONAL_LIBRARY_PLAN.md).
+
 ## 2. Features not built yet
 
 - [x] Polished and simple report designs implemented 1 December 2026. Preview, print, PDF and styled XLSX share the same report records. Both sample PDFs rendered and both XLSX samples reopened. Physical printing and native Save As remain listed in real-world testing. Source: REPORT_DESIGN_PLAN.md.
@@ -111,7 +116,7 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 - [ ] **[owner]** Import a real Koha export and reconcile record counts. Source: KI-015.
 - [x] **[owner]** Physical printing works. Confirmed by the owner on 9 December 2026.
 - [ ] **[owner]** Verify a real USB barcode scanner against printed labels and cards. The owner has no scanner available. Source: KI-020, KI-023.
-- [ ] **[owner]** Native Save As dialogs for PDF/XLSX reports and catalogue exports. Source: KI-022.
+- [x] **[owner]** Native Save As acceptance on Windows. Done 9 December 2026 by owner confirmation of the release candidate checklist. Source: SESSION_HANDOFF.
 - [ ] **[owner]** Staff pages and OPAC on real phones, including Safari and the on-screen keyboard. Source: KI-026, MOBILE_BROWSER_ACCEPTANCE.md.
 - [ ] **[owner]** Host PC sleep, restart and Wi-Fi loss during an issue; two or more staff working at once. Source: TESTING_STRATEGY "Staff HTTP and console-host verification".
 - [x] Import 10,000 records and time import and search. Done 2 December 2026. 10,000 titles and 20,000 copies reconciled, title search returned both copies in 84.17 ms after the SQLite query fix. Source: KI-018 and PROGRESS.json.
@@ -126,9 +131,14 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 
 The first official release is pending. The owner confirmed Windows installer acceptance and printing on 9 December 2026. Prepare Windows distribution while physical scanner verification remains open. Ubuntu acceptance remains paused. See the [readiness review](SESSION_HANDOFF.md#first-official-release-readiness-review).
 
-- [ ] **[owner]** Choose and add a licence (LICENSE file plus `license` in `package.json` and `src-tauri/Cargo.toml`). Source: S-R04, KI-030.
+- [x] **[owner]** Choose the distribution model. Free, closed-source distribution confirmed 9 December 2026. See DECISIONS and SESSION_HANDOFF.
+- [x] **[owner]** Choose how users share Pusthakam. Official download page link confirmed 9 December 2026. See DECISIONS.
+- [x] **[owner]** Approve the [closed-source end-user terms](END_USER_TERMS.md). Done 9 December 2026 after the owner removed one sentence.
+- [x] Bundle approved end-user terms in Windows NSIS. Done 9 December 2026. Generated licence page configuration and text checked. See SESSION_HANDOFF.
+- [x] Verify the licence page interactively. Owner confirmed seeing the page on 9 December 2026. See SESSION_HANDOFF.
+- [ ] Finish release licence metadata. Source: S-R04, KI-030.
 - [ ] **[owner]** Confirm bundle identifier `app.pusthakam.desktop` is final. Source: DECISIONS D-015.
-- [ ] Sign the Windows installer (e.g. SignPath Foundation for open source). Source: S-R08.
+- [ ] Resolve Windows distribution without paying for signing. Store MSIX pack/unpack passed with a provisional identity. Obtain Partner Center Product identity values for individual publisher Melvin Varghese, then verify packaged operation and certification. The unsigned NSIS candidate is available for controlled testing. Source: S-R08.
 - [ ] Versioned GitHub Releases with checksums and notes; website download page; optional "new version available" notice. Source: S-R09.
 - [x] Configure Windows NSIS and Linux Debian package checks to fail if the package is missing.
 - [x] Confirm package enforcement and Windows/Linux smokes in hosted CI. Done 3 December 2026, run 47042816186.

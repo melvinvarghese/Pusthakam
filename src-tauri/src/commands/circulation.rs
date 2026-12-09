@@ -1,6 +1,6 @@
 use crate::error::AppResult;
 use crate::services::circulation::{
-    self, IssuePreview, OverduePage, RenewalConfirmation, RenewalPreview, ReturnCondition,
+    self, IssuePreview, OverduePage, PersonalLoanTerms, RenewalConfirmation, RenewalPreview, ReturnCondition,
     ReturnPreview,
 };
 use crate::services::fines::{self, FineAmount, FinePage, Settlement, SettlementPage};
@@ -124,9 +124,10 @@ pub fn circulation_prepare_issue(
     state: State<'_, AppState>,
     member_number: String,
     barcode: String,
+    personal: Option<PersonalLoanTerms>,
 ) -> AppResult<IssuePreview> {
     state.require("circulation.issue")?;
-    circulation::prepare_issue(&mut *state.conn()?, &member_number, &barcode)
+    circulation::prepare_issue(&mut *state.conn()?, &member_number, &barcode, personal.as_ref())
 }
 }
 
@@ -149,7 +150,8 @@ pub fn circulation_issue(
     barcode: String,
     member_id: i64,
     item_id: i64,
-    due_on: String,
+    due_on: Option<String>,
+    personal: Option<PersonalLoanTerms>,
 ) -> AppResult<()> {
     let actor = state.require("circulation.issue")?;
     circulation::issue(
@@ -157,7 +159,8 @@ pub fn circulation_issue(
         &actor,
         &member_number,
         &barcode,
-        (member_id, item_id, &due_on),
+        (member_id, item_id, due_on.as_deref()),
+        personal.as_ref(),
     )
 }
 }

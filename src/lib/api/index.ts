@@ -10,7 +10,7 @@ import type { HoldNotification, BrowseCategory, BrowseCategoryInput, MemberActiv
   CatalogueExportFormat, CatalogueExportFile, AccessionFormat, AppErrorPayload, AppInfo, ArchiveKind, CirculationDay, ConfigOverview, CopyBatchInput, CopyPage, CopyQuery,
   CopyRecord, CopyStatus, CopyUpdateInput, DashboardOverview, DuplicateHit, DuplicateProbe, FineAmount, FineHistoryPage, FinePage, FineSettlement, ImportOptions, ImportPreview,
   ImportPreviewRequest, ImportReport, IssuePreview, KohaPatronPreview, LibraryInput, MemberCategoryInput, MemberInput, MemberLoanPage, MemberPage, OpenLoanPage, OverduePage, RenewalPreview, ReservationPage, ReturnCondition, ReturnPreview,
-  NamedInput, NamedKind, PolicyInput, PopularTitle, RecordDetail, RecordInput, SearchQuery, SearchResult, Session, SetupInput,
+  NamedInput, NamedKind, PersonalLoanTerms, PersonalReading, PolicyInput, PopularTitle, RecordDetail, RecordInput, SearchQuery, SearchResult, Session, SetupInput,
   SetupStatus, ShelfInput, StockRow, FineSummary, CatalogueGrowthDay, MemberSummary, BackupFile, BackupList, StartupSetting, AuditPage, AuditQuery,
   OverdueRow, AccessionRow, ExpenditureRow, LossDamageRow, ReportExportFile,
   NewStaff, StaffChanges, StaffDirectory,
@@ -23,7 +23,7 @@ import type { HoldNotification, BrowseCategory, BrowseCategoryInput, MemberActiv
   AuthorAuthority, AuthorAuthorityInput, PublisherAuthority, PublisherAuthorityInput,
   SubjectAuthority, SubjectAuthorityInput, MarcMapping, MarcMappingInput, MarcTestInput, MarcTestResult,
   LanConfig, UpdateLanConfigInput, LanPairingCode, PairedClient, PairRequest, PairResponse,
-  LanLoginRequest, LanLoginResponse, PublicOpacItem, PublicOpacSearchResult,
+  LanLoginRequest, LanLoginResponse, LoanReminder, PublicOpacItem, PublicOpacSearchResult, WishBook,
 } from "./types";
 
 export class ApiError extends Error {
@@ -165,7 +165,9 @@ export const catalogueApi = {
   setCover: (id: number, pngBase64: string | null) => call<void>("catalogue_set_cover", { id, pngBase64 }),
   search: (query: SearchQuery) => call<SearchResult>("catalogue_search", { query }),
   getRecord: (id: number) => call<RecordDetail>("catalogue_get_record", { id }),
-  saveRecord: (input: RecordInput) => call<number>("catalogue_save_record", { input }),
+  savePersonalReading: (id: number, reading: PersonalReading) => call<void>("catalogue_save_personal_reading", { id, reading }),
+  saveRecord: (input: RecordInput, personalCopy?: { shelfId: number | null; priceMinor: number | null }) =>
+    call<number>("catalogue_save_record", personalCopy ? { input, personalCopy } : { input }),
   findDuplicates: (probe: DuplicateProbe) => call<DuplicateHit[]>("catalogue_find_duplicates", { probe }),
   archiveRecord: (id: number, archived: boolean) => call<void>("catalogue_archive_record", { id, archived }),
   archiveRecords: (ids: number[]) => call<void>("catalogue_archive_records", { ids }),
@@ -180,6 +182,7 @@ export const catalogueApi = {
 };
 
 export const importApi = {
+  personalTemplate: () => call<CatalogueExportFile>("import_personal_template"),
   preview: (request: ImportPreviewRequest) => call<ImportPreview>("import_preview", { request }),
   commit: (token: string, options: ImportOptions) => call<ImportReport>("import_commit", { token, options }),
   cancel: () => call<void>("import_cancel"),
@@ -213,11 +216,11 @@ export const circulationApi = {
   commitImport: (dataBase64: string, sourceSystem: string, expectedFingerprint: string, useCurrentTerms: boolean) =>
     call<number>("circulation_commit_import", { dataBase64, sourceSystem, expectedFingerprint, useCurrentTerms }),
   previewImport: (dataBase64: string) => call<LoanImportPreview>("circulation_preview_import", { dataBase64 }),
-  prepareIssue: (memberNumber: string, barcode: string) =>
-    call<IssuePreview>("circulation_prepare_issue", { memberNumber, barcode }),
+  prepareIssue: (memberNumber: string, barcode: string, personal?: PersonalLoanTerms) =>
+    call<IssuePreview>("circulation_prepare_issue", { memberNumber, barcode, ...(personal && { personal }) }),
   prepareReturn: (barcode: string) => call<ReturnPreview>("circulation_prepare_return", { barcode }),
-  issue: (memberNumber: string, barcode: string, { memberId, itemId, dueOn }: IssuePreview) =>
-    call<void>("circulation_issue", { memberNumber, barcode, memberId, itemId, dueOn }),
+  issue: (memberNumber: string, barcode: string, { memberId, itemId, dueOn }: IssuePreview, personal?: PersonalLoanTerms) =>
+    call<void>("circulation_issue", { memberNumber, barcode, memberId, itemId, dueOn, ...(personal && { personal }) }),
   returnCopy: (loanId: number, condition: ReturnCondition = "available") =>
     call<FineAmount | null>("circulation_return", condition === "available" ? { loanId } : { loanId, condition }),
   prepareRenewal: (barcode: string) => call<RenewalPreview>("circulation_prepare_renewal", { barcode }),
@@ -233,6 +236,31 @@ export const circulationApi = {
   fineHistory: (fineId: number, page: number) => call<FineHistoryPage>("circulation_fine_history", { fineId, page }),
   renew: ({ loanId, previousDueOn, dueOn }: RenewalPreview) =>
     call<void>("circulation_renew", { confirmation: { loanId, previousDueOn, dueOn } }),
+};
+
+interface PersonalSyncResult {
+  updatedThrough: number;
+  pendingBooks: number;
+  moreChanges: boolean;
+}
+
+export const personalLibraryApi = {
+  wishList: () => call<WishBook[]>("personal_wish_list"),
+  wishAdd: (input: Omit<WishBook, "id">) => call<number>("personal_wish_add", { input }),
+  wishArchive: (id: number) => call<void>("personal_wish_archive", { id }),
+  wishAcquire: (id: number) => call<number>("personal_wish_acquire", { id }),
+  loanReminders: () => call<LoanReminder[]>("personal_loan_reminders"),
+  shareCreate: (label: string, ids: number[]) => call<{ url: string }>("personal_share_create", { label, ids }),
+  shareList: () => call<{ id: number; label: string; books: number }[]>("personal_share_list"),
+  shareRevoke: (id: number) => call<void>("personal_share_revoke", { id }),
+};
+
+export const personalSyncApi = {
+  status: () => call<{ mode: "unlinked" | "host" | "replica"; hostOrigin: string | null; pendingBooks: number }>("personal_sync_status"),
+  connect: (input: { host: string; deviceName: string; username: string; password: string }) =>
+    call<PersonalSyncResult>("personal_sync_connect", input),
+  syncNow: (input: { username: string; password: string }) =>
+    call<PersonalSyncResult>("personal_sync_now", input),
 };
 
 export const configApi = {

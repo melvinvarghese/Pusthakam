@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
+import { createContext, useContext } from "react";
 import { appApi } from "@/lib/api";
+import type { ProfileCode } from "@/lib/api/types";
 
 export interface NavItem {
   path: string;
@@ -73,10 +75,31 @@ export function moduleVisibilityOptions(path: string) {
 export function useVisibleNavGroups() {
   const acquisitions = useQuery(moduleVisibilityOptions("/acquisitions"));
   const periodicals = useQuery(moduleVisibilityOptions("/periodicals"));
+  const personal = usePersonalLibrary();
   return NAV_GROUPS.map((group) => ({
     ...group,
-    items: group.items.filter(({ path }) =>
+    items: [...group.items, ...(personal && group.label === "Main" ? [WISH_LIST_NAV] : [])].filter(({ path }) =>
       !(path === "/acquisitions" && acquisitions.data === false)
-      && !(path === "/periodicals" && periodicals.data === false)),
+      && !(path === "/periodicals" && periodicals.data === false))
+      .map((item) => personal
+        ? { ...item, label: PERSONAL_LABELS.get(item.path) ?? item.label }
+        : item),
   }));
+}
+
+const WISH_LIST_NAV: NavItem = {
+  path: "/wish-list", label: "Wish list", available: true, phase: 3,
+  summary: "Keep track of books you want to add to My books.",
+};
+
+const PERSONAL_LABELS = new Map([
+  ["/catalogue", "My books"],
+  ["/circulation", "Borrowed books"],
+  ["/members", "Family & friends"],
+]);
+
+export const LibraryProfileContext = createContext<ProfileCode | null>(null);
+
+export function usePersonalLibrary() {
+  return useContext(LibraryProfileContext) === "private";
 }

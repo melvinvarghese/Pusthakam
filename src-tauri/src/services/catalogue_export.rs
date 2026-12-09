@@ -32,6 +32,19 @@ fn io_error() -> AppError {
     AppError::Internal("Could not create the catalogue export.".into())
 }
 
+pub fn personal_template() -> AppResult<ExportFile> {
+    let headings = super::import::csv_import::PERSONAL_TEMPLATE_HEADERS.map(str::to_owned);
+    let data = xlsx(&[headings.to_vec()])?;
+    Ok(ExportFile {
+        file_name: "Pusthakam-personal-library.xlsx".into(),
+        mime_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet".into(),
+        data_base64: base64::engine::general_purpose::STANDARD.encode(data),
+        records: 0,
+        copies: 0,
+        warnings: Vec::new(),
+    })
+}
+
 fn lookup(conn: &Connection, sql: &str) -> AppResult<HashMap<i64, String>> {
     Ok(conn
         .prepare(sql)?
@@ -46,7 +59,7 @@ pub fn export(conn: &mut Connection, ids: &[i64], format: &str) -> AppResult<Exp
     let (ext, mime) = match format {
         "json" => ("json", "application/json"),
         "csv" => ("csv", "text/csv;charset=utf-8"),
-        "xlsx" => (
+        "xlsx" | "personal-xlsx" => (
             "xlsx",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         ),
@@ -140,6 +153,14 @@ pub fn export(conn: &mut Connection, ids: &[i64], format: &str) -> AppResult<Exp
     tx.commit()?;
     let bytes = match format {
         "json" => json_bytes(&records)?,
+        "personal-xlsx" => {
+            warnings.clear();
+            warnings.push("This workbook contains titles, authors, publishers and prices. Use a database backup to preserve other details and lending history.".into());
+            if records.iter().any(|record| record.copies.is_empty()) {
+                warnings.push("A title without copies is included once. Importing this sheet will create a copy for that title.".into());
+            }
+            xlsx(&personal_rows(&records))?
+        }
         "csv" | "xlsx" => {
             warnings.push("Tabular exchange preserves author and additional-author names. Other contributor roles and per-copy notes are omitted; JSON preserves them.".into());
             let rows = table(&records);
@@ -170,7 +191,7 @@ pub fn export(conn: &mut Connection, ids: &[i64], format: &str) -> AppResult<Exp
         return Err(validation("Export exceeds 50 MB. Select fewer titles."));
     }
     Ok(ExportFile {
-        file_name: format!("pusthakam-catalogue.{ext}"),
+        file_name: if format == "personal-xlsx" { "Pusthakam-my-books.xlsx".into() } else { format!("pusthakam-catalogue.{ext}") },
         mime_type: mime.into(),
         data_base64: base64::engine::general_purpose::STANDARD.encode(bytes),
         records: records.len(),
@@ -204,6 +225,27 @@ pub(super) fn money(value: Option<i64>) -> String {
     value
         .map(|v| format!("{}.{:02}", v / 100, v % 100))
         .unwrap_or_default()
+}
+
+fn personal_rows(records: &[ImportRecord]) -> Vec<Vec<String>> {
+    let headers = super::import::csv_import::PERSONAL_TEMPLATE_HEADERS.map(str::to_owned);
+    let mut rows = vec![headers.to_vec()];
+    for record in records {
+        let authors = record.contributors.iter()
+            .filter(|contributor| matches!(contributor.role.as_str(), "author" | "additional_author"))
+            .map(|contributor| contributor.name.as_str())
+            .collect::<Vec<_>>().join("; ");
+        for copy in record.copies.iter().map(Some).chain(record.copies.is_empty().then_some(None)) {
+            rows.push(vec![
+                rows.len().to_string(),
+                record.title.clone(),
+                authors.clone(),
+                text(&record.publisher),
+                money(copy.and_then(|copy| copy.price_minor)),
+            ]);
+        }
+    }
+    rows
 }
 
 fn table(records: &[ImportRecord]) -> Vec<Vec<String>> {

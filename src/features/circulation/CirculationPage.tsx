@@ -3,12 +3,13 @@ import { useTranslation } from "@/lib/translations";
 import { lazy, Suspense, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/PageHeader";
+import { usePersonalLibrary } from "@/app/nav";
 import { Button } from "@/components/ui/Button";
 import { SelectField, TextField } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { Panel } from "@/components/ui/Panel";
 import { circulationApi, toApiError } from "@/lib/api";
-import type { IssuePreview, RenewalPreview, ReturnCondition, ReturnPreview } from "@/lib/api/types";
+import type { IssuePreview, PersonalLoanTerms, RenewalPreview, ReturnCondition, ReturnPreview } from "@/lib/api/types";
 import { formatMinor } from "@/lib/money";
 import { announce } from "@/lib/announcer";
 import { can, useSession } from "@/lib/session";
@@ -31,22 +32,33 @@ const ACTIONS = {
   renew: { label: "Renew", review: "Review renewal", title: "Confirm renewal", confirm: "Renew loan" },
 } as const;
 
+const PERSONAL_ACTIONS = {
+  issue: { label: "Lend a book", review: "Review loan", title: "Review lending", confirm: "Lend this copy" },
+  return: { label: "Return a book", review: "Find open loan", title: "Review return", confirm: "Mark as returned" },
+  renew: ACTIONS.renew,
+} as const;
+
 type Mode = keyof typeof ACTIONS;
 type View = Mode | "overdue" | "reservations" | "fines";
 type CompletionMessage = { key: string; values: TranslationValues; fine?: string; condition?: string };
 type Review =
-  | { mode: "issue"; memberNumber: string; barcode: string; details: IssuePreview }
+  | { mode: "issue"; memberNumber: string; barcode: string; personal?: PersonalLoanTerms; details: IssuePreview }
   | { mode: "return"; details: ReturnPreview; condition: ReturnCondition }
   | { mode: "renew"; details: RenewalPreview };
 
 export function CirculationPage() {
+  const personal = usePersonalLibrary();
+  const actions = personal ? PERSONAL_ACTIONS : ACTIONS;
   const { t } = useTranslation();
   const { session } = useSession();
   const client = useQueryClient();
   const formRef = useRef<HTMLFormElement>(null);
   const actionGroup = useRef<HTMLDivElement>(null);
   const [params] = useSearchParams();
-  const [mode, setMode] = useState<View>(() => params.get("view") === "reservations" ? "reservations" : "issue");
+  const [mode, setMode] = useState<View>(() => {
+    if (params.get("view") === "reservations") return "reservations";
+    return params.get("view") === "return" ? "return" : "issue";
+  });
   const [review, setReview] = useState<Review | null>(null);
   const [message, setMessage] = useState<CompletionMessage | null>(null);
   const messageText = (value: CompletionMessage) =>
@@ -60,9 +72,9 @@ export function CirculationPage() {
   const [renewalImportOpen, setRenewalImportOpen] = useState(false);
   const [historyImportOpen, setHistoryImportOpen] = useState(false);
   const prepare = useMutation({
-    mutationFn: async ({ mode, memberNumber, barcode }: { mode: Mode; memberNumber: string; barcode: string }): Promise<Review> => {
+    mutationFn: async ({ mode, memberNumber, barcode, terms }: { mode: Mode; memberNumber: string; barcode: string; terms?: PersonalLoanTerms }): Promise<Review> => {
       switch (mode) {
-        case "issue": return { mode, memberNumber, barcode, details: await circulationApi.prepareIssue(memberNumber, barcode) };
+        case "issue": return { mode, memberNumber, barcode, personal: terms, details: await circulationApi.prepareIssue(memberNumber, barcode, terms) };
         case "return": return { mode, details: await circulationApi.prepareReturn(barcode), condition: "available" };
         case "renew": return { mode, details: await circulationApi.prepareRenewal(barcode) };
       }
@@ -72,7 +84,7 @@ export function CirculationPage() {
   const complete = useMutation({
     mutationFn: async (value: Review) => {
       switch (value.mode) {
-        case "issue": return circulationApi.issue(value.memberNumber, value.barcode, value.details);
+        case "issue": return circulationApi.issue(value.memberNumber, value.barcode, value.details, value.personal);
         case "return": return circulationApi.returnCopy(value.details.loanId, value.condition);
         case "renew": return circulationApi.renew(value.details);
       }
@@ -80,6 +92,7 @@ export function CirculationPage() {
     onSuccess: (fine, value) => {
       void client.invalidateQueries({ queryKey: ["catalogue"] });
       void client.invalidateQueries({ queryKey: ["circulation", "overdue"] });
+      void client.invalidateQueries({ queryKey: ["circulation", "personal-reminders"] });
       void client.invalidateQueries({ queryKey: ["circulation", "open-loans"] });
       void client.invalidateQueries({ queryKey: ["circulation", "reservations"] });
       if (fine) {
@@ -89,14 +102,16 @@ export function CirculationPage() {
       void client.invalidateQueries({ queryKey: ["member-loans"] });
       const { title, dueOn } = value.details;
       const keys = {
-        issue: "Issued {title}. Due {dueOn}.",
+        issue: value.mode === "issue" && value.personal
+          ? (dueOn ? "Lent {title}. Due {dueOn}." : "Lent {title}.")
+          : "Issued {title}. Due {dueOn}.",
         return: "Returned {title}.",
         renew: "Renewed {title}. Now due {dueOn}.",
       };
       const completed: CompletionMessage = {
         key: value.mode === "return" && value.condition !== "available"
           ? "Closed the loan for {title}. Marked {condition}." : keys[value.mode],
-        values: { title, dueOn },
+        values: { title, dueOn: dueOn ?? "" },
         condition: value.mode === "return" ? value.condition : undefined,
         fine: fine ? formatMinor(fine.amountMinor, fine.currency) : undefined,
       };
@@ -132,20 +147,25 @@ export function CirculationPage() {
     setMessage(null);
     setCompletedLoan(null);
     complete.reset();
-    prepare.mutate({ mode, memberNumber: String(data.get("memberNumber") ?? ""), barcode: String(data.get("barcode") ?? "") });
+    prepare.mutate({
+      mode, memberNumber: String(data.get("memberNumber") ?? ""), barcode: String(data.get("barcode") ?? ""),
+      terms: personal && mode === "issue" ? { dueOn: String(data.get("returnDate") ?? "") || null } : undefined,
+    });
   }
 
   const error = prepare.error ?? complete.error;
   return (
     <div className="mx-auto max-w-[1100px] space-y-4 p-6">
-      <PageHeader title={t("Circulation")} />
+      <PageHeader title={t(personal ? "Borrowed books" : "Circulation")} />
       <div ref={actionGroup} className="flex flex-wrap gap-2" role="group" aria-label={t("Circulation action")}>
         {can(session, "admin.settings") && <Button onClick={() => setImportOpen(true)}>{t("Import loans")}</Button>}
         {can(session, "admin.settings") && <Button onClick={() => setRenewalImportOpen(true)}>{t("Import renewal history")}</Button>}
         {can(session, "admin.settings") && <Button onClick={() => setHistoryImportOpen(true)}>{t("Import reservations and fines")}</Button>}
         {(["issue", "return", "renew"] as const).map((action) => (
           <Button key={action} aria-pressed={mode === action} variant={mode === action ? "primary" : "secondary"}
-            disabled={prepare.isPending} onClick={() => selectMode(action)}>{t(ACTIONS[action].label)}</Button>
+            disabled={prepare.isPending} onClick={() => selectMode(action)}>
+            {t(actions[action].label)}
+          </Button>
         ))}
         <Button aria-pressed={mode === "overdue"} variant={mode === "overdue" ? "primary" : "secondary"}
           disabled={prepare.isPending} onClick={() => selectMode("overdue")}>{t("Overdue")}</Button>
@@ -183,13 +203,14 @@ export function CirculationPage() {
                 formRef.current?.querySelector<HTMLInputElement>('input[name="barcode"]')?.focus();
               }} />}
             {mode === "issue" && can(session, "members.read") && (
-              <Button type="button" size="sm" onClick={() => setFindingMember(true)}>{t("Find member by name")}</Button>
+              <Button type="button" size="sm" onClick={() => setFindingMember(true)}>{t(personal ? "Who’s borrowing it?" : "Find member by name")}</Button>
             )}
-            <TextField label={t("Book barcode or accession number")} name="barcode" required maxLength={40} autoComplete="off" />
+            <TextField label={t("Book barcode or accession number")} name="barcode" required maxLength={40} autoComplete="off" defaultValue={params.get("book") ?? ""} />
+            {personal && mode === "issue" && <TextField label={t("Return date (optional)")} name="returnDate" type="date" />}
             {mode === "issue" && can(session, "catalogue.read") && <Button type="button" size="sm" onClick={() => setFindingBook(true)}>{t("Find book by name")}</Button>}
           </fieldset>
           <Button type="submit" variant="primary" disabled={prepare.isPending}>
-            {prepare.isPending ? t("Looking up…") : t(ACTIONS[mode].review)}
+            {prepare.isPending ? t("Looking up…") : t(actions[mode].review)}
           </Button>
         </form>
         {!review && error && <p role="alert" className="mt-3 text-danger">{toApiError(error).message}</p>}
@@ -213,25 +234,25 @@ export function CirculationPage() {
         }} />}
       {message && <div className="flex flex-wrap items-center gap-3">
         <p role="status">{messageText(message)}</p>
-        {completedLoan && <Button size="sm" onClick={() => setSlipOpen(true)}>{t("View due slip")}</Button>}
+        {completedLoan?.details.dueOn && <Button size="sm" onClick={() => setSlipOpen(true)}>{t("View due slip")}</Button>}
       </div>}
       {slipOpen && completedLoan && (
         <DueSlip loan={completedLoan.details} renewed={completedLoan.mode === "renew"} onClose={() => setSlipOpen(false)} />
       )}
       {review && (
-        <Modal title={t(ACTIONS[review.mode].title)}
+        <Modal title={t(actions[review.mode].title)}
           onClose={() => { if (!complete.isPending) setReview(null); }}
           footer={<>
             <Button disabled={complete.isPending} onClick={() => setReview(null)}>{t("Cancel")}</Button>
             <Button variant="primary" disabled={complete.isPending || complete.isError} onClick={() => complete.mutate(review)}>
-              {review.mode === "return" && review.condition === "lost" ? t("Close loan as lost") : t(ACTIONS[review.mode].confirm)}
+              {review.mode === "return" && review.condition === "lost" ? t("Close loan as lost") : t(actions[review.mode].confirm)}
             </Button>
           </>}>
           <dl className="grid grid-cols-[6rem_1fr] gap-2">
             <dt className="text-muted">{t("Title")}</dt><dd>{review.details.title}</dd>
             <dt className="text-muted">{t("Member")}</dt><dd>{review.details.memberName}</dd>
             {review.mode === "renew" && <><dt className="text-muted">{t("Current due")}</dt><dd>{review.details.previousDueOn}</dd></>}
-            <dt className="text-muted">{review.mode === "renew" ? t("New due date") : t("Due date")}</dt><dd>{review.details.dueOn}</dd>
+            <dt className="text-muted">{review.mode === "renew" ? t("New due date") : t("Due date")}</dt><dd>{review.details.dueOn ?? t("No return date")}</dd>
           </dl>
           {review.mode === "return" && review.details.estimatedFine && (
             <p className="text-sm">{t("Estimated overdue fine")} {formatMinor(

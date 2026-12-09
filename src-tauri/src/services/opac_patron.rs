@@ -296,7 +296,7 @@ pub struct PatronLoanRow {
     pub title: String,
     pub barcode: String,
     pub issued_on: String,
-    pub due_on: String,
+    pub due_on: Option<String>,
     pub returned_on: Option<String>,
     pub overdue: bool,
     pub renewal_count: i64,
@@ -403,7 +403,7 @@ pub fn account_summary(
         let mut stmt = conn.prepare(
             "SELECT l.id, br.title, i.barcode, date(l.issued_at, 'localtime'), l.due_on,
                     date(l.returned_at, 'localtime'),
-                    l.returned_at IS NULL AND l.due_on < date('now', 'localtime'),
+                    l.returned_at IS NULL AND COALESCE(l.due_on < date('now', 'localtime'), 0),
                     (SELECT count(*) FROM loan_renewals n WHERE n.loan_id = l.id)
              FROM loans l
              JOIN physical_items i ON i.id = l.item_id

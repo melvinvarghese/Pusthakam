@@ -52,7 +52,7 @@ pub(super) fn estimate_return(conn: &Connection, loan_id: i64) -> AppResult<Opti
     let terms: Option<(i64, i64, Option<i64>, String)> = conn.query_row(
         "SELECT CAST(julianday(COALESCE(date(l.returned_at,'localtime'), date('now','localtime'))) - julianday(l.due_on) AS INTEGER) - t.grace_days,
                 t.rate_minor, t.cap_minor, t.currency
-         FROM loans l JOIN loan_fine_terms t ON t.loan_id = l.id WHERE l.id = ?1",
+         FROM loans l JOIN loan_fine_terms t ON t.loan_id = l.id WHERE l.id = ?1 AND l.due_on IS NOT NULL",
         [loan_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
     ).optional()?;
     let Some((chargeable_days, rate, cap, currency)) = terms else {

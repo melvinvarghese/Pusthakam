@@ -149,7 +149,7 @@ fn analyze(conn: &Connection, bytes: &[u8], source: &str) -> AppResult<(Preview,
     p.loans = groups.len();
     for (loan, mut chain) in groups {
         chain.sort_by(|a, b| a.fields[2].cmp(&b.fields[2]));
-        let final_due: String =
+        let final_due: Option<String> =
             conn.query_row("SELECT due_on FROM loans WHERE id=?1", [loan], |r| r.get(0))?;
         let existing: bool = conn.query_row(
             "SELECT EXISTS(SELECT 1 FROM loan_renewals WHERE loan_id=?1)",
@@ -162,7 +162,7 @@ fn analyze(conn: &Connection, bytes: &[u8], source: &str) -> AppResult<(Preview,
             })
             || chain
                 .last()
-                .is_some_and(|event| event.fields[4] != final_due);
+                .is_some_and(|event| Some(event.fields[4].as_str()) != final_due.as_deref());
         if broken {
             p.invalid += chain.len();
             if p.problems.len() < 100 {

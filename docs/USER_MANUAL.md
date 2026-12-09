@@ -74,9 +74,15 @@ Pusthakam is an offline-first desktop library management system engineered for s
 - **Runtime Dependency:** Microsoft Edge WebView2 Evergreen Runtime (pre-installed on Windows 10/11; automatically verified on launch).
 - **Installation Procedure:**
   1. Download `Pusthakam_0.1.0_x64-setup.exe`.
-  2. Run the installer. If Windows SmartScreen displays a warning, click **More info** &rarr; **Run anyway**.
+  2. Match the installer's SHA-256 checksum against the one supplied with the download, then run the installer. Windows may request administrator approval for the all-users installation.
   3. The installer creates a desktop shortcut and registers Start Menu entries.
   4. Application data is stored securely in `%APPDATA%\app.pusthakam.desktop\`.
+
+  To read the checksum, open PowerShell in the download folder and run:
+
+  ```powershell
+  Get-FileHash -Algorithm SHA256 -LiteralPath .\Pusthakam_0.1.0_x64-setup.exe
+  ```
 
 ### Linux (Debian / Ubuntu / Fedora)
 - **System Dependencies:** `libwebkit2gtk-4.1`, `libssl`, `libayatana-appindicator3`.
@@ -97,48 +103,30 @@ Pusthakam is an offline-first desktop library management system engineered for s
 
 ## 3. Quick-Start Guide (5-Minute Onboarding)
 
-Get your library operational in five rapid steps:
+1. Start Pusthakam and follow the [setup wizard](#4-first-run-setup-wizard).
+2. In **Catalogue**, choose **Add record** for one title or **Import** for a list. Add a physical copy to a title before lending it.
+3. Open **Members** to register a borrower.
+4. In **Circulation**, choose **Issue**. Select the borrower and the copy, then confirm the loan. Use **Return** to check the copy back in.
+5. Open **Database Backups** to make and verify your first backup.
 
-```
-+-----------------------------------------------------------------------------+
-|                               QUICK-START PATH                              |
-|                                                                             |
-|  [ 1. Install ] -> [ 2. Setup Wizard ] -> [ 3. Add Members ]                |
-|         |                  |                       |                        |
-|  Select Profile     Choose admin &       Import CSV or add by hand,         |
-|  (School/College)   circulation defaults  print patron library cards        |
-|                                                    |                        |
-|  [ 6. Reports ] <- [ 5. Issue / Return ] <- [ 4. Accession Books ]          |
-|         |                  |                       |                        |
-|  Export PDF/XLSX,   Optical barcode scan  Batch add copies, assign barcodes |
-|  audit ledger       instant loan check    and call numbers                  |
-+-----------------------------------------------------------------------------+
-```
+![Catalogue with book records and copy counts](../website/assets/screens/catalogue.webp)
 
-1. **Launch & Setup:** Follow the 4-step wizard to choose your library profile (**School**, **College**, **Public**, or **Special**), set your currency, and create the administrator passphrase.
-2. **Configure Policies:** Review loan rules under **Settings** &rarr; **Circulation Rules** (e.g., 14-day loan, 5 items max). Add weekly closures in **Settings** &rarr; **Calendar**.
-3. **Register Members:** Add patrons in **Members** &rarr; **New Member** (or import a patron CSV). Print barcode patron cards directly via **Print Card**.
-4. **Accession Books:** Add your catalogue records under **Catalogue** &rarr; **New Record**. Click **Add Copies** to generate sequential accession numbers and print label sheets with Code 128 barcodes.
-5. **Begin Circulation:** Go to **Circulation** &rarr; **Issue**. Scan member card, scan book barcode, press Enter. The loan is live!
+### Personal library
 
----
+Choose **Personal library** at setup for your own books or a collection you lend to family and friends.
+
+- Open **My books → Add a book** for a single title, or use **Scan ISBN** to read a barcode.
+- To bring an existing spreadsheet, open **My books → Import books → Download Excel template**. Paste your values into the template, save it, choose the file, and review the import before confirming. Only **Book title** is required.
+- Add borrowers under **Family & friends**. Open **Borrowed books → Lend a book** when someone borrows a copy. Use the return action when you get it back.
+- Use **Wish list** to keep track of books you want to add later.
 
 ## 4. First-Run Setup Wizard
 
-Upon opening Pusthakam on a newly installed machine, the setup wizard guides the head librarian through four essential steps:
-
-1. **Library Profile Selection:**
-   - Choose between **School**, **College / Academic**, **Public**, or **Special / Corporate**.
-   - Presets automatically populate standard collection names (e.g., General, Reference, Fiction), item categories (Books, Periodicals, Media), and initial circulation loan rules.
-2. **Library Details:**
-   - Name of the institution, address, contact email/phone, currency code (`INR`, `USD`, `GBP`, `EUR`, etc.), and default locale.
-3. **Head Librarian Account:**
-   - Define the administrator username and a secure passphrase (minimum 8 characters).
-   - Recovery instructions and administrative credentials are verified and stored using Argon2id password hashing.
-4. **Initial Circulation Defaults:**
-   - Default loan period (e.g., 14 days), maximum concurrent loans per patron, fine per day, and grace period.
-
-Click **Finish Setup** to initialize the database schema and transition to the library dashboard.
+1. In **Your library**, enter the library name and choose its type and currency.
+2. In **Loan rules**, review the defaults for the library type you selected.
+3. In **Backups**, choose where scheduled snapshots should go. Leave the folder blank to use Pusthakam’s data folder.
+4. In **Administrator**, create your account with a password of at least 10 characters. Use **Show password** to check your entry if needed.
+5. Choose **Create library** and keep the recovery information somewhere private.
 
 ---
 
@@ -146,7 +134,7 @@ Click **Finish Setup** to initialize the database schema and transition to the l
 
 ### Bibliographic Records
 - **Search & Filter:** Find records instantly by title, author, subject, ISBN, or classification number using full-text search (FTS5).
-- **Adding / Editing Records:** Navigate to **Catalogue** &rarr; **New Record**. Enter mandatory title, optional subtitle, edition, publication year, publisher, ISBN-10 or ISBN-13, and Dewey or Colon classification call numbers.
+- **Adding / Editing Records:** Navigate to **Catalogue** &rarr; **Add record**. Enter mandatory title, optional subtitle, edition, publication year, publisher, ISBN-10 or ISBN-13, and Dewey or Colon classification call numbers.
 - **Contributors & Subjects:** Tag multiple contributors (Author, Editor, Translator, Illustrator) and controlled subject headings.
 
 ### Physical Copy Accessioning
@@ -354,27 +342,24 @@ When multiple staff members need to work simultaneously from different computers
 |  |  Staff Terminal   |                               |  Public OPAC      |  |
 |  |  (Tablet/Laptop)  |                               |  (Kiosk/Phone)    |  |
 |  |  http://ip:4318   |                               |  http://ip:4318   |  |
-|  |  /staff (Pairing) |                               |  /opac (Read-only)|  |
+|  |  /staff (Sign in) |                               |  /opac (Read-only)|  |
 |  +-------------------+                               +-------------------+  |
 +-----------------------------------------------------------------------------+
 ```
 
 ### Setting Up the Host PC
 1. Select one computer with a reliable network connection as the **Library Host**.
-2. Go to **Settings** &rarr; **Local Network**.
-3. Toggle **Enable Local Network Hosting**.
-4. Pusthakam binds an embedded HTTP server to your local IP address (e.g., `http://192.168.1.15:4318`).
-5. Toggle **Enable Browser Staff Access** to allow staff on phones/tablets to issue and return books.
-6. Toggle **Enable Public OPAC** to allow library patrons to search the catalogue.
+2. Open **Library Settings → Browser access** and select **Enable Wi-Fi / LAN Hosting**.
+3. Wait for the listener to start, then copy the **Staff** or **OPAC** address shown under **Browser addresses**.
+4. Select **Enable Browser Staff Access** if staff should sign in from phones or tablets.
 
-### Pairing Devices & Staff Login
+### Staff Sign-in From a Phone or Computer
 - To connect a mobile or secondary computer:
-  1. On the host desktop, click **Generate Pairing Code** (produces a single-use 6-character code valid for 15 minutes).
-  2. On the remote tablet/phone, open a browser and go to `http://<HOST-IP>:4318/staff`.
-  3. Enter the pairing code and log in with your staff username and password.
-  4. Each staff member receives an independent, encrypted session token.
+  1. Connect the phone or other computer to the same network as the host and open the **Staff** address in its browser.
+  2. Sign in with your staff username and password. Use **Show password** to check what you typed.
+  3. In a Personal library, open **My books → Scan ISBN → Take or choose a barcode photo** on the phone. Check the detected ISBN and review the book before saving. Live camera scanning from a browser requires HTTPS.
 - **Concurrent Conflict Protection:** If two staff terminals attempt to issue the same physical copy simultaneously, Pusthakam's transactional locking immediately rejects the second request with `409 Conflict: This copy is unavailable for issue`, preventing double lending.
-- **Public OPAC:** Visitors visit `http://<HOST-IP>:4318/` or `/opac` to search titles and see real-time availability. All member records, loans, fines, and private notes are strictly isolated.
+- **Public OPAC:** When public sharing is enabled, visitors can use the **OPAC** address to search titles and check availability. Personal libraries start with the public catalogue disabled.
 
 ---
 
@@ -389,11 +374,10 @@ These procedures describe release signing. The current Windows test installer is
 - **Linux:** Distribute release tarballs and `.deb` files accompanied by SHA-256 checksums and GPG detached signatures.
 
 ### Upgrade Procedure
-Upgrading Pusthakam is seamless and non-destructive:
-1. Run the installer for the new version.
-2. The installer updates application binaries in the installation directory.
-3. The database at `pusthakam.db` in your application data directory is completely preserved.
-4. On the first launch of the updated version, Pusthakam's internal migration engine automatically executes any new SQL schema migrations in a single transaction.
+1. In **Database Backups**, create a backup and check that it appears in the backup folder.
+2. Quit Pusthakam from the system tray, then run the installer for the new version.
+3. Open Pusthakam and sign in to the existing library. The app applies any required database migrations at startup.
+4. Check a known title and recent loan, and keep the pre-upgrade backup until you have verified your library.
 
 ---
 

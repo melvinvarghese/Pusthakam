@@ -36,6 +36,8 @@ main{min-width:0}.masthead{padding:32px max(24px,calc((100% - 1232px)/2)) 20px;b
 .account-form{display:flex;flex-direction:column;gap:12px;border:0;margin:12px 0 0}
 .account-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
 .account-form input{width:100%;flex:none;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-weight:400}
+.account-form .show-password{flex-direction:row;align-items:center;gap:7px;font-weight:400}
+.account-form .show-password input{width:16px;height:16px;margin:0;padding:0}
 .account-form button{border-radius:4px;padding:10px 16px;align-self:flex-start}
 .account-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
 .account-section{margin-top:20px}.account-section h3{font-size:15px;margin:0 0 8px}

@@ -64,7 +64,7 @@ struct MemberLoan {
     title: String,
     barcode: String,
     issued_on: String,
-    due_on: String,
+    due_on: Option<String>,
     returned_on: Option<String>,
     overdue: bool,
     return_condition: Option<String>,
@@ -90,7 +90,7 @@ pub fn loans(conn: &Connection, member_id: i64, page: i64) -> AppResult<MemberLo
     let page = page.clamp(1, (total + PAGE_SIZE - 1).div_euclid(PAGE_SIZE).max(1));
     let mut stmt = conn.prepare(
         "SELECT l.id, r.title, i.barcode, date(l.issued_at,'localtime'), l.due_on,
-                date(l.returned_at,'localtime'), l.returned_at IS NULL AND l.due_on < date('now','localtime'), l.return_condition, s.source_system, s.source_staff,
+                date(l.returned_at,'localtime'), l.returned_at IS NULL AND COALESCE(l.due_on < date('now','localtime'), 0), l.return_condition, s.source_system, s.source_staff,
                 (SELECT count(*) FROM loan_renewals n WHERE n.loan_id=l.id)
          FROM loans l JOIN physical_items i ON i.id = l.item_id
          JOIN bibliographic_records r ON r.id = i.record_id
@@ -754,7 +754,7 @@ pub fn activity(conn: &Connection, member_id: i64) -> AppResult<Vec<MemberActivi
                 r.get::<_, String>(1)?,
                 r.get::<_, String>(2)?,
                 r.get::<_, String>(3)?,
-                r.get::<_, String>(4)?,
+                r.get::<_, Option<String>>(4)?,
                 r.get::<_, Option<String>>(5)?,
                 r.get::<_, Option<String>>(6)?,
                 r.get::<_, Option<String>>(7)?,
@@ -769,7 +769,7 @@ pub fn activity(conn: &Connection, member_id: i64) -> AppResult<Vec<MemberActivi
                 kind: "loan".into(),
                 occurred_at: issued_at,
                 title: format!("Borrowed: {title}"),
-                detail: format!("Copy {barcode} · Due {due_on}"),
+                detail: due_on.map_or_else(|| format!("Copy {barcode}"), |date| format!("Copy {barcode} · Due {date}")),
                 staff_name: issued_by,
             });
             if let Some(ret_at) = returned_at {

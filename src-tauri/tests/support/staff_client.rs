@@ -16,6 +16,10 @@ pub struct StaffClient {
     credentials: Mutex<(String, String)>,
 }
 impl StaffClient {
+    pub fn public_get(&self, path: &str) -> String {
+        request(self.port, "GET", path, "", "")
+    }
+
     pub fn start(state: &AppState) -> Self {
         let reserved = TcpListener::bind("127.0.0.1:0").unwrap();
         let port = reserved.local_addr().unwrap().port();

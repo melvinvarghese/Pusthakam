@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const CONTROL =
@@ -27,6 +27,8 @@ function describedBy(id: string, hint?: string, error?: string | null) {
 
 export function TextField({ label, hint, error, className, ...rest }: Shared & InputHTMLAttributes<HTMLInputElement>) {
   const id = useId();
+  const [revealed, setRevealed] = useState(false);
+  const masked = rest.type === "password";
   return (
     <Wrap id={id} label={label} hint={hint} error={error}>
       <input
@@ -35,7 +37,15 @@ export function TextField({ label, hint, error, className, ...rest }: Shared & I
         aria-describedby={describedBy(id, hint, error)}
         className={cn(CONTROL, rest.type === "file" && "file-picker h-auto min-h-10 py-1 pl-1", error && "border-danger", className)}
         {...rest}
+        type={masked && revealed ? "text" : rest.type}
       />
+      {masked && <CheckField
+        label={`Show ${label.toLowerCase()}`}
+        checked={revealed}
+        disabled={rest.disabled}
+        aria-controls={rest.id ?? id}
+        onChange={(event) => setRevealed(event.target.checked)}
+      />}
     </Wrap>
   );
 }

@@ -98,11 +98,26 @@ pub fn dispatch(
             crate::commands::config::config_set_archived::dispatch(state, args)
         }
         "catalogue_search" => crate::commands::catalogue::catalogue_search::dispatch(state, args),
+        "personal_sync_link" => crate::commands::personal_sync::personal_sync_link::dispatch(state, args),
+        "personal_sync_revoke" => crate::commands::personal_sync::personal_sync_revoke::dispatch(state, args),
+        "personal_sync_push" => crate::commands::personal_sync::personal_sync_push::dispatch(state, args),
+        "personal_sync_pull" => crate::commands::personal_sync::personal_sync_pull::dispatch(state, args),
+        "personal_wish_list" => crate::commands::personal_library::personal_wish_list::dispatch(state, args),
+        "personal_wish_add" => crate::commands::personal_library::personal_wish_add::dispatch(state, args),
+        "personal_wish_archive" => crate::commands::personal_library::personal_wish_archive::dispatch(state, args),
+        "personal_wish_acquire" => crate::commands::personal_library::personal_wish_acquire::dispatch(state, args),
+        "personal_loan_reminders" => crate::commands::personal_library::personal_loan_reminders::dispatch(state, args),
+        "personal_share_create" => crate::commands::personal_library::personal_share_create::dispatch(state, args),
+        "personal_share_list" => crate::commands::personal_library::personal_share_list::dispatch(state, args),
+        "personal_share_revoke" => crate::commands::personal_library::personal_share_revoke::dispatch(state, args),
         "catalogue_get_record" => {
             crate::commands::catalogue::catalogue_get_record::dispatch(state, args)
         }
         "catalogue_save_record" => {
             crate::commands::catalogue::catalogue_save_record::dispatch(state, args)
+        }
+        "catalogue_save_personal_reading" => {
+            crate::commands::catalogue::catalogue_save_personal_reading::dispatch(state, args)
         }
         "catalogue_find_duplicates" => {
             crate::commands::catalogue::catalogue_find_duplicates::dispatch(state, args)
@@ -145,6 +160,7 @@ pub fn dispatch(
         }
         "import_preview" => crate::commands::import::import_preview::dispatch(state, args),
         "import_commit" => crate::commands::import::import_commit::dispatch(state, args),
+        "import_personal_template" => crate::commands::import::import_personal_template::dispatch(state, args),
         "import_cancel" => crate::commands::import::import_cancel::dispatch(state, args),
         "members_list" => crate::commands::members::members_list::dispatch(state, args),
         "members_list_loans" => crate::commands::members::members_list_loans::dispatch(state, args),

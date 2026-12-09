@@ -205,6 +205,14 @@
       ? `${patron.member.name} (${patron.loans.length} loans)`
       : 'My account';
   }
+  function showPassword(input, labelText) {
+    const label = element('label', undefined, 'show-password');
+    const toggle = document.createElement('input');
+    toggle.type = 'checkbox';
+    toggle.addEventListener('change', () => { input.type = toggle.checked ? 'text' : 'password'; });
+    label.append(toggle, document.createTextNode(labelText));
+    return label;
+  }
   function renderPasswordChange() {
     const section = element('details', undefined, 'account-section');
     const summary = element('summary', 'Change password');
@@ -216,7 +224,7 @@
         maxLength: autocomplete === 'current-password' ? 320 : 128,
       });
       label.append(input);
-      form.append(label);
+      form.append(label, showPassword(input, `Show ${labelText.toLowerCase()}`));
       return input;
     };
     const current = passwordInput('Current password or sign-in credential', 'current-password');
@@ -336,7 +344,7 @@
       const submit = element('button', 'Sign in'); submit.type = 'submit';
       const forgot = element('button', 'Forgot password?'); forgot.type = 'button';
       forgot.addEventListener('click', () => $('#password-help').showModal());
-      form.append(l1, l2, err, submit, forgot);
+      form.append(l1, l2, showPassword(verIn, 'Show password or sign-in credential'), err, submit, forgot);
       form.addEventListener('submit', async e => {
         e.preventDefault(); err.hidden = true; submit.disabled = true;
         try {
@@ -387,7 +395,7 @@
       patron.loans.forEach(l => {
         const li = element('li', undefined, 'account-item');
         const left = element('div');
-        left.append(element('strong', l.title), element('div', `${l.barcode} · Due ${l.dueOn}`, 'account-meta'));
+        left.append(element('strong', l.title), element('div', l.dueOn ? `${l.barcode} · Due ${l.dueOn}` : l.barcode, 'account-meta'));
         const badge = element('span', l.overdue ? 'Overdue' : 'On loan', `status-pill${l.overdue ? ' overdue' : ''}`);
         li.append(left, badge);
         ul.append(li);

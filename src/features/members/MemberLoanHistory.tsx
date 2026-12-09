@@ -50,7 +50,7 @@ export function MemberLoanHistory({ member, onClose }: { member: Member; onClose
                       {Boolean(loan.renewalCount) && <div className="text-xs text-muted">{t("Renewals:")} {loan.renewalCount}</div>}
                     </td>
                     <td className="whitespace-nowrap px-2 py-2">{loan.issuedOn}</td>
-                    <td className="whitespace-nowrap px-2 py-2">{loan.dueOn}</td>
+                    <td className="whitespace-nowrap px-2 py-2">{loan.dueOn ?? t("No return date")}</td>
                     <td className={`whitespace-nowrap px-2 py-2 ${loan.overdue ? "text-danger" : ""}`}>
                       {status(loan, t)}
                     </td>

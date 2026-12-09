@@ -3,6 +3,30 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TextField } from "./Field";
 
+it("starts masked, toggles password visibility, and keeps the password unchanged on submission", async () => {
+  const submitted = vi.fn();
+  render(<form onSubmit={(event) => {
+    event.preventDefault();
+    submitted(new FormData(event.currentTarget).get("password"));
+  }}>
+    <TextField label="Password" name="password" type="password" autoComplete="current-password" />
+    <button type="submit">Sign in</button>
+  </form>);
+  const user = userEvent.setup();
+  const password = screen.getByLabelText("Password");
+  const show = screen.getByRole("checkbox", { name: "Show password" });
+  expect(password).toHaveAttribute("type", "password");
+  expect(show).not.toBeChecked();
+  await user.type(password, "a test password");
+  await user.click(show);
+  expect(password).toHaveAttribute("type", "text");
+  expect(password).toHaveValue("a test password");
+  await user.click(show);
+  expect(password).toHaveAttribute("type", "password");
+  await user.click(screen.getByRole("button", { name: "Sign in" }));
+  expect(submitted).toHaveBeenCalledWith("a test password");
+});
+
 it("keeps file selection labeled, keyboard focusable and restricted to accepted files", async () => {
   const change=vi.fn();
   render(<TextField label="Import file" type="file" accept=".csv" hint="Choose a CSV." onChange={change} />);

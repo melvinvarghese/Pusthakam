@@ -18,7 +18,7 @@ const PROFILES: { code: ProfileCode; label: string; hint: string }[] = [
   { code: "special", label: "Special library", hint: "A company, hospital, museum or similar organisation." },
   { code: "research", label: "Research library", hint: "Researchers and staff." },
   { code: "institutional", label: "Institutional library", hint: "Staff and guests of an institution." },
-  { code: "private", label: "Private collection", hint: "One person or family." },
+  { code: "private", label: "Personal library", hint: "For your own books or a collection you share with family and friends." },
   { code: "other", label: "Other", hint: "Members and staff." },
 ];
 
@@ -73,6 +73,7 @@ export function SetupWizard() {
   const [form, setForm] = useState<Form>(INITIAL);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
+  const personal = form.profile === "private";
 
   const create = useMutation({
     mutationFn: () => {
@@ -82,8 +83,8 @@ export function SetupWizard() {
           currency: form.currency, locale: "en",
         },
         admin: { username: form.username, displayName: form.displayName, password: form.password },
-        applyProfileDefaults: form.applyDefaults,
-        finePerDayMinor: parseMinor(form.fine) ?? 0,
+        applyProfileDefaults: personal || form.applyDefaults,
+        finePerDayMinor: personal ? 0 : (parseMinor(form.fine) ?? 0),
         ...(form.backupFolder.trim() ? { backupFolder: form.backupFolder.trim() } : {}),
       };
       return authApi.completeSetup(input);
@@ -105,7 +106,7 @@ export function SetupWizard() {
     const found = validateStep(step, form);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    if (step < STEPS.length - 1) setStep(step + 1);
+    if (step < STEPS.length - 1) setStep(personal && step === 0 ? 2 : step + 1);
     else create.mutate();
   };
 
@@ -123,13 +124,13 @@ export function SetupWizard() {
           <p className="mt-1 text-rail-mute">{t("This takes about two minutes. You can change everything later.")}</p>
         </div>
         <ol className="space-y-1" aria-label={t("Setup steps")}>
-          {STEPS.map((label, i) => (
+          {STEPS.map((label, i) => personal && i === 1 ? null : (
             <li
               key={label}
               aria-current={i === step ? "step" : undefined}
               className={cn("rounded-md px-3 py-1.5", i === step ? "bg-ink-2 font-semibold text-white" : "text-rail-mute")}
             >
-              {i + 1}. {t(label)}
+              {i + (personal && i > 1 ? 0 : 1)}. {t(label)}
             </li>
           ))}
         </ol>
@@ -156,7 +157,7 @@ export function SetupWizard() {
                 value={form.currency}
                 onChange={(e) => set("currency", e.target.value.toUpperCase())}
                 error={translatedError(errors.currency)}
-                hint={t("Used for fines and purchase prices.")}
+                hint={t(personal ? "Used for book prices." : "Used for fines and purchase prices.")}
                 maxLength={3}
                 className="w-28"
               />
@@ -233,7 +234,7 @@ export function SetupWizard() {
           )}
 
           <div className="flex justify-between pt-2">
-            <Button variant="secondary" size="lg" disabled={step === 0 || create.isPending} onClick={() => { setErrors({}); setStep(step - 1); }}>
+            <Button variant="secondary" size="lg" disabled={step === 0 || create.isPending} onClick={() => { setErrors({}); setStep(personal && step === 2 ? 0 : step - 1); }}>
               {t("Back")}
             </Button>
             <Button type="submit" variant="primary" size="lg" disabled={create.isPending}>

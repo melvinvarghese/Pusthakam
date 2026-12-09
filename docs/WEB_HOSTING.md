@@ -27,6 +27,18 @@ For same-network access, choose `--bind 0.0.0.0` and use the server's actual pri
 
 Both the library PC and an always-on host can sit behind an operator-managed HTTPS reverse proxy. Configure the domain and certificate on that proxy. Configure the same HTTPS origin in Pusthakam's Public HTTPS address setting, or pass `--public-url https://catalogue.example.org` to the console host. Entering this setting does not create a domain, certificate, tunnel or internet connection.
 
+### Personal library sync
+
+Use a Personal library on the host with browser staff access enabled. On a second desktop, start with an empty Personal library and open **Library Settings → Cloud sync**. Enter the public HTTPS origin, a device name and the host administrator credentials. Use **Connect and sync** to link the desktop and fetch the first pages. Later, enter host credentials and use **Sync now**. The credentials stay in memory for the request and the host session is signed out afterward when reachable.
+
+This workflow exchanges newly added books, including first author, publisher, ISBN and first-copy price. A collection that was on the host before linking needs an initial upload workflow. Follow the live HTTPS acceptance checks in [Personal library release plan](PERSONAL_LIBRARY_PLAN.md) before public deployment.
+
+### Personal library sharing and phone scanning
+
+In **My books**, select the books you want to share and choose **Share books**. Copy the HTTPS link when it appears. **Active links** lets an administrator revoke access. The link shows title, author and publisher for the selected unarchived books. The general public catalogue is disabled in Personal library so visitors only see books an owner has shared.
+
+On a phone, sign in to the staff app and open **My books → Scan ISBN**. Use live scanning on trusted HTTPS, or choose **Take or choose a barcode photo** over the local Wi-Fi address. If the browser opens a file picker, take a photo with the phone camera first and select it. The browser decodes the image on the device. Check the ISBN against the catalogue before opening a match or reviewing a new book. Manual ISBN entry is also available.
+
 The supported proxy boundary is on the same machine, connecting through loopback. The staff gateway accepts the public host only with `X-Forwarded-Proto: https` from loopback. Public cookies are Secure, HttpOnly, SameSite=Strict and scoped to the host. The proxy must replace forwarding headers with values it establishes itself. Keep the backend port private.
 
 Example Caddy configuration (replace the example domain with your domain):

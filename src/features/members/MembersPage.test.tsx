@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
 import { afterEach, expect, it, vi } from "vitest";
 import { SessionContext } from "@/lib/session";
+import { LibraryProfileContext } from "@/app/nav";
 import { MembersPage } from "./MembersPage";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
@@ -11,6 +12,33 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.mocked(invoke).mockReset();
+});
+
+it("adds a personal library contact by name with an internal number and the Reader defaults", async () => {
+  vi.stubGlobal("__TAURI_INTERNALS__", {});
+  vi.mocked(invoke).mockImplementation(async (command) => {
+    if (command === "config_overview") return {
+      memberCategories: [{ id: 7, name: "Other" }, { id: 8, name: "Reader" }],
+    };
+    return { page: 1, pageSize: 25, total: 0, rows: [] };
+  });
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <SessionContext.Provider value={{ session: { userId: 1, username: "owner", displayName: "Owner", role: "administrator", permissions: ["members.read", "members.write"] }, signOut: async () => {} }}>
+        <LibraryProfileContext.Provider value="private"><MembersPage /></LibraryProfileContext.Provider>
+      </SessionContext.Provider>
+    </QueryClientProvider>,
+  );
+  const user = userEvent.setup();
+  await waitFor(() => expect(screen.getByRole("button", { name: "Add a person" })).toBeEnabled());
+  await user.click(screen.getByRole("button", { name: "Add a person" }));
+  const dialog = within(screen.getByRole("dialog", { name: "Add a person" }));
+  expect(dialog.getAllByRole("textbox")).toHaveLength(1);
+  await user.type(dialog.getByRole("textbox", { name: "Name" }), "മാധവി");
+  await user.click(dialog.getByRole("button", { name: "Save person" }));
+  await waitFor(() => expect(invoke).toHaveBeenCalledWith("members_save", {
+    input: expect.objectContaining({ name: "മാധവി", categoryId: 8, memberNumber: expect.stringMatching(/^P-[\da-f]{32}$/) }),
+  }));
 });
 
 it("accepts a Malayalam name in the member registration form", async () => {

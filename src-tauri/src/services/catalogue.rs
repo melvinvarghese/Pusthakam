@@ -38,7 +38,7 @@ pub struct ContributorDto {
     pub role: String,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RecordInput {
     pub id: Option<i64>,
@@ -116,6 +116,25 @@ pub struct RecordDetail {
     pub subjects: Vec<String>,
     pub categories: Vec<crate::services::browse_categories::CategoryRef>,
     pub copies: Vec<Copy>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub current_borrowers: Vec<CurrentBorrower>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub personal_reading: Option<PersonalReading>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PersonalReading {
+    pub status: String,
+    pub notes: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CurrentBorrower {
+    pub copy_id: i64,
+    pub name: String,
+    pub due_on: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -143,10 +162,19 @@ pub struct SearchQuery {
     pub only_available: bool,
     pub include_archived: bool,
     pub scope: Option<CatalogueScope>,
+    pub personal: Option<PersonalFilters>,
     /// "relevance" (default with text), "title" (default without), "year", "recent".
     pub sort: Option<String>,
     pub page: i64,
     pub page_size: i64,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PersonalFilters {
+    pub shelf_id: Option<i64>,
+    pub reading_status: Option<String>,
+    pub lending_status: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -186,6 +214,50 @@ pub struct CopyBatchInput {
     pub vendor: Option<String>,
     pub invoice_ref: Option<String>,
     pub notes: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PersonalCopyInput {
+    pub shelf_id: Option<i64>,
+    pub price_minor: Option<i64>,
+}
+
+pub fn add_first_personal_copy(
+    tx: &rusqlite::Transaction<'_>,
+    actor: &Session,
+    record_id: i64,
+    copy: &PersonalCopyInput,
+) -> AppResult<()> {
+    let category_id = tx
+        .query_row(
+            "SELECT category.id FROM item_categories category
+             WHERE category.archived_at IS NULL
+               AND EXISTS (SELECT 1 FROM circulation_policies WHERE item_category_id = category.id)
+               AND EXISTS (SELECT 1 FROM libraries WHERE id = 1 AND profile = 'private')
+             ORDER BY name = 'General' COLLATE NOCASE DESC, id LIMIT 1",
+            [],
+            |row| row.get(0),
+        )
+        .optional()?
+        .ok_or_else(|| AppError::Validation("Personal library needs an active lending item category.".into()))?;
+    add_copies(tx, Some(actor), record_id, &CopyBatchInput {
+        count: 1,
+        accession_numbers: None,
+        barcodes: None,
+        item_category_id: category_id,
+        collection_id: None,
+        location_id: None,
+        shelf_id: copy.shelf_id,
+        call_number: None,
+        acquisition_date: None,
+        acquisition_source: if copy.price_minor.is_some() { "purchase" } else { "other" }.into(),
+        price_minor: copy.price_minor,
+        vendor: None,
+        invoice_ref: None,
+        notes: None,
+    })?;
+    Ok(())
 }
 
 #[derive(Debug, Deserialize)]
@@ -606,6 +678,7 @@ pub fn get_record(conn: &Connection, id: i64) -> AppResult<RecordDetail> {
                     notes: r.get(12)?, isbn10: r.get(13)?, isbn13: r.get(14)?, classification_scheme_id: r.get(15)?,
                     classification_number: r.get(16)?, keywords: r.get(17)?, archived: r.get(18)?,
                     contributors: vec![], subjects: vec![], categories: vec![], copies: vec![],
+                    current_borrowers: vec![], personal_reading: None,
                 })
             },
         )
@@ -630,6 +703,52 @@ pub fn get_record(conn: &Connection, id: i64) -> AppResult<RecordDetail> {
         .query_map([id], map_copy)?
         .collect::<Result<_, _>>()?;
     Ok(rec)
+}
+
+pub fn current_personal_borrowers(conn: &Connection, record_id: i64) -> AppResult<Vec<CurrentBorrower>> {
+    let mut statement = conn.prepare(
+        "SELECT i.id, m.name, l.due_on
+         FROM physical_items i JOIN loans l ON l.item_id = i.id AND l.returned_at IS NULL
+         JOIN members m ON m.id = l.member_id
+         WHERE i.record_id = ?1 AND EXISTS (
+             SELECT 1 FROM libraries WHERE id = 1 AND profile = 'private'
+         )",
+    )?;
+    let rows = statement
+        .query_map([record_id], |r| Ok(CurrentBorrower { copy_id: r.get(0)?, name: r.get(1)?, due_on: r.get(2)? }))?
+        .collect::<Result<_, _>>()?;
+    Ok(rows)
+}
+
+pub fn personal_reading(conn: &Connection, record_id: i64) -> AppResult<Option<PersonalReading>> {
+    Ok(conn.query_row(
+        "SELECT reading_status, private_reading_notes FROM bibliographic_records WHERE id = ?1
+         AND EXISTS (SELECT 1 FROM libraries WHERE id = 1 AND profile = 'private')",
+        [record_id],
+        |r| Ok(PersonalReading { status: r.get(0)?, notes: r.get(1)? }),
+    ).optional()?)
+}
+
+pub fn save_personal_reading(
+    conn: &Connection,
+    record_id: i64,
+    reading: &PersonalReading,
+) -> AppResult<()> {
+    if !matches!(reading.status.as_str(), "to_read" | "reading" | "finished") {
+        return Err(AppError::Validation("Choose a reading status.".into()));
+    }
+    let notes = validate::optional("Private notes", reading.notes.as_deref(), 5000)?;
+    let updated = conn.execute(
+        "UPDATE bibliographic_records SET reading_status = ?2, private_reading_notes = ?3
+         WHERE id = ?1 AND archived_at IS NULL AND EXISTS (
+             SELECT 1 FROM libraries WHERE id = 1 AND profile = 'private'
+         )",
+        rusqlite::params![record_id, reading.status, notes],
+    )?;
+    if updated == 0 {
+        return Err(AppError::NotFound("This book is unavailable for Personal library reading updates.".into()));
+    }
+    Ok(())
 }
 
 pub fn set_record_archived(
@@ -784,6 +903,19 @@ fn exact_record_ids(conn: &Connection, text: &str) -> AppResult<Option<Vec<i64>>
 }
 
 pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
+    let (shelf, reading, lending) = if let Some(filters) = &q.personal {
+        super::personal_library::require_personal(conn)?;
+        let reading = filters.reading_status.as_deref();
+        let lending = filters.lending_status.as_deref();
+        if !matches!(reading, None | Some("to_read" | "reading" | "finished"))
+            || !matches!(lending, None | Some("available" | "on_loan"))
+        {
+            return Err(AppError::Validation("Choose a valid personal library filter.".into()));
+        }
+        (filters.shelf_id, reading, lending)
+    } else {
+        (None, None, None)
+    };
     let text = q.text.as_deref().map(str::trim).filter(|t| !t.is_empty());
     let exact = match text {
         Some(t) => exact_record_ids(conn, t)?,
@@ -839,7 +971,13 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
     let where_sql = format!(
         "WHERE (:archived = 1 OR r.archived_at IS NULL) {filter_ids} {nothing_clause} {scope_clause}
          AND (:collection IS NULL OR EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.collection_id = :collection))
-         AND (:only_available = 0 OR EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.status = 'available'))"
+         AND (:only_available = 0 OR EXISTS (SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.status = 'available'))
+         AND (:reading IS NULL OR r.reading_status = :reading)
+         AND ((:shelf IS NULL AND :lending IS NULL) OR EXISTS (
+             SELECT 1 FROM physical_items i WHERE i.record_id = r.id AND i.status <> 'withdrawn'
+               AND (:shelf IS NULL OR i.shelf_id = :shelf)
+               AND (:lending IS NULL OR i.status = :lending)
+         ))"
     );
 
     let order = match (q.sort.as_deref(), fts.is_some()) {
@@ -872,6 +1010,9 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
         (":archived", &archived),
         (":collection", &q.collection_id),
         (":only_available", &only_available),
+        (":shelf", &shelf),
+        (":reading", &reading),
+        (":lending", &lending),
     ];
     if let Some(f) = &fts {
         base.push((":fts", f));

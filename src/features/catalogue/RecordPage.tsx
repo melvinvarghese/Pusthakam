@@ -1,14 +1,16 @@
 import { useTranslation } from "@/lib/translations";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { BookCover } from "./BookCover";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/PageHeader";
+import { usePersonalLibrary } from "@/app/nav";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
+import { SelectField } from "@/components/ui/Field";
 import { Panel, PanelHeader } from "@/components/ui/Panel";
-import { ApiError, catalogueApi } from "@/lib/api";
-import type { CopyRecord } from "@/lib/api/types";
+import { ApiError, catalogueApi, toApiError } from "@/lib/api";
+import type { CopyRecord, PersonalReading } from "@/lib/api/types";
 import { formatMinor } from "@/lib/money";
 import { can, useSession } from "@/lib/session";
 import { AddCopiesDialog, EditCopyDialog, LabelDialog, StatusDialog } from "./CopyDialogs";
@@ -24,6 +26,7 @@ type Dialog =
   | null;
 
 export function RecordPage() {
+  const personal = usePersonalLibrary();
   const { t } = useTranslation();
   const id = Number(useParams().id);
   const { session } = useSession();
@@ -38,6 +41,19 @@ export function RecordPage() {
     mutationFn: (archived: boolean) => catalogueApi.archiveRecord(id, archived),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["catalogue"] }),
   });
+  const saveReading = useMutation({
+    mutationFn: (reading: PersonalReading) => catalogueApi.savePersonalReading(id, reading),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["catalogue", "record", id] }),
+  });
+
+  function submitReading(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const status = data.get("readingStatus");
+    if (status === "to_read" || status === "reading" || status === "finished") {
+      saveReading.mutate({ status, notes: String(data.get("readingNotes") ?? "").trim() || null });
+    }
+  }
 
   if (record.isPending) return <div className="p-6 text-muted" role="status">{t("Loading record…")}</div>;
   if (record.isError || !record.data) {
@@ -49,6 +65,7 @@ export function RecordPage() {
     );
   }
   const r = record.data;
+  const borrowers = new Map(r.currentBorrowers?.map((entry) => [entry.copyId, entry]));
   const cfg = config.data;
   const name = (list: { id: number; name: string }[] | undefined, key: number | null) => list?.find((x) => x.id === key)?.name;
   const shelfCode = (key: number | null) => cfg?.shelves.find((s) => s.id === key)?.code;
@@ -103,6 +120,27 @@ export function RecordPage() {
         </dl>
       </Panel>
 
+      {personal && r.personalReading && <Panel aria-labelledby="reading-h">
+        <PanelHeader id="reading-h" title={t("My reading")} />
+        <form key={r.id} onSubmit={submitReading} className="space-y-3 p-4">
+          <fieldset disabled={!canWrite || r.archived || saveReading.isPending} className="space-y-3">
+            <SelectField label={t("Reading status")} name="readingStatus" defaultValue={r.personalReading.status}>
+              <option value="to_read">{t("To read")}</option>
+              <option value="reading">{t("Reading")}</option>
+              <option value="finished">{t("Finished")}</option>
+            </SelectField>
+            <div className="space-y-1">
+              <label htmlFor="personal-reading-notes" className="block text-[13px] font-medium">{t("Private notes")}</label>
+              <textarea id="personal-reading-notes" name="readingNotes" defaultValue={r.personalReading.notes ?? ""}
+                maxLength={5000} rows={3} className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm" />
+            </div>
+            <Button type="submit">{t("Save reading details")}</Button>
+          </fieldset>
+          {saveReading.isSuccess && <p role="status">{t("Reading details saved.")}</p>}
+          {saveReading.isError && <p role="alert" className="text-danger">{toApiError(saveReading.error).message}</p>}
+        </form>
+      </Panel>}
+
       <Panel aria-labelledby="copies-h">
         <PanelHeader id="copies-h" title={t("Copies ({count})", { count: r.copies.length })} />
         {r.copies.length === 0 ? (
@@ -119,7 +157,9 @@ export function RecordPage() {
               </tr>
             </thead>
             <tbody>
-              {r.copies.map((c) => (
+              {r.copies.map((c) => {
+                const borrower = borrowers.get(c.id);
+                return (
                 <tr key={c.id}>
                   <td className="border-b border-line px-4 py-2 font-mono text-xs">{c.accessionNo}{c.barcode !== c.accessionNo && <span className="block text-muted">{t("Barcode")} {c.barcode}</span>}</td>
                   <td className="border-b border-line px-4 py-2">{c.callNumber ?? <span className="text-muted">{t("Not set")}</span>}</td>
@@ -129,8 +169,21 @@ export function RecordPage() {
                       {[name(cfg?.collections, c.collectionId), name(cfg?.itemCategories, c.itemCategoryId), c.priceMinor != null ? formatMinor(c.priceMinor, currency) : null].filter(Boolean).join(" · ")}
                     </span>
                   </td>
-                  <td className="border-b border-line px-4 py-2"><StatusChip status={c.status} /></td>
+                  <td className="border-b border-line px-4 py-2">
+                    {borrower ? <>
+                      <p className="break-words">{t("Lent to {name}", { name: borrower.name })}</p>
+                      {borrower.dueOn && <p className="text-xs text-muted">{t("Due {date}", { date: borrower.dueOn })}</p>}
+                    </> : <StatusChip status={c.status} />}
+                  </td>
                   <td className="whitespace-nowrap border-b border-line px-4 py-2 text-right">
+                    {personal && !r.archived && can(session, "circulation.issue") && (c.status === "available" || c.status === "on_loan") && (
+                      <Link className="mr-2 text-sm underline" to={{
+                        pathname: "/circulation",
+                        search: new URLSearchParams({ view: c.status === "on_loan" ? "return" : "issue", book: c.barcode }).toString(),
+                      }}>
+                        {t(c.status === "on_loan" ? "Mark as returned" : "Lend a book")}
+                      </Link>
+                    )}
                     <Button size="sm" variant="ghost" onClick={() => setDialog({ type: "label", copy: c })}>{t("Label")}</Button>
                     {canWrite && cfg && (
                       <>
@@ -140,7 +193,8 @@ export function RecordPage() {
                     )}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         )}

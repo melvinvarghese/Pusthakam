@@ -954,6 +954,35 @@ fn handle_http_connection(
         }
     };
 
+    if let Some(token) = head.path().strip_prefix("/api/opac/shares/") {
+        if method != "GET" {
+            return web_http::reject(&mut stream, 405);
+        }
+        return match crate::services::personal_sharing::render_public(&conn, token) {
+            Ok(Some(page)) => web_http::respond(
+                &mut stream, 200, "text/html; charset=utf-8", page.as_bytes(),
+                &[
+                    ("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'".into()),
+                    ("X-Robots-Tag", "noindex, nofollow".into()),
+                ],
+            ),
+            Ok(None) => web_http::reject(&mut stream, 404),
+            Err(_) => web_http::reject(&mut stream, 500),
+        };
+    }
+    if matches!(head.path(), "/" | "/opac") || head.path().starts_with("/api/opac/") {
+        let private = conn.query_row(
+            "SELECT EXISTS(SELECT 1 FROM libraries WHERE id = 1 AND profile = 'private')",
+            [],
+            |row| row.get::<_, bool>(0),
+        );
+        match private {
+            Ok(true) => return web_http::reject(&mut stream, 403),
+            Ok(false) => {}
+            Err(_) => return web_http::reject(&mut stream, 500),
+        }
+    }
+
     // Public covers expose only an active record's stored image, never a filesystem path.
     if method == "GET" && uri.starts_with("/api/opac/cover/") {
         let id = uri

@@ -79,7 +79,7 @@ Keep the top bar for the public catalogue and account controls. Display the Pust
 
 ## Free use and optional creator support · 2 December 2026
 
-Pusthakam will be free to use. Optional contributions support ongoing development. The website’s “Support the creator” button will open a dedicated /support/ page on the same GitHub Pages site. The desktop About link will open that page in the system browser. The page will list separate buttons for the owner-approved Ko-fi, Gumroad, PayPal, Patreon, and UPI options. Only publish options with confirmed public payment details. Downloads remain directly accessible and contributions are optional. The previous paid-trial, purchase, and activation plans are retired. The software licence remains a separate decision.
+Pusthakam will be free to use. Optional contributions support ongoing development. The website’s “Support the creator” button will open a dedicated /support/ page on the same GitHub Pages site. The desktop About link will open that page in the system browser. The page will list separate buttons for the owner-approved Ko-fi, Gumroad, PayPal, Patreon, and UPI options. Only publish options with confirmed public payment details. Downloads remain directly accessible and contributions are optional. The previous paid-trial, purchase, and activation plans are retired. On 9 December 2026, the owner chose free, closed-source distribution. The owner chose to have users share the official download page link instead of redistributing the installer. The owner approved the revised [end-user terms](END_USER_TERMS.md) on 9 December 2026.
 
 ### Public contact and link attribution · 8 December 2026
 

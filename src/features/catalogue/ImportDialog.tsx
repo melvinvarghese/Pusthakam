@@ -4,10 +4,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/Button";
 import { CheckField, SelectField, TextField } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
-import { ApiError, importApi } from "@/lib/api";
-import { fileToBase64 } from "@/lib/files";
+import { ApiError, catalogueApi, importApi, isDesktop } from "@/lib/api";
+import { downloadBase64File, fileToBase64 } from "@/lib/files";
 import type { ImportFormat, ImportOptions, ImportPreview, ImportProfile, ImportReport } from "@/lib/api/types";
 import { useConfig } from "./shared";
+import { usePersonalLibrary } from "@/app/nav";
 
 const SOURCES = [
   { id: "kohaxml", label: "Koha (MARCXML file with items)", format: "marcxml", profile: "koha" },
@@ -46,7 +47,8 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const config = useConfig();
-  const [source, setSource] = useState<(typeof SOURCES)[number]["id"]>("koha");
+  const personal = usePersonalLibrary();
+  const [source, setSource] = useState<(typeof SOURCES)[number]["id"]>(personal ? "xlsx" : "koha");
   const [file, setFile] = useState<File | null>(null);
   const [data, setData] = useState<string | null>(null);
   const [preview, setPreview] = useState<ImportPreview | null>(null);
@@ -56,6 +58,16 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
   const categories = (config.data?.itemCategories ?? []).filter((c) => !c.archived);
 
   const chosen = SOURCES.find((s) => s.id === source)!;
+  const template = useMutation({
+    mutationFn: async () => {
+      const workbook = await importApi.personalTemplate();
+      if (isDesktop()) {
+        const saved = await catalogueApi.saveExport(workbook.fileName, workbook.dataBase64);
+        if (saved.native) return;
+      }
+      downloadBase64File(workbook.dataBase64, workbook.fileName, workbook.mimeType);
+    },
+  });
 
   const runPreview = useMutation({
     mutationFn: async (mapping: Record<string, string> | null) => {
@@ -131,7 +143,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
   if (!preview) {
     return (
       <Modal
-        title={t("Import records")}
+        title={t(personal ? "Import books" : "Import records")}
         onClose={cancelAndClose}
         wide
         footer={
@@ -143,6 +155,13 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
           </>
         }
       >
+        {personal && <div className="space-y-2">
+          <Button variant="secondary" disabled={template.isPending} onClick={() => template.mutate()}>
+            {t(template.isPending ? "Preparing template…" : "Download Excel template")}
+          </Button>
+          <p className="text-xs text-muted">Paste your books into the template, save it, then choose the file here. Only Book title is required.</p>
+          {template.error && <p role="alert" className="text-danger">{errMsg(template.error, "Could not save the template.")}</p>}
+        </div>}
         <SelectField label={t("Where is the data from?")} value={source} onChange={(e) => setSource(e.target.value as typeof source)}>
           {SOURCES.map((s) => <option key={s.id} value={s.id}>{t(s.label)}</option>)}
         </SelectField>

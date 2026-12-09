@@ -8,11 +8,26 @@ vi.mock("@/lib/api", async (original) => ({ ...(await original<typeof import("@/
 vi.mock("@/lib/files", () => ({ downloadBase64File: mocks.download }));
 import { ExportDialog } from "./ExportDialog";
 import { ApiError } from "@/lib/api";
+import { LibraryProfileContext } from "@/app/nav";
 
-function show() {
-  render(<QueryClientProvider client={new QueryClient()}><ExportDialog ids={[7, 12]} onClose={vi.fn()} /></QueryClientProvider>);
+function show(personal = false) {
+  render(<QueryClientProvider client={new QueryClient()}>
+    <LibraryProfileContext.Provider value={personal ? "private" : null}>
+      <ExportDialog ids={[7, 12]} onClose={vi.fn()} />
+    </LibraryProfileContext.Provider>
+  </QueryClientProvider>);
 }
 beforeEach(() => { mocks.exportRecords.mockReset(); mocks.download.mockReset(); mocks.save.mockReset(); mocks.save.mockResolvedValue({ native: true, path: "D:\\Exports\\catalogue.xlsx" }); });
+
+it("defaults to the import-compatible Excel format in Personal library", async () => {
+  mocks.exportRecords.mockResolvedValue({ fileName: "Pusthakam-my-books.xlsx", mimeType: "application/test", dataBase64: "AAEC", records: 2, copies: 3, warnings: [] });
+  show(true);
+  expect(screen.getByRole("dialog", { name: "Export my books" })).toBeInTheDocument();
+  expect(screen.getByLabelText("File format")).toHaveValue("personal-xlsx");
+  await userEvent.click(screen.getByRole("button", { name: "Prepare export" }));
+  await screen.findByText("Ready: 2 titles and 3 copies.");
+  expect(mocks.exportRecords).toHaveBeenCalledExactlyOnceWith([7, 12], "personal-xlsx");
+});
 
 it("prepares selected IDs, shows warnings, then saves the returned bytes only on request", async () => {
   mocks.exportRecords.mockResolvedValue({ fileName: "catalogue.xlsx", mimeType: "application/test", dataBase64: "AAEC", records: 2, copies: 3, warnings: ["Test exchange limitation."] });

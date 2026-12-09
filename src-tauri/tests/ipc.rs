@@ -18,6 +18,8 @@ type Res = Result<Value, Value>;
 
 #[path = "support/staff_client.rs"]
 mod staff_client;
+#[path = "support/personal_sync_trial.rs"]
+mod personal_sync_trial;
 
 struct Harness {
     http: Option<staff_client::StaffClient>,
@@ -29,6 +31,10 @@ struct Harness {
 
 impl Harness {
     fn new() -> Self {
+        Self::with_http(std::env::var("PUSTHAKAM_TEST_TRANSPORT").as_deref() == Ok("http"))
+    }
+
+    fn with_http(use_http: bool) -> Self {
         let dir = tempfile::tempdir().unwrap();
         let paths = AppPaths::ensure(&dir.path().join("data")).unwrap();
         let conn = db::open(&paths.database).unwrap();
@@ -48,8 +54,7 @@ impl Harness {
         let webview = tauri::WebviewWindowBuilder::new(&app, "main", Default::default())
             .build()
             .unwrap();
-        let http = (std::env::var("PUSTHAKAM_TEST_TRANSPORT").as_deref() == Ok("http"))
-            .then(|| staff_client::StaffClient::start(&app.state::<AppState>()));
+        let http = use_http.then(|| staff_client::StaffClient::start(&app.state::<AppState>()));
         Harness {
             http,
             webview,
@@ -1643,6 +1648,246 @@ fn sign_out_and_in_and_permissions_are_enforced_in_rust() {
         .unwrap()
         .iter()
         .all(|c| c["name"] != "Hack"));
+}
+
+#[test]
+fn personal_library_wishes_filters_and_reminders_follow_the_book_copy() {
+    let h = Harness::new();
+    assert_eq!(h.code("personal_wish_list", json!({})), "AUTH_FAILED");
+    let mut setup = setup_body();
+    setup["input"]["library"]["profile"] = json!("private");
+    h.ok("complete_setup", setup);
+    let wish = h.ok("personal_wish_add", json!({"input": {"title": "Le Petit Prince", "author": "Antoine de Saint-Exupéry"}}));
+    assert_eq!(h.ok("personal_wish_list", json!({}))[0]["id"], wish);
+    let search = json!({"query": {"page": 1, "pageSize": 25, "personal": {"readingStatus": "finished"}}});
+    assert_eq!(h.ok("catalogue_search", search.clone())["total"], 0);
+    let id = h.ok("personal_wish_acquire", json!({"id": wish}));
+    assert_eq!(h.ok("personal_wish_acquire", json!({"id": wish})), id);
+    assert_eq!(h.ok("personal_wish_list", json!({})), json!([]));
+    let record = h.ok("catalogue_get_record", json!({"id": id}));
+    assert_eq!(record["copies"].as_array().unwrap().len(), 1);
+    h.ok("catalogue_save_personal_reading", json!({"id": id, "reading": {"status": "finished"}}));
+    assert_eq!(h.ok("catalogue_search", search)["total"], 1);
+    let config = h.ok("config_overview", json!({}));
+    let shelf = h.ok("config_save_shelf", json!({"input": {"id": null,
+        "locationId": config["locations"][0]["id"], "code": "Shelf 1", "description": null
+    }}));
+    let due_on: String = {
+        let state = h.webview.state::<AppState>();
+        let conn = state.conn().unwrap();
+        conn.execute("UPDATE physical_items SET shelf_id = ?1, location_id = ?2 WHERE record_id = ?3", [
+            shelf.as_i64().unwrap(), config["locations"][0]["id"].as_i64().unwrap(), id.as_i64().unwrap(),
+        ]).unwrap();
+        conn.query_row("SELECT date('now','localtime','+2 days')", [], |row| row.get(0)).unwrap()
+    };
+    let filtered = |status: &str| json!({"query": {"personal": {"shelfId": shelf, "lendingStatus": status}}});
+    assert_eq!(h.ok("catalogue_search", filtered("available"))["total"], 1);
+    h.ok("members_save", json!({"input": {"memberNumber": "FRIEND-1", "name": "Amal", "categoryId": config["memberCategories"][0]["id"]}}));
+    let mut issue = json!({"memberNumber": "FRIEND-1", "barcode": record["copies"][0]["barcode"], "personal": {"dueOn": due_on}});
+    let prepared = h.ok("circulation_prepare_issue", issue.clone());
+    for key in ["memberId", "itemId", "dueOn"] {
+        issue[key] = prepared[key].clone();
+    }
+    h.ok("circulation_issue", issue);
+    assert_eq!(h.ok("catalogue_search", filtered("available"))["total"], 0);
+    assert_eq!(h.ok("catalogue_search", filtered("on_loan"))["total"], 1);
+    let reminder = h.ok("personal_loan_reminders", json!({}));
+    assert_eq!(reminder[0]["borrower"], "Amal");
+    assert_eq!(reminder[0]["dueOn"], due_on);
+    assert_eq!(reminder[0]["overdue"], false);
+    let returned = h.ok("circulation_prepare_return", json!({"barcode": record["copies"][0]["barcode"]}));
+    h.ok("circulation_return", json!({"loanId": returned["loanId"]}));
+    assert_eq!(h.ok("personal_loan_reminders", json!({})), json!([]));
+}
+
+#[test]
+fn personal_public_share_exposes_only_selected_fields_and_revokes_immediately() {
+    let h = Harness::with_http(true);
+    let mut setup = setup_body();
+    setup["input"]["library"]["profile"] = json!("private");
+    h.ok("complete_setup", setup);
+    let book = |title: &str| h.ok("catalogue_save_record", json!({"input": {
+        "title": title, "publisher": "Press", "notes": "private-catalogue-note", "contributors": [{"name": "Author & Writer", "role": "author"}], "subjects": []
+    }, "personalCopy": {"priceMinor": 474321}}));
+    let included = book("العصفور <Selected>");
+    book("Unselected title");
+    h.ok("catalogue_save_personal_reading", json!({"id": included, "reading": {"status": "reading", "notes": "private-reading-note"}}));
+    let share_request = json!({"label": "Family <reading>", "ids": [included]});
+    assert_eq!(h.code("personal_share_create", share_request.clone()), "VALIDATION");
+    h.webview.state::<AppState>().with_conn(|conn| {
+        pusthakam_lib::services::settings::set(conn, "web.public_url", "https://books.example")
+    }).unwrap();
+    let share = h.ok("personal_share_create", share_request);
+    let url = share["url"].as_str().unwrap();
+    let path = url.strip_prefix("https://books.example").unwrap();
+    let response = h.http.as_ref().unwrap().public_get(path);
+    assert!(response.starts_with("HTTP/1.1 200"));
+    assert!(response.contains("Family &lt;reading&gt;"));
+    assert!(response.contains("العصفور &lt;Selected&gt;"));
+    assert!(response.contains("Author &amp; Writer"));
+    for private in ["Unselected title", "private-catalogue-note", "private-reading-note", "474321"] {
+        assert!(!response.contains(private));
+    }
+    assert!(h.http.as_ref().unwrap().public_get("/opac").starts_with("HTTP/1.1 403"));
+    assert!(h.http.as_ref().unwrap().public_get("/api/opac/search?q=Unselected").starts_with("HTTP/1.1 403"));
+    let links = h.ok("personal_share_list", json!({}));
+    h.ok("personal_share_revoke", json!({"id": links[0]["id"]}));
+    assert!(h.http.as_ref().unwrap().public_get(path).starts_with("HTTP/1.1 404"));
+}
+
+#[test]
+fn personal_loan_without_due_date_is_returnable_and_never_overdue() {
+    let h = Harness::new();
+    let mut setup = setup_body();
+    setup["input"]["library"]["profile"] = json!("private");
+    h.ok("complete_setup", setup);
+    let config = h.ok("config_overview", json!({}));
+    let member = h.ok("members_save", json!({"input": {
+        "memberNumber": "FRIEND-1", "name": "Amal", "categoryId": config["memberCategories"][0]["id"]
+    }}));
+    let id = h.ok("catalogue_save_record", json!({
+        "input": {"title": "العصفور", "contributors": [], "subjects": []},
+        "personalCopy": {}
+    }));
+    let book = h.ok("catalogue_get_record", json!({"id": id}));
+    let barcode = &book["copies"][0]["barcode"];
+    let mut lookup = json!({"memberNumber": "FRIEND-1", "barcode": barcode, "personal": {"dueOn": "2000-01-01"}});
+    assert_eq!(h.code("circulation_prepare_issue", lookup.clone()), "VALIDATION");
+    lookup["personal"]["dueOn"] = Value::Null;
+    let preview = h.ok("circulation_prepare_issue", lookup.clone());
+    assert_eq!(preview["dueOn"], Value::Null);
+    lookup["memberId"] = preview["memberId"].clone();
+    lookup["itemId"] = preview["itemId"].clone();
+    lookup["dueOn"] = Value::Null;
+    h.ok("circulation_issue", lookup);
+    let borrowed_book = h.ok("catalogue_get_record", json!({"id": id}));
+    assert_eq!(borrowed_book["currentBorrowers"], json!([{
+        "copyId": book["copies"][0]["id"], "name": "Amal", "dueOn": null
+    }]));
+    let reading = json!({"status": "finished", "notes": "ملاحظتي الخاصة"});
+    h.ok("catalogue_save_personal_reading", json!({"id": id, "reading": reading}));
+    assert_eq!(h.ok("catalogue_get_record", json!({"id": id}))["personalReading"], reading);
+    assert_eq!(
+        h.code("catalogue_save_personal_reading", json!({"id": id, "reading": {"status": "unknown"}})),
+        "VALIDATION"
+    );
+    {
+        let state = h.webview.state::<AppState>();
+        let conn = state.conn().unwrap();
+        auth::create_user(&conn, "loanviewer", "Viewer", "viewer passphrase", "viewer").unwrap();
+    }
+    h.ok("logout", json!({}));
+    h.ok("login", json!({"username": "loanviewer", "password": "viewer passphrase"}));
+    let viewer_book = h.ok("catalogue_get_record", json!({"id": id}));
+    assert!(viewer_book.get("currentBorrowers").is_none());
+    assert!(viewer_book.get("personalReading").is_none());
+    assert_eq!(
+        h.code("catalogue_save_personal_reading", json!({"id": id, "reading": reading})),
+        "PERMISSION_DENIED"
+    );
+    h.ok("logout", json!({}));
+    h.ok("login", json!({"username": "admin", "password": "a long passphrase"}));
+    let open = h.ok("circulation_list_open_loans", json!({"search": "", "page": 1}));
+    assert_eq!(open["rows"][0]["dueOn"], Value::Null);
+    assert_eq!(h.ok("circulation_list_overdue", json!({"page": 1}))["total"], 0);
+    let history = h.ok("members_list_loans", json!({"memberId": member, "page": 1}));
+    assert_eq!(history["rows"][0]["overdue"], false);
+    assert_eq!(history["rows"][0]["dueOn"], Value::Null);
+    assert_eq!(h.code("circulation_prepare_renewal", json!({"barcode": barcode})), "VALIDATION");
+    let review = h.ok("circulation_prepare_return", json!({"barcode": barcode}));
+    assert_eq!(review["dueOn"], Value::Null);
+    assert_eq!(h.ok("circulation_return", json!({"loanId": review["loanId"]})), Value::Null);
+    assert_eq!(h.ok("circulation_list_open_loans", json!({"search": "", "page": 1}))["total"], 0);
+    assert!(h.ok("catalogue_get_record", json!({"id": id})).get("currentBorrowers").is_none());
+    assert_eq!(h.ok("catalogue_get_record", json!({"id": id}))["personalReading"], reading);
+}
+
+#[test]
+fn personal_excel_export_round_trips_mixed_language_books_and_prices() {
+    use base64::Engine;
+    let h = Harness::new();
+    let mut setup = setup_body();
+    setup["input"]["library"]["profile"] = json!("private");
+    setup["input"]["library"]["currency"] = json!("EUR");
+    h.ok("complete_setup", setup);
+    let mut ids = Vec::new();
+    for (title, author, publisher, price) in [
+        ("吾輩は猫である", "夏目漱石", "岩波書店", Some(1450)),
+        ("ألف ليلة وليلة", "قصّاص", "دار الكتب", None),
+        ("L’Étranger", "Albert Camus", "Gallimard", Some(0)),
+    ] {
+        ids.push(h.ok("catalogue_save_record", json!({
+            "input": {"title": title, "contributors": [{"name": author, "role": "author"}],
+                      "publisher": publisher, "subjects": []},
+            "personalCopy": {"priceMinor": price}
+        })));
+    }
+    let file = h.ok("catalogue_export_records", json!({"ids": ids, "format": "personal-xlsx"}));
+    assert_eq!(file["copies"], 3);
+    let bytes = base64::engine::general_purpose::STANDARD.decode(file["dataBase64"].as_str().unwrap()).unwrap();
+    let parsed = pusthakam_lib::services::import::xlsx_import::parse(&bytes, None).unwrap();
+    let output: Vec<_> = parsed.records.iter().map(|record| (
+        record.title.as_str(), record.contributors[0].name.as_str(), record.publisher.as_deref(),
+        record.copies[0].price_minor,
+    )).collect();
+    assert!(parsed.errors.is_empty());
+    assert_eq!(output, [
+        ("吾輩は猫である", "夏目漱石", Some("岩波書店"), Some(1450)),
+        ("ألف ليلة وليلة", "قصّاص", Some("دار الكتب"), None),
+        ("L’Étranger", "Albert Camus", Some("Gallimard"), Some(0)),
+    ]);
+}
+
+#[test]
+fn personal_book_creation_saves_its_copy_and_rolls_back_an_invalid_price() {
+    let h = Harness::new();
+    let mut setup = setup_body();
+    setup["input"]["library"]["profile"] = json!("private");
+    setup["input"]["finePerDayMinor"] = json!(0);
+    h.ok("complete_setup", setup);
+    let mut book = json!({
+        "input": { "title": "ബാല്യകാലസഖി", "contributors": [], "subjects": [] },
+        "personalCopy": { "shelfId": null, "priceMinor": -1 }
+    });
+    assert_eq!(h.code("catalogue_save_record", book.clone()), "VALIDATION");
+    let count: i64 = h._app.state::<AppState>().conn().unwrap().query_row(
+        "SELECT COUNT(*) FROM bibliographic_records", [], |row| row.get(0),
+    ).unwrap();
+    assert_eq!(count, 0);
+    book["personalCopy"]["priceMinor"] = json!(15050);
+    let id = h.ok("catalogue_save_record", book);
+    let record = h.ok("catalogue_get_record", json!({ "id": id }));
+    assert_eq!(record["title"], "ബാല്യകാലസഖി");
+    let copies = record["copies"].as_array().unwrap();
+    assert_eq!(copies.len(), 1);
+    assert_eq!(copies[0]["priceMinor"], 15050);
+}
+
+#[test]
+fn personal_import_template_creates_one_copy_per_book_row() {
+    use calamine::Reader;
+
+    let h = Harness::new();
+    assert_eq!(h.code("import_personal_template", json!({})), "AUTH_FAILED");
+    h.ok("complete_setup", setup_body());
+    let workbook = h.ok("import_personal_template", json!({}));
+    assert_eq!(workbook["fileName"], "Pusthakam-personal-library.xlsx");
+    let bytes = base64::Engine::decode(
+        &base64::engine::general_purpose::STANDARD,
+        workbook["dataBase64"].as_str().unwrap(),
+    ).unwrap();
+    let mut xlsx = calamine::Xlsx::new(std::io::Cursor::new(bytes)).unwrap();
+    let sheet = xlsx.worksheet_range("Catalogue").unwrap();
+    let headings: Vec<_> = sheet.rows().next().unwrap().iter().map(ToString::to_string).collect();
+    assert_eq!(headings, ["Serial No.", "Book title", "Author", "Publisher", "Price paid"]);
+    let csv = "Serial No.,Book title,Author,Publisher,Price paid\n1,ബാല്യകാലസഖി,,,150.50\n2,Another book,,,\n";
+    let parsed = pusthakam_lib::services::import::csv_import::parse_csv(csv.as_bytes(), None);
+    assert!(parsed.errors.is_empty());
+    assert_eq!(parsed.records.len(), 2);
+    assert_eq!(parsed.records[0].copies.len(), 1);
+    assert_eq!(parsed.records[0].copies[0].price_minor, Some(15050));
+    assert_eq!(parsed.records[1].copies.len(), 1);
+    assert_eq!(parsed.records[1].copies[0].price_minor, None);
 }
 
 #[test]

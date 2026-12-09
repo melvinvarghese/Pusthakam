@@ -50,7 +50,7 @@ Search-first; keyboard-friendly (Ctrl/Cmd+K palette, scanner-ready fields); dens
 REQ-NET includes staff browser access from same-network phones, tablets and computers while the designated host PC runs Pusthakam. REQ-OPAC adds anonymous public catalogue search, public book details and availability on the same reachable LAN. Staff functions require server-validated staff sessions and permissions. OPAC exposes no member, borrower, internal-note, financial or administrative data and no write actions. See DEVELOPMENT_ROADMAP Phase 7b and LAN_BROWSER_OPAC.md. Browser access is planned; native mobile apps remain out of scope.
 
 ## Out of scope for v1
-Cloud sync, online ISBN/metadata lookup, multi-site libraries, custom cryptography, mobile apps.
+Cloud sync, online ISBN/metadata lookup, multi-site libraries, custom cryptography, mobile apps. The owner has since added optional Personal library cloud sync, public catalogue sharing and phone-browser ISBN scanning to the planned combined release. Track those additions in [Personal library release plan](PERSONAL_LIBRARY_PLAN.md). Existing v1 task weights and completion evidence remain as recorded.
 
 ## Definition of done (release candidate)
 See the master brief §19: installs, starts, configures, catalogues, circulates, reports, searches, imports/exports, backs up/restores, enforces permissions, passes automated tests, verified offline, packaged for each claimed platform, with user documentation.

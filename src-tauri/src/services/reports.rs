@@ -259,7 +259,7 @@ pub fn snapshot(conn: &Connection, kind: SnapshotKind) -> AppResult<Vec<Vec<Stri
             WHERE r.archived_at IS NULL AND i.status = 'available'
             ORDER BY r.title COLLATE NOCASE, i.id",
         SnapshotKind::Issued => "SELECT r.title, i.accession_no, i.barcode, m.name, m.member_number,
-            date(l.issued_at,'localtime'), l.due_on
+            date(l.issued_at,'localtime'), coalesce(l.due_on, '')
             FROM loans l JOIN members m ON m.id = l.member_id
             JOIN physical_items i ON i.id = l.item_id JOIN bibliographic_records r ON r.id = i.record_id
             WHERE l.returned_at IS NULL ORDER BY l.due_on, r.title COLLATE NOCASE, l.id",

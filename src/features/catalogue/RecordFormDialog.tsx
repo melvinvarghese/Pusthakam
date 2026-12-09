@@ -9,11 +9,14 @@ import { ApiError, catalogueApi, classificationApi } from "@/lib/api";
 import { predictCategoryIds } from "@/lib/browseCategories";
 import { CategoryPicker } from "./CategoryPicker";
 import { lookupIsbnMetadata } from "@/lib/isbnLookup";
+import { usePersonalLibrary } from "@/app/nav";
+import { parseMinor } from "@/lib/money";
 import type { Contributor, ContributorRole, DuplicateHit, RecordDetail, RecordInput } from "@/lib/api/types";
 import { ROLE_LABELS, useConfig } from "./shared";
 
 interface Props {
   record?: RecordDetail;
+  initialIsbn?: string;
   onClose: () => void;
   onSaved: (id: number) => void;
 }
@@ -21,15 +24,16 @@ interface Props {
 const emptyToNull = (s: string) => (s.trim() === "" ? null : s.trim());
 
 /** Create or edit a bibliographic record. New records are checked for duplicates first; staff may still save. */
-export function RecordFormDialog({ record, onClose, onSaved }: Props) {
+export function RecordFormDialog({ record, initialIsbn, onClose, onSaved }: Props) {
   const { t } = useTranslation();
+  const simple = usePersonalLibrary() && !record;
   const qc = useQueryClient();
   const config = useConfig();
   const schemes = config.data?.classificationSchemes ?? [];
   const [f, setF] = useState({
     title: record?.title ?? "",
     subtitle: record?.subtitle ?? "",
-    isbn: record?.isbn13 ?? record?.isbn10 ?? "",
+    isbn: record?.isbn13 ?? record?.isbn10 ?? initialIsbn ?? "",
     publisher: record?.publisher ?? "",
     place: record?.publicationPlace ?? "",
     year: record?.publicationYear ? String(record.publicationYear) : "",
@@ -45,7 +49,7 @@ export function RecordFormDialog({ record, onClose, onSaved }: Props) {
     abstract: record?.abstract ?? "",
     notes: record?.notes ?? "",
   });
-  const categoriesQuery = useQuery({ queryKey: ["browse-categories"], queryFn: () => classificationApi.listBrowseCategories() });
+  const categoriesQuery = useQuery({ queryKey: ["browse-categories"], queryFn: () => classificationApi.listBrowseCategories(), enabled: !simple });
   const browseCategories = categoriesQuery.data ?? [];
   // Until staff touch the chips, categories follow the DDC rules (the backend re-applies them on save).
   const [chosenCategories, setChosenCategories] = useState<number[] | null>(null);
@@ -57,6 +61,8 @@ export function RecordFormDialog({ record, onClose, onSaved }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [duplicates, setDuplicates] = useState<DuplicateHit[] | null>(null);
   const [isbnStatus, setIsbnStatus] = useState<string | null>(null);
+  const [shelf, setShelf] = useState("");
+  const [price, setPrice] = useState("");
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
 
   const build = (): RecordInput => ({
@@ -83,7 +89,9 @@ export function RecordFormDialog({ record, onClose, onSaved }: Props) {
   });
 
   const save = useMutation({
-    mutationFn: () => catalogueApi.saveRecord(build()),
+    mutationFn: () => simple
+      ? catalogueApi.saveRecord(build(), { shelfId: shelf ? Number(shelf) : null, priceMinor: price.trim() ? parseMinor(price) : null })
+      : catalogueApi.saveRecord(build()),
     onSuccess: async (id) => {
       await qc.invalidateQueries({ queryKey: ["catalogue"] });
       onSaved(id);
@@ -107,6 +115,7 @@ export function RecordFormDialog({ record, onClose, onSaved }: Props) {
     e.preventDefault();
     setError(null);
     if (!f.title.trim()) return setError("Enter the title.");
+    if (simple && price.trim() && parseMinor(price) === null) return setError("Enter a price such as 150 or 150.50.");
     if (f.year.trim() !== "" && !/^\d{1,4}$/.test(f.year.trim())) return setError("The publication year must be a number such as 1999.");
     if (record) save.mutate();
     else check.mutate();
@@ -146,7 +155,7 @@ export function RecordFormDialog({ record, onClose, onSaved }: Props) {
   const setPerson = (i: number, patch: Partial<Contributor>) => setPeople(people.map((p, j) => (j === i ? { ...p, ...patch } : p)));
 
   return (
-    <Modal title={record ? t("Edit record") : t("Add record")} onClose={onClose} wide>
+    <Modal title={t(record ? "Edit record" : simple ? "Add a book" : "Add record")} onClose={onClose} wide={!simple}>
       <form onSubmit={submit} className="space-y-4" noValidate>
         {duplicates && (
           <div role="alert" className="rounded-md border border-warn/40 bg-warn-bg p-3 text-warn">
@@ -169,9 +178,11 @@ export function RecordFormDialog({ record, onClose, onSaved }: Props) {
 
         <div className="grid grid-cols-2 gap-3">
           <div className="col-span-2"><TextField label={t("Title")} value={f.title} onChange={set("title")} /></div>
-          <div className="col-span-2"><TextField label={t("Subtitle")} value={f.subtitle} onChange={set("subtitle")} /></div>
+          {!simple && <div className="col-span-2"><TextField label={t("Subtitle")} value={f.subtitle} onChange={set("subtitle")} /></div>}
         </div>
 
+        {simple ? <TextField label={t("Author (optional)")} value={people[0]?.name ?? ""}
+          onChange={(e) => setPerson(0, { name: e.target.value })} /> :
         <fieldset className="space-y-2">
           <legend className="text-[13px] font-medium">{t("Authors and other contributors")}</legend>
           {people.map((p, i) => (
@@ -188,7 +199,7 @@ export function RecordFormDialog({ record, onClose, onSaved }: Props) {
           ))}
           <Button type="button" size="sm" onClick={() => setPeople([...people, { name: "", role: people.some((p) => p.role === "author") ? "additional_author" : "author" }])}>
             {t("Add contributor")}</Button>
-        </fieldset>
+        </fieldset>}
 
         <div className="grid grid-cols-3 gap-3">
           <div className="col-span-3 flex items-end gap-2 rounded-md border border-line bg-band/50 p-3">
@@ -197,51 +208,66 @@ export function RecordFormDialog({ record, onClose, onSaved }: Props) {
               {isbnLookup.isPending ? t("Looking up…") : t("Fill from ISBN")}
             </Button>
           </div>
-          <TextField label={t("Publisher")} value={f.publisher} onChange={set("publisher")} />
-          <TextField label={t("Place of publication")} value={f.place} onChange={set("place")} />
-          <TextField label={t("Year")} value={f.year} onChange={set("year")} inputMode="numeric" />
-          <TextField label={t("Edition")} value={f.edition} onChange={set("edition")} />
-          <TextField label={t("Language")} value={f.language} onChange={set("language")} />
-          <TextField label={t("Pagination")} value={f.pagination} onChange={set("pagination")} hint={t("For example 320 p.")} />
-          <TextField label={t("Physical description")} value={f.physical} onChange={set("physical")} />
-          <TextField label={t("Series")} value={f.series} onChange={set("series")} />
-          <SelectField label={t("Classification scheme")} value={f.scheme} onChange={set("scheme")}>
-            {schemes.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </SelectField>
-          <TextField label={t("Classification number")} value={f.classification} onChange={set("classification")} hint={t("For example 894.8123")} />
-          <TextField label={t("Keywords")} value={f.keywords} onChange={set("keywords")} />
+          <div className={simple ? "col-span-3" : "contents"}><TextField label={t(simple ? "Publisher (optional)" : "Publisher")} value={f.publisher} onChange={set("publisher")} /></div>
+          {!simple && <>
+            <TextField label={t("Place of publication")} value={f.place} onChange={set("place")} />
+            <TextField label={t("Year")} value={f.year} onChange={set("year")} inputMode="numeric" />
+            <TextField label={t("Edition")} value={f.edition} onChange={set("edition")} />
+            <TextField label={t("Language")} value={f.language} onChange={set("language")} />
+            <TextField label={t("Pagination")} value={f.pagination} onChange={set("pagination")} hint={t("For example 320 p.")} />
+            <TextField label={t("Physical description")} value={f.physical} onChange={set("physical")} />
+            <TextField label={t("Series")} value={f.series} onChange={set("series")} />
+            <SelectField label={t("Classification scheme")} value={f.scheme} onChange={set("scheme")}>
+              {schemes.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+            </SelectField>
+            <TextField label={t("Classification number")} value={f.classification} onChange={set("classification")} hint={t("For example 894.8123")} />
+            <TextField label={t("Keywords")} value={f.keywords} onChange={set("keywords")} />
+          </>}
         </div>
+        {simple && <>
+          <TextField label={t("Price paid (optional)")} value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" />
+          {(config.data?.shelves ?? []).some((item) => !item.archived) && (
+            <SelectField label={t("Shelf (optional)")} value={shelf} onChange={(e) => setShelf(e.target.value)}>
+              <option value="">{t("Choose a shelf")}</option>
+              {config.data?.shelves?.filter((item) => !item.archived).map((item) => (
+                <option key={item.id} value={item.id}>{item.code}</option>
+              ))}
+            </SelectField>
+          )}
+        </>}
 
-        <div className="space-y-1">
-          <label htmlFor="subjects" className="block text-[13px] font-medium">{t("Subjects")}</label>
-          <textarea id="subjects" value={f.subjects} onChange={set("subjects")} rows={3}
-            className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[13px]" />
-          <p className="text-xs text-muted">{t("One subject heading per line.")}</p>
-        </div>
-        <CategoryPicker
-          categories={browseCategories}
-          selected={shownCategories}
-          onChange={setChosenCategories}
-          hint={chosenCategories
-            ? t("Members browse the public catalogue by these categories.")
-            : t("Filled in from the DDC number. Members browse the public catalogue by these categories.")}
-        />
-        <div className="grid grid-cols-2 gap-3">
+        {!simple && <>
           <div className="space-y-1">
-            <label htmlFor="abstract" className="block text-[13px] font-medium">{t("Abstract")}</label>
-            <textarea id="abstract" value={f.abstract} onChange={set("abstract")} rows={3} className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[13px]" />
+            <label htmlFor="subjects" className="block text-[13px] font-medium">{t("Subjects")}</label>
+            <textarea id="subjects" value={f.subjects} onChange={set("subjects")} rows={3}
+              className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[13px]" />
+            <p className="text-xs text-muted">{t("One subject heading per line.")}</p>
           </div>
-          <div className="space-y-1">
-            <label htmlFor="notes" className="block text-[13px] font-medium">{t("Notes")}</label>
-            <textarea id="notes" value={f.notes} onChange={set("notes")} rows={3} className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[13px]" />
+          <CategoryPicker
+            categories={browseCategories}
+            selected={shownCategories}
+            onChange={setChosenCategories}
+            hint={chosenCategories
+              ? t("Members browse the public catalogue by these categories.")
+              : t("Filled in from the DDC number. Members browse the public catalogue by these categories.")}
+          />
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label htmlFor="abstract" className="block text-[13px] font-medium">{t("Abstract")}</label>
+              <textarea id="abstract" value={f.abstract} onChange={set("abstract")} rows={3} className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[13px]" />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="notes" className="block text-[13px] font-medium">{t("Notes")}</label>
+              <textarea id="notes" value={f.notes} onChange={set("notes")} rows={3} className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[13px]" />
+            </div>
           </div>
-        </div>
+        </>}
 
         {isbnStatus && <p role="status" className="text-xs text-ok">{isbnStatus}</p>}
         {error && <p role="alert" className="text-xs text-danger">{t(error)}</p>}
         <div className="flex justify-end gap-2 pt-1">
           <Button type="button" onClick={onClose}>{t("Cancel")}</Button>
-          <Button type="submit" variant="primary" disabled={busy}>{busy ? t("Saving…") : record ? t("Save changes") : t("Save record")}</Button>
+          <Button type="submit" variant="primary" disabled={busy}>{t(busy ? "Saving…" : record ? "Save changes" : simple ? "Save book" : "Save record")}</Button>
         </div>
       </form>
     </Modal>

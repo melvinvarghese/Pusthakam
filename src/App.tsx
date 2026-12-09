@@ -1,8 +1,8 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useContext, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HashRouter, Route, Routes } from "react-router-dom";
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/app/AppShell";
-import { ALL_NAV_ITEMS } from "@/app/nav";
+import { ALL_NAV_ITEMS, LibraryProfileContext } from "@/app/nav";
 import { Gate } from "@/features/boot/Gate";
 import { BackupPage } from "@/features/backup/BackupPage";
 import { AuditPage } from "@/features/audit/AuditPage";
@@ -11,6 +11,7 @@ import { InventoryPage } from "@/features/inventory/InventoryPage";
 import { AccessionPage } from "@/features/catalogue/AccessionPage";
 import { CataloguePage } from "@/features/catalogue/CataloguePage";
 import { RecordPage } from "@/features/catalogue/RecordPage";
+import { WishListPage } from "@/features/catalogue/WishListPage";
 import { Dashboard } from "@/features/dashboard/Dashboard";
 import { CirculationPage } from "@/features/circulation/CirculationPage";
 import { MembersPage } from "@/features/members/MembersPage";
@@ -30,17 +31,25 @@ const DesignGallery = import.meta.env.DEV
   ? lazy(() => import("@/features/dev/DesignGallery").then((m) => ({ default: m.DesignGallery })))
   : null;
 
+function LibraryHome() {
+  const profile = useContext(LibraryProfileContext);
+  return profile === "private"
+    ? <Navigate to="/catalogue" replace />
+    : <Dashboard />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route index element={<Dashboard />} />
+        <Route index element={<LibraryHome />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/backup" element={<BackupPage />} />
         <Route path="/audit" element={<AuditPage />} />
         <Route path="/staff" element={<StaffPage />} />
         <Route path="/catalogue" element={<CataloguePage />} />
         <Route path="/catalogue/:id" element={<RecordPage />} />
+        <Route path="/wish-list" element={<WishListPage />} />
         <Route path="/accession" element={<AccessionPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/members" element={<MembersPage />} />

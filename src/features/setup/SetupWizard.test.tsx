@@ -43,6 +43,31 @@ describe("validateStep", () => {
 });
 
 describe("SetupWizard", () => {
+  it("sets up a personal library with no fines and skips the loan rules in both directions", async () => {
+    api.completeSetup.mockResolvedValue({});
+    renderWizard();
+    const user = userEvent.setup();
+    await user.type(screen.getByLabelText("Library name"), "Our books");
+    await user.selectOptions(screen.getByLabelText("Type of library"), "private");
+    expect(screen.getByRole("option", { name: "Personal library" })).toHaveValue("private");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByRole("heading", { name: "Backups" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("heading", { name: "Your library" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.type(screen.getByLabelText("Your name"), "Anu");
+    await user.type(screen.getByLabelText("Username"), "anu");
+    await user.type(screen.getByLabelText("Password"), "a long passphrase");
+    await user.type(screen.getByLabelText("Repeat password"), "a long passphrase");
+    await user.click(screen.getByRole("button", { name: "Create library" }));
+    expect(api.completeSetup).toHaveBeenCalledWith(expect.objectContaining({
+      library: expect.objectContaining({ profile: "private" }),
+      applyProfileDefaults: true,
+      finePerDayMinor: 0,
+    }));
+  });
+
   it("keeps Other selected and submits its stable profile code", async () => {
     api.completeSetup.mockResolvedValue({});
     renderWizard();

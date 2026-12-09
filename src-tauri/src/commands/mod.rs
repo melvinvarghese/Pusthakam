@@ -4,6 +4,8 @@ pub mod audit;
 pub mod auth;
 pub mod backup;
 pub mod catalogue;
+pub mod personal_sync;
+pub mod personal_library;
 pub mod circulation;
 pub mod classification;
 pub mod config;

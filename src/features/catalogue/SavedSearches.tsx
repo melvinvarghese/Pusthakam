@@ -4,12 +4,13 @@ import { Button } from "@/components/ui/Button";
 import { SelectField, TextField } from "@/components/ui/Field";
 import type { SearchQuery } from "@/lib/api/types";
 
-type Filter = Pick<SearchQuery, "text" | "collectionId" | "onlyAvailable" | "includeArchived" | "sort">;
+type Filter = Pick<SearchQuery, "text" | "collectionId" | "onlyAvailable" | "includeArchived" | "sort" | "personal">;
 interface Saved { name: string; filter: Filter }
 
 function hasCriteria(filter: Filter) {
   return Boolean(filter.text?.trim() || filter.collectionId || filter.onlyAvailable || filter.includeArchived
-    || (filter.sort && filter.sort !== "relevance"));
+    || (filter.sort && filter.sort !== "relevance") || filter.personal?.shelfId
+    || filter.personal?.readingStatus || filter.personal?.lendingStatus);
 }
 
 function read(key: string): Saved[] {
@@ -22,7 +23,13 @@ function read(key: string): Saved[] {
         && typeof f.text === "string" && typeof f.onlyAvailable === "boolean"
         && typeof f.includeArchived === "boolean"
         && (f.collectionId === null || (Number.isSafeInteger(f.collectionId) && f.collectionId > 0))
-        && ["relevance", "title", "year", "recent"].includes(f.sort);
+        && ["relevance", "title", "year", "recent"].includes(f.sort)
+        && (f.personal === undefined || (
+          f.personal && typeof f.personal === "object"
+          && (f.personal.shelfId == null || (Number.isSafeInteger(f.personal.shelfId) && f.personal.shelfId > 0))
+          && (f.personal.readingStatus == null || ["to_read", "reading", "finished"].includes(f.personal.readingStatus))
+          && (f.personal.lendingStatus == null || ["available", "on_loan"].includes(f.personal.lendingStatus))
+        ));
     });
   } catch { return []; }
 }
