@@ -2,6 +2,150 @@
 
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
+## Completed ten Pusthakam design style sets
+
+2026-12-09T01:46:43.312Z
+
+Saved 20 new standalone ImageGen posters in branding/style-series with generation prompts. Visually reviewed both five-theme contact sheets for branding, copy and style. Pillow verified all PNGs and aspect ratios, and ZipFile.testzip verified the downloadable archive. The next step for the series is owner selection for sharing. Windows public distribution preparation remains the product milestone and Ubuntu remains paused.
+
+## Pusthakam design style series
+
+2026-12-09T01:46:05.250Z
+
+Frutiger Aero: saved 2 of 2 generated posters. Visual review pending. Next: inspect all outputs.
+
+## Pusthakam design style series
+
+2026-12-09T01:45:10.558Z
+
+Neumorphism: saved 2 of 2 generated posters. Visual review pending. Next: Frutiger Aero.
+
+## Pusthakam design style series
+
+2026-12-09T01:44:23.312Z
+
+Art Deco: saved 2 of 2 generated posters. Visual review pending. Next: Neumorphism.
+
+## Pusthakam design style series
+
+2026-12-09T01:43:30.282Z
+
+Editorial Minimalism: saved 2 of 2 generated posters. Visual review pending. Next: Art Deco.
+
+## Pusthakam design style series
+
+2026-12-09T01:42:41.567Z
+
+Y2K: saved 2 of 2 generated posters. Visual review pending. Next: Editorial Minimalism.
+
+## Pusthakam design style series
+
+2026-12-09T01:41:46.885Z
+
+Cottagecore: saved 2 of 2 generated posters. Visual review pending. Next: Y2K.
+
+## Pusthakam design style series
+
+2026-12-09T01:40:45.586Z
+
+Glassmorphism: saved 2 of 2 generated posters. Visual review pending. Next: Cottagecore.
+
+## Pusthakam design style series
+
+2026-12-09T01:40:00.588Z
+
+Brutalism: saved 2 of 2 generated posters. Visual review pending. Next: Glassmorphism.
+
+## Pusthakam design style series
+
+2026-12-09T01:39:12.804Z
+
+Swiss / International Style: saved 2 of 2 generated posters. Visual review pending. Next: Brutalism.
+
+## Pusthakam design style series
+
+2026-12-09T01:38:22.387Z
+
+Minimalism: saved 2 of 2 generated posters. Visual review pending. Next: Swiss / International Style.
+
+## Pusthakam design style series
+
+2026-12-09T01:37:43.891Z
+
+Started an ordered series of ten standalone sharing themes outside v1 product scope. Next: generate and verify Minimalism.
+
+## Kawaii sharing images
+
+2026-12-09T01:35:49.846Z
+
+Saved three standalone kawaii illustrations in branding. All PNGs decoded and visual review confirmed the Pusthakam name, captions and intended compositions. Next step for these assets is owner selection for sharing.
+
+## White academia sharing series created
+
+2026-12-09T01:32:59.926Z
+
+Generated a wide sunlit reading room, square catalogue-card still life, and portrait arched stacks with built-in ImageGen using the approved teal mark reference. Visually inspected the compositions and wording, saved all three PNGs in branding, confirmed dimensions and integrity with Pillow, and updated the branding README. These are standalone sharing assets. Windows distribution preparation remains next and Ubuntu stays paused.
+
+## Dark academia sharing series created
+
+2026-12-09T01:15:51.171Z
+
+Generated a wide lamplit reading room, square archival registers still life, and portrait dark library aisle with built-in ImageGen using the approved teal mark reference. Visually checked wording and composition, copied PNGs into branding, verified dimensions and integrity with Pillow, and updated the branding README. The three assets are standalone sharing graphics. Windows distribution preparation remains next and Ubuntu stays paused.
+
+## Stained-glass Pusthakam sharing series created
+
+2026-12-09T01:13:18.372Z
+
+Created three general-purpose screenshot-free sharing images with built-in ImageGen. Square, wide and portrait variants depict Pusthakam as library management software, local records and the books, members and loans workflow through stained-glass-inspired imagery. Visually checked the wording and composition. Copied the PNGs into branding, checked dimensions and integrity with Pillow, and documented them in the branding README. Windows release preparation remains next and Ubuntu stays paused.
+
+## Woven Facebook poster series created
+
+2026-12-09T01:10:16.194Z
+
+Generated three screenshot-free Pusthakam Facebook posters using the built-in ImageGen tool and the approved mark reference. The textile-inspired set depicts local records, catalogue shelves, and books, members and loans as embroidered motifs. Copied the 1122 by 1402 PNGs into branding, visually checked the graphics and wording, confirmed PNG integrity and dimensions, and updated the branding README. The files are ready for the owner to share. Windows release preparation remains next and Ubuntu stays paused.
+
+## Facebook cards featuring the app created
+
+2026-12-09T01:07:22.870Z
+
+Created three 1440 by 1800 portrait PNGs for Facebook sharing, using real Pusthakam Dashboard, Catalogue and Circulation screenshots with sample data. Rendered the card layouts in Edge, verified that the screenshots retained their proportions after correcting the initial image sizing, reviewed the final layouts, and verified PNG integrity and dimensions with Pillow. Branding README records the files. The cards were not posted. Windows release preparation remains next and Ubuntu remains paused.
+
+## Blog covers with actual app screenshots created
+
+2026-12-09T01:03:15.228Z
+
+Created three 1734 by 907 product-specific blog covers after the owner asked how the illustrations relate to the app. The covers embed existing Pusthakam Catalogue, Circulation and Reports screenshots with sample library data and the approved logo. Rendered the compositions with Edge, checked source image dimensions and overflow, and visually inspected all three PNGs. Branding README lists the standalone outputs. Blog pages were not modified. Windows distribution preparation remains next and Ubuntu remains paused.
+
+## Geometric blog cover series created
+
+2026-12-09T01:01:53.142Z
+
+Generated three more standalone 1734 by 907 blog cover PNGs using built-in ImageGen. Flat screenprint-inspired geometry illustrates library records migration, the accession register, and collection weeding. Visually inspected each image and confirmed dimensions and PNG integrity with Pillow. Saved the three covers in branding and documented them in the branding README. Blog page integration was not requested. Windows release preparation remains next and Ubuntu stays paused.
+
+## Three blog featured images created
+
+2026-12-09T00:59:39.169Z
+
+Created three standalone text-free 1734 by 907 PNGs with built-in ImageGen for the cataloguing guide, backup and restore drill, and public catalogue explainer. Visually checked the artwork and confirmed dimensions and PNG integrity with Pillow. Saved the three images under branding and listed them in the branding README. Existing blog posts remain unchanged. Windows public distribution preparation remains next and Ubuntu stays paused.
+
+## Three Pinterest pins created
+
+2026-12-09T00:57:33.478Z
+
+Generated three standalone Pusthakam Pinterest pins using built-in ImageGen and the approved book mark reference. The motifs are a book unfolding into a miniature library, a magnifier with book spines, and a book with a member card and due slip. Visually checked the wording and composition and verified all three saved PNGs are valid 1024 by 1536 images in the intended 2:3 portrait ratio. Branding README lists them. No posting was requested. Windows distribution preparation remains next and Ubuntu remains paused.
+
+## FAQ and Features release copy updated
+
+2026-12-09T00:53:37.044Z
+
+Updated the local FAQ and Features pages to describe the existing online book-cover toggle, seven daily backups with folder fallback, and confirmed Windows printing. Physical scanner testing and a live-library Koha migration remain unverified. FAQ clarifies English interface with Malayalam catalogue data and points readers to Windows download availability. The Features gallery remains available. Python audited 162 pages and 3,009 tagged links. Edge rendered both pages at 390px and 1366px, opened FAQ answers, and verified the download and gallery links without horizontal overflow. The owner will push these changes. Windows distribution preparation remains next and Ubuntu remains paused.
+
+## Owner confirmed Windows installation and printing
+
+2026-12-09T00:46:51.946Z
+
+On 9 December the owner confirmed production Windows installer acceptance was already complete and that printing works. Exact build and physical print output types were not specified. Scanner verification remains open because the owner has no USB scanner. The owner directed public release after completion of the outstanding work and requested that the public Status page focus on Windows without discussing the Ubuntu pause. Updated the local Status page and verified its links with the site audit. The first public installer remains pending. Next prepare signing, licence and the guide review for public distribution. Keep Ubuntu paused in internal records. No deployment was performed.
+
 ## Website footer credits updated and live 404 diagnosed
 
 2026-12-08T15:26:41.151Z

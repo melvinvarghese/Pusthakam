@@ -96,3 +96,87 @@ The three standalone PNGs were generated with ImageGen using the approved teal b
 - **pusthakam-featured-folded-aisle.png** is a wide fold of cobalt paper that reveals library shelves underneath.
 
 The ImageGen prompts use one visual idea per card and retain the Pusthakam name and mark.
+
+### Pinterest pins
+
+These portrait sharing assets are 1024 × 1536 pixels (2:3). They were generated with ImageGen using the approved teal book mark as a reference.
+
+- **pusthakam-pin-library-software.png** shows an open book unfolding into a miniature library.
+- **pusthakam-pin-catalogue.png** uses a teal magnifier to frame three book spines against coral paper.
+- **pusthakam-pin-circulation.png** shows a member card and due slip floating above a closed book.
+
+### Blog featured images
+
+These text-free, wide PNGs were generated with ImageGen for use as article covers or share images.
+
+- **pusthakam-blog-cataloguing.png** pairs an open book with blank catalogue cards for the guide to cataloguing books.
+- **pusthakam-blog-backup-restore.png** uses matching miniature shelves and an archival box to illustrate backups and restore drills.
+- **pusthakam-blog-opac.png** shows a phone opening into a library aisle for the public catalogue explainer.
+
+#### Geometric editorial covers
+
+- **pusthakam-blog-records-migration.png** shows cobalt index cards folding into coral bookshelves.
+- **pusthakam-blog-accession-register.png** shows tagged books feeding into a green-and-marigold ledger.
+- **pusthakam-blog-collection-weeding.png** shows two coral books set aside from a plum shelf on lilac paper.
+
+These ImageGen covers use flat screenprint-inspired geometry and no on-image text.
+
+#### Covers with the actual app interface
+
+The 1734 × 907 PNGs below use the approved logo and the existing application screenshots with sample library data.
+
+- **pusthakam-blog-app-catalogue.png** shows catalogue results, call numbers and copy availability.
+- **pusthakam-blog-app-circulation.png** shows the loan confirmation dialog.
+- **pusthakam-blog-app-reports.png** shows the circulation activity report and export controls.
+
+### Facebook feed cards
+
+These 1440 × 1800 portrait PNGs feature the real app interface with sample library data.
+
+- **pusthakam-facebook-dashboard.png** shows the dark Dashboard and library totals.
+- **pusthakam-facebook-catalogue.png** shows catalogue search and copy availability.
+- **pusthakam-facebook-circulation.png** shows the loan confirmation dialog.
+
+#### Woven Facebook posters
+
+Three portrait PNGs at 1122 × 1402. ImageGen used the approved teal book mark as a reference for woven illustrations of Pusthakam’s features.
+
+- **pusthakam-facebook-woven-records.png** shows a small library inside an open book.
+- **pusthakam-facebook-woven-catalogue.png** shows shelves as a repeating geometric fabric pattern.
+- **pusthakam-facebook-woven-circulation.png** connects a book, a member card and a ledger with stitched orange thread.
+
+### Stained-glass sharing series
+
+- **pusthakam-featured-glass-library.png** is a square glass bookshelf shaped around the Pusthakam mark, with the line “Library management software.”
+- **pusthakam-featured-glass-records.png** is a wide frosted-glass book with a grid of amber and coral records, captioned “Your records stay on your computer.”
+- **pusthakam-featured-glass-lending.png** is a portrait glass book, member card and due slip, captioned “Manage books, members and loans.”
+
+These standalone sharing images were generated with ImageGen using the approved teal book mark as a reference.
+
+### Dark academia sharing series
+
+- **pusthakam-featured-academia-reading-room.png** is a wide rain-lit reading room with a brass desk lamp, captioned “Library management software.”
+- **pusthakam-featured-academia-archive.png** is a square archival still life of library registers and accession cards, captioned “Keep the library’s records close.”
+- **pusthakam-featured-academia-after-hours.png** is a portrait library aisle framed by a carved arch, captioned “For the work behind every library.”
+
+The three standalone illustrations were made with ImageGen using the approved teal book mark as a reference.
+
+### White academia sharing series
+
+- **pusthakam-featured-white-academia-reading-room.png** is a wide sunlit limestone library with the line “Library management software.”
+- **pusthakam-featured-white-academia-catalogue.png** is a square linen book and catalogue-card still life, captioned “A place for every book.”
+- **pusthakam-featured-white-academia-stacks.png** is a portrait of light oak shelves through an ivory arch, captioned “For the work behind every library.”
+
+The images were generated with ImageGen using the approved teal book mark as a reference.
+
+### Kawaii sharing series
+
+- **pusthakam-featured-kawaii-tiny-library.png** is a square clay-style strawberry library with smiling book characters.
+- **pusthakam-featured-kawaii-shelf-friends.png** is a wide lavender illustration with pastel books and a magnifying glass.
+- **pusthakam-featured-kawaii-lending-day.png** is a portrait illustration of a smiling book with a library card at a lending desk.
+
+The three standalone illustrations were made with ImageGen using the approved teal book mark as a reference.
+
+### Ten design styles for sharing
+
+The [design style series](style-series/README.md) contains twenty standalone Pusthakam posters with two formats per theme. The series index includes the prompts and individual PNG links.

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-08T15:26:41.151Z",
+  "lastUpdated": "2026-12-09T01:46:43.312Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Website footer credits updated and live 404 diagnosed",
+    "title": "Completed ten Pusthakam design style sets",
     "status": "verified",
-    "detail": "Changed 161 public content page footers to Made with a heart symbol and linked the author name in all 160 copyright footers to the owner website with UTM attribution. GoatCounter remains configured and the homepage privacy section still discloses analytics. The static website audit passed. An HTTPS check returned HTTP 200 for the Download URL with and without the UTM tag, while the live custom 404 response still contained merge markers. Public GitHub Actions data showed the last successful Pages run at 87fb544 and failures after the clean 404 was committed at ef20e7a and on bab31a2. In the latest failed run, checkout, setup and upload succeeded and Deploy to GitHub Pages failed. The underlying deploy error remains unverified. Next inspect the failed Deploy to GitHub Pages step and publish the clean website. No push or deploy was performed. Ubuntu remains paused and Windows production acceptance still requires an isolated environment."
+    "detail": "Saved 20 new standalone ImageGen posters in branding/style-series with generation prompts. Visually reviewed both five-theme contact sheets for branding, copy and style. Pillow verified all PNGs and aspect ratios, and ZipFile.testzip verified the downloadable archive. The next step for the series is owner selection for sharing. Windows public distribution preparation remains the product milestone and Ubuntu remains paused."
   },
   "nextMilestone": {
-    "title": "Windows physical printer and scanner acceptance",
-    "detail": "First run clean production NSIS acceptance with a disposable library and replay the five sample imports. With a printer and USB keyboard-wedge scanner, verify labels, cards, slips and scan accuracy.",
-    "nextTaskId": "PRN-HARDWARE"
+    "title": "Windows public distribution preparation",
+    "detail": "Review the librarian guide and release instructions, then settle licence terms and prepare the signed Windows release. Physical scanner acceptance remains open.",
+    "nextTaskId": "REL-DOCS"
   },
   "totals": {
     "overall": 93.5,
@@ -1222,13 +1222,14 @@
         "src/features/circulation/CirculationPage.tsx and src/features/inventory/InventoryPage.tsx implement USB keyboard-wedge scanner input handling with Enter-terminated barcode resolution."
       ],
       "verificationEvidence": [
+        "brand-contact-20261209004651946",
         "prn-hardware-printing-and-usb-scanner-2026-11-20",
         "batch-label-ui",
         "fine-receipt-inventory-ui",
         "labels-heading-and-search-execution"
       ],
       "verificationNeeded": [
-        "Print a label, member card and due slip on a physical printer and scan the printed barcodes on a USB keyboard-wedge scanner."
+        "Scan printed barcodes with a USB keyboard-wedge scanner and confirm that the intended copy or member is resolved."
       ]
     },
     {
@@ -1655,6 +1656,7 @@
         "docs/USER_MANUAL.md Section 1.1 documents Windows installation, setup wizard, upgrades, and uninstallation."
       ],
       "verificationEvidence": [
+        "brand-contact-20261209004651946",
         "rel-win-nsis-installer-and-smoke-test-2026-11-20",
         "phase2-windows-settings-restart",
         "windows-interactive-setup-completed",
@@ -1813,10 +1815,202 @@
   "blockers": [
     {
       "taskId": "PRN-HARDWARE",
-      "detail": "A physical printer and USB keyboard-wedge scanner are needed to check printed output and scan accuracy."
+      "detail": "The owner has no USB keyboard-wedge scanner available for the physical scan test."
     }
   ],
   "verificationRuns": [
+    {
+      "id": "brand-contact-20261209014643312",
+      "at": "2026-12-09T01:46:43.312Z",
+      "title": "Completed ten Pusthakam design style sets",
+      "check": "Pillow PNG verify and ratio assertions, visual contact-sheet review, and ZipFile.testzip",
+      "outcome": "passed",
+      "result": "Saved 20 new standalone ImageGen posters in branding/style-series with generation prompts. Visually reviewed both five-theme contact sheets for branding, copy and style. Pillow verified all PNGs and aspect ratios, and ZipFile.testzip verified the downloadable archive. The next step for the series is owner selection for sharing. Windows public distribution preparation remains the product milestone and Ubuntu remains paused."
+    },
+    {
+      "id": "brand-contact-20261209014605250",
+      "at": "2026-12-09T01:46:05.250Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Frutiger Aero: saved 2 of 2 generated posters. Visual review pending. Next: inspect all outputs."
+    },
+    {
+      "id": "brand-contact-20261209014510558",
+      "at": "2026-12-09T01:45:10.558Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Neumorphism: saved 2 of 2 generated posters. Visual review pending. Next: Frutiger Aero."
+    },
+    {
+      "id": "brand-contact-20261209014423312",
+      "at": "2026-12-09T01:44:23.312Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Art Deco: saved 2 of 2 generated posters. Visual review pending. Next: Neumorphism."
+    },
+    {
+      "id": "brand-contact-20261209014330282",
+      "at": "2026-12-09T01:43:30.282Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Editorial Minimalism: saved 2 of 2 generated posters. Visual review pending. Next: Art Deco."
+    },
+    {
+      "id": "brand-contact-20261209014241567",
+      "at": "2026-12-09T01:42:41.567Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Y2K: saved 2 of 2 generated posters. Visual review pending. Next: Editorial Minimalism."
+    },
+    {
+      "id": "brand-contact-20261209014146885",
+      "at": "2026-12-09T01:41:46.885Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Cottagecore: saved 2 of 2 generated posters. Visual review pending. Next: Y2K."
+    },
+    {
+      "id": "brand-contact-20261209014045586",
+      "at": "2026-12-09T01:40:45.586Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Glassmorphism: saved 2 of 2 generated posters. Visual review pending. Next: Cottagecore."
+    },
+    {
+      "id": "brand-contact-20261209014000588",
+      "at": "2026-12-09T01:40:00.588Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Brutalism: saved 2 of 2 generated posters. Visual review pending. Next: Glassmorphism."
+    },
+    {
+      "id": "brand-contact-20261209013912804",
+      "at": "2026-12-09T01:39:12.804Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Swiss / International Style: saved 2 of 2 generated posters. Visual review pending. Next: Brutalism."
+    },
+    {
+      "id": "brand-contact-20261209013822387",
+      "at": "2026-12-09T01:38:22.387Z",
+      "title": "Pusthakam design style series",
+      "check": "ImageGen and workspace copy",
+      "outcome": "passed",
+      "result": "Minimalism: saved 2 of 2 generated posters. Visual review pending. Next: Swiss / International Style."
+    },
+    {
+      "id": "brand-contact-20261209013743891",
+      "at": "2026-12-09T01:37:43.891Z",
+      "title": "Pusthakam design style series",
+      "check": "Workspace and branding references checked",
+      "outcome": "passed",
+      "result": "Started an ordered series of ten standalone sharing themes outside v1 product scope. Next: generate and verify Minimalism."
+    },
+    {
+      "id": "brand-contact-20261209013549846",
+      "at": "2026-12-09T01:35:49.846Z",
+      "title": "Kawaii sharing images",
+      "check": "Pillow PNG verification and rendered contact-sheet visual review",
+      "outcome": "passed",
+      "result": "Saved three standalone kawaii illustrations in branding. All PNGs decoded and visual review confirmed the Pusthakam name, captions and intended compositions. Next step for these assets is owner selection for sharing."
+    },
+    {
+      "id": "brand-contact-20261209013259926",
+      "at": "2026-12-09T01:32:59.926Z",
+      "title": "White academia sharing series created",
+      "check": "ImageGen visual inspection; Pillow PNG dimensions and integrity",
+      "outcome": "passed",
+      "result": "Generated a wide sunlit reading room, square catalogue-card still life, and portrait arched stacks with built-in ImageGen using the approved teal mark reference. Visually inspected the compositions and wording, saved all three PNGs in branding, confirmed dimensions and integrity with Pillow, and updated the branding README. These are standalone sharing assets. Windows distribution preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "id": "brand-contact-20261209011551171",
+      "at": "2026-12-09T01:15:51.171Z",
+      "title": "Dark academia sharing series created",
+      "check": "ImageGen visual inspection; Pillow PNG dimensions and integrity",
+      "outcome": "passed",
+      "result": "Generated a wide lamplit reading room, square archival registers still life, and portrait dark library aisle with built-in ImageGen using the approved teal mark reference. Visually checked wording and composition, copied PNGs into branding, verified dimensions and integrity with Pillow, and updated the branding README. The three assets are standalone sharing graphics. Windows distribution preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "id": "brand-contact-20261209011318372",
+      "at": "2026-12-09T01:13:18.372Z",
+      "title": "Stained-glass Pusthakam sharing series created",
+      "check": "ImageGen visual inspection; Pillow PNG integrity and dimensions",
+      "outcome": "passed",
+      "result": "Created three general-purpose screenshot-free sharing images with built-in ImageGen. Square, wide and portrait variants depict Pusthakam as library management software, local records and the books, members and loans workflow through stained-glass-inspired imagery. Visually checked the wording and composition. Copied the PNGs into branding, checked dimensions and integrity with Pillow, and documented them in the branding README. Windows release preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "id": "brand-contact-20261209011016194",
+      "at": "2026-12-09T01:10:16.194Z",
+      "title": "Woven Facebook poster series created",
+      "check": "ImageGen visual review and Pillow PNG dimensions and integrity checks",
+      "outcome": "passed",
+      "result": "Generated three screenshot-free Pusthakam Facebook posters using the built-in ImageGen tool and the approved mark reference. The textile-inspired set depicts local records, catalogue shelves, and books, members and loans as embroidered motifs. Copied the 1122 by 1402 PNGs into branding, visually checked the graphics and wording, confirmed PNG integrity and dimensions, and updated the branding README. The files are ready for the owner to share. Windows release preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "id": "brand-contact-20261209010722870",
+      "at": "2026-12-09T01:07:22.870Z",
+      "title": "Facebook cards featuring the app created",
+      "check": "Edge HTML screenshot composition and source aspect ratio assertions; Pillow integrity and dimension checks; visual review",
+      "outcome": "passed",
+      "result": "Created three 1440 by 1800 portrait PNGs for Facebook sharing, using real Pusthakam Dashboard, Catalogue and Circulation screenshots with sample data. Rendered the card layouts in Edge, verified that the screenshots retained their proportions after correcting the initial image sizing, reviewed the final layouts, and verified PNG integrity and dimensions with Pillow. Branding README records the files. The cards were not posted. Windows release preparation remains next and Ubuntu remains paused."
+    },
+    {
+      "id": "brand-contact-20261209010315228",
+      "at": "2026-12-09T01:03:15.228Z",
+      "title": "Blog covers with actual app screenshots created",
+      "check": "node target/render-app-blog-covers.mjs; Pillow integrity and dimensions checks; visual review",
+      "outcome": "passed",
+      "result": "Created three 1734 by 907 product-specific blog covers after the owner asked how the illustrations relate to the app. The covers embed existing Pusthakam Catalogue, Circulation and Reports screenshots with sample library data and the approved logo. Rendered the compositions with Edge, checked source image dimensions and overflow, and visually inspected all three PNGs. Branding README lists the standalone outputs. Blog pages were not modified. Windows distribution preparation remains next and Ubuntu remains paused."
+    },
+    {
+      "id": "brand-contact-20261209010153142",
+      "at": "2026-12-09T01:01:53.142Z",
+      "title": "Geometric blog cover series created",
+      "check": "Built-in ImageGen visual review; Pillow PNG integrity and dimensions",
+      "outcome": "passed",
+      "result": "Generated three more standalone 1734 by 907 blog cover PNGs using built-in ImageGen. Flat screenprint-inspired geometry illustrates library records migration, the accession register, and collection weeding. Visually inspected each image and confirmed dimensions and PNG integrity with Pillow. Saved the three covers in branding and documented them in the branding README. Blog page integration was not requested. Windows release preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "id": "brand-contact-20261209005939169",
+      "at": "2026-12-09T00:59:39.169Z",
+      "title": "Three blog featured images created",
+      "check": "ImageGen visual review and Pillow PNG dimensions and integrity checks",
+      "outcome": "passed",
+      "result": "Created three standalone text-free 1734 by 907 PNGs with built-in ImageGen for the cataloguing guide, backup and restore drill, and public catalogue explainer. Visually checked the artwork and confirmed dimensions and PNG integrity with Pillow. Saved the three images under branding and listed them in the branding README. Existing blog posts remain unchanged. Windows public distribution preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "id": "brand-contact-20261209005733478",
+      "at": "2026-12-09T00:57:33.478Z",
+      "title": "Three Pinterest pins created",
+      "check": "ImageGen visual inspection; Pillow PNG integrity, dimensions and 2:3 aspect ratio",
+      "outcome": "passed",
+      "result": "Generated three standalone Pusthakam Pinterest pins using built-in ImageGen and the approved book mark reference. The motifs are a book unfolding into a miniature library, a magnifier with book spines, and a book with a member card and due slip. Visually checked the wording and composition and verified all three saved PNGs are valid 1024 by 1536 images in the intended 2:3 portrait ratio. Branding README lists them. No posting was requested. Windows distribution preparation remains next and Ubuntu remains paused."
+    },
+    {
+      "id": "brand-contact-20261209005337044",
+      "at": "2026-12-09T00:53:37.044Z",
+      "title": "FAQ and Features release copy updated",
+      "check": "python target/check-branding-links.py; node target/verify-feature-faq.mjs; git diff --check",
+      "outcome": "passed",
+      "result": "Updated the local FAQ and Features pages to describe the existing online book-cover toggle, seven daily backups with folder fallback, and confirmed Windows printing. Physical scanner testing and a live-library Koha migration remain unverified. FAQ clarifies English interface with Malayalam catalogue data and points readers to Windows download availability. The Features gallery remains available. Python audited 162 pages and 3,009 tagged links. Edge rendered both pages at 390px and 1366px, opened FAQ answers, and verified the download and gallery links without horizontal overflow. The owner will push these changes. Windows distribution preparation remains next and Ubuntu remains paused."
+    },
+    {
+      "id": "brand-contact-20261209004651946",
+      "at": "2026-12-09T00:46:51.946Z",
+      "title": "Owner confirmed Windows installation and printing",
+      "check": "Owner confirmation of Windows installer acceptance and printing; Python website link audit",
+      "outcome": "passed",
+      "result": "On 9 December the owner confirmed production Windows installer acceptance was already complete and that printing works. Exact build and physical print output types were not specified. Scanner verification remains open because the owner has no USB scanner. The owner directed public release after completion of the outstanding work and requested that the public Status page focus on Windows without discussing the Ubuntu pause. Updated the local Status page and verified its links with the site audit. The first public installer remains pending. Next prepare signing, licence and the guide review for public distribution. Keep Ubuntu paused in internal records. No deployment was performed."
+    },
     {
       "id": "brand-contact-20261208152641151",
       "at": "2026-12-08T15:26:41.151Z",
@@ -5472,6 +5666,150 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:46:43.312Z",
+      "title": "Completed ten Pusthakam design style sets",
+      "detail": "Saved 20 new standalone ImageGen posters in branding/style-series with generation prompts. Visually reviewed both five-theme contact sheets for branding, copy and style. Pillow verified all PNGs and aspect ratios, and ZipFile.testzip verified the downloadable archive. The next step for the series is owner selection for sharing. Windows public distribution preparation remains the product milestone and Ubuntu remains paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:46:05.250Z",
+      "title": "Pusthakam design style series",
+      "detail": "Frutiger Aero: saved 2 of 2 generated posters. Visual review pending. Next: inspect all outputs."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:45:10.558Z",
+      "title": "Pusthakam design style series",
+      "detail": "Neumorphism: saved 2 of 2 generated posters. Visual review pending. Next: Frutiger Aero."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:44:23.312Z",
+      "title": "Pusthakam design style series",
+      "detail": "Art Deco: saved 2 of 2 generated posters. Visual review pending. Next: Neumorphism."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:43:30.282Z",
+      "title": "Pusthakam design style series",
+      "detail": "Editorial Minimalism: saved 2 of 2 generated posters. Visual review pending. Next: Art Deco."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:42:41.567Z",
+      "title": "Pusthakam design style series",
+      "detail": "Y2K: saved 2 of 2 generated posters. Visual review pending. Next: Editorial Minimalism."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:41:46.885Z",
+      "title": "Pusthakam design style series",
+      "detail": "Cottagecore: saved 2 of 2 generated posters. Visual review pending. Next: Y2K."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:40:45.586Z",
+      "title": "Pusthakam design style series",
+      "detail": "Glassmorphism: saved 2 of 2 generated posters. Visual review pending. Next: Cottagecore."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:40:00.588Z",
+      "title": "Pusthakam design style series",
+      "detail": "Brutalism: saved 2 of 2 generated posters. Visual review pending. Next: Glassmorphism."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:39:12.804Z",
+      "title": "Pusthakam design style series",
+      "detail": "Swiss / International Style: saved 2 of 2 generated posters. Visual review pending. Next: Brutalism."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:38:22.387Z",
+      "title": "Pusthakam design style series",
+      "detail": "Minimalism: saved 2 of 2 generated posters. Visual review pending. Next: Swiss / International Style."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:37:43.891Z",
+      "title": "Pusthakam design style series",
+      "detail": "Started an ordered series of ten standalone sharing themes outside v1 product scope. Next: generate and verify Minimalism."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:35:49.846Z",
+      "title": "Kawaii sharing images",
+      "detail": "Saved three standalone kawaii illustrations in branding. All PNGs decoded and visual review confirmed the Pusthakam name, captions and intended compositions. Next step for these assets is owner selection for sharing."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:32:59.926Z",
+      "title": "White academia sharing series created",
+      "detail": "Generated a wide sunlit reading room, square catalogue-card still life, and portrait arched stacks with built-in ImageGen using the approved teal mark reference. Visually inspected the compositions and wording, saved all three PNGs in branding, confirmed dimensions and integrity with Pillow, and updated the branding README. These are standalone sharing assets. Windows distribution preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:15:51.171Z",
+      "title": "Dark academia sharing series created",
+      "detail": "Generated a wide lamplit reading room, square archival registers still life, and portrait dark library aisle with built-in ImageGen using the approved teal mark reference. Visually checked wording and composition, copied PNGs into branding, verified dimensions and integrity with Pillow, and updated the branding README. The three assets are standalone sharing graphics. Windows distribution preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:13:18.372Z",
+      "title": "Stained-glass Pusthakam sharing series created",
+      "detail": "Created three general-purpose screenshot-free sharing images with built-in ImageGen. Square, wide and portrait variants depict Pusthakam as library management software, local records and the books, members and loans workflow through stained-glass-inspired imagery. Visually checked the wording and composition. Copied the PNGs into branding, checked dimensions and integrity with Pillow, and documented them in the branding README. Windows release preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:10:16.194Z",
+      "title": "Woven Facebook poster series created",
+      "detail": "Generated three screenshot-free Pusthakam Facebook posters using the built-in ImageGen tool and the approved mark reference. The textile-inspired set depicts local records, catalogue shelves, and books, members and loans as embroidered motifs. Copied the 1122 by 1402 PNGs into branding, visually checked the graphics and wording, confirmed PNG integrity and dimensions, and updated the branding README. The files are ready for the owner to share. Windows release preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:07:22.870Z",
+      "title": "Facebook cards featuring the app created",
+      "detail": "Created three 1440 by 1800 portrait PNGs for Facebook sharing, using real Pusthakam Dashboard, Catalogue and Circulation screenshots with sample data. Rendered the card layouts in Edge, verified that the screenshots retained their proportions after correcting the initial image sizing, reviewed the final layouts, and verified PNG integrity and dimensions with Pillow. Branding README records the files. The cards were not posted. Windows release preparation remains next and Ubuntu remains paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:03:15.228Z",
+      "title": "Blog covers with actual app screenshots created",
+      "detail": "Created three 1734 by 907 product-specific blog covers after the owner asked how the illustrations relate to the app. The covers embed existing Pusthakam Catalogue, Circulation and Reports screenshots with sample library data and the approved logo. Rendered the compositions with Edge, checked source image dimensions and overflow, and visually inspected all three PNGs. Branding README lists the standalone outputs. Blog pages were not modified. Windows distribution preparation remains next and Ubuntu remains paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T01:01:53.142Z",
+      "title": "Geometric blog cover series created",
+      "detail": "Generated three more standalone 1734 by 907 blog cover PNGs using built-in ImageGen. Flat screenprint-inspired geometry illustrates library records migration, the accession register, and collection weeding. Visually inspected each image and confirmed dimensions and PNG integrity with Pillow. Saved the three covers in branding and documented them in the branding README. Blog page integration was not requested. Windows release preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T00:59:39.169Z",
+      "title": "Three blog featured images created",
+      "detail": "Created three standalone text-free 1734 by 907 PNGs with built-in ImageGen for the cataloguing guide, backup and restore drill, and public catalogue explainer. Visually checked the artwork and confirmed dimensions and PNG integrity with Pillow. Saved the three images under branding and listed them in the branding README. Existing blog posts remain unchanged. Windows public distribution preparation remains next and Ubuntu stays paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T00:57:33.478Z",
+      "title": "Three Pinterest pins created",
+      "detail": "Generated three standalone Pusthakam Pinterest pins using built-in ImageGen and the approved book mark reference. The motifs are a book unfolding into a miniature library, a magnifier with book spines, and a book with a member card and due slip. Visually checked the wording and composition and verified all three saved PNGs are valid 1024 by 1536 images in the intended 2:3 portrait ratio. Branding README lists them. No posting was requested. Windows distribution preparation remains next and Ubuntu remains paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T00:53:37.044Z",
+      "title": "FAQ and Features release copy updated",
+      "detail": "Updated the local FAQ and Features pages to describe the existing online book-cover toggle, seven daily backups with folder fallback, and confirmed Windows printing. Physical scanner testing and a live-library Koha migration remain unverified. FAQ clarifies English interface with Malayalam catalogue data and points readers to Windows download availability. The Features gallery remains available. Python audited 162 pages and 3,009 tagged links. Edge rendered both pages at 390px and 1366px, opened FAQ answers, and verified the download and gallery links without horizontal overflow. The owner will push these changes. Windows distribution preparation remains next and Ubuntu remains paused."
+    },
+    {
+      "kind": "verification",
+      "at": "2026-12-09T00:46:51.946Z",
+      "title": "Owner confirmed Windows installation and printing",
+      "detail": "On 9 December the owner confirmed production Windows installer acceptance was already complete and that printing works. Exact build and physical print output types were not specified. Scanner verification remains open because the owner has no USB scanner. The owner directed public release after completion of the outstanding work and requested that the public Status page focus on Windows without discussing the Ubuntu pause. Updated the local Status page and verified its links with the site audit. The first public installer remains pending. Next prepare signing, licence and the guide review for public distribution. Keep Ubuntu paused in internal records. No deployment was performed."
+    },
     {
       "kind": "verification",
       "at": "2026-12-08T15:26:41.151Z",

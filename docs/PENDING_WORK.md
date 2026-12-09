@@ -36,7 +36,7 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 
 ## Current priorities · 2 December 2026
 
-- **Installed Windows import:** All five sample files passed in a separate installed Windows QA variant on 3 December 2026. The earlier failure did not reproduce. Owner production-installer acceptance remains open. Capture the exact filename and dialog error if it recurs.
+- **Installed Windows import:** All five sample files passed in a separate installed Windows QA variant on 3 December 2026. The earlier failure did not reproduce. Owner confirmed production-installer acceptance on 9 December 2026. Capture the exact filename and dialog error if it recurs.
 - **Import workflow:** The owner reported that imports were too limiting. Inspect representative exports to pin down absent mappings, duplicate handling, corrections, and history requirements. The 10,000-record result covers throughput and reconciliation for the synthetic fixture.
 - **LAN staff:** Basic same-Wi-Fi reachability was confirmed earlier. Staff sign-in protection, concurrent use, Wi-Fi loss and real phone usability still need work.
 - **Installed Windows acceptance:** Recheck USB backup folder behavior, native Save As, and physical labels, cards, slips, and USB scanning.
@@ -107,9 +107,10 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 - [x] Rebuild the Windows installer to include Member Profile Batch 3 and the latest report work. Done 3 December 2026, NSIS build passed and SHA-256 recorded in the handoff.
 - [ ] Verify native **Export PDF → Save as PDF** in the default design with a Malayalam title and English report labels, plus receipt and full account statement printing. Source: REPORT_DESIGN_PLAN and SESSION_HANDOFF.
 
-- [ ] **[owner]** Install from the NSIS installer on a clean Windows PC; click through setup, catalogue, circulation, fines, reports; uninstall and reinstall and confirm data survives. Source: DEVELOPMENT_ROADMAP phases 2-4, S-R05.
+- [x] **[owner]** Production Windows installer acceptance. Confirmed complete by the owner on 9 December 2026.
 - [ ] **[owner]** Import a real Koha export and reconcile record counts. Source: KI-015.
-- [ ] **[owner]** Real USB barcode scanner, label printer, A4 label sheets, member cards, due slips. Source: KI-020, KI-023.
+- [x] **[owner]** Physical printing works. Confirmed by the owner on 9 December 2026.
+- [ ] **[owner]** Verify a real USB barcode scanner against printed labels and cards. The owner has no scanner available. Source: KI-020, KI-023.
 - [ ] **[owner]** Native Save As dialogs for PDF/XLSX reports and catalogue exports. Source: KI-022.
 - [ ] **[owner]** Staff pages and OPAC on real phones, including Safari and the on-screen keyboard. Source: KI-026, MOBILE_BROWSER_ACCEPTANCE.md.
 - [ ] **[owner]** Host PC sleep, restart and Wi-Fi loss during an issue; two or more staff working at once. Source: TESTING_STRATEGY "Staff HTTP and console-host verification".
@@ -123,7 +124,7 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 
 ## 4. Release and distribution
 
-The first official release is pending. Prioritize reproducing the installed Windows import failure, then verify the candidate packages on both supported platforms. See the [readiness review](SESSION_HANDOFF.md#first-official-release-readiness-review).
+The first official release is pending. The owner confirmed Windows installer acceptance and printing on 9 December 2026. Prepare Windows distribution while physical scanner verification remains open. Ubuntu acceptance remains paused. See the [readiness review](SESSION_HANDOFF.md#first-official-release-readiness-review).
 
 - [ ] **[owner]** Choose and add a licence (LICENSE file plus `license` in `package.json` and `src-tauri/Cargo.toml`). Source: S-R04, KI-030.
 - [ ] **[owner]** Confirm bundle identifier `app.pusthakam.desktop` is final. Source: DECISIONS D-015.
