@@ -1,6 +1,12 @@
 # Development handoff
 
 
+## Windows GitHub asset linked in website source
+
+2026-12-10T04:27:47.305Z
+
+Added the owner-supplied v1.0.0 installer URL, unsigned installer notice and release notes link to the website source. GitHub download verification is incomplete: web access could not open the release page and local curl failed to connect on port 443. Next: verify the public download and hash, then deploy and check the live website.
+
 ## Windows 1.0.0 installer built
 
 2026-12-10T04:21:01.976Z

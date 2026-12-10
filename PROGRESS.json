@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-10T04:21:01.976Z",
+  "lastUpdated": "2026-12-10T04:27:47.305Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Windows 1.0.0 installer built",
-    "status": "implemented",
-    "detail": "Built Windows x64 NSIS 1.0.0. Verified installer and application product versions. SHA-256 C057FDFBB9E3F714B60870C4051BD77D7197262E4D161E38870E087ACC9B3B2C. Authenticode status NotSigned. The new package awaits an installation check and website publication."
+    "title": "Windows GitHub asset linked in website source",
+    "status": "in-progress",
+    "detail": "Added the owner-supplied v1.0.0 installer URL, unsigned installer notice and release notes link to the website source. GitHub download verification is incomplete: web access could not open the release page and local curl failed to connect on port 443. Next: verify the public download and hash, then deploy and check the live website."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
-    "detail": "Install or upgrade to the 1.0.0 candidate on a test Windows system, then publish the approved installer and checksum on the official website.",
+    "detail": "Added the owner-supplied v1.0.0 installer URL, unsigned installer notice and release notes link to the website source. GitHub download verification is incomplete: web access could not open the release page and local curl failed to connect on port 443. Next: verify the public download and hash, then deploy and check the live website.",
     "nextTaskId": "REL-DOCS"
   },
   "totals": {
@@ -1821,6 +1821,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "website-windows-github-asset-link",
+      "title": "Windows GitHub asset linked in website source",
+      "at": "2026-12-10T04:27:47.305Z",
+      "check": "Inspect direct href and attempt retrieval with curl.exe",
+      "outcome": "incomplete",
+      "result": "Added the owner-supplied v1.0.0 installer URL, unsigned installer notice and release notes link to the website source. GitHub download verification is incomplete: web access could not open the release page and local curl failed to connect on port 443. Next: verify the public download and hash, then deploy and check the live website."
+    },
     {
       "id": "windows-1-0-0-build",
       "title": "Windows 1.0.0 installer built",
@@ -6116,6 +6124,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-10T04:27:47.305Z",
+      "title": "Windows GitHub asset linked in website source",
+      "detail": "Added the owner-supplied v1.0.0 installer URL, unsigned installer notice and release notes link to the website source. GitHub download verification is incomplete: web access could not open the release page and local curl failed to connect on port 443. Next: verify the public download and hash, then deploy and check the live website."
+    },
     {
       "kind": "progress",
       "at": "2026-12-10T04:21:01.976Z",
