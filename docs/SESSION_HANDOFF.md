@@ -1,6 +1,18 @@
 # Development handoff
 
 
+## Support page restored at owner request
+
+2026-12-10T04:37:04.787Z
+
+Restored the Support page to its pre-edit contents, including payment placeholders, UPI dialog, QR reference and script. Verified it matches Git HEAD. The owner explicitly excluded Support from website cleanup. The five existing Support audit findings are outside the cleanup scope.
+
+## Website corrected for the Windows 1.0.0 release
+
+2026-12-10T04:35:45.823Z
+
+Updated Home, Download, Features, FAQ, Status and Support. Added the expected local installer SHA-256 and aligned download links and release wording. Removed unconfigured support payment links and missing QR image. The first local audit flagged five support targets. The rerun passed 3803 local links and asset references across 162 HTML pages. GitHub binary verification and live deployment remain pending.
+
 ## Windows GitHub asset linked in website source
 
 2026-12-10T04:27:47.305Z

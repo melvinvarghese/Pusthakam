@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-10T04:27:47.305Z",
+  "lastUpdated": "2026-12-10T04:37:04.787Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Windows GitHub asset linked in website source",
-    "status": "in-progress",
-    "detail": "Added the owner-supplied v1.0.0 installer URL, unsigned installer notice and release notes link to the website source. GitHub download verification is incomplete: web access could not open the release page and local curl failed to connect on port 443. Next: verify the public download and hash, then deploy and check the live website."
+    "title": "Support page restored at owner request",
+    "status": "verified",
+    "detail": "Restored the Support page to its pre-edit contents, including payment placeholders, UPI dialog, QR reference and script. Verified it matches Git HEAD. The owner explicitly excluded Support from website cleanup. The five existing Support audit findings are outside the cleanup scope."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
-    "detail": "Added the owner-supplied v1.0.0 installer URL, unsigned installer notice and release notes link to the website source. GitHub download verification is incomplete: web access could not open the release page and local curl failed to connect on port 443. Next: verify the public download and hash, then deploy and check the live website.",
+    "detail": "Verify the public GitHub installer checksum, then deploy the website and verify the live download page.",
     "nextTaskId": "REL-DOCS"
   },
   "totals": {
@@ -1821,6 +1821,22 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "owner-support-restoration",
+      "title": "Support page restored at owner request",
+      "at": "2026-12-10T04:37:04.787Z",
+      "check": "git diff --exit-code HEAD -- website/support/index.html",
+      "outcome": "passed",
+      "result": "Restored the Support page to its pre-edit contents, including payment placeholders, UPI dialog, QR reference and script. Verified it matches Git HEAD. The owner explicitly excluded Support from website cleanup. The five existing Support audit findings are outside the cleanup scope."
+    },
+    {
+      "id": "website-1-0-0-local-link-audit",
+      "title": "Website corrected for the Windows 1.0.0 release",
+      "at": "2026-12-10T04:35:45.823Z",
+      "check": "Node static href, src and srcset path audit across website HTML; verify download link and checksum",
+      "outcome": "passed",
+      "result": "Updated Home, Download, Features, FAQ, Status and Support. Added the expected local installer SHA-256 and aligned download links and release wording. Removed unconfigured support payment links and missing QR image. The first local audit flagged five support targets. The rerun passed 3803 local links and asset references across 162 HTML pages. GitHub binary verification and live deployment remain pending."
+    },
     {
       "id": "website-windows-github-asset-link",
       "title": "Windows GitHub asset linked in website source",
@@ -6124,6 +6140,18 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-10T04:37:04.787Z",
+      "title": "Support page restored at owner request",
+      "detail": "Restored the Support page to its pre-edit contents, including payment placeholders, UPI dialog, QR reference and script. Verified it matches Git HEAD. The owner explicitly excluded Support from website cleanup. The five existing Support audit findings are outside the cleanup scope."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-10T04:35:45.823Z",
+      "title": "Website corrected for the Windows 1.0.0 release",
+      "detail": "Updated Home, Download, Features, FAQ, Status and Support. Added the expected local installer SHA-256 and aligned download links and release wording. Removed unconfigured support payment links and missing QR image. The first local audit flagged five support targets. The rerun passed 3803 local links and asset references across 162 HTML pages. GitHub binary verification and live deployment remain pending."
+    },
     {
       "kind": "progress",
       "at": "2026-12-10T04:27:47.305Z",
