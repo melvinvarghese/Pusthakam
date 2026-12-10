@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-10T12:43:43.048Z",
+  "lastUpdated": "2026-12-10T13:56:56.715Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Owner-provided UPI details added",
+    "title": "Gumroad and Patreon support buttons removed",
     "status": "verified",
-    "detail": "Updated the UPI ID on the Support page and added the attached QR at its existing image path. Edge and ZXing decoded the QR and verified that its UPI recipient matches the supplied ID. Confirmed the deployed asset copy matches the attachment. Live deployment is pending."
+    "detail": "Removed the Gumroad and Patreon buttons at the owner’s request. Verified that both buttons are absent and the Ko-fi, PayPal and UPI controls are present. Deployment is pending."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -1821,6 +1821,46 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "support-remove-gumroad-patreon",
+      "title": "Gumroad and Patreon support buttons removed",
+      "at": "2026-12-10T13:56:56.715Z",
+      "check": "Static HTML assertions for the five support buttons",
+      "outcome": "passed",
+      "result": "Removed the Gumroad and Patreon buttons at the owner’s request. Verified that both buttons are absent and the Ko-fi, PayPal and UPI controls are present. Deployment is pending."
+    },
+    {
+      "id": "support-paypal-destination",
+      "title": "Owner-provided PayPal link added",
+      "at": "2026-12-10T13:13:00.851Z",
+      "check": "Verify the PayPal button URL in source",
+      "outcome": "passed",
+      "result": "Set the Support with PayPal button to the owner-provided PayPal.Me link and verified the exact href in source. The browsing tool could not open the destination. Live deployment is pending."
+    },
+    {
+      "id": "support-kofi-destination",
+      "title": "Owner-provided Ko-fi link added",
+      "at": "2026-12-10T13:09:08.083Z",
+      "check": "Check the exact button URL in source",
+      "outcome": "passed",
+      "result": "Set the Support page Ko-fi button to the owner-provided URL and verified the exact href in source. The browsing tool could not open the product page. Live deployment is pending."
+    },
+    {
+      "id": "pusthakam-supporter-card-brand-render",
+      "title": "Supporter card replaced with Pusthakam branding",
+      "at": "2026-12-10T13:02:15.547Z",
+      "check": "Playwright Edge PNG export and visual inspection",
+      "outcome": "passed",
+      "result": "Replaced the illustrated supporter card with an English typographic PNG using the existing Pusthakam logo and Hanken Grotesk. Rendered at 1080 × 1080 in Edge and visually checked the exported card. The website asset path is the same. Live deployment is pending."
+    },
+    {
+      "id": "pusthakam-supporter-card-image",
+      "title": "Supporter thank-you card created",
+      "at": "2026-12-10T13:00:12.803Z",
+      "check": "Visual review of card text and compare copied PNG to generated image",
+      "outcome": "passed",
+      "result": "Generated and visually checked the English thank-you card for Ko-fi and Gumroad supporters. Saved the verified PNG in website/assets/pusthakam-thank-you.png. Uploading the file directly is available now. The website image URL requires deployment."
+    },
     {
       "id": "support-upi-owner-qr",
       "title": "Owner-provided UPI details added",
@@ -6204,6 +6244,36 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-10T13:56:56.715Z",
+      "title": "Gumroad and Patreon support buttons removed",
+      "detail": "Removed the Gumroad and Patreon buttons at the owner’s request. Verified that both buttons are absent and the Ko-fi, PayPal and UPI controls are present. Deployment is pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-10T13:13:00.851Z",
+      "title": "Owner-provided PayPal link added",
+      "detail": "Set the Support with PayPal button to the owner-provided PayPal.Me link and verified the exact href in source. The browsing tool could not open the destination. Live deployment is pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-10T13:09:08.083Z",
+      "title": "Owner-provided Ko-fi link added",
+      "detail": "Set the Support page Ko-fi button to the owner-provided URL and verified the exact href in source. The browsing tool could not open the product page. Live deployment is pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-10T13:02:15.547Z",
+      "title": "Supporter card replaced with Pusthakam branding",
+      "detail": "Replaced the illustrated supporter card with an English typographic PNG using the existing Pusthakam logo and Hanken Grotesk. Rendered at 1080 × 1080 in Edge and visually checked the exported card. The website asset path is the same. Live deployment is pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-10T13:00:12.803Z",
+      "title": "Supporter thank-you card created",
+      "detail": "Generated and visually checked the English thank-you card for Ko-fi and Gumroad supporters. Saved the verified PNG in website/assets/pusthakam-thank-you.png. Uploading the file directly is available now. The website image URL requires deployment."
+    },
     {
       "kind": "progress",
       "at": "2026-12-10T12:43:43.048Z",

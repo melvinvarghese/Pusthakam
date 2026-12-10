@@ -3,6 +3,36 @@
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
 
+## Gumroad and Patreon support buttons removed
+
+2026-12-10T13:56:56.715Z
+
+Removed the Gumroad and Patreon buttons at the owner’s request. Verified that both buttons are absent and the Ko-fi, PayPal and UPI controls are present. Deployment is pending.
+
+## Owner-provided PayPal link added
+
+2026-12-10T13:13:00.851Z
+
+Set the Support with PayPal button to the owner-provided PayPal.Me link and verified the exact href in source. The browsing tool could not open the destination. Live deployment is pending.
+
+## Owner-provided Ko-fi link added
+
+2026-12-10T13:09:08.083Z
+
+Set the Support page Ko-fi button to the owner-provided URL and verified the exact href in source. The browsing tool could not open the product page. Live deployment is pending.
+
+## Supporter card replaced with Pusthakam branding
+
+2026-12-10T13:02:15.547Z
+
+Replaced the illustrated supporter card with an English typographic PNG using the existing Pusthakam logo and Hanken Grotesk. Rendered at 1080 × 1080 in Edge and visually checked the exported card. The website asset path is the same. Live deployment is pending.
+
+## Supporter thank-you card created
+
+2026-12-10T13:00:12.803Z
+
+Generated and visually checked the English thank-you card for Ko-fi and Gumroad supporters. Saved the verified PNG in website/assets/pusthakam-thank-you.png. Uploading the file directly is available now. The website image URL requires deployment.
+
 ## Owner-provided UPI details added
 
 2026-12-10T12:43:43.048Z
