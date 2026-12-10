@@ -1,6 +1,54 @@
 # Development handoff
 
 
+## Owner-provided UPI details added
+
+2026-12-10T12:43:43.048Z
+
+Updated the UPI ID on the Support page and added the attached QR at its existing image path. Edge and ZXing decoded the QR and verified that its UPI recipient matches the supplied ID. Confirmed the deployed asset copy matches the attachment. Live deployment is pending.
+
+## Owner-selected image applied to About page
+
+2026-12-10T12:33:33.284Z
+
+Replaced the temporary cottage portrait with pusthakam-featured-white-academia-stacks.png. Verified the website asset matches the branding original and the markup uses its dimensions. Deployment is pending.
+
+## About page illustration replaced
+
+2026-12-10T12:31:17.849Z
+
+Replaced the blueprint with the existing cottage-library portrait from branding/style-series. Verified the deployed asset copy matches the branding image and its dimensions match the markup. Live deployment is pending.
+
+## Public release status page simplified
+
+2026-12-10T12:29:38.778Z
+
+Removed the public feature recap and internal verification checklist from the Status page. Verified the page shows version 1.0.0, Windows availability and a link to the Download page. Live deployment is pending.
+
+## Windows installer notice restored
+
+2026-12-10T12:28:31.575Z
+
+Undid the last download page edit at the owner’s request. Restored the Windows installer heading and SmartScreen notice. Verified the earlier removal of the GitHub release notes and checksum instructions still applies.
+
+## Windows installer information block removed
+
+2026-12-10T12:27:26.479Z
+
+Removed the Windows installer heading and notice from the download page at the owner’s request. The system requirements and download button passed source checks. Live deployment is pending.
+
+## Homepage Windows download copy corrected
+
+2026-12-10T12:26:52.123Z
+
+Removed the obsolete notification bell from both home-page Windows download links and replaced the old 0.1 testing note with Version 1.0.0 and 64-bit Windows availability. Verified both links and the new version text in source. Deployment is pending.
+
+## Windows download page simplified
+
+2026-12-10T12:24:54.109Z
+
+Removed the GitHub release-notes link, SHA-256 display and PowerShell instructions at the owner’s request. Verified that the Windows download button, SmartScreen notice and system requirements remain. Live deployment is pending.
+
 ## Support page restored at owner request
 
 2026-12-10T04:37:04.787Z
