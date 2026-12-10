@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-10T13:56:56.715Z",
+  "lastUpdated": "2026-12-10T14:02:30.747Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Gumroad and Patreon support buttons removed",
+    "title": "Support page contribution spacing tightened",
     "status": "verified",
-    "detail": "Removed the Gumroad and Patreon buttons at the owner’s request. Verified that both buttons are absent and the Ko-fi, PayPal and UPI controls are present. Deployment is pending."
+    "detail": "Reduced the Support contribution section top padding and removed the first heading’s extra top margin. Edge measured 48 px from the section start to the heading at a 1366 px viewport and 28 px at 390 px. Deployment is pending."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -1821,6 +1821,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "support-contribution-spacing-edge",
+      "title": "Support page contribution spacing tightened",
+      "at": "2026-12-10T14:02:30.747Z",
+      "check": "Playwright Edge computed section-to-heading distance at desktop and mobile widths",
+      "outcome": "passed",
+      "result": "Reduced the Support contribution section top padding and removed the first heading’s extra top margin. Edge measured 48 px from the section start to the heading at a 1366 px viewport and 28 px at 390 px. Deployment is pending."
+    },
     {
       "id": "support-remove-gumroad-patreon",
       "title": "Gumroad and Patreon support buttons removed",
@@ -6244,6 +6252,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-10T14:02:30.747Z",
+      "title": "Support page contribution spacing tightened",
+      "detail": "Reduced the Support contribution section top padding and removed the first heading’s extra top margin. Edge measured 48 px from the section start to the heading at a 1366 px viewport and 28 px at 390 px. Deployment is pending."
+    },
     {
       "kind": "progress",
       "at": "2026-12-10T13:56:56.715Z",

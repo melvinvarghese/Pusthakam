@@ -1,6 +1,12 @@
 # Development handoff
 
 
+## Support page contribution spacing tightened
+
+2026-12-10T14:02:30.747Z
+
+Reduced the Support contribution section top padding and removed the first heading’s extra top margin. Edge measured 48 px from the section start to the heading at a 1366 px viewport and 28 px at 390 px. Deployment is pending.
+
 ## Gumroad and Patreon support buttons removed
 
 2026-12-10T13:56:56.715Z
