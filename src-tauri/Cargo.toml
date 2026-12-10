@@ -1,6 +1,6 @@
 [package]
 name = "pusthakam"
-version = "0.1.0"
+version = "1.0.0"
 authors = ["Melvin Varghese"]
 description = "Pusthakam - offline library management system"
 edition = "2021"

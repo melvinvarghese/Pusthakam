@@ -3,6 +3,24 @@
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
 
+## Windows 1.0.0 installer built
+
+2026-12-10T04:21:01.976Z
+
+Built Windows x64 NSIS 1.0.0. Verified installer and application product versions. SHA-256 C057FDFBB9E3F714B60870C4051BD77D7197262E4D161E38870E087ACC9B3B2C. Authenticode status NotSigned. The new package awaits an installation check and website publication.
+
+## Pusthakam 1.0.0 release version selected
+
+2026-12-10T04:11:35.335Z
+
+The owner selected 1.0.0 for the first website release. Updated npm, Rust and Tauri version metadata, changelog, download page and manual. Windows x64 NSIS build is running. Publication remains pending.
+
+## Store identity verification deferred
+
+2026-12-10T04:08:53.568Z
+
+The owner is away from home and cannot access government ID for Microsoft Partner Center verification. Store submission is pending. The existing unsigned NSIS pilot remains available. Next: resume individual verification when the owner has access to ID, then obtain the Product identity values.
+
 ## Windows Store MSIX packaging evaluated
 
 2026-12-09T15:22:17.550Z

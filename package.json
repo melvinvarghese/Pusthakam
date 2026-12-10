@@ -1,7 +1,7 @@
 {
   "name": "pusthakam",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "author": "Melvin Varghese",
   "type": "module",
   "description": "Pusthakam - a better way to manage libraries. Offline desktop library management system.",

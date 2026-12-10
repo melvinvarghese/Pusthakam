@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [1.0.0]
 ### Fixed
 - Updated audited Rust and npm dependencies. Updated XLSX import for the new ZIP reader and verified import and export regressions.
 - Restored hosted browser checks on Ubuntu 24.04 and completed the Windows and Ubuntu package matrix.

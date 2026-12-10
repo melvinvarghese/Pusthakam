@@ -73,7 +73,7 @@ Pusthakam is an offline-first desktop library management system engineered for s
 - **Minimum Requirements:** Windows 10 (version 1809 or higher) or Windows 11; 4 GB RAM; 250 MB disk space.
 - **Runtime Dependency:** Microsoft Edge WebView2 Evergreen Runtime (pre-installed on Windows 10/11; automatically verified on launch).
 - **Installation Procedure:**
-  1. Download `Pusthakam_0.1.0_x64-setup.exe`.
+  1. Download `Pusthakam_1.0.0_x64-setup.exe`.
   2. Match the installer's SHA-256 checksum against the one supplied with the download, then run the installer. Windows may request administrator approval for the all-users installation.
   3. The installer creates a desktop shortcut and registers Start Menu entries.
   4. Application data is stored securely in `%APPDATA%\app.pusthakam.desktop\`.
@@ -81,7 +81,7 @@ Pusthakam is an offline-first desktop library management system engineered for s
   To read the checksum, open PowerShell in the download folder and run:
 
   ```powershell
-  Get-FileHash -Algorithm SHA256 -LiteralPath .\Pusthakam_0.1.0_x64-setup.exe
+  Get-FileHash -Algorithm SHA256 -LiteralPath .\Pusthakam_1.0.0_x64-setup.exe
   ```
 
 ### Linux (Debian / Ubuntu / Fedora)

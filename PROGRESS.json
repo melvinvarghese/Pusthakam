@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-09T15:22:17.550Z",
+  "lastUpdated": "2026-12-10T04:21:01.976Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Windows Store MSIX packaging evaluated",
-    "status": "in-progress",
-    "detail": "Windows SDK MakeAppx 10.0.26100.9457 packed and unpacked an unsigned x64 evaluation MSIX under the provisional Pusthakam.Evaluation identity. The unpacked executable and approved terms matched their source files by SHA-256. Evaluation file: src-tauri/target/Pusthakam_0.1.0.0_x64-evaluation.msix, SHA-256 EFA7969A6E571FB1541A2E9BAF14B5AB8F62E39BD4D2A7989342E1B30CFA5887. No installation or certification was performed. Next: obtain the reserved name and exact package name, publisher and publisher display name from Partner Center. Then verify packaged startup, backup and restore, data persistence, and LAN access in a disposable Windows environment before submission. NSIS startup hooks do not run in MSIX."
+    "title": "Windows 1.0.0 installer built",
+    "status": "implemented",
+    "detail": "Built Windows x64 NSIS 1.0.0. Verified installer and application product versions. SHA-256 C057FDFBB9E3F714B60870C4051BD77D7197262E4D161E38870E087ACC9B3B2C. Authenticode status NotSigned. The new package awaits an installation check and website publication."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
-    "detail": "Obtain the Partner Center Product identity values for Melvin Varghese and verify the Store package in disposable Windows. The no-spend constraint remains in effect.",
+    "detail": "Install or upgrade to the 1.0.0 candidate on a test Windows system, then publish the approved installer and checksum on the official website.",
     "nextTaskId": "REL-DOCS"
   },
   "totals": {
@@ -1821,6 +1821,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "windows-1-0-0-build",
+      "title": "Windows 1.0.0 installer built",
+      "at": "2026-12-10T04:21:01.976Z",
+      "check": "npm run build:windows; installer and executable product version, SHA-256 and Authenticode checks",
+      "outcome": "passed",
+      "result": "Built Windows x64 NSIS 1.0.0. Verified installer and application product versions. SHA-256 C057FDFBB9E3F714B60870C4051BD77D7197262E4D161E38870E087ACC9B3B2C. Authenticode status NotSigned. The new package awaits an installation check and website publication."
+    },
     {
       "id": "windows-msix-evaluation-pack",
       "title": "Windows Store MSIX packaging evaluated",
@@ -6108,6 +6116,24 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-10T04:21:01.976Z",
+      "title": "Windows 1.0.0 installer built",
+      "detail": "Built Windows x64 NSIS 1.0.0. Verified installer and application product versions. SHA-256 C057FDFBB9E3F714B60870C4051BD77D7197262E4D161E38870E087ACC9B3B2C. Authenticode status NotSigned. The new package awaits an installation check and website publication."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-10T04:11:35.335Z",
+      "title": "Pusthakam 1.0.0 release version selected",
+      "detail": "The owner selected 1.0.0 for the first website release. Updated npm, Rust and Tauri version metadata, changelog, download page and manual. Windows x64 NSIS build is running. Publication remains pending."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-10T04:08:53.568Z",
+      "title": "Store identity verification deferred",
+      "detail": "The owner is away from home and cannot access government ID for Microsoft Partner Center verification. Store submission is pending. The existing unsigned NSIS pilot remains available. Next: resume individual verification when the owner has access to ID, then obtain the Product identity values."
+    },
     {
       "kind": "progress",
       "at": "2026-12-09T15:22:17.550Z",
