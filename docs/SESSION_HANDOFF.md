@@ -1,6 +1,12 @@
 # Development handoff
 
 
+## Windows library software search metadata updated
+
+2026-12-11T09:46:05.696Z
+
+Aligned homepage title, headline and description with free offline library management software for Windows. Added clean canonical URLs for Home and Download and updated the Download title and description. The live Download page check showed version 1.0.0 and the current unsigned installer notice, while the search snapshot still showed 0.1 and a planned signed release. Search Console last crawl and index status remain unverified. Next: deploy the source changes and request indexing for both pages in Search Console.
+
 ## Live homepage still serving pre-release content
 
 2026-12-11T09:01:06.352Z

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-11T09:01:06.352Z",
+  "lastUpdated": "2026-12-11T09:46:05.696Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Live homepage still serving pre-release content",
-    "status": "in-progress",
-    "detail": "Confirmed the live homepage response still contains both old headings. The local origin/main reference at 4236771 contains the corrected homepage. GitHub Actions run status was inaccessible, so the deployment or cache cause is unverified. Next: check or rerun Deploy GitHub Pages on main, then verify the public homepage."
+    "title": "Windows library software search metadata updated",
+    "status": "implemented",
+    "detail": "Aligned homepage title, headline and description with free offline library management software for Windows. Added clean canonical URLs for Home and Download and updated the Download title and description. The live Download page check showed version 1.0.0 and the current unsigned installer notice, while the search snapshot still showed 0.1 and a planned signed release. Search Console last crawl and index status remain unverified. Next: deploy the source changes and request indexing for both pages in Search Console."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -1821,6 +1821,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "windows-home-download-seo-check",
+      "title": "Windows library software search metadata updated",
+      "at": "2026-12-11T09:46:05.696Z",
+      "check": "Check local page title, description and canonical; compare live Download HTML and indexed search snapshot",
+      "outcome": "passed",
+      "result": "Aligned homepage title, headline and description with free offline library management software for Windows. Added clean canonical URLs for Home and Download and updated the Download title and description. The live Download page check showed version 1.0.0 and the current unsigned installer notice, while the search snapshot still showed 0.1 and a planned signed release. Search Console last crawl and index status remain unverified. Next: deploy the source changes and request indexing for both pages in Search Console."
+    },
     {
       "id": "live-homepage-release-copy-mismatch",
       "title": "Live homepage still serving pre-release content",
@@ -6276,6 +6284,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-11T09:46:05.696Z",
+      "title": "Windows library software search metadata updated",
+      "detail": "Aligned homepage title, headline and description with free offline library management software for Windows. Added clean canonical URLs for Home and Download and updated the Download title and description. The live Download page check showed version 1.0.0 and the current unsigned installer notice, while the search snapshot still showed 0.1 and a planned signed release. Search Console last crawl and index status remain unverified. Next: deploy the source changes and request indexing for both pages in Search Console."
+    },
     {
       "kind": "progress",
       "at": "2026-12-11T09:01:06.352Z",
