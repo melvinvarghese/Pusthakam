@@ -3,6 +3,18 @@
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
 
+## Live homepage still serving pre-release content
+
+2026-12-11T09:01:06.352Z
+
+Confirmed the live homepage response still contains both old headings. The local origin/main reference at 4236771 contains the corrected homepage. GitHub Actions run status was inaccessible, so the deployment or cache cause is unverified. Next: check or rerun Deploy GitHub Pages on main, then verify the public homepage.
+
+## Download page email punctuation cleaned up
+
+2026-12-11T08:58:02.163Z
+
+Removed the full stop after the linked contact email on the Download page. Verified that the mailto address is intact. Live deployment is pending.
+
 ## Outdated homepage release checklist removed
 
 2026-12-11T08:31:20.369Z

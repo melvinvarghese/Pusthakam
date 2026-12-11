@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-11T08:31:20.369Z",
+  "lastUpdated": "2026-12-11T09:01:06.352Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Outdated homepage release checklist removed",
-    "status": "verified",
-    "detail": "Removed the pre-release checklist from the public homepage and updated the closing line for Pusthakam 1.0.0. Verified the old block is absent and the Windows download link remains in the homepage source. Live deployment is pending."
+    "title": "Live homepage still serving pre-release content",
+    "status": "in-progress",
+    "detail": "Confirmed the live homepage response still contains both old headings. The local origin/main reference at 4236771 contains the corrected homepage. GitHub Actions run status was inaccessible, so the deployment or cache cause is unverified. Next: check or rerun Deploy GitHub Pages on main, then verify the public homepage."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -1821,6 +1821,22 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "live-homepage-release-copy-mismatch",
+      "title": "Live homepage still serving pre-release content",
+      "at": "2026-12-11T09:01:06.352Z",
+      "check": "Compare public homepage content with origin/main and attempt to inspect Pages workflow",
+      "outcome": "failed",
+      "result": "Confirmed the live homepage response still contains both old headings. The local origin/main reference at 4236771 contains the corrected homepage. GitHub Actions run status was inaccessible, so the deployment or cache cause is unverified. Next: check or rerun Deploy GitHub Pages on main, then verify the public homepage."
+    },
+    {
+      "id": "download-email-punctuation",
+      "title": "Download page email punctuation cleaned up",
+      "at": "2026-12-11T08:58:02.163Z",
+      "check": "Check contact email markup and mailto destination",
+      "outcome": "passed",
+      "result": "Removed the full stop after the linked contact email on the Download page. Verified that the mailto address is intact. Live deployment is pending."
+    },
     {
       "id": "homepage-remove-old-release-checklist",
       "title": "Outdated homepage release checklist removed",
@@ -6260,6 +6276,18 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-11T09:01:06.352Z",
+      "title": "Live homepage still serving pre-release content",
+      "detail": "Confirmed the live homepage response still contains both old headings. The local origin/main reference at 4236771 contains the corrected homepage. GitHub Actions run status was inaccessible, so the deployment or cache cause is unverified. Next: check or rerun Deploy GitHub Pages on main, then verify the public homepage."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-11T08:58:02.163Z",
+      "title": "Download page email punctuation cleaned up",
+      "detail": "Removed the full stop after the linked contact email on the Download page. Verified that the mailto address is intact. Live deployment is pending."
+    },
     {
       "kind": "progress",
       "at": "2026-12-11T08:31:20.369Z",
