@@ -3,6 +3,12 @@
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
 
+## Outdated homepage release checklist removed
+
+2026-12-11T08:31:20.369Z
+
+Removed the pre-release checklist from the public homepage and updated the closing line for Pusthakam 1.0.0. Verified the old block is absent and the Windows download link remains in the homepage source. Live deployment is pending.
+
 ## Support page contribution spacing tightened
 
 2026-12-10T14:02:30.747Z

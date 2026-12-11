@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-10T14:02:30.747Z",
+  "lastUpdated": "2026-12-11T08:31:20.369Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Support page contribution spacing tightened",
+    "title": "Outdated homepage release checklist removed",
     "status": "verified",
-    "detail": "Reduced the Support contribution section top padding and removed the first heading’s extra top margin. Edge measured 48 px from the section start to the heading at a 1366 px viewport and 28 px at 390 px. Deployment is pending."
+    "detail": "Removed the pre-release checklist from the public homepage and updated the closing line for Pusthakam 1.0.0. Verified the old block is absent and the Windows download link remains in the homepage source. Live deployment is pending."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -1821,6 +1821,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "homepage-remove-old-release-checklist",
+      "title": "Outdated homepage release checklist removed",
+      "at": "2026-12-11T08:31:20.369Z",
+      "check": "Static homepage assertions for old checklist removal and Windows download link",
+      "outcome": "passed",
+      "result": "Removed the pre-release checklist from the public homepage and updated the closing line for Pusthakam 1.0.0. Verified the old block is absent and the Windows download link remains in the homepage source. Live deployment is pending."
+    },
     {
       "id": "support-contribution-spacing-edge",
       "title": "Support page contribution spacing tightened",
@@ -6252,6 +6260,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-11T08:31:20.369Z",
+      "title": "Outdated homepage release checklist removed",
+      "detail": "Removed the pre-release checklist from the public homepage and updated the closing line for Pusthakam 1.0.0. Verified the old block is absent and the Windows download link remains in the homepage source. Live deployment is pending."
+    },
     {
       "kind": "progress",
       "at": "2026-12-10T14:02:30.747Z",
