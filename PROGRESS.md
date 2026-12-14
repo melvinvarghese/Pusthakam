@@ -3,6 +3,12 @@
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
 
+## Google Tag Manager snippet added to website
+
+2026-12-14T14:26:37.117Z
+
+Added GTM-MXSHXP52 exactly once in the head of all 162 website HTML pages. Node writes hit EPERM for 139 pages, and the patch tool completed those edits. Static checks passed. Next: deploy and verify tag firing on the live site.
+
 ## Windows library software search metadata updated
 
 2026-12-11T09:46:05.696Z

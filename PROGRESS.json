@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-11T09:46:05.696Z",
+  "lastUpdated": "2026-12-14T14:26:37.117Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Windows library software search metadata updated",
+    "title": "Google Tag Manager snippet added to website",
     "status": "implemented",
-    "detail": "Aligned homepage title, headline and description with free offline library management software for Windows. Added clean canonical URLs for Home and Download and updated the Download title and description. The live Download page check showed version 1.0.0 and the current unsigned installer notice, while the search snapshot still showed 0.1 and a planned signed release. Search Console last crawl and index status remain unverified. Next: deploy the source changes and request indexing for both pages in Search Console."
+    "detail": "Added GTM-MXSHXP52 exactly once in the head of all 162 website HTML pages. Node writes hit EPERM for 139 pages, and the patch tool completed those edits. Static checks passed. Next: deploy and verify tag firing on the live site."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -1821,6 +1821,14 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "website-gtm-static-head-check",
+      "title": "Google Tag Manager snippet added to website",
+      "at": "2026-12-14T14:26:37.117Z",
+      "check": "Verify the complete snippet in the head and a single container ID in each HTML page",
+      "outcome": "passed",
+      "result": "Added GTM-MXSHXP52 exactly once in the head of all 162 website HTML pages. Node writes hit EPERM for 139 pages, and the patch tool completed those edits. Static checks passed. Next: deploy and verify tag firing on the live site."
+    },
     {
       "id": "windows-home-download-seo-check",
       "title": "Windows library software search metadata updated",
@@ -6284,6 +6292,12 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-14T14:26:37.117Z",
+      "title": "Google Tag Manager snippet added to website",
+      "detail": "Added GTM-MXSHXP52 exactly once in the head of all 162 website HTML pages. Node writes hit EPERM for 139 pages, and the patch tool completed those edits. Static checks passed. Next: deploy and verify tag firing on the live site."
+    },
     {
       "kind": "progress",
       "at": "2026-12-11T09:46:05.696Z",
