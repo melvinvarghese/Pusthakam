@@ -1,6 +1,12 @@
 # Development handoff
 
 
+## Pinterest branding import prepared
+
+2026-12-14T14:41:05Z
+
+Completed and round-trip checked 82 Pins. The first publishes on upload and the rest are dated daily through 5 March 2027. Original destinations, media, boards and keywords are preserved. Submission is pending.
+
 ## Google Tag Manager snippet added to website
 
 2026-12-14T14:26:37.117Z

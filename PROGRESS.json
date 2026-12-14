@@ -1821,6 +1821,7 @@
     }
   ],
   "verificationRuns": [
+    {"id":"pinterest-branding-csv-validation","title":"Pinterest branding import prepared","at":"2026-12-14T14:41:05Z","check":"CSV round-trip validation","outcome":"passed","result":"Completed and round-trip checked 82 Pins. The first publishes on upload and the rest are dated daily through 5 March 2027. Original destinations, media, boards and keywords are preserved. Submission is pending."},
     {
       "id": "website-gtm-static-head-check",
       "title": "Google Tag Manager snippet added to website",
@@ -6292,6 +6293,7 @@
     }
   ],
   "recentActivity": [
+    {"kind":"progress","at":"2026-12-14T14:41:05Z","title":"Pinterest branding import prepared","detail":"Completed and round-trip checked 82 Pins. The first publishes on upload and the rest are dated daily through 5 March 2027. Original destinations, media, boards and keywords are preserved. Submission is pending."},
     {
       "kind": "progress",
       "at": "2026-12-14T14:26:37.117Z",
