@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <em>Windows · Linux (planned)</em>
+  <em>Windows</em>
 </p>
 
 ---
