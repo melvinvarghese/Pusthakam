@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-22T04:35:43.913Z",
-  "currentPhase": "7",
+  "lastUpdated": "2026-12-22T08:05:31.540Z",
+  "currentPhase": "3",
   "currentTask": {
-    "title": "Recovery choices and optional second administrator added to setup",
+    "taskId": "CAT-BULK",
+    "title": "Bulk copy placement verified",
     "status": "verified",
-    "detail": "Desktop setup now asks the first administrator to save their recovery code or confirm skipping it. The school and public profiles then offer an optional second administrator through the existing staff-account form. Other profiles finish after recovery. Typecheck, targeted ESLint and 22 focused frontend tests passed. Next: include the setup changes in the next Windows build and confirm the installed flow."
+    "detail": "Staff can select up to 100 copies in Accession Register, change collection or shelf, compare before and after, and save an audited batch. A shelf also updates its location. Vitest passed 26 catalogue tests, typecheck and targeted ESLint passed, and the focused Rust test passed through both native IPC and browser staff HTTP. It verified read-only preview, permission denial, stale preview rejection, preservation of unselected copies, and one audit entry. Next: include bulk placement in the next installer build."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -420,7 +421,8 @@
       "sourceEvidence": [
         "CataloguePage.tsx and catalogue_archive_records implement confirmed atomic bulk archiving.",
         "BookCover.tsx, book_cover.rs, image_upload.rs and schema 16 implement local cover selection and removal with shared member image validation.",
-        "src/features/catalogue/BookCover.tsx and CataloguePage.tsx: automatic ISBN covers in result rows and details, saved-cover reuse, direct image fallback and visible retry; image CSP limited to Open Library."
+        "src/features/catalogue/BookCover.tsx and CataloguePage.tsx: automatic ISBN covers in result rows and details, saved-cover reuse, direct image fallback and visible retry; image CSP limited to Open Library.",
+        "Accession Register previews copy collection and shelf changes. Rust applies the batch with catalogue.write, stale preview checks and an atomic audit entry."
       ],
       "verificationEvidence": [
         "phase3-bulk-catalogue-archive",
@@ -428,7 +430,9 @@
         "isbn-cover-lookup",
         "full-suite-2026-11-20-afternoon",
         "vitest-2026-11-20-afternoon",
-        "wifi-covers-focused-2026-11-25"
+        "wifi-covers-focused-2026-11-25",
+        "bulk-copy-edit-ui",
+        "bulk-copy-edit-ipc-http"
       ],
       "verificationNeeded": [],
       "verificationNotes": "Automated IPC test phase3-bulk-catalogue-archive covers archive/rollback; cover image upload tested in isbn-cover-lookup and windows-local-cover-checks. Hardware scan deferred to PRN-HARDWARE."
@@ -1824,6 +1828,22 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "bulk-copy-edit-ipc-http",
+      "title": "Bulk copy placement verified",
+      "at": "2026-12-22T08:05:31.540Z",
+      "check": "cargo test --locked --manifest-path src-tauri/Cargo.toml --test ipc bulk_copy_edit with native transport and PUSTHAKAM_TEST_TRANSPORT=http",
+      "outcome": "passed",
+      "result": "Staff can select up to 100 copies in Accession Register, change collection or shelf, compare before and after, and save an audited batch. A shelf also updates its location. Vitest passed 26 catalogue tests, typecheck and targeted ESLint passed, and the focused Rust test passed through both native IPC and browser staff HTTP. It verified read-only preview, permission denial, stale preview rejection, preservation of unselected copies, and one audit entry. Next: include bulk placement in the next installer build."
+    },
+    {
+      "id": "bulk-copy-edit-ui",
+      "title": "Bulk collection and shelf editing implemented",
+      "at": "2026-12-22T08:04:22.713Z",
+      "check": "npm run typecheck, targeted ESLint, npm test -- --run src/features/catalogue/catalogue.test.tsx",
+      "outcome": "passed",
+      "result": "Added copy placement changes in the Accession Register with a read-only preview, catalogue editing permissions, stale preview rejection and a transactional audit entry. Typecheck, targeted ESLint and 26 catalogue frontend tests passed. Desktop and browser staff IPC checks are running. Next: verify the batch and audit through both command entry points."
+    },
     {
       "id": "desktop-setup-recovery-second-admin",
       "title": "Recovery choices and optional second administrator added to setup",
@@ -6359,6 +6379,20 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-22T08:05:31.540Z",
+      "title": "Bulk copy placement verified",
+      "detail": "Staff can select up to 100 copies in Accession Register, change collection or shelf, compare before and after, and save an audited batch. A shelf also updates its location. Vitest passed 26 catalogue tests, typecheck and targeted ESLint passed, and the focused Rust test passed through both native IPC and browser staff HTTP. It verified read-only preview, permission denial, stale preview rejection, preservation of unselected copies, and one audit entry. Next: include bulk placement in the next installer build.",
+      "taskId": "CAT-BULK"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T08:04:22.713Z",
+      "title": "Bulk collection and shelf editing implemented",
+      "detail": "Added copy placement changes in the Accession Register with a read-only preview, catalogue editing permissions, stale preview rejection and a transactional audit entry. Typecheck, targeted ESLint and 26 catalogue frontend tests passed. Desktop and browser staff IPC checks are running. Next: verify the batch and audit through both command entry points.",
+      "taskId": "CAT-BULK"
+    },
     {
       "kind": "progress",
       "at": "2026-12-22T04:35:43.913Z",

@@ -1318,17 +1318,31 @@ pub struct CopyPlacementChange {
     after: CopyPlacement,
 }
 
-pub fn preview_bulk_copy_edit(conn: &Connection, input: &BulkCopyEdit) -> AppResult<Vec<CopyPlacementChange>> {
+pub fn preview_bulk_copy_edit(
+    conn: &Connection,
+    input: &BulkCopyEdit,
+) -> AppResult<Vec<CopyPlacementChange>> {
     if input.ids.is_empty() || input.ids.len() > 100 {
-        return Err(AppError::Validation("Select between 1 and 100 copies.".into()));
+        return Err(AppError::Validation(
+            "Select between 1 and 100 copies.".into(),
+        ));
     }
     if input.collection_id.is_none() && input.shelf_id.is_none() {
-        return Err(AppError::Validation("Choose a collection or shelf to change.".into()));
+        return Err(AppError::Validation(
+            "Choose a collection or shelf to change.".into(),
+        ));
     }
-    let collection = input.collection_id.map(|id| -> AppResult<_> {
-        exists_active(conn, "collections", id, "collection")?;
-        Ok(conn.query_row("SELECT name FROM collections WHERE id = ?1", [id], |row| row.get::<_, String>(0))?)
-    }).transpose()?;
+    let collection = input
+        .collection_id
+        .map(|id| -> AppResult<_> {
+            exists_active(conn, "collections", id, "collection")?;
+            Ok(
+                conn.query_row("SELECT name FROM collections WHERE id = ?1", [id], |row| {
+                    row.get::<_, String>(0)
+                })?,
+            )
+        })
+        .transpose()?;
     let shelf = input.shelf_id.map(|id| -> AppResult<_> {
         exists_active(conn, "shelves", id, "shelf")?;
         let placement: (i64, String, String) = conn.query_row(
@@ -1361,25 +1375,40 @@ pub fn preview_bulk_copy_edit(conn: &Connection, input: &BulkCopyEdit) -> AppRes
             collection_id: input.collection_id.or(before.collection_id),
             collection: collection.clone().or_else(|| before.collection.clone()),
             location_id: shelf.as_ref().map_or(before.location_id, |s| Some(s.0)),
-            location: shelf.as_ref().map_or_else(|| before.location.clone(), |s| Some(s.1.clone())),
+            location: shelf
+                .as_ref()
+                .map_or_else(|| before.location.clone(), |s| Some(s.1.clone())),
             shelf_id: input.shelf_id.or(before.shelf_id),
-            shelf: shelf.as_ref().map_or_else(|| before.shelf.clone(), |s| Some(s.2.clone())),
+            shelf: shelf
+                .as_ref()
+                .map_or_else(|| before.shelf.clone(), |s| Some(s.2.clone())),
         };
         if before != after {
-            changes.push(CopyPlacementChange { id, accession_no, title, before, after });
+            changes.push(CopyPlacementChange {
+                id,
+                accession_no,
+                title,
+                before,
+                after,
+            });
         }
     }
     Ok(changes)
 }
 
 pub fn apply_bulk_copy_edit(
-    conn: &mut Connection, actor: &Session, input: &BulkCopyEdit, reviewed: &[CopyPlacementChange],
+    conn: &mut Connection,
+    actor: &Session,
+    input: &BulkCopyEdit,
+    reviewed: &[CopyPlacementChange],
 ) -> AppResult<usize> {
     let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
     crate::services::auth::refresh_session(&tx, actor)?.require("catalogue.write")?;
     let changes = preview_bulk_copy_edit(&tx, input)?;
     if changes != reviewed {
-        return Err(AppError::Conflict("Copy details changed. Preview the changes again before saving.".into()));
+        return Err(AppError::Conflict(
+            "Copy details changed. Preview the changes again before saving.".into(),
+        ));
     }
     if changes.is_empty() {
         return Err(AppError::Validation("There are no changes to save.".into()));
@@ -1391,10 +1420,18 @@ pub fn apply_bulk_copy_edit(
             rusqlite::params![after.collection_id, after.location_id, after.shelf_id, change.id],
         )?;
     }
-    let accessions = changes.iter().map(|change| change.accession_no.as_str()).collect::<Vec<_>>().join(", ");
+    let accessions = changes
+        .iter()
+        .map(|change| change.accession_no.as_str())
+        .collect::<Vec<_>>()
+        .join(", ");
     let mut destination = Vec::new();
     let after = &changes[0].after;
-    if let Some(collection) = after.collection.as_ref().filter(|_| input.collection_id.is_some()) {
+    if let Some(collection) = after
+        .collection
+        .as_ref()
+        .filter(|_| input.collection_id.is_some())
+    {
         destination.push(format!("collection {collection}"));
     }
     if let (Some(location), Some(shelf)) = (&after.location, &after.shelf) {
@@ -1402,8 +1439,18 @@ pub fn apply_bulk_copy_edit(
             destination.push(format!("shelf {location} / {shelf}"));
         }
     }
-    audit::record(&tx, Some(actor), "catalogue.copy_bulk_edit", "physical_item", None,
-        &format!("Updated {} for {} copies. Accessions: {accessions}", destination.join(" and "), changes.len()))?;
+    audit::record(
+        &tx,
+        Some(actor),
+        "catalogue.copy_bulk_edit",
+        "physical_item",
+        None,
+        &format!(
+            "Updated {} for {} copies. Accessions: {accessions}",
+            destination.join(" and "),
+            changes.len()
+        ),
+    )?;
     tx.commit()?;
     Ok(changes.len())
 }

@@ -10,6 +10,7 @@ const cat = vi.hoisted(() => ({
   search: vi.fn(), getRecord: vi.fn(), saveRecord: vi.fn(), findDuplicates: vi.fn(), archiveRecord: vi.fn(),
   addCopies: vi.fn(), updateCopy: vi.fn(), setCopyStatus: vi.fn(), listCopies: vi.fn(), accessionFormat: vi.fn(),
   setAccessionFormat: vi.fn(), exportCopies: vi.fn(), archiveRecords: vi.fn(),
+  previewBulkCopyEdit: vi.fn(), applyBulkCopyEdit: vi.fn(),
 }));
 const cfg = vi.hoisted(() => ({ overview: vi.fn() }));
 vi.mock("@/lib/api", async (orig) => ({ ...(await orig<typeof import("@/lib/api")>()), catalogueApi: cat, configApi: cfg }));
@@ -363,6 +364,29 @@ describe("RecordPage", () => {
 });
 
 describe("AccessionPage", () => {
+  it("previews the selected copies before saving their placement", async () => {
+    cat.listCopies.mockResolvedValue({ total: 1, page: 1, pageSize: 25, rows: [ {
+      ...COPY, title: RECORD.title, collection: null, location: null, shelf: null,
+    }] });
+    const before = { collectionId: null, collection: null, locationId: null, location: null, shelfId: null, shelf: null };
+    const reviewed = [{ id: COPY.id, accessionNo: COPY.accessionNo, title: RECORD.title, before,
+      after: { ...before, locationId: 3, location: "Main Library", shelfId: 9, shelf: "A1" } }];
+    cat.previewBulkCopyEdit.mockResolvedValue(reviewed);
+    cat.applyBulkCopyEdit.mockResolvedValue(1);
+    renderAt("/accession");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("checkbox", { name: "Select copy 004217" }));
+    await user.click(screen.getByRole("button", { name: "Bulk edit selected (1)" }));
+    const dialog = within(screen.getByRole("dialog", { name: "Edit 1 selected copies" }));
+    await user.selectOptions(dialog.getByLabelText("Shelf location"), "9");
+    expect(dialog.queryByRole("button", { name: "Save changes" })).not.toBeInTheDocument();
+    await user.click(dialog.getByRole("button", { name: "Preview changes" }));
+    expect(await dialog.findByText(/Main Library \/ A1/)).toBeInTheDocument();
+    expect(cat.applyBulkCopyEdit).not.toHaveBeenCalled();
+    await user.click(dialog.getByRole("button", { name: "Save changes" }));
+    expect(cat.applyBulkCopyEdit).toHaveBeenCalledWith({ ids: [1], collectionId: null, shelfId: 9 }, reviewed);
+    expect(await screen.findByText("Updated 1 selected copy.")).toBeInTheDocument();
+  });
   it("lists copies and filters by status through the backend", async () => {
     cat.listCopies.mockResolvedValue({
       total: 1, page: 1, pageSize: 25,
@@ -411,6 +435,7 @@ describe("AccessionPage", () => {
       await userEvent.click(screen.getByRole("checkbox", { name: "Select copies on this page" }));
       await userEvent.click(screen.getByRole("button", { name: /next/i }));
       await userEvent.click(await screen.findByRole("checkbox", { name: "Select copy 004218" }));
+      expect(screen.queryByRole("button", { name: /Bulk edit selected/ })).not.toBeInTheDocument();
       await userEvent.click(screen.getByRole("button", { name: "Preview labels (2)" }));
       const preview = within(screen.getByRole("dialog", { name: "Copy label sheet" }));
       expect(preview.getByRole("img", { name: "Barcode 004217" })).toBeInTheDocument();

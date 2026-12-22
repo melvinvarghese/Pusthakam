@@ -1929,6 +1929,49 @@ fn personal_import_template_creates_one_copy_per_book_row() {
 }
 
 #[test]
+fn bulk_copy_edit_requires_permission_and_a_current_preview_and_audits_the_batch() {
+    let h = Harness::new();
+    h.ok("complete_setup", setup_body());
+    let config = h.ok("config_overview", json!({}));
+    let record = h.ok("catalogue_save_record", json!({"input":{"title":"Bulk placement sample","contributors":[],"subjects":[]}}));
+    let copies = h.ok("catalogue_add_copies", json!({"recordId":record,"input":{
+        "count":3,"itemCategoryId":config["itemCategories"][0]["id"],"acquisitionSource":"purchase"
+    }}));
+    let location = &config["locations"][0]["id"];
+    let shelf = h.ok("config_save_shelf", json!({"input":{"id":null,"locationId":location,"code":"BULK-A","description":null}}));
+    let collection = &config["collections"][0]["id"];
+    let input = json!({"ids":[copies[1]["id"],copies[0]["id"]],"collectionId":collection,"shelfId":shelf});
+    let preview = h.ok("catalogue_preview_bulk_copy_edit", json!({"input":input}));
+    assert_eq!(preview.as_array().unwrap().len(), 2);
+    assert!(preview[0]["before"]["shelfId"].is_null());
+    assert_eq!(preview[0]["after"]["locationId"], *location);
+    assert_eq!(preview[0]["after"]["shelfId"], shelf);
+    assert!(h.ok("catalogue_get_record", json!({"id":record}))["copies"][0]["shelfId"].is_null());
+    let apply = json!({"input":input,"reviewed":preview});
+    h.ok("staff_create", json!({"input":{"username":"copy-reader","displayName":"Copy reader","role":"viewer","password":"a reader passphrase"}}));
+    h.ok("login", json!({"username":"copy-reader","password":"a reader passphrase"}));
+    assert_eq!(h.code("catalogue_preview_bulk_copy_edit", json!({"input":input})), "PERMISSION_DENIED");
+    assert_eq!(h.code("catalogue_apply_bulk_copy_edit", apply.clone()), "PERMISSION_DENIED");
+    h.ok("login", json!({"username":"admin","password":"a long passphrase"}));
+    let mut altered = apply.clone();
+    altered["reviewed"][1]["before"]["collectionId"] = json!(9999);
+    assert_eq!(h.code("catalogue_apply_bulk_copy_edit", altered), "CONFLICT");
+    assert!(h.ok("catalogue_get_record", json!({"id":record}))["copies"][0]["shelfId"].is_null());
+    assert_eq!(h.ok("catalogue_apply_bulk_copy_edit", apply.clone()), 2);
+    assert_eq!(h.code("catalogue_apply_bulk_copy_edit", apply), "CONFLICT");
+    let updated = h.ok("catalogue_get_record", json!({"id":record}));
+    for copy in &updated["copies"].as_array().unwrap()[..2] {
+        assert_eq!(copy["collectionId"], *collection);
+        assert_eq!(copy["shelfId"], shelf);
+        assert_eq!(copy["locationId"], *location);
+    }
+    assert!(updated["copies"][2]["shelfId"].is_null());
+    let audit = h.ok("audit_search", json!({"query":{"action":"catalogue.copy_bulk_edit","page":1}}));
+    assert_eq!(audit["total"], 1);
+    assert!(audit["rows"][0]["summary"].as_str().unwrap().contains("BULK-A"));
+}
+
+#[test]
 fn catalogue_commands_accept_the_ui_payloads_and_enforce_permissions() {
     let h = Harness::new();
     h.ok("complete_setup", setup_body());

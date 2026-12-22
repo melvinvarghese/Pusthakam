@@ -161,6 +161,7 @@ In Pusthakam, one bibliographic record can hold multiple physical copies:
 ### Bulk Operations & Cover Management
 - **Local Cover Art:** Attach PNG or JPEG cover images (up to 2 MB) securely stored in the application data repository with path traversal protection.
 - **Batch Archiving:** Select multiple records in the catalogue table to batch-archive or batch-restore with mandatory confirmation and audit logs.
+- **Bulk edit copy placement:** In **Accession Register**, select up to 100 copies and choose **Bulk edit selected**. Choose a collection, a shelf, or both. A shelf sets its location automatically. Select **Preview changes** to compare the current and proposed placement for each affected copy, then **Save changes**. Staff need permission to edit the catalogue. Pusthakam saves the batch together and records it in the **Audit Log**.
 - **Duplicate Detection:** Automated detection flags duplicate ISBNs, titles, or accession numbers before saving.
 
 ---

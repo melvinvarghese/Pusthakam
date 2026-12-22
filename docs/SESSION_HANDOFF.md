@@ -1,6 +1,18 @@
 # Development handoff
 
 
+## Bulk copy placement verified
+
+2026-12-22T08:05:31.540Z
+
+Staff can select up to 100 copies in Accession Register, change collection or shelf, compare before and after, and save an audited batch. A shelf also updates its location. Vitest passed 26 catalogue tests, typecheck and targeted ESLint passed, and the focused Rust test passed through both native IPC and browser staff HTTP. It verified read-only preview, permission denial, stale preview rejection, preservation of unselected copies, and one audit entry. Next: include bulk placement in the next installer build.
+
+## Bulk collection and shelf editing implemented
+
+2026-12-22T08:04:22.713Z
+
+Added copy placement changes in the Accession Register with a read-only preview, catalogue editing permissions, stale preview rejection and a transactional audit entry. Typecheck, targeted ESLint and 26 catalogue frontend tests passed. Desktop and browser staff IPC checks are running. Next: verify the batch and audit through both command entry points.
+
 ## Recovery choices and optional second administrator added to setup
 
 2026-12-22T04:35:43.913Z
