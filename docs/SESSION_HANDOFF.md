@@ -1,6 +1,72 @@
 # Development handoff
 
 
+## Windows 1.0.0 installer verified with all three features
+
+2026-12-22T15:45:15.363Z
+
+Built the unsigned Windows x64 installer at src-tauri/target/three-features-candidate/Pusthakam_1.0.0_x64_courses-bookings-reports-setup.exe. The version is 1.0.0. NSIS integrity, x64 executables and expected payloads passed inspection. The packaged server upgraded a disposable v37 library to v38, preserved its records and open loan, created an intact v37 backup, and passed smoke commands for all three features. All 328 frontend and 56 native IPC tests passed. Next action is the owner's in-place Add/Reinstall components walkthrough.
+
+## Building Windows 1.0.0 with course reserves, bookings and report grouping
+
+2026-12-22T15:40:59.069Z
+
+The production frontend bundled successfully. All 328 frontend tests and all 56 native IPC tests passed. The previous packaged server created an integrity-checked schema v37 fixture with a member, title and open loan. Optimized Windows compilation is in progress. Next action is inspecting the new NSIS package and testing the fixture upgrade with the extracted server.
+
+## Course reserves, bookings and report grouping verified
+
+2026-12-22T15:36:04.992Z
+
+Course reading lists limit new loans and block renewals for reserve copies. Advance bookings guard checkout, renewal and hold promotion. Custom reports combine filters and export grouped row counts. Typecheck, targeted ESLint, 41 frontend tests, and circulation planning, ordinary reservations and custom report IPC regressions passed in native and browser staff mode. Next action is building a Windows test installer with schema migration 0038 and checking the installed workflows.
+
+## Course reserves, advance bookings and report grouping implemented
+
+2026-12-22T15:35:28.275Z
+
+Course reserves, advance bookings, and report filtering and grouping are implemented. Typecheck, targeted lint, 41 focused frontend tests, and the native circulation planning regression passed. The browser staff API and reservation/report regressions remain in progress.
+
+## Custom report builder verified
+
+2026-12-22T15:24:51.916Z
+
+Reports → Custom reports supports choosing a source, columns, a text filter and sort order, previewing live data, and exporting matching rows as CSV or XLSX. Definitions are saved to the staff account in the current library. Typecheck, targeted ESLint, 17 Reports tests, and native and browser staff IPC checks passed. Next action is packaging the feature in the next Windows installer.
+
+## Custom report builder implemented
+
+2026-12-22T15:20:20.444Z
+
+Added a guided builder using existing reports data and a copy inventory source. Staff can select columns, filter, sort, preview, export and save up to 20 definitions to their account in the current library. Next action is to verify desktop and browser permissions, saved report isolation, and exports.
+
+## Owner closed the overdue notice installer test
+
+2026-12-22T15:15:47.568Z
+
+The owner asked to consider the Windows overdue notice installer test done. Closed the owner acceptance checklist item on that basis. No detailed walkthrough results were reported. Next milestone remains Windows public distribution preparation.
+
+## Windows installer ready for overdue notice testing
+
+2026-12-22T13:20:18.980Z
+
+Built the unsigned Windows x64 1.0.0 test installer at src-tauri/target/overdue-notice-candidate/Pusthakam_1.0.0_x64_overdue-notice-setup.exe. NSIS integrity and both packaged executables passed inspection. The previous installer was restored to the usual bundle path. Next action is owner acceptance of the in-place Add/Reinstall components option and Circulation → Overdue → Preview notices on an installed copy.
+
+## Windows installer build for overdue notice testing
+
+2026-12-22T13:14:26.246Z
+
+Started npm run build:windows to package the overdue notice queue for an in-place Windows test. The build uses version 1.0.0 and the existing installation identifier. Next action is to verify the produced installer before handing it to the owner.
+
+## Overdue notice queue verified
+
+2026-12-22T13:10:23.384Z
+
+Circulation staff can preview one notice per borrower for up to 50 borrowers, send through their own app, and confirm sending in the Audit Log. Typecheck, targeted ESLint, and 25 frontend tests passed after correcting a test type error. Native and browser staff HTTP tests passed for borrower deduplication, confirmation timestamps, and rejection of a repeated confirmation from the same preview. Next action is to include the change in the next Windows installer and check the outbound apps on the installed build.
+
+## Overdue notice queue implemented
+
+2026-12-22T13:09:33.071Z
+
+The focused frontend suite passed 25 tests. A later typecheck found an optional checkbox reference in the new regression test. Replaced the array lookup with an explicit accessible label; the frontend rerun and native/browser IPC checks are pending.
+
 ## Bulk copy placement verified
 
 2026-12-22T08:05:31.540Z

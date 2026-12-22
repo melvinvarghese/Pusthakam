@@ -10,6 +10,7 @@ import type { AccessionRow, CatalogueGrowthDay, CirculationDay, DepartmentSummar
 import { localDate } from "@/lib/dates";
 import { downloadBase64File, downloadCsvFile } from "@/lib/files";
 import { can, useSession } from "@/lib/session";
+import { CustomReports } from "./CustomReports";
 
 const COLUMNS = [
   ["issued", "Issued"], ["returned", "Returned"], ["lost", "Closed as lost"],
@@ -357,6 +358,23 @@ function downloadCsv(report: Report, from: string, to: string) {
 
 export default function ReportsPage() {
   const { session } = useSession();
+  const [custom, setCustom] = useState(false);
+  if (!can(session, "reports.read") || !session) {
+    return <p role="alert" className="p-6">You do not have permission to view reports.</p>;
+  }
+  if (custom) return <CustomReports userId={session.userId} onBack={() => setCustom(false)} sources={{
+    ...SNAPSHOTS,
+    inventory: {
+      title: "Copy inventory",
+      headers: ["Title", "Accession no", "Barcode", "Collection", "Location", "Shelf", "Status", "Acquisition date"],
+      numeric: [],
+    },
+  }} quoteCsv={textCell} />;
+  return <StandardReports onCustom={() => setCustom(true)} />;
+}
+
+function StandardReports({ onCustom }: { onCustom: () => void }) {
+  const { session } = useSession();
   const allowed = can(session, "reports.read");
   const [range, setRange] = useState(recentRange);
   const [kind, setKind] = useState<Report["kind"]>("activity");
@@ -472,7 +490,7 @@ export default function ReportsPage() {
 
   return (
     <div className="mx-auto max-w-[1100px] space-y-4 p-6">
-      <PageHeader title="Reports" />
+      <PageHeader title="Reports" actions={<Button onClick={onCustom}>Custom reports</Button>} />
       <form className="flex flex-wrap items-end gap-3" onSubmit={applyRange}>
         <SelectField label="Report" value={kind} onChange={(event) => setKind(event.target.value as Report["kind"])}>
           <option value="activity">Circulation activity</option>

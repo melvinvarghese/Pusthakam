@@ -19,6 +19,7 @@ import { OverdueLoans } from "./OverdueLoans";
 import { DueSlip } from "./DueSlip";
 import { FindBook } from "./FindBook";
 import { FindMember } from "./FindMember";
+import { AdvanceBookings, CourseReserves } from "./CirculationPlanning";
 
 const Reservations = lazy(() => import("./Reservations"));
 const Fines = lazy(() => import("./Fines"));
@@ -39,7 +40,7 @@ const PERSONAL_ACTIONS = {
 } as const;
 
 type Mode = keyof typeof ACTIONS;
-type View = Mode | "overdue" | "reservations" | "fines";
+type View = Mode | "overdue" | "reservations" | "fines" | "courses" | "bookings";
 type CompletionMessage = { key: string; values: TranslationValues; fine?: string; condition?: string };
 type Review =
   | { mode: "issue"; memberNumber: string; barcode: string; personal?: PersonalLoanTerms; details: IssuePreview }
@@ -142,7 +143,7 @@ export function CirculationPage() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (mode === "overdue" || mode === "reservations" || mode === "fines") return;
+    if (mode === "overdue" || mode === "reservations" || mode === "fines" || mode === "courses" || mode === "bookings") return;
     const data = new FormData(event.currentTarget);
     setMessage(null);
     setCompletedLoan(null);
@@ -173,11 +174,17 @@ export function CirculationPage() {
           disabled={prepare.isPending} onClick={() => selectMode("reservations")}>{t("Reservations")}</Button>
         <Button aria-pressed={mode === "fines"} variant={mode === "fines" ? "primary" : "secondary"}
           disabled={prepare.isPending} onClick={() => selectMode("fines")}>{t("Fines")}</Button>
+        {!personal && <Button aria-pressed={mode === "courses"} variant={mode === "courses" ? "primary" : "secondary"}
+          disabled={prepare.isPending} onClick={() => selectMode("courses")}>Course reserves</Button>}
+        <Button aria-pressed={mode === "bookings"} variant={mode === "bookings" ? "primary" : "secondary"}
+          disabled={prepare.isPending} onClick={() => selectMode("bookings")}>Advance bookings</Button>
       </div>
       {importOpen && <Suspense fallback={<p role="status">{t("Loading import preview.")}</p>}><LoanImport onClose={() => setImportOpen(false)} /></Suspense>}
       {renewalImportOpen && <Suspense fallback={<p role="status">{t("Loading renewal import.")}</p>}><RenewalImport onClose={() => setRenewalImportOpen(false)} /></Suspense>}
       {historyImportOpen && <Suspense fallback={<p role="status">{t("Loading history import.")}</p>}><HistoryImport onClose={() => setHistoryImportOpen(false)} /></Suspense>}
-      {mode === "fines" ? (
+      {mode === "courses" ? <CourseReserves canEdit={can(session, "catalogue.write")} />
+      : mode === "bookings" ? <AdvanceBookings />
+      : mode === "fines" ? (
         <Suspense fallback={<p role="status" className="text-muted">{t("Loading fines.")}</p>}>
           <Fines />
         </Suspense>

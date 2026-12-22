@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildMailtoUrl, buildOverdueReminderMessage, buildWhatsAppUrl } from "./reminders";
+import { buildGroupedOverdueNotice, buildMailtoUrl, buildOverdueReminderMessage, buildWhatsAppUrl } from "./reminders";
 import type { OverdueLoan } from "./api/types";
 
 const sampleLoan: OverdueLoan = {
   loanId: 12,
+  memberId: 3,
+  lastNoticeSentId: null,
+  lastNoticeSentAt: null,
   memberName: "Ananya Nair",
   memberNumber: "M-101",
   memberEmail: "ananya@example.com",
@@ -15,6 +18,16 @@ const sampleLoan: OverdueLoan = {
 };
 
 describe("overdue reminders", () => {
+  it("includes every overdue copy in one borrower notice", () => {
+    const notice = buildGroupedOverdueNotice([
+      sampleLoan,
+      { ...sampleLoan, loanId: 13, title: "The Guide", barcode: "BK-002" },
+    ], "Town Library");
+    expect(notice).toContain("Balyakalasakhi");
+    expect(notice).toContain("The Guide");
+    expect(notice.match(/Ananya Nair/g)).toHaveLength(1);
+    expect(decodeURIComponent(buildMailtoUrl(sampleLoan, "Town Library", notice)!)).toContain(notice);
+  });
   it("formats a polite overdue reminder message", () => {
     const msg = buildOverdueReminderMessage(sampleLoan, "Town Library");
     expect(msg).toContain("Ananya Nair");

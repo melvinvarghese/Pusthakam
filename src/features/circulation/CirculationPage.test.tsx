@@ -1,12 +1,13 @@
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { SessionContext } from "@/lib/session";
 import { LibraryProfileContext } from "@/app/nav";
 import { circulationApi } from "@/lib/api";
+import { localDate } from "@/lib/dates";
 import { CirculationPage } from "./CirculationPage";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
@@ -42,12 +43,12 @@ afterEach(() => {
   vi.mocked(invoke).mockReset();
 });
 
-function renderCirculation(admin = false, catalogue = false, personal = false) {
+function renderCirculation(admin = false, catalogue = false, personal = false, editCatalogue = false) {
   vi.stubGlobal("__TAURI_INTERNALS__", {});
   render(
     <QueryClientProvider client={new QueryClient()}>
       <SessionContext.Provider value={{
-        session: { userId: 1, username: "clerk", displayName: "Clerk", role: "circulation", permissions: ["circulation.issue", "members.read", ...(catalogue ? ["catalogue.read"] : []), ...(admin ? ["admin.settings"] : [])] },
+        session: { userId: 1, username: "clerk", displayName: "Clerk", role: "circulation", permissions: ["circulation.issue", "members.read", ...(catalogue ? ["catalogue.read"] : []), ...(admin ? ["admin.settings"] : []), ...(editCatalogue ? ["catalogue.write"] : [])] },
         signOut: async () => {},
       }}>
         <LibraryProfileContext.Provider value={personal ? "private" : null}>
@@ -59,6 +60,36 @@ function renderCirculation(admin = false, catalogue = false, personal = false) {
     </QueryClientProvider>,
   );
 }
+
+it("opens course reserves and submits a short-loan reading list", async () => {
+  vi.mocked(invoke).mockResolvedValue([]);
+  renderCirculation(false, false, false, true);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Course reserves" }));
+  await user.click(screen.getByRole("button", { name: "Add course" }));
+  fireEvent.change(screen.getByLabelText("Course name"), { target: { value: "Literature" } });
+  fireEvent.change(screen.getByLabelText("Maximum loan days"), { target: { value: "2" } });
+  await user.click(screen.getByRole("button", { name: "Save course" }));
+  await waitFor(() => expect(invoke).toHaveBeenCalledWith("circulation_planning_change", {
+    input: { action: "saveCourse", id: null, name: "Literature", loanDays: 2 },
+  }));
+});
+
+it("submits an advance booking for a specific copy and member", async () => {
+  vi.mocked(invoke).mockResolvedValue([]);
+  renderCirculation();
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Advance bookings" }));
+  fireEvent.change(screen.getByLabelText("Barcode or accession number"), { target: { value: "COPY-1" } });
+  fireEvent.change(screen.getByLabelText("Member number"), { target: { value: "MEM-1" } });
+  const today = localDate();
+  fireEvent.change(screen.getByLabelText("Start date"), { target: { value: today } });
+  fireEvent.change(screen.getByLabelText("End date"), { target: { value: today } });
+  await user.click(screen.getByRole("button", { name: "Book copy" }));
+  await waitFor(() => expect(invoke).toHaveBeenCalledWith("circulation_planning_change", {
+    input: { action: "book", barcode: "COPY-1", memberNumber: "MEM-1", startsOn: today, endsOn: today },
+  }));
+});
 
 it("carries the selected book and blank return date into personal loan confirmation", async () => {
   vi.mocked(invoke).mockResolvedValueOnce({
@@ -182,6 +213,37 @@ it("refreshes the overdue list after a confirmed return", async () => {
   expect(invoke).toHaveBeenNthCalledWith(2, "circulation_prepare_return", { barcode: "LIB-00101" });
   expect(invoke).toHaveBeenNthCalledWith(3, "circulation_return", { loanId: 9 });
   expect(invoke).toHaveBeenNthCalledWith(4, "circulation_list_overdue", { page: 1 });
+});
+
+it("previews one overdue notice per borrower and records it on confirmation", async () => {
+  const loan = {
+    loanId: 9, memberId: 12, memberName: "Asha Nair", memberNumber: "MEM-101",
+    title: "Balyakalasakhi", barcode: "LIB-00101", dueOn: "2026-11-13", daysOverdue: 3,
+    lastNoticeSentId: null, lastNoticeSentAt: null,
+  };
+  const another = { ...loan, loanId: 10, title: "The Guide", barcode: "LIB-00102" };
+  const page = { page: 1, pageSize: 25, total: 2, rows: [loan, another] };
+  vi.mocked(invoke)
+    .mockResolvedValueOnce(page)
+    .mockResolvedValueOnce([[loan, another]])
+    .mockResolvedValueOnce(undefined)
+    .mockResolvedValueOnce(page);
+  renderCirculation();
+
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Overdue" }));
+  await user.click(await screen.findByRole("checkbox", { name: "Select borrower Asha Nair for copy LIB-00101" }));
+  expect(screen.getByRole("checkbox", { name: "Select borrower Asha Nair for copy LIB-00102" })).toBeChecked();
+  await user.click(screen.getByRole("button", { name: "Preview notices (1)" }));
+  const dialog = within(await screen.findByRole("dialog", { name: "Overdue notice queue" }));
+  expect(dialog.getByText(/Balyakalasakhi.*The Guide/)).toBeInTheDocument();
+  expect(invoke).toHaveBeenCalledTimes(2);
+  expect(invoke).toHaveBeenLastCalledWith("circulation_preview_overdue_notices", { memberIds: [12] });
+  await user.click(dialog.getByRole("button", { name: "Mark as sent" }));
+  expect(await dialog.findByText("Recorded notice for Asha Nair.")).toBeInTheDocument();
+  expect(invoke).toHaveBeenNthCalledWith(3, "circulation_record_overdue_notice", {
+    memberId: 12, loanIds: [9, 10], lastNoticeId: null,
+  });
 });
 
 it("places a barcode reservation and refreshes the queue", async () => {

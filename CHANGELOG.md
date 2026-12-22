@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Circulation offers course reading lists with shorter loan periods and advance bookings for specific copies and dates.
+- Custom reports can combine filters and count matching rows by collection, shelf, status, or another column.
+- Staff can build custom reports from catalogue, inventory, issued loan and stock verification data, save their report definitions, and export results to CSV or XLSX.
+- Circulation staff can preview one overdue notice per selected borrower and record each sent notice in the Audit Log.
 - Staff with catalogue edit permission can preview and update the collection and shelf location of selected copies in the Accession Register. Each saved batch has one audit entry.
 - Desktop administrators can reset their password with a saved recovery code and get their username back. Desktop setup asks the first administrator to save a recovery code or confirm skipping it. Schools and public libraries can optionally add a second administrator.
 - The desktop sign-in screen can create or switch to a separate library while preserving the existing library.

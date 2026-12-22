@@ -1972,6 +1972,52 @@ fn bulk_copy_edit_requires_permission_and_a_current_preview_and_audits_the_batch
 }
 
 #[test]
+fn custom_reports_save_definitions_per_account_and_require_report_access() {
+    let h = Harness::new();
+    h.ok("complete_setup", setup_body());
+    let config = h.ok("config_overview", json!({}));
+    let record = h.ok("catalogue_save_record", json!({"input":{"title":"Inventory example","contributors":[],"subjects":[]}}));
+    h.ok("catalogue_add_copies", json!({"recordId":record,"input":{
+        "count":1,"itemCategoryId":config["itemCategories"][0]["id"],"acquisitionSource":"purchase"
+    }}));
+    let inventory = h.ok("reports_snapshot", json!({"kind":"inventory"}));
+    assert_eq!(inventory[0][0], "Inventory example");
+    assert_eq!(inventory[0].as_array().unwrap().len(), 8);
+    let report = json!({
+        "name":"Shelf list","source":"inventory","columns":[0,5],
+        "filterColumn":5,"filterText":"A","sortColumn":0,"descending":false
+    });
+    let save = json!({"change":{"action":"save","report":report,"previous":null}});
+    assert_eq!(h.ok("reports_custom_change", save.clone()), json!([report]));
+    assert_eq!(h.code("reports_custom_change", save.clone()), "CONFLICT");
+    let mut invalid = save.clone();
+    invalid["change"]["report"]["columns"] = json!([99]);
+    assert_eq!(h.code("reports_custom_change", invalid), "VALIDATION");
+
+    for (username, role) in [("report-reader", "viewer"), ("report-denied", "circulation")] {
+        h.ok("staff_create", json!({"input":{
+            "username":username,"displayName":username,"role":role,"password":"test passphrase!"
+        }}));
+    }
+    h.ok("login", json!({"username":"report-reader","password":"test passphrase!"}));
+    assert_eq!(h.ok("reports_custom_list", json!({})), json!([]));
+    assert_eq!(h.ok("reports_custom_change", save.clone()), json!([report]));
+    assert_eq!(h.code("get_setting", json!({"key":"reports.custom.1"})), "PERMISSION_DENIED");
+    h.ok("login", json!({"username":"report-denied","password":"test passphrase!"}));
+    assert_eq!(h.code("reports_custom_list", json!({})), "PERMISSION_DENIED");
+    assert_eq!(h.code("reports_custom_change", save), "PERMISSION_DENIED");
+    assert_eq!(h.code("reports_snapshot", json!({"kind":"inventory"})), "PERMISSION_DENIED");
+    h.ok("login", json!({"username":"admin","password":"a long passphrase"}));
+    assert_eq!(h.ok("reports_custom_list", json!({})), json!([report]));
+    let mut grouped = report.clone();
+    grouped["filters"] = json!([{"column":6,"text":"available"}]);
+    grouped["groupColumn"] = json!(5);
+    h.ok("reports_custom_change", json!({"change":{"action":"save","report":grouped,"previous":"Shelf list"}}));
+    assert_eq!(h.ok("reports_custom_list", json!({})), json!([grouped]));
+    assert_eq!(h.ok("reports_custom_change", json!({"change":{"action":"delete","name":"Shelf list"}})), json!([]));
+}
+
+#[test]
 fn catalogue_commands_accept_the_ui_payloads_and_enforce_permissions() {
     let h = Harness::new();
     h.ok("complete_setup", setup_body());
@@ -2434,6 +2480,24 @@ fn catalogue_commands_accept_the_ui_payloads_and_enforce_permissions() {
     assert_eq!(overdue["rows"][0]["barcode"], "LIB-00101");
     assert_eq!(overdue["rows"][0]["memberNumber"], "MEM-101");
     assert_eq!(overdue["rows"][0]["daysOverdue"], 3);
+    let member_id = &overdue["rows"][0]["memberId"];
+    let preview = h.ok(
+        "circulation_preview_overdue_notices",
+        json!({ "memberIds": [member_id, member_id] }),
+    );
+    assert_eq!(preview.as_array().unwrap().len(), 1);
+    assert_eq!(preview[0][0]["loanId"], loan["loanId"]);
+    assert!(preview[0][0]["lastNoticeSentId"].is_null());
+    let notice = json!({
+        "memberId": member_id,
+        "loanIds": [loan["loanId"]],
+        "lastNoticeId": null
+    });
+    h.ok("circulation_record_overdue_notice", notice.clone());
+    assert_eq!(h.code("circulation_record_overdue_notice", notice), "CONFLICT");
+    let recorded = h.ok("circulation_preview_overdue_notices", json!({ "memberIds": [member_id] }));
+    assert!(recorded[0][0]["lastNoticeSentId"].is_number());
+    assert!(recorded[0][0]["lastNoticeSentAt"].is_string());
     let dashboard = h.ok("dashboard_overview", json!({}));
     assert_eq!(
         dashboard["catalogue"],
@@ -3571,6 +3635,73 @@ fn export_save_requires_catalogue_read_and_validates_before_showing_a_dialog() {
         conn.execute("DELETE FROM role_permissions WHERE role_id=(SELECT role_id FROM staff_users WHERE username='admin') AND permission_id=(SELECT id FROM permissions WHERE code='catalogue.read')",[]).unwrap();
     }
     assert_eq!(h.code("catalogue_save_export", body), "PERMISSION_DENIED");
+}
+
+#[test]
+fn circulation_planning_enforces_course_loans_booking_conflicts_and_permissions() {
+    let h = Harness::new();
+    h.ok("complete_setup", setup_body());
+    let cfg = h.ok("config_overview", json!({}));
+    let policy = &cfg["policies"][0];
+    for number in ["PLAN-A", "PLAN-B"] {
+        h.ok("members_save", json!({"input":{"name":number,"memberNumber":number,"categoryId":policy["memberCategoryId"]}}));
+    }
+    let record = h.ok("catalogue_save_record", json!({"input":{"title":"Course book","contributors":[],"subjects":[]}}));
+    let copies = h.ok("catalogue_add_copies", json!({"recordId":record,"input":{
+        "count":2,"itemCategoryId":policy["itemCategoryId"],"acquisitionSource":"purchase"
+    }}));
+    let first = &copies[0]["barcode"];
+    let second = &copies[1]["barcode"];
+    let (today, tomorrow, later): (String,String,String) = {
+        let state = h.webview.state::<AppState>();
+        let conn = state.db.lock().unwrap();
+        conn.query_row("SELECT date('now','localtime'),date('now','localtime','+1 day'),
+            date('now','localtime','+3 days')", [], |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?))).unwrap()
+    };
+    let create = json!({"input":{"action":"saveCourse","id":null,"name":"Literature","loanDays":1}});
+    h.ok("circulation_planning_change", create.clone());
+    let course = h.ok("circulation_courses", json!({}));
+    let id = &course[0]["id"];
+    h.ok("circulation_planning_change", json!({"input":{"action":"addCopy","courseId":id,"barcode":first}}));
+    let reserve = h.ok("circulation_prepare_issue", json!({"memberNumber":"PLAN-A","barcode":first}));
+    assert_eq!(reserve["dueOn"], tomorrow);
+    let issue = json!({"memberNumber":"PLAN-A","barcode":first,"memberId":reserve["memberId"],"itemId":reserve["itemId"],"dueOn":reserve["dueOn"]});
+    h.ok("circulation_issue", issue);
+    assert_eq!(h.code("circulation_prepare_renewal", json!({"barcode":first})), "CONFLICT");
+    h.ok("circulation_planning_change", json!({"input":{"action":"archiveCourse","id":id,"archived":true}}));
+
+    h.ok("circulation_planning_change", json!({"input":{
+        "action":"book","barcode":second,"memberNumber":"PLAN-B","startsOn":tomorrow,"endsOn":later
+    }}));
+    assert_eq!(h.code("circulation_prepare_issue", json!({"memberNumber":"PLAN-A","barcode":second})), "CONFLICT");
+    let future = h.ok("circulation_bookings", json!({}));
+    h.ok("circulation_planning_change", json!({"input":{"action":"cancelBooking","id":future[0]["id"]}}));
+    let input = json!({"input":{"action":"book","barcode":second,"memberNumber":"PLAN-B","startsOn":today,"endsOn":later}});
+    h.ok("circulation_planning_change", input.clone());
+    assert_eq!(h.code("circulation_planning_change", input), "CONFLICT");
+    assert_eq!(h.code("circulation_prepare_issue", json!({"memberNumber":"PLAN-A","barcode":second})), "CONFLICT");
+    let booked = h.ok("circulation_prepare_issue", json!({"memberNumber":"PLAN-B","barcode":second}));
+    assert_eq!(booked["dueOn"], later);
+    h.ok("circulation_place_reservation", json!({"memberNumber":"PLAN-A","barcode":second}));
+    assert_eq!(h.ok("circulation_list_reservations", json!({"page":1}))["rows"][0]["status"], "pending");
+    h.ok("circulation_issue", json!({"memberNumber":"PLAN-B","barcode":second,
+        "memberId":booked["memberId"],"itemId":booked["itemId"],"dueOn":booked["dueOn"]}));
+    let returning = h.ok("circulation_prepare_return", json!({"barcode":second}));
+    h.ok("circulation_return", json!({"loanId":returning["loanId"]}));
+    assert_eq!(h.ok("circulation_list_reservations", json!({"page":1}))["rows"][0]["status"], "pending");
+    let booking = h.ok("circulation_bookings", json!({}));
+    h.ok("circulation_planning_change", json!({"input":{"action":"cancelBooking","id":booking[0]["id"]}}));
+    assert_eq!(h.ok("circulation_bookings", json!({})), json!([]));
+    assert_eq!(h.ok("circulation_list_reservations", json!({"page":1}))["rows"][0]["status"], "ready");
+
+    for (username, role) in [("plan-clerk", "circulation"), ("plan-viewer", "viewer")] {
+        h.ok("staff_create", json!({"input":{"username":username,"displayName":username,"role":role,"password":"test passphrase!"}}));
+    }
+    h.ok("login", json!({"username":"plan-clerk","password":"test passphrase!"}));
+    assert_eq!(h.code("circulation_planning_change", create), "PERMISSION_DENIED");
+    h.ok("circulation_bookings", json!({}));
+    h.ok("login", json!({"username":"plan-viewer","password":"test passphrase!"}));
+    assert_eq!(h.code("circulation_bookings", json!({})), "PERMISSION_DENIED");
 }
 
 #[test]

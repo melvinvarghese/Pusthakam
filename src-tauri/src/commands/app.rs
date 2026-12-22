@@ -62,6 +62,9 @@ crate::shared_command! {
 
 pub fn get_setting(state: State<'_, AppState>, key: String) -> AppResult<Option<String>> {
     state.current()?;
+    if key.starts_with(crate::services::reports::CUSTOM_REPORT_PREFIX) {
+        return Err(crate::error::AppError::Permission("Use Custom reports to access saved reports.".into()));
+    }
     state.with_conn(|c| settings::get(c, &key))
 }
 }
@@ -70,6 +73,9 @@ crate::shared_command! {
 
 pub fn set_setting(state: State<'_, AppState>, key: String, value: String) -> AppResult<()> {
     state.require("admin.settings")?;
+    if key.starts_with(crate::services::reports::CUSTOM_REPORT_PREFIX) {
+        return Err(crate::error::AppError::Permission("Use Custom reports to change saved reports.".into()));
+    }
     if key == backup::DAILY_SETTING {
         state.require("admin.backup")?;
     }

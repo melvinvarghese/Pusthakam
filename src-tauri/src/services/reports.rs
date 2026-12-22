@@ -1,8 +1,8 @@
 use crate::domain::validate;
 use crate::error::{AppError, AppResult};
-use crate::services::reservations;
-use rusqlite::{params, Connection};
-use serde::Serialize;
+use crate::services::{reservations, settings};
+use rusqlite::{params, Connection, TransactionBehavior};
+use serde::{Deserialize, Serialize};
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -236,13 +236,119 @@ pub fn department_summary(conn: &Connection) -> AppResult<Vec<DepartmentSummary>
     Ok(rows)
 }
 
-#[derive(serde::Deserialize)]
+#[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum SnapshotKind {
     Catalogue,
     Available,
     Issued,
     StockChecks,
+    Inventory,
+}
+
+impl SnapshotKind {
+    fn column_count(self) -> usize {
+        match self {
+            Self::Catalogue => 4,
+            Self::Available => 5,
+            Self::Issued => 7,
+            Self::StockChecks | Self::Inventory => 8,
+        }
+    }
+}
+
+pub const CUSTOM_REPORT_PREFIX: &str = "reports.custom.";
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CustomReport {
+    name: String,
+    source: SnapshotKind,
+    columns: Vec<usize>,
+    filter_column: Option<usize>,
+    filter_text: String,
+    sort_column: Option<usize>,
+    descending: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    filters: Vec<CustomReportFilter>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    group_column: Option<usize>,
+}
+
+#[derive(Deserialize, Serialize)]
+pub struct CustomReportFilter {
+    column: usize,
+    text: String,
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "action", rename_all = "camelCase")]
+pub enum CustomReportChange {
+    Save { report: CustomReport, previous: Option<String> },
+    Delete { name: String },
+}
+
+pub fn custom_reports(conn: &Connection, user_id: i64) -> AppResult<Vec<CustomReport>> {
+    let key = format!("{CUSTOM_REPORT_PREFIX}{user_id}");
+    match settings::get(conn, &key)? {
+        Some(json) => serde_json::from_str(&json)
+            .map_err(|_| AppError::Internal("Invalid saved report definitions.".into())),
+        None => Ok(Vec::new()),
+    }
+}
+
+pub fn change_custom_report(
+    conn: &mut Connection,
+    user_id: i64,
+    change: CustomReportChange,
+) -> AppResult<Vec<CustomReport>> {
+    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let mut reports = custom_reports(&tx, user_id)?;
+    match change {
+        CustomReportChange::Save { mut report, previous } => {
+            report.name = report.name.trim().to_owned();
+            report.filter_text = report.filter_text.trim().to_owned();
+            let width = report.source.column_count();
+            let mut seen = std::collections::HashSet::new();
+            if report.name.is_empty() || report.name.chars().count() > 80
+                || report.filter_text.chars().count() > 120
+                || (!report.filter_text.is_empty() && report.filter_column.is_none())
+                || (report.columns.is_empty() && report.group_column.is_none())
+                || !report.columns.iter().all(|&col| col < width && seen.insert(col))
+                || report.filter_column.is_some_and(|col| col >= width)
+                || report.sort_column.is_some_and(|col| col >= width)
+                || report.group_column.is_some_and(|col| col >= width)
+                || report.filters.len() > 4
+                || report.filters.iter().any(|filter| filter.column >= width
+                    || filter.text.chars().count() > 120)
+            {
+                return Err(AppError::Validation("Check the report name, columns, filter and sort.".into()));
+            }
+            let index = previous.as_ref().map(|name| {
+                reports.iter().position(|item| &item.name == name)
+                    .ok_or_else(|| AppError::NotFound("This saved report was removed or renamed. Reopen Custom reports.".into()))
+            }).transpose()?;
+            if reports.iter().enumerate().any(|(i, item)| {
+                Some(i) != index && item.name.to_lowercase() == report.name.to_lowercase()
+            }) {
+                return Err(AppError::Conflict("A saved report already has that name.".into()));
+            }
+            if let Some(index) = index {
+                reports[index] = report;
+            } else {
+                if reports.len() >= 20 {
+                    return Err(AppError::Validation("You can save up to 20 custom reports.".into()));
+                }
+                reports.push(report);
+            }
+        }
+        CustomReportChange::Delete { name } => reports.retain(|report| report.name != name),
+    }
+    let json = serde_json::to_string(&reports)
+        .map_err(|_| AppError::Internal("Could not encode saved reports.".into()))?;
+    settings::set(&tx, &format!("{CUSTOM_REPORT_PREFIX}{user_id}"), &json)?;
+    tx.commit()?;
+    Ok(reports)
 }
 
 pub fn snapshot(conn: &Connection, kind: SnapshotKind) -> AppResult<Vec<Vec<String>>> {
@@ -263,6 +369,14 @@ pub fn snapshot(conn: &Connection, kind: SnapshotKind) -> AppResult<Vec<Vec<Stri
             FROM loans l JOIN members m ON m.id = l.member_id
             JOIN physical_items i ON i.id = l.item_id JOIN bibliographic_records r ON r.id = i.record_id
             WHERE l.returned_at IS NULL ORDER BY l.due_on, r.title COLLATE NOCASE, l.id",
+        SnapshotKind::Inventory => "SELECT r.title, i.accession_no, i.barcode,
+            coalesce(c.name, ''), coalesce(loc.name, ''), coalesce(s.code, ''),
+            i.status, coalesce(i.acquisition_date, '')
+            FROM physical_items i JOIN bibliographic_records r ON r.id = i.record_id
+            LEFT JOIN collections c ON c.id = i.collection_id
+            LEFT JOIN locations loc ON loc.id = i.location_id LEFT JOIN shelves s ON s.id = i.shelf_id
+            WHERE r.archived_at IS NULL AND i.status <> 'withdrawn'
+            ORDER BY r.title COLLATE NOCASE, i.id",
         SnapshotKind::StockChecks => "WITH counts AS (
             SELECT c.id, c.location_name, c.shelf_code, c.started_at, c.closed_at,
                 (SELECT count(*) FROM stock_check_expected e WHERE e.check_id = c.id) AS expected,

@@ -45,6 +45,18 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 - [x] Add desktop recovery without a username and a separate-library option at sign-in. Done 22 December 2026. Focused frontend, Rust IPC, database isolation and Edge checks passed. See SESSION_HANDOFF.
 - **Release:** Ubuntu desktop acceptance and AppImage, full CI, dependency audits, installer signing, and pilot and software licence decisions remain open.
 
+- [x] Add a grouped overdue notice queue with staff confirmation. Done 2026-12-22. Frontend and native/browser IPC tests passed. See SESSION_HANDOFF.
+
+- [x] Build the Windows overdue notice test installer. Done 2026-12-22. Optimized NSIS build and payload checks passed. See SESSION_HANDOFF.
+- [x] **[owner]** Close the in-place Windows overdue notice installer test. Done 2026-12-22 by owner confirmation. See SESSION_HANDOFF.
+
+- [x] Add a guided custom report builder with saved definitions and CSV/XLSX exports. Done 2026-12-22. Reports UI and native/browser IPC tests passed. See SESSION_HANDOFF.
+
+- [x] Add course reserves, advance copy bookings, and multiple filters and grouping in custom reports. Done 2026-12-22. Frontend and native/browser staff IPC tests passed. See SESSION_HANDOFF.
+
+- [x] Build the Windows 1.0.0 installer with course reserves, advance bookings, and report grouping. Done 2026-12-22. Package and v37-to-v38 upgrade checks passed. See SESSION_HANDOFF.
+- [ ] **[owner]** Install the three-feature Windows candidate over the existing app and verify the installed workflows. Source: SESSION_HANDOFF.
+
 ## Original-phase follow-ups
 
 - [x] Correct Optional modules text so Acquisitions and Periodicals are described as available. Done 2 December 2026. Settings tests and production build passed.

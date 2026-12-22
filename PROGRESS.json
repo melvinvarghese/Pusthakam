@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-22T08:05:31.540Z",
-  "currentPhase": "3",
+  "lastUpdated": "2026-12-22T15:45:15.363Z",
+  "currentPhase": "8",
   "currentTask": {
-    "taskId": "CAT-BULK",
-    "title": "Bulk copy placement verified",
+    "title": "Windows 1.0.0 installer verified with all three features",
     "status": "verified",
-    "detail": "Staff can select up to 100 copies in Accession Register, change collection or shelf, compare before and after, and save an audited batch. A shelf also updates its location. Vitest passed 26 catalogue tests, typecheck and targeted ESLint passed, and the focused Rust test passed through both native IPC and browser staff HTTP. It verified read-only preview, permission denial, stale preview rejection, preservation of unselected copies, and one audit entry. Next: include bulk placement in the next installer build."
+    "detail": "Built the unsigned Windows x64 installer at src-tauri/target/three-features-candidate/Pusthakam_1.0.0_x64_courses-bookings-reports-setup.exe. The version is 1.0.0. NSIS integrity, x64 executables and expected payloads passed inspection. The packaged server upgraded a disposable v37 library to v38, preserved its records and open loan, created an intact v37 backup, and passed smoke commands for all three features. All 328 frontend and 56 native IPC tests passed. Next action is the owner's in-place Add/Reinstall components walkthrough."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -1828,6 +1827,102 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "three-features-windows-package",
+      "title": "Windows 1.0.0 installer verified with all three features",
+      "at": "2026-12-22T15:45:15.363Z",
+      "check": "npm run build:windows; 7z test/extract; Windows version, signature, x64 PE and SHA-256 checks; smoke.cjs prepare and verify with previous and newly packaged servers",
+      "outcome": "passed",
+      "result": "Optimized NSIS bundle and both payloads passed. Version 1.0.0, unsigned, SHA-256 3AFC0282EECFF2009556C2F7FD05186F85446B7FD8B221148CFE56538B3FF2F4. Synthetic v37 to v38 upgrade passed integrity and foreign-key checking on the live fixture and the pre-upgrade backup, with all three features exercised. The previous public bundle was restored to its standard path. Desktop installer UI acceptance is pending."
+    },
+    {
+      "id": "three-features-windows-regression",
+      "title": "Windows build regression suites passed",
+      "at": "2026-12-22T15:40:59.069Z",
+      "check": "npm test; native IPC integration test executable --test-threads=4",
+      "outcome": "passed",
+      "result": "60 frontend test files and 328 tests passed. All 56 native IPC tests passed. Previous packaged server prepared an integrity-checked v37 fixture."
+    },
+    {
+      "id": "circulation-planning-ipc",
+      "title": "Course reserves, bookings and report grouping verified",
+      "at": "2026-12-22T15:36:04.992Z",
+      "check": "cargo test --locked --manifest-path src-tauri/Cargo.toml --test ipc circulation_planning_enforces; built IPC test executable with circulation_planning_enforces, reservation_queue_controls and custom_reports_save_definitions, native and PUSTHAKAM_TEST_TRANSPORT=http",
+      "outcome": "passed",
+      "result": "Both transports passed course loan limits and renewal denial, future and active booking conflicts, booked checkout and cancellation, ordinary hold promotion, write permissions, and legacy and grouped report persistence."
+    },
+    {
+      "id": "circulation-planning-frontend",
+      "title": "Course reserves, bookings and report grouping verified",
+      "at": "2026-12-22T15:36:04.992Z",
+      "check": "npm run typecheck; targeted ESLint; npm test -- --run src/features/circulation/CirculationPage.test.tsx src/features/reports/ReportsPage.test.tsx",
+      "outcome": "passed",
+      "result": "41 tests passed, including course and booking forms and combining filters with grouped CSV counts."
+    },
+    {
+      "id": "custom-reports-ipc",
+      "title": "Custom report builder verified",
+      "at": "2026-12-22T15:24:51.916Z",
+      "check": "cargo check --locked --manifest-path src-tauri/Cargo.toml; cargo test --locked --manifest-path src-tauri/Cargo.toml --test ipc custom_reports_save_definitions in native and PUSTHAKAM_TEST_TRANSPORT=http",
+      "outcome": "passed",
+      "result": "Both transports verified inventory, saved-definition persistence per account, invalid and duplicate rejection, permission denial and deletion."
+    },
+    {
+      "id": "custom-reports-frontend",
+      "title": "Custom report builder verified",
+      "at": "2026-12-22T15:24:51.916Z",
+      "check": "npm run typecheck; targeted ESLint; npm test -- --run src/features/reports/ReportsPage.test.tsx",
+      "outcome": "passed",
+      "result": "17 tests passed, including filtered and sorted previews, selected-column CSV and XLSX output, and saving the definition."
+    },
+    {
+      "id": "custom-reports-frontend-timeout",
+      "title": "Custom reports test timeout",
+      "at": "2026-12-22T15:24:51.916Z",
+      "check": "npm test -- --run src/features/reports/ReportsPage.test.tsx",
+      "outcome": "failed",
+      "result": "The expanded export regression timed out at five seconds during a concurrent Rust compile. Removed simulated per-character typing and unnecessary click delays; all assertions passed on rerun."
+    },
+    {
+      "id": "overdue-notice-windows-installer",
+      "title": "Windows installer ready for overdue notice testing",
+      "at": "2026-12-22T13:20:18.980Z",
+      "check": "npm run build:windows; 7z t and payload extraction; Get-FileHash, VersionInfo and Get-AuthenticodeSignature",
+      "outcome": "passed",
+      "result": "TypeScript, Vite, optimized Rust and x64 NSIS succeeded. Installer is unsigned, version 1.0.0, SHA-256 1A69692E377A7A5077D50B52FEE59FE028DD5A00E134AE5C04ED7489F04AE21F. Both payloads match the optimized build after accounting for the three-byte NSIS bundle marker and contain both overdue notice command names. Live in-place installation and outbound app handoff remain untested."
+    },
+    {
+      "id": "overdue-notice-windows-payload-initial",
+      "title": "Initial installer payload comparison",
+      "at": "2026-12-22T13:20:18.980Z",
+      "check": "7z extraction and SHA-256 comparison to optimized executables",
+      "outcome": "failed",
+      "result": "The initial byte-for-byte comparison found Tauri's UNK-to-NSS bundle-type marker patch in the desktop binary. The follow-up compared every byte with the expected patch and passed."
+    },
+    {
+      "id": "overdue-notice-ipc",
+      "title": "Overdue notice queue verified",
+      "at": "2026-12-22T13:10:23.384Z",
+      "check": "cargo test --locked --manifest-path src-tauri/Cargo.toml --test ipc catalogue_commands_accept_the_ui_payloads_and_enforce_permissions, native and PUSTHAKAM_TEST_TRANSPORT=http",
+      "outcome": "passed",
+      "result": "Both transports passed. The regression verifies deduplication, preview without a sent record, confirmation, recorded timestamp, and conflict on repeat confirmation."
+    },
+    {
+      "id": "overdue-notice-frontend",
+      "title": "Overdue notice queue verified",
+      "at": "2026-12-22T13:10:23.384Z",
+      "check": "npm run typecheck, targeted ESLint, npm test -- --run src/features/circulation/CirculationPage.test.tsx src/lib/reminders.test.ts",
+      "outcome": "passed",
+      "result": "Typecheck and ESLint passed; 25 tests passed, including the new grouped notice workflow and reminder formatting."
+    },
+    {
+      "id": "overdue-notice-test-typecheck",
+      "title": "Overdue queue test typecheck",
+      "at": "2026-12-22T13:09:33.071Z",
+      "check": "npm run typecheck",
+      "outcome": "failed",
+      "result": "TS2345 on a checkbox array element in CirculationPage.test.tsx. The test now queries the explicit checkbox names; rerun initiated."
+    },
     {
       "id": "bulk-copy-edit-ipc-http",
       "title": "Bulk copy placement verified",
@@ -6379,6 +6474,72 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-22T15:45:15.363Z",
+      "title": "Windows 1.0.0 installer verified with all three features",
+      "detail": "Built the unsigned Windows x64 installer at src-tauri/target/three-features-candidate/Pusthakam_1.0.0_x64_courses-bookings-reports-setup.exe. The version is 1.0.0. NSIS integrity, x64 executables and expected payloads passed inspection. The packaged server upgraded a disposable v37 library to v38, preserved its records and open loan, created an intact v37 backup, and passed smoke commands for all three features. All 328 frontend and 56 native IPC tests passed. Next action is the owner's in-place Add/Reinstall components walkthrough."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T15:40:59.069Z",
+      "title": "Building Windows 1.0.0 with course reserves, bookings and report grouping",
+      "detail": "The production frontend bundled successfully. All 328 frontend tests and all 56 native IPC tests passed. The previous packaged server created an integrity-checked schema v37 fixture with a member, title and open loan. Optimized Windows compilation is in progress. Next action is inspecting the new NSIS package and testing the fixture upgrade with the extracted server."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T15:36:04.992Z",
+      "title": "Course reserves, bookings and report grouping verified",
+      "detail": "Course reading lists limit new loans and block renewals for reserve copies. Advance bookings guard checkout, renewal and hold promotion. Custom reports combine filters and export grouped row counts. Typecheck, targeted ESLint, 41 frontend tests, and circulation planning, ordinary reservations and custom report IPC regressions passed in native and browser staff mode. Next action is building a Windows test installer with schema migration 0038 and checking the installed workflows."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T15:35:28.275Z",
+      "title": "Course reserves, advance bookings and report grouping implemented",
+      "detail": "Course reserves, advance bookings, and report filtering and grouping are implemented. Typecheck, targeted lint, 41 focused frontend tests, and the native circulation planning regression passed. The browser staff API and reservation/report regressions remain in progress."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T15:24:51.916Z",
+      "title": "Custom report builder verified",
+      "detail": "Reports → Custom reports supports choosing a source, columns, a text filter and sort order, previewing live data, and exporting matching rows as CSV or XLSX. Definitions are saved to the staff account in the current library. Typecheck, targeted ESLint, 17 Reports tests, and native and browser staff IPC checks passed. Next action is packaging the feature in the next Windows installer."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T15:20:20.444Z",
+      "title": "Custom report builder implemented",
+      "detail": "Added a guided builder using existing reports data and a copy inventory source. Staff can select columns, filter, sort, preview, export and save up to 20 definitions to their account in the current library. Next action is to verify desktop and browser permissions, saved report isolation, and exports."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T15:15:47.568Z",
+      "title": "Owner closed the overdue notice installer test",
+      "detail": "The owner asked to consider the Windows overdue notice installer test done. Closed the owner acceptance checklist item on that basis. No detailed walkthrough results were reported. Next milestone remains Windows public distribution preparation."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T13:20:18.980Z",
+      "title": "Windows installer ready for overdue notice testing",
+      "detail": "Built the unsigned Windows x64 1.0.0 test installer at src-tauri/target/overdue-notice-candidate/Pusthakam_1.0.0_x64_overdue-notice-setup.exe. NSIS integrity and both packaged executables passed inspection. The previous installer was restored to the usual bundle path. Next action is owner acceptance of the in-place Add/Reinstall components option and Circulation → Overdue → Preview notices on an installed copy."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T13:14:26.246Z",
+      "title": "Windows installer build for overdue notice testing",
+      "detail": "Started npm run build:windows to package the overdue notice queue for an in-place Windows test. The build uses version 1.0.0 and the existing installation identifier. Next action is to verify the produced installer before handing it to the owner."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T13:10:23.384Z",
+      "title": "Overdue notice queue verified",
+      "detail": "Circulation staff can preview one notice per borrower for up to 50 borrowers, send through their own app, and confirm sending in the Audit Log. Typecheck, targeted ESLint, and 25 frontend tests passed after correcting a test type error. Native and browser staff HTTP tests passed for borrower deduplication, confirmation timestamps, and rejection of a repeated confirmation from the same preview. Next action is to include the change in the next Windows installer and check the outbound apps on the installed build."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T13:09:33.071Z",
+      "title": "Overdue notice queue implemented",
+      "detail": "The focused frontend suite passed 25 tests. A later typecheck found an optional checkbox reference in the new regression test. Replaced the array lookup with an explicit accessible label; the frontend rerun and native/browser IPC checks are pending."
+    },
     {
       "kind": "progress",
       "at": "2026-12-22T08:05:31.540Z",

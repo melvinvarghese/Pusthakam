@@ -72,6 +72,23 @@ pub fn reports_snapshot(state: State<'_, AppState>, kind: reports::SnapshotKind)
 }
 
 crate::shared_command! {
+pub fn reports_custom_list(state: State<'_, AppState>) -> AppResult<Vec<reports::CustomReport>> {
+    let actor = state.require("reports.read")?;
+    state.with_conn(|conn| reports::custom_reports(conn, actor.user_id))
+}
+}
+
+crate::shared_command! {
+pub fn reports_custom_change(
+    state: State<'_, AppState>,
+    change: reports::CustomReportChange,
+) -> AppResult<Vec<reports::CustomReport>> {
+    let actor = state.require("reports.read")?;
+    reports::change_custom_report(&mut *state.conn()?, actor.user_id, change)
+}
+}
+
+crate::shared_command! {
 
 pub fn reports_catalogue_growth(
     state: State<'_, AppState>,

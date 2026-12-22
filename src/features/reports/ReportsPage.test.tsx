@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
 import { afterEach, expect, it, vi } from "vitest";
@@ -41,6 +41,43 @@ async function exportCsv(filename: RegExp) {
   });
 }
 
+it("builds a filtered custom report, exports the selected columns and saves its definition", async () => {
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    if (command === "reports_snapshot") return [
+      ["A title", "A1", "B1", "Fiction", "Main", "A", "available", ""],
+      ["Hidden title", "A2", "B2", "Reference", "Main", "B", "available", ""],
+      ["Z title", "A3", "B3", "Fiction", "Main", "=A", "available", ""],
+    ];
+    if (command === "reports_custom_change") return [(args as { change: { report: unknown } }).change.report];
+    if (command === "reports_export_file") return { fileName: "fiction.xlsx", dataBase64: "AA==" };
+    if (command === "reports_save_export") return { native: true, path: "fiction.xlsx" };
+    if (command === "config_overview") return { library: { name: "Library" } };
+    return [];
+  });
+  renderReports();
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Custom reports" }));
+  fireEvent.change(screen.getByLabelText("Report name"), { target: { value: "Fiction shelf" } });
+  for (const label of ["Accession no", "Barcode", "Collection", "Location", "Status", "Acquisition date"]) {
+    fireEvent.click(screen.getByRole("checkbox", { name: label }));
+  }
+  await user.selectOptions(screen.getByLabelText("Filter column"), "3");
+  fireEvent.change(screen.getByLabelText("Contains"), { target: { value: "fiction" } });
+  await user.selectOptions(screen.getByLabelText("Sort by"), "0");
+  await user.selectOptions(screen.getByLabelText("Sort direction"), "desc");
+  await user.click(screen.getByRole("button", { name: "Run custom report" }));
+  expect(await screen.findByRole("table", { name: "Fiction shelf" })).toBeVisible();
+  expect(screen.queryByText("Hidden title")).toBeNull();
+  expect(await exportCsv(/^custom-report-/)).toBe(`Title,Shelf\r\n"Z title","'=A"\r\n"A title","A"\r\n`);
+  await user.click(screen.getByRole("button", { name: "Export XLSX" }));
+  await waitFor(() => expect(invoke).toHaveBeenCalledWith("reports_export_file", expect.objectContaining({
+    format: "xlsx", headers: ["Title", "Shelf"], rows: [["Z title", "=A"], ["A title", "A"]],
+  })));
+  expect(await screen.findByText("Report saved.")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Save report" }));
+  await waitFor(() => expect(screen.getByLabelText("Saved reports")).toHaveValue("Fiction shelf"));
+});
+
 it("exports department counts and an unassigned group with the displayed totals", async () => {
   vi.mocked(invoke).mockImplementation(async command => command === "reports_department_summary" ? [
     { department: "Science", current: 2, expired: 1, archived: 0, total: 3 },
@@ -52,6 +89,28 @@ it("exports department counts and an unassigned group with the displayed totals"
   expect(await exportCsv(/^members-by-department-/)).toBe(
     'Department,Current,Expired,Archived,Total\r\n"Science",2,1,0,3\r\n"No department",0,0,1,1\r\n"All departments",2,1,1,4\r\n',
   );
+});
+
+it("counts filtered copies by collection using both filters", async () => {
+  vi.mocked(invoke).mockImplementation(async command => command === "reports_snapshot" ? [
+    ["One", "A1", "B1", "Fiction", "Main", "S1", "available", ""],
+    ["Two", "A2", "B2", "Fiction", "Main", "S1", "available", ""],
+    ["Three", "A3", "B3", "Fiction", "Annex", "S1", "available", ""],
+    ["Four", "A4", "B4", "Reference", "Main", "S2", "lost", ""],
+  ] : []);
+  renderReports();
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Custom reports" }));
+  fireEvent.change(screen.getByLabelText("Group by"), { target: { value: "3" } });
+  fireEvent.change(screen.getByLabelText("Filter column"), { target: { value: "4" } });
+  fireEvent.change(screen.getByLabelText("Contains"), { target: { value: "main" } });
+  await user.click(screen.getByRole("button", { name: "Add filter" }));
+  fireEvent.change(screen.getByLabelText("Filter 2 column"), { target: { value: "6" } });
+  fireEvent.change(screen.getByLabelText("Filter 2 contains"), { target: { value: "available" } });
+  await user.click(screen.getByRole("button", { name: "Run custom report" }));
+  expect(await screen.findByRole("row", { name: "Fiction 2" })).toBeVisible();
+  expect(screen.queryByRole("row", { name: /Reference/ })).toBeNull();
+  expect(await exportCsv(/^custom-report-/)).toBe('Collection,Total rows\r\n"Fiction",2\r\n');
 });
 
 it("saves Malayalam report text through browser printing", async () => {

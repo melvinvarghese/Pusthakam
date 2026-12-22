@@ -1077,6 +1077,9 @@ export interface RenewalPreview extends ReturnPreview {
 }
 
 export interface OverdueLoan extends ReturnPreview {
+  memberId: number;
+  lastNoticeSentId: number | null;
+  lastNoticeSentAt: string | null;
   dueOn: string;
   barcode: string;
   memberNumber: string;
@@ -1129,6 +1132,47 @@ export interface CatalogueGrowthDay {
 }
 
 export type ReportSnapshotKind = "catalogue" | "available" | "issued" | "stockChecks";
+
+export interface CourseReserve {
+  id: number;
+  name: string;
+  loanDays: number;
+  archived: boolean;
+  copies: { itemId: number; barcode: string; title: string }[];
+}
+
+export interface CopyBooking {
+  id: number;
+  barcode: string;
+  title: string;
+  member: string;
+  startsOn: string;
+  endsOn: string;
+}
+
+export type CirculationPlanningChange =
+  | { action: "saveCourse"; id: number | null; name: string; loanDays: number }
+  | { action: "addCopy"; courseId: number; barcode: string }
+  | { action: "removeCopy"; courseId: number; itemId: number }
+  | { action: "archiveCourse"; id: number; archived: boolean }
+  | { action: "book"; barcode: string; memberNumber: string; startsOn: string; endsOn: string }
+  | { action: "cancelBooking"; id: number };
+
+export interface CustomReport {
+  name: string;
+  source: ReportSnapshotKind | "inventory";
+  columns: number[];
+  filterColumn: number | null;
+  filterText: string;
+  sortColumn: number | null;
+  descending: boolean;
+  filters?: { column: number; text: string }[];
+  groupColumn?: number | null;
+}
+
+export type CustomReportChange =
+  | { action: "save"; report: CustomReport; previous: string | null }
+  | { action: "delete"; name: string };
 
 export type DepartmentSummary = Pick<MemberSummary, "current" | "expired" | "archived" | "total"> & {
   department: string | null;

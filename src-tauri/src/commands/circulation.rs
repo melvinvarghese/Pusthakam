@@ -119,6 +119,47 @@ pub fn circulation_list_overdue(state: State<'_, AppState>, page: i64) -> AppRes
 }
 
 crate::shared_command! {
+pub fn circulation_preview_overdue_notices(
+    state: State<'_, AppState>, member_ids: Vec<i64>,
+) -> AppResult<Vec<Vec<circulation::OverdueLoan>>> {
+    state.require("circulation.issue")?;
+    state.with_conn(|conn| circulation::preview_overdue_notices(conn, member_ids))
+}
+}
+
+crate::shared_command! {
+pub fn circulation_record_overdue_notice(
+    state: State<'_, AppState>, member_id: i64, loan_ids: Vec<i64>, last_notice_id: Option<i64>,
+) -> AppResult<()> {
+    let actor = state.require("circulation.issue")?;
+    circulation::record_overdue_notice(&mut *state.conn()?, &actor, member_id, loan_ids, last_notice_id)
+}
+}
+
+crate::shared_command! {
+pub fn circulation_courses(state: State<'_, AppState>) -> AppResult<Vec<crate::services::circulation_planning::Course>> {
+    state.require("circulation.issue")?;
+    state.with_conn(crate::services::circulation_planning::courses)
+}
+}
+
+crate::shared_command! {
+pub fn circulation_bookings(state: State<'_, AppState>) -> AppResult<Vec<crate::services::circulation_planning::Booking>> {
+    state.require("circulation.issue")?;
+    state.with_conn(crate::services::circulation_planning::bookings)
+}
+}
+
+crate::shared_command! {
+pub fn circulation_planning_change(
+    state: State<'_, AppState>, input: crate::services::circulation_planning::PlanningChange,
+) -> AppResult<()> {
+    let actor = state.require("circulation.issue")?;
+    crate::services::circulation_planning::change(&mut *state.conn()?, &actor, input)
+}
+}
+
+crate::shared_command! {
 
 pub fn circulation_prepare_issue(
     state: State<'_, AppState>,

@@ -79,7 +79,8 @@ pub fn get(conn: &Connection, key: &str) -> AppResult<Option<String>> {
 
 pub fn set(conn: &Connection, key: &str, value: &str) -> AppResult<()> {
     validate_key(key)?;
-    if value.len() > MAX_VALUE_LEN {
+    let max_len = if key.starts_with(crate::services::reports::CUSTOM_REPORT_PREFIX) { 100_000 } else { MAX_VALUE_LEN };
+    if value.len() > max_len {
         return Err(AppError::Validation("Setting value is too long.".into()));
     }
     if key == CUSTOM_FIELDS_KEY {

@@ -8,6 +8,7 @@ pub mod personal_sync_remote;
 pub mod personal_library;
 pub mod personal_sharing;
 pub mod circulation;
+pub mod circulation_planning;
 pub mod config;
 pub mod dashboard;
 pub mod desktop_libraries;

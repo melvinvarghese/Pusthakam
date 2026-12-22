@@ -231,6 +231,22 @@ The circulation desk handles everyday patron interactions with optical barcode s
 
 ---
 
+### Overdue notices
+
+In **Circulation → Overdue**, select up to 50 borrowers and choose **Preview notices**. The preview includes all current overdue loans for each selected borrower, including loans on other pages.
+
+Use **Email**, **WhatsApp**, or **Copy notice** to prepare the message. Send it through your chosen app, then choose **Mark as sent** in Pusthakam. This records who confirmed it and when in the Audit Log. The overdue list shows the last confirmation for each borrower. If the borrower’s overdue loans change, refresh the preview before recording the notice. This workflow requires permission to issue loans.
+
+### Course reserves
+
+In **Circulation → Course reserves**, staff with catalogue edit permission can create a course, set a loan period from 1 to 30 days, and add copies by barcode or accession number. Checkout uses the shorter of the regular loan period and the course period, with the usual closed-day adjustment. If a copy is on several active courses, the shortest period applies. Course reserve copies cannot be renewed. Archive a course to stop applying its rules while keeping its reading list available for reuse. Existing due dates stay in place.
+
+### Advance bookings
+
+In **Circulation → Advance bookings**, enter a copy barcode or accession number, the member number, and the first and last day of the booking. Both dates are included and must be open days. Staff can review and cancel current and upcoming bookings.
+
+Checkout and renewal check for conflicts. Before a booking starts, the copy can circulate if it is due back before the start date. During a booking, the copy can go to its booked member and is due by the end of the booking. An overlapping ordinary hold stays in the queue until it can safely be made ready. A booking made while a copy is on loan depends on the current borrower returning it by its due date.
+
 ## 7. Patron & Member Management
 
 - **Directory:** Search members by name, member number, email, phone, or category.
@@ -278,6 +294,14 @@ Pusthakam includes built-in reporting and vector document generation:
   - **Vector PDF 1.4:** Multi-page formatted tables with page numbering and headers (no third-party PDF tools needed).
   - **OpenXML XLSX:** Clean spreadsheet tables with formatted columns compatible with Microsoft Excel and LibreOffice Calc.
   - **CSV:** Raw comma-separated data for custom scripting.
+
+### Custom reports
+
+Open **Reports → Custom reports**. Choose a source such as **Copy inventory**, pick the columns to display, and optionally filter by text or sort by a column. Choose **Run custom report** to preview live library data. CSV and XLSX exports include every matching row.
+
+Enter a name and choose **Save report** to reuse the definition. Find it under **Saved reports** when you next sign in. Each staff account can save up to 20 definitions per library. Saving stores the source, columns, filter, and sort. Run the report again to get current results.
+
+Use **Add filter** to add up to four more conditions. Rows must match every condition with text entered. Choose **Group by** to see one count per value, such as the number of copies per collection or shelf. Saved definitions and exports include the chosen filters or grouped results respectively.
 
 ---
 

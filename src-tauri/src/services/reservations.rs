@@ -87,6 +87,12 @@ pub(super) fn refresh_copy(conn: &Connection, item_id: i64) -> AppResult<()> {
             FROM reservations r {COPY_POLICY} WHERE r.id = reservations.id
          ) WHERE id = (
             SELECT id FROM reservations WHERE item_id = ?1 AND status = 'pending' ORDER BY id LIMIT 1
+         ) AND NOT EXISTS (
+            SELECT 1 FROM copy_bookings b WHERE b.item_id=?1 AND b.cancelled_at IS NULL
+            AND b.ends_on>=date('now','localtime') AND b.starts_on<=(
+                SELECT date('now','localtime','+' || p.reservation_hold_days || ' days')
+                FROM reservations r {COPY_POLICY} WHERE r.id=reservations.id
+            )
          )"
     ), [item_id])?;
     let next_status = if promoted == 1 {

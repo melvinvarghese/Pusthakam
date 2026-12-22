@@ -235,6 +235,15 @@ pub fn dispatch(
         "circulation_list_overdue" => {
             crate::commands::circulation::circulation_list_overdue::dispatch(state, args)
         }
+        "circulation_preview_overdue_notices" => {
+            crate::commands::circulation::circulation_preview_overdue_notices::dispatch(state, args)
+        }
+        "circulation_courses" => crate::commands::circulation::circulation_courses::dispatch(state, args),
+        "circulation_bookings" => crate::commands::circulation::circulation_bookings::dispatch(state, args),
+        "circulation_planning_change" => crate::commands::circulation::circulation_planning_change::dispatch(state, args),
+        "circulation_record_overdue_notice" => {
+            crate::commands::circulation::circulation_record_overdue_notice::dispatch(state, args)
+        }
         "circulation_list_open_loans" => {
             crate::commands::circulation::circulation_list_open_loans::dispatch(state, args)
         }
@@ -275,6 +284,8 @@ pub fn dispatch(
             crate::commands::reports::reports_department_summary::dispatch(state, args)
         }
         "reports_snapshot" => crate::commands::reports::reports_snapshot::dispatch(state, args),
+        "reports_custom_list" => crate::commands::reports::reports_custom_list::dispatch(state, args),
+        "reports_custom_change" => crate::commands::reports::reports_custom_change::dispatch(state, args),
         "reports_catalogue_growth" => {
             crate::commands::reports::reports_catalogue_growth::dispatch(state, args)
         }

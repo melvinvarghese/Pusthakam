@@ -1,6 +1,6 @@
 use crate::domain::validate;
 use crate::error::{AppError, AppResult};
-use crate::services::{audit, auth::Session, catalogue, fines, reservations};
+use crate::services::{audit, auth::Session, catalogue, circulation_planning, fines, reservations};
 use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 
@@ -42,7 +42,7 @@ pub enum ReturnCondition {
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct OverdueLoan {
+pub struct OverdueLoan {
     #[serde(flatten)]
     loan: ReturnPreview,
     barcode: String,
@@ -50,6 +50,9 @@ struct OverdueLoan {
     member_email: Option<String>,
     member_phone: Option<String>,
     days_overdue: i64,
+    member_id: i64,
+    last_notice_sent_id: Option<i64>,
+    last_notice_sent_at: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -119,16 +122,30 @@ pub fn list_overdue(conn: &Connection, page: i64) -> AppResult<OverduePage> {
         |r| r.get(0),
     )?;
     let page = page.clamp(1, ((total + PAGE_SIZE - 1) / PAGE_SIZE).max(1));
+    let rows = overdue_rows(conn, &today, None, PAGE_SIZE, (page - 1) * PAGE_SIZE)?;
+    Ok(OverduePage {
+        rows,
+        page,
+        page_size: PAGE_SIZE,
+        total,
+    })
+}
+
+fn overdue_rows(conn: &Connection, today: &str, member_id: Option<i64>, limit: i64, offset: i64) -> AppResult<Vec<OverdueLoan>> {
     let mut stmt = conn.prepare(
         "SELECT l.id, m.name, r.title, l.due_on, i.barcode, m.member_number,
-                m.email, m.phone, CAST(julianday(?1) - julianday(l.due_on) AS INTEGER)
+                m.email, m.phone, CAST(julianday(?1) - julianday(l.due_on) AS INTEGER), m.id,
+                notice.id, notice.occurred_at
          FROM loans l JOIN members m ON m.id = l.member_id
          JOIN physical_items i ON i.id = l.item_id JOIN bibliographic_records r ON r.id = i.record_id
-         WHERE l.returned_at IS NULL AND l.due_on < ?1
-         ORDER BY l.due_on, l.id LIMIT ?2 OFFSET ?3",
+         LEFT JOIN audit_events notice ON notice.id = (
+             SELECT a.id FROM audit_events a WHERE a.action = 'circulation.overdue_notice_sent'
+             AND a.entity_type = 'member' AND a.entity_id = m.id ORDER BY a.id DESC LIMIT 1)
+         WHERE l.returned_at IS NULL AND l.due_on < ?1 AND (?2 IS NULL OR l.member_id = ?2)
+         ORDER BY l.due_on, l.id LIMIT ?3 OFFSET ?4",
     )?;
     let rows = stmt
-        .query_map(params![today, PAGE_SIZE, (page - 1) * PAGE_SIZE], |r| {
+        .query_map(params![today, member_id, limit, offset], |r| {
             Ok(OverdueLoan {
                 loan: ReturnPreview {
                     loan_id: r.get(0)?,
@@ -142,15 +159,51 @@ pub fn list_overdue(conn: &Connection, page: i64) -> AppResult<OverduePage> {
                 member_email: r.get(6)?,
                 member_phone: r.get(7)?,
                 days_overdue: r.get(8)?,
+                member_id: r.get(9)?,
+                last_notice_sent_id: r.get(10)?,
+                last_notice_sent_at: r.get(11)?,
             })
         })?
         .collect::<Result<Vec<_>, _>>()?;
-    Ok(OverduePage {
-        rows,
-        page,
-        page_size: PAGE_SIZE,
-        total,
-    })
+    Ok(rows)
+}
+
+pub fn preview_overdue_notices(conn: &Connection, mut member_ids: Vec<i64>) -> AppResult<Vec<Vec<OverdueLoan>>> {
+    if member_ids.is_empty() || member_ids.len() > 50 {
+        return Err(AppError::Validation("Select between 1 and 50 borrowers.".into()));
+    }
+    member_ids.sort_unstable();
+    member_ids.dedup();
+    let today: String = conn.query_row("SELECT date('now','localtime')", [], |row| row.get(0))?;
+    let mut notices = Vec::new();
+    for id in member_ids {
+        let loans = overdue_rows(conn, &today, Some(id), -1, 0)?;
+        if !loans.is_empty() {
+            notices.push(loans);
+        }
+    }
+    Ok(notices)
+}
+
+pub fn record_overdue_notice(conn: &mut Connection, actor: &Session, member_id: i64, mut loan_ids: Vec<i64>, last_notice_id: Option<i64>) -> AppResult<()> {
+    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    crate::services::auth::refresh_session(&tx, actor)?.require("circulation.issue")?;
+    let rows = preview_overdue_notices(&tx, vec![member_id])?.pop().unwrap_or_default();
+    if let Some(first) = rows.first() {
+        if first.last_notice_sent_id != last_notice_id {
+            return Err(AppError::Conflict("A notice has already been recorded since this preview. Refresh the preview to check its status.".into()));
+        }
+    }
+    let mut current: Vec<_> = rows.iter().map(|row| row.loan.loan_id).collect();
+    current.sort_unstable();
+    loan_ids.sort_unstable();
+    if current.is_empty() || current != loan_ids {
+        return Err(AppError::Conflict("The borrower’s overdue loans changed. Refresh the preview before recording the notice.".into()));
+    }
+    let summary = format!("Staff confirmed sending an overdue notice for {} loans. Loan IDs: {:?}.", loan_ids.len(), loan_ids);
+    audit::record(&tx, Some(actor), "circulation.overdue_notice_sent", "member", Some(member_id), &summary)?;
+    tx.commit()?;
+    Ok(())
 }
 
 #[derive(Serialize)]
@@ -261,6 +314,15 @@ fn issue_terms(
     } else {
         Some(crate::services::calendar::next_open_date(conn, &due_on)?)
     };
+    let due_on = if let Some(days) = circulation_planning::course_days(conn, item_id)? {
+        let limit: String = conn.query_row("SELECT date('now','localtime','+' || ?1 || ' days')",
+            [days], |r| r.get(0))?;
+        let limit = crate::services::calendar::next_open_date(conn, &limit)?;
+        Some(due_on.map_or_else(|| limit.clone(), |date| date.min(limit.clone())))
+    } else {
+        due_on
+    };
+    let due_on = circulation_planning::booking_due(conn, item_id, member_id, due_on)?;
     Ok(IssuePreview {
         member_id,
         item_id,
@@ -342,10 +404,16 @@ fn renewal_terms(conn: &Connection, loan_id: i64) -> AppResult<RenewalPreview> {
             "Another member is waiting for this copy.".into(),
         ));
     }
+    if circulation_planning::course_days(conn, item_id)?.is_some() {
+        return Err(AppError::Conflict("Course reserve copies cannot be renewed.".into()));
+    }
     let due_on = due_on.ok_or_else(|| {
         AppError::Validation("The renewal due date could not be calculated.".into())
     })?;
     let due_on = crate::services::calendar::next_open_date(conn, &due_on)?;
+    let due_on = circulation_planning::booking_due(conn, item_id, member_id, Some(due_on))?
+        .filter(|date| date > &previous_due_on)
+        .ok_or_else(|| AppError::Conflict("This booking leaves no time to renew the loan.".into()))?;
     Ok(RenewalPreview {
         loan_id,
         member_name,
