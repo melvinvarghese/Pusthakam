@@ -1,7 +1,7 @@
 import { useTranslation } from "@/lib/translations";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/PageHeader";
 import { Pager } from "@/components/Pager";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +12,8 @@ import type { CopyQuery, CopyRow, CopyStatus } from "@/lib/api/types";
 import { formatMinor } from "@/lib/money";
 import { localDate } from "@/lib/dates";
 import { downloadCsvFile } from "@/lib/files";
+import { can, useSession } from "@/lib/session";
+import { BulkCopyEditDialog } from "./BulkCopyEditDialog";
 import { LabelSheetDialog } from "./LabelSheetDialog";
 import { StatusChip, STATUS_LABELS, useConfig, useDebounced } from "./shared";
 
@@ -47,6 +49,8 @@ function InventorySheet({ rows, page, library, onClose }: { rows: CopyRow[]; pag
 /** Every physical copy in the library, searchable by accession number, barcode, title or call number. */
 export function AccessionPage({ printing = false }: { printing?: boolean }) {
   const { t } = useTranslation();
+  const { session } = useSession();
+  const qc = useQueryClient();
   const config = useConfig();
   const [text, setText] = useState("");
   const debounced = useDebounced(text, 250);
@@ -55,6 +59,8 @@ export function AccessionPage({ printing = false }: { printing?: boolean }) {
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState(new Map<number, CopyRow>());
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [bulkEditIds, setBulkEditIds] = useState<number[] | null>(null);
+  const [editedCount, setEditedCount] = useState<number | null>(null);
   const [inventory, setInventory] = useState<{ rows: CopyRow[]; page: number } | null>(null);
   useEffect(() => setPage(1), [debounced, status, collectionId]);
 
@@ -85,11 +91,18 @@ export function AccessionPage({ printing = false }: { printing?: boolean }) {
       <PageHeader title={printing ? t("Select copies for labels") : "Accession Register"} description={t("Every copy in the library, in accession order.")}
         actions={<>
           {selected.size > 0 && <Button onClick={() => setSelected(new Map())}>{t("Clear selection")}</Button>}
+          {!printing && can(session, "catalogue.write") && selected.size > 0 && <Button
+            disabled={!config.data || selected.size > 100}
+            onClick={() => { setEditedCount(null); setBulkEditIds([...selected.keys()]); }}>
+            Bulk edit selected ({selected.size})
+          </Button>}
           <Button disabled={selected.size === 0} onClick={() => setPreviewOpen(true)}>
             {selected.size ? `Preview labels (${selected.size})` : t("Preview labels")}
           </Button>
         </>}
       />
+      {editedCount !== null && <p role="status" className="text-sm">Updated {editedCount} selected {editedCount === 1 ? "copy" : "copies"}.</p>}
+      {!printing && can(session, "catalogue.write") && selected.size > 100 && <p className="text-sm">Select up to 100 copies to bulk edit.</p>}
       <Panel aria-label="Accession register">
         <div className="flex flex-wrap items-center gap-3 border-b border-line p-3">
           <input
@@ -165,6 +178,14 @@ export function AccessionPage({ printing = false }: { printing?: boolean }) {
         {result.data && <Pager page={result.data.page} pageSize={result.data.pageSize} total={result.data.total} onPage={setPage} />}
       </Panel>
       {previewOpen && <LabelSheetDialog copies={[...selected.values()]} onClose={() => setPreviewOpen(false)} />}
+      {bulkEditIds && config.data && <BulkCopyEditDialog ids={bulkEditIds} config={config.data}
+        onClose={() => setBulkEditIds(null)}
+        onSaved={async (count) => {
+          setBulkEditIds(null);
+          setSelected(new Map());
+          setEditedCount(count);
+          await qc.invalidateQueries({ queryKey: ["catalogue"] });
+        }} />}
       {inventory && <InventorySheet {...inventory} library={config.data?.library?.name} onClose={() => setInventory(null)} />}
     </div>
   );

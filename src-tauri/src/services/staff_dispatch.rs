@@ -140,6 +140,12 @@ pub fn dispatch(
         "catalogue_update_copy" => {
             crate::commands::catalogue::catalogue_update_copy::dispatch(state, args)
         }
+        "catalogue_preview_bulk_copy_edit" => {
+            crate::commands::catalogue::catalogue_preview_bulk_copy_edit::dispatch(state, args)
+        }
+        "catalogue_apply_bulk_copy_edit" => {
+            crate::commands::catalogue::catalogue_apply_bulk_copy_edit::dispatch(state, args)
+        }
         "catalogue_set_copy_status" => {
             crate::commands::catalogue::catalogue_set_copy_status::dispatch(state, args)
         }

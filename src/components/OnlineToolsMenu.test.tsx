@@ -19,7 +19,7 @@ describe("OnlineToolsMenu", () => {
 
   it("lists the DDC list and the Library Toolkit, each tagged utm_source=melvinvarghese.in", () => {
     expect(ONLINE_TOOLS.map(toolUrl)).toEqual([
-      "https://melvinvarghese.in/dewey-decimal-classification-list-ddc-codes/?utm_source=melvinvarghese.in",
+      "https://ddcfinder.melvinvarghese.in/?utm_source=melvinvarghese.in",
       "https://melvinvarghese.github.io/Library-Toolkit/?utm_source=melvinvarghese.in",
     ]);
   });

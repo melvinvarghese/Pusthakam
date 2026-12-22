@@ -164,6 +164,26 @@ pub fn catalogue_add_copies(
 
 crate::shared_command! {
 
+pub fn catalogue_preview_bulk_copy_edit(
+    state: State<'_, AppState>, input: catalogue::BulkCopyEdit,
+) -> AppResult<Vec<catalogue::CopyPlacementChange>> {
+    state.require("catalogue.write")?;
+    state.with_conn(|conn| catalogue::preview_bulk_copy_edit(conn, &input))
+}
+}
+
+crate::shared_command! {
+
+pub fn catalogue_apply_bulk_copy_edit(
+    state: State<'_, AppState>, input: catalogue::BulkCopyEdit, reviewed: Vec<catalogue::CopyPlacementChange>,
+) -> AppResult<usize> {
+    let actor = state.require("catalogue.write")?;
+    catalogue::apply_bulk_copy_edit(&mut *state.conn()?, &actor, &input, &reviewed)
+}
+}
+
+crate::shared_command! {
+
 pub fn catalogue_update_copy(
     state: State<'_, AppState>,
     id: i64,

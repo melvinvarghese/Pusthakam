@@ -13,7 +13,7 @@ import { RecoveryCodeDialog } from "./RecoveryCodeDialog";
 type Selection = { kind: "create" | "ownPassword" } | { kind: "edit" | "reset"; row: StaffRow };
 const TITLES = { create: "Add staff account", edit: "Edit staff account", reset: "Reset staff password", ownPassword: "Change your password" };
 
-function StaffDialog({ selection, roles, onClose, onSaved }: {
+export function StaffDialog({ selection, roles, onClose, onSaved }: {
   selection: Selection;
   roles: StaffDirectory["roles"];
   onClose: () => void;
@@ -140,7 +140,7 @@ export function StaffPage() {
           if (selection.kind === "ownPassword") await signOut();
           else await refresh();
         }} />}
-      {recoveryOpen && <RecoveryCodeDialog onClose={() => setRecoveryOpen(false)} />}
+      {recoveryOpen && <RecoveryCodeDialog username={session.username} onClose={() => setRecoveryOpen(false)} />}
     </div>
   );
 }

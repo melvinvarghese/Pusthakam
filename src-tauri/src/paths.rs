@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 #[derive(Debug, Clone)]
 pub struct AppPaths {
     pub data_dir: PathBuf,
+    pub(crate) desktop_root: PathBuf,
     pub database: PathBuf,
     pub logs: PathBuf,
     pub backups: PathBuf,
@@ -20,6 +21,7 @@ impl AppPaths {
     pub fn ensure(root: &Path) -> AppResult<Self> {
         let paths = AppPaths {
             data_dir: root.to_path_buf(),
+            desktop_root: root.to_path_buf(),
             database: root.join("pusthakam.db"),
             logs: root.join("logs"),
             backups: root.join("backups"),

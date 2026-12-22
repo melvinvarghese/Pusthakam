@@ -3,6 +3,42 @@
 **Weighted v1 status**  93.5% overall, 100% implemented, 95.9% verified, and 48% release-ready.
 
 
+## Recovery choices and optional second administrator added to setup
+
+2026-12-22T04:35:43.913Z
+
+Desktop setup now asks the first administrator to save their recovery code or confirm skipping it. The school and public profiles then offer an optional second administrator through the existing staff-account form. Other profiles finish after recovery. Typecheck, targeted ESLint and 22 focused frontend tests passed. Next: include the setup changes in the next Windows build and confirm the installed flow.
+
+## DDC sidebar link updated
+
+2026-12-22T04:27:21.547Z
+
+Changed the DDC Number List to https://ddcfinder.melvinvarghese.in/?utm_source=melvinvarghese.in and added its host to the desktop opener permissions. Six OnlineToolsMenu tests passed. Live destination verification was unavailable. The update is ready for the next desktop build.
+
+## Windows desktop recovery candidate built
+
+2026-12-22T03:04:21.581Z
+
+Built the unsigned Windows x64 recovery candidate at src-tauri/target/recovery-candidate/Pusthakam_1.0.0_x64-setup.exe. Verified product version 1.0.0 and SHA-256 D14A1024879170558D11152F335F23D20F91C56541D405E519331B54D1E56B5E against its sidecar. The previous installer was restored to its original bundle path. Automated recovery, backup and isolation checks passed. A native installed walkthrough is pending. Next: install the candidate and open Create or switch library, then use a disposable second library to verify switching back and test recovery with a saved code.
+
+## Desktop recovery and library isolation checks passed
+
+2026-12-22T03:01:39.467Z
+
+Typecheck, focused ESLint, 20 frontend tests, the library isolation and restart-selection unit test, five filtered IPC tests, and an Edge production-bundle check with mocked native IPC passed. Verified code-only recovery, one-time use, browser exclusion, legacy username-based recovery, sign-out required before switching, independent database paths and external backup folders, and original-library preservation. The first Edge run had an ambiguous test selector and the first staff-administration filter matched zero tests. Both were corrected and rerun. Windows x64 packaging is in progress. An installed Windows walkthrough remains open.
+
+## Desktop recovery and separate library controls implemented
+
+2026-12-22T02:55:56.400Z
+
+Added desktop-only code recovery without a username, initial recovery-code enrolment, and local library selection. New libraries use separate databases, assets and backup folders. The user manual and changelog describe recovery and switching. An initial typecheck and 20 focused frontend tests passed. An initial Rust library isolation test passed, with two compiler warnings corrected afterward. Final source checks and Windows packaging are pending. The owner’s original library is still locked without its credentials, an existing code or a second administrator.
+
+## Desktop sign-in recovery after reinstall
+
+2026-12-22T02:48:07.381Z
+
+Owner reported reinstall opens the existing library sign-in and both username and recovery code were forgotten. Working on desktop recovery with an existing code without requiring a username, earlier recovery-code enrolment, and desktop creation of a separate library while retaining the original. Existing credentials and library data have not been modified. No vendor-wide or on-demand code is planned.
+
 ## Pinterest branding import prepared
 
 2026-12-14T14:41:05Z

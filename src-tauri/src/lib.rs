@@ -30,6 +30,8 @@ macro_rules! app_handlers {
             $crate::commands::auth::login,
             $crate::commands::auth::logout,
             $crate::commands::auth::current_session,
+            $crate::commands::auth::desktop_library_list,
+            $crate::commands::auth::desktop_library_open,
             $crate::commands::config::config_overview,
             $crate::commands::config::config_calendar,
             $crate::commands::config::config_save_closed_weekdays,
@@ -71,6 +73,8 @@ macro_rules! app_handlers {
             $crate::commands::catalogue::catalogue_set_cover,
             $crate::commands::catalogue::catalogue_add_copies,
             $crate::commands::catalogue::catalogue_update_copy,
+            $crate::commands::catalogue::catalogue_preview_bulk_copy_edit,
+            $crate::commands::catalogue::catalogue_apply_bulk_copy_edit,
             $crate::commands::catalogue::catalogue_set_copy_status,
             $crate::commands::catalogue::catalogue_list_copies,
             $crate::commands::catalogue::catalogue_export_copies,
@@ -150,6 +154,7 @@ macro_rules! app_handlers {
             $crate::commands::staff::staff_change_password,
             $crate::commands::staff::staff_generate_recovery_code,
             $crate::commands::staff::staff_recover,
+            $crate::commands::staff::staff_recover_with_code,
             $crate::commands::inventory::stock_check_list,
             $crate::commands::inventory::stock_check_review,
             $crate::commands::inventory::stock_check_start,
@@ -234,7 +239,8 @@ pub fn run() {
         .setup(|app| {
             // OS application-data directory, e.g. %APPDATA%\app.pusthakam.desktop on Windows.
             let root = app.path().app_data_dir()?;
-            let paths = paths::AppPaths::ensure(&root)?;
+            let libraries = services::desktop_libraries::DesktopLibraries::load(&root)?;
+            let paths = libraries.paths()?;
             let guard = logging::init(&paths.logs);
             tracing::info!(version = env!("CARGO_PKG_VERSION"), "Pusthakam starting");
             let (library_lock, exclusive) = services::backup::startup_lock(&paths)?;
@@ -246,6 +252,8 @@ pub fn run() {
             if exclusive {
                 services::backup::apply_pending_restore(&mut conn, &paths)?;
             }
+            let switched = libraries.finish_switch()?;
+            app.manage(libraries);
             app.manage(services::backup::hold_library_lock(library_lock, exclusive)?);
             app.manage(state::AppState {
                 paths,
@@ -261,7 +269,7 @@ pub fn run() {
             }
             // The window starts hidden. A sign-in launch stays in the tray; any other launch,
             // or a computer without a tray, shows it so it is never stranded.
-            if tray.is_err() || !launch_at_startup::started_in_background() {
+            if switched || tray.is_err() || !launch_at_startup::started_in_background() {
                 desktop_tray::show_maximized(app.handle());
             }
             let state = app.state::<state::AppState>();

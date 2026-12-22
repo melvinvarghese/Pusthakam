@@ -1,11 +1,15 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const api = vi.hoisted(() => ({ completeSetup: vi.fn() }));
 const backup = vi.hoisted(() => ({ pickFolder: vi.fn() }));
-vi.mock("@/lib/api", async (orig) => ({ ...(await orig<typeof import("@/lib/api")>()), authApi: api, backupApi: backup }));
+const staff = vi.hoisted(() => ({ generateRecoveryCode: vi.fn(), create: vi.fn() }));
+vi.mock("@/lib/api", async (orig) => ({
+  ...(await orig<typeof import("@/lib/api")>()), authApi: api, backupApi: backup, staffApi: staff,
+  desktopLibrariesApi: { list: async () => [] },
+}));
 
 import { ApiError } from "@/lib/api";
 import { SetupWizard, validateStep } from "./SetupWizard";
@@ -24,7 +28,10 @@ function renderWizard() {
 beforeEach(() => {
   api.completeSetup.mockReset();
   backup.pickFolder.mockReset();
+  staff.generateRecoveryCode.mockReset();
+  staff.create.mockReset();
 });
+afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("validateStep", () => {
   it("accepts a complete form on every step", () => {
@@ -103,12 +110,15 @@ describe("SetupWizard", () => {
     expect(screen.getByRole("heading", { name: "Your library" })).toBeInTheDocument();
   });
 
-  it("walks through all steps and sends the setup request with money in minor units", async () => {
+  it.each(["college", "school", "public"])("walks through desktop setup and recovery for a %s library", async (profile) => {
+    vi.stubGlobal("__TAURI_INTERNALS__", {});
     api.completeSetup.mockResolvedValue({ userId: 1, username: "admin", displayName: "Head Librarian", role: "administrator", permissions: [] });
+    staff.generateRecoveryCode.mockResolvedValue("1".repeat(64));
+    staff.create.mockResolvedValue(2);
     renderWizard();
 
     await userEvent.type(screen.getByLabelText("Library name"), "Demo Library");
-    await userEvent.selectOptions(screen.getByLabelText("Type of library"), "college");
+    await userEvent.selectOptions(screen.getByLabelText("Type of library"), profile);
     await userEvent.click(screen.getByRole("button", { name: "Continue" }));
 
     const fine = screen.getByLabelText(/Late fine per day/);
@@ -126,11 +136,37 @@ describe("SetupWizard", () => {
 
     expect(api.completeSetup).toHaveBeenCalledTimes(1);
     expect(api.completeSetup.mock.calls[0]?.[0]).toEqual({
-      library: { name: "Demo Library", profile: "college", address: null, contact: null, currency: "INR", locale: "en" },
+      library: { name: "Demo Library", profile, address: null, contact: null, currency: "INR", locale: "en" },
       admin: { username: "admin", displayName: "Head Librarian", password: "a long passphrase" },
       applyProfileDefaults: true,
       finePerDayMinor: 250,
     });
+    const recovery = await screen.findByRole("dialog", { name: "Save your administrator recovery code" });
+    expect(recovery).toHaveTextContent("1".repeat(64));
+    expect(recovery).toHaveTextContent("Username admin");
+    expect(staff.generateRecoveryCode).toHaveBeenCalledWith("a long passphrase");
+    expect(screen.getByRole("button", { name: "Download recovery code (.txt)" })).toBeInTheDocument();
+    if (profile === "school") {
+      await userEvent.click(screen.getByRole("button", { name: "Continue without recovery" }));
+      expect(screen.getByRole("dialog")).toHaveTextContent("you could lose access");
+      await userEvent.click(screen.getByRole("button", { name: "Continue without saving" }));
+      await userEvent.click(screen.getByRole("button", { name: "Skip for now" }));
+      expect(staff.create).not.toHaveBeenCalled();
+    } else {
+      await userEvent.click(screen.getByRole("button", { name: "I saved the code" }));
+      if (profile === "public") {
+        await userEvent.click(screen.getByRole("button", { name: "Add second administrator" }));
+        const dialog = screen.getByRole("dialog", { name: "Add staff account" });
+        const fields = within(dialog);
+        await userEvent.type(fields.getByLabelText("Username", { exact: true }), "backup-admin");
+        await userEvent.type(fields.getByLabelText("Display name"), "Backup Librarian");
+        await userEvent.type(fields.getByLabelText("New password", { exact: true }), "separate passphrase");
+        await userEvent.type(fields.getByLabelText("Confirm new password", { exact: true }), "separate passphrase");
+        await userEvent.click(fields.getByRole("button", { name: "Add staff account" }));
+        expect(staff.create).toHaveBeenCalledWith({ username: "backup-admin", displayName: "Backup Librarian", role: "administrator", password: "separate passphrase" });
+      }
+    }
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("asks for the daily backup folder during setup and sends the chosen folder", async () => {

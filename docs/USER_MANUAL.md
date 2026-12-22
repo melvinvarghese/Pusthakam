@@ -126,7 +126,16 @@ Choose **Personal library** at setup for your own books or a collection you lend
 2. In **Loan rules**, review the defaults for the library type you selected.
 3. In **Backups**, choose where scheduled snapshots should go. Leave the folder blank to use Pusthakam’s data folder.
 4. In **Administrator**, create your account with a password of at least 10 characters. Use **Show password** to check your entry if needed.
-5. Choose **Create library** and keep the recovery information somewhere private.
+5. Choose **Create library**. In the desktop app, download or copy the one-use recovery code, then choose **I saved the code**. Keep your username, password and recovery code in a password manager or another private place. If you choose **Continue without recovery**, the app asks you to confirm.
+6. School and public libraries can add a second administrator during desktop setup. Give this role to someone you trust with full library access. If you work alone, choose **Skip for now**.
+
+### Recover access or start a separate library
+
+Reinstalling Pusthakam keeps your library and its existing sign-in. On the desktop sign-in screen, choose **Use a recovery code**, enter the saved administrator code and choose a new password. Pusthakam fills in the recovered username so you can sign in. Browser staff recovery also asks for the username. After signing in, generate a replacement code in **Staff & Permissions → Recovery code**.
+
+If you no longer have your password or code, check your password manager or ask another administrator for your username and a password reset. An administrator recovery code has to be saved while you have access to the library.
+
+To start an empty library, choose **Create or switch library → Create new library** on the desktop sign-in screen. Pusthakam restarts into setup. Give the new library its own name and sign-in. To reopen the original library, sign out and select it under **Create or switch library**. Each library keeps its own records, files and backups. An additional library uses a separate subfolder if you choose an external daily backup location.
 
 ---
 

@@ -83,6 +83,16 @@ pub fn staff_recover(
     code: String,
     new_password: String,
 ) -> AppResult<()> {
-    staff::recover(&mut *state.conn()?, &username, &code, &new_password)
+    staff::recover(&mut *state.conn()?, Some(&username), &code, &new_password).map(drop)
 }
+}
+
+/// Only registered for desktop IPC. The browser gateway uses username-scoped recovery.
+#[tauri::command]
+pub async fn staff_recover_with_code(
+    state: State<'_, AppState>,
+    code: String,
+    new_password: String,
+) -> AppResult<String> {
+    staff::recover(&mut *state.conn()?, None, &code, &new_password)
 }

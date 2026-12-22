@@ -10,6 +10,7 @@ pub mod personal_sharing;
 pub mod circulation;
 pub mod config;
 pub mod dashboard;
+pub mod desktop_libraries;
 pub mod fines;
 pub mod import;
 pub mod inventory;

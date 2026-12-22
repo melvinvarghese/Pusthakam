@@ -658,6 +658,29 @@ export interface ConfigOverview {
 
 // ----- catalogue -----
 
+export interface BulkCopyEdit {
+  ids: number[];
+  collectionId: number | null;
+  shelfId: number | null;
+}
+
+export interface CopyPlacement {
+  collectionId: number | null;
+  collection: string | null;
+  locationId: number | null;
+  location: string | null;
+  shelfId: number | null;
+  shelf: string | null;
+}
+
+export interface CopyPlacementChange {
+  id: number;
+  accessionNo: string;
+  title: string;
+  before: CopyPlacement;
+  after: CopyPlacement;
+}
+
 export type ContributorRole = "author" | "additional_author" | "editor" | "translator" | "illustrator" | "other";
 export interface Contributor { name: string; role: ContributorRole }
 

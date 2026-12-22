@@ -1,10 +1,40 @@
 //! Setup and sign-in commands. These are the only commands usable before signing in.
 
-use crate::error::AppResult;
+use crate::error::{AppError, AppResult};
 use crate::services::auth::{self, Session};
+use crate::services::desktop_libraries::{DesktopLibraries, LibraryChoice};
 use crate::services::setup::{self, SetupInput, SetupStatus};
 use crate::state::AppState;
 use tauri::State;
+
+// Desktop workflows must stay out of the browser staff command dispatcher.
+#[tauri::command]
+pub fn desktop_library_list(
+    libraries: State<'_, DesktopLibraries>,
+) -> AppResult<Vec<LibraryChoice>> {
+    libraries.list()
+}
+
+#[tauri::command]
+pub fn desktop_library_open<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
+    state: State<'_, AppState>,
+    libraries: State<'_, DesktopLibraries>,
+    library_id: Option<String>,
+) -> AppResult<()> {
+    match state.current() {
+        Ok(_) => {
+            return Err(AppError::Conflict(
+                "Sign out before switching libraries.".into(),
+            ))
+        }
+        Err(AppError::Auth(_)) => {}
+        Err(error) => return Err(error),
+    }
+    libraries.queue_switch(library_id.as_deref())?;
+    app.request_restart();
+    Ok(())
+}
 
 crate::shared_command! {
 

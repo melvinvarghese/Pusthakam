@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-14T14:26:37.117Z",
-  "currentPhase": "8",
+  "lastUpdated": "2026-12-22T04:35:43.913Z",
+  "currentPhase": "7",
   "currentTask": {
-    "title": "Google Tag Manager snippet added to website",
-    "status": "implemented",
-    "detail": "Added GTM-MXSHXP52 exactly once in the head of all 162 website HTML pages. Node writes hit EPERM for 139 pages, and the patch tool completed those edits. Static checks passed. Next: deploy and verify tag firing on the live site."
+    "title": "Recovery choices and optional second administrator added to setup",
+    "status": "verified",
+    "detail": "Desktop setup now asks the first administrator to save their recovery code or confirm skipping it. The school and public profiles then offer an optional second administrator through the existing staff-account form. Other profiles finish after recovery. Typecheck, targeted ESLint and 22 focused frontend tests passed. Next: include the setup changes in the next Windows build and confirm the installed flow."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
@@ -1413,10 +1413,13 @@
       ],
       "sourceEvidence": [
         "Staff & Permissions page, status and role changes, password reset, local staff sessions and one-use administrator recovery.",
-        "Staff & Permissions and administrator recovery through Rust, with migration 0012 session revocation and migration 0013 recovery code hashes."
+        "Staff & Permissions and administrator recovery through Rust, with migration 0012 session revocation and migration 0013 recovery code hashes.",
+        "Desktop recovery accepts a saved code without a username, returns the recovered username and consumes the code. Initial desktop setup offers a downloadable code."
       ],
       "verificationEvidence": [
-        "staff-stock-dashboard-regression"
+        "staff-stock-dashboard-regression",
+        "desktop-recovery-switching-checks",
+        "desktop-setup-recovery-second-admin"
       ],
       "verificationNeeded": []
     },
@@ -1821,7 +1824,70 @@
     }
   ],
   "verificationRuns": [
-    {"id":"pinterest-branding-csv-validation","title":"Pinterest branding import prepared","at":"2026-12-14T14:41:05Z","check":"CSV round-trip validation","outcome":"passed","result":"Completed and round-trip checked 82 Pins. The first publishes on upload and the rest are dated daily through 5 March 2027. Original destinations, media, boards and keywords are preserved. Submission is pending."},
+    {
+      "id": "desktop-setup-recovery-second-admin",
+      "title": "Recovery choices and optional second administrator added to setup",
+      "at": "2026-12-22T04:35:43.913Z",
+      "check": "npm run typecheck, npm test -- --run SetupWizard.test.tsx RecoverAccount.test.tsx Gate.test.tsx, targeted ESLint",
+      "outcome": "passed",
+      "result": "Desktop setup now asks the first administrator to save their recovery code or confirm skipping it. The school and public profiles then offer an optional second administrator through the existing staff-account form. Other profiles finish after recovery. Typecheck, targeted ESLint and 22 focused frontend tests passed. Next: include the setup changes in the next Windows build and confirm the installed flow."
+    },
+    {
+      "id": "ddc-finder-sidebar-link",
+      "title": "DDC sidebar link updated",
+      "at": "2026-12-22T04:27:21.547Z",
+      "check": "npm test -- --run src/components/OnlineToolsMenu.test.tsx",
+      "outcome": "passed",
+      "result": "Changed the DDC Number List to https://ddcfinder.melvinvarghese.in/?utm_source=melvinvarghese.in and added its host to the desktop opener permissions. Six OnlineToolsMenu tests passed. Live destination verification was unavailable. The update is ready for the next desktop build."
+    },
+    {
+      "id": "desktop-recovery-windows-candidate",
+      "title": "Windows desktop recovery candidate built",
+      "at": "2026-12-22T03:04:21.581Z",
+      "check": "npm run build:windows, Authenticode and product version checks, SHA-256 sidecar and previous installer comparison",
+      "outcome": "passed",
+      "result": "Built the unsigned Windows x64 recovery candidate at src-tauri/target/recovery-candidate/Pusthakam_1.0.0_x64-setup.exe. Verified product version 1.0.0 and SHA-256 D14A1024879170558D11152F335F23D20F91C56541D405E519331B54D1E56B5E against its sidecar. The previous installer was restored to its original bundle path. Automated recovery, backup and isolation checks passed. A native installed walkthrough is pending. Next: install the candidate and open Create or switch library, then use a disposable second library to verify switching back and test recovery with a saved code."
+    },
+    {
+      "id": "desktop-recovery-ipc-filter-first-run",
+      "title": "Initial staff IPC filter",
+      "at": "2026-12-22T03:01:39.467Z",
+      "check": "cargo test --test ipc staff_administration",
+      "outcome": "incomplete",
+      "result": "The filter matched zero tests. The exact staff_roles_passwords_and_administrator_recovery test passed on retry."
+    },
+    {
+      "id": "desktop-recovery-edge-selector-first-run",
+      "title": "Initial recovery walkthrough selector",
+      "at": "2026-12-22T03:01:39.467Z",
+      "check": "Playwright Edge production-bundle login walkthrough",
+      "outcome": "failed",
+      "result": "Confirm new password locator matched both the password input and its show-password checkbox. The exact-label retry completed successfully."
+    },
+    {
+      "id": "desktop-recovery-switching-checks",
+      "title": "Desktop recovery and library isolation checks passed",
+      "at": "2026-12-22T03:01:39.467Z",
+      "check": "npm run typecheck, focused Vitest and ESLint, cargo test --lib desktop_libraries::tests, cargo test --test ipc with desktop_, staff_roles_passwords_and_administrator_recovery and daily_backups_use_the_chosen_folder_and_fall_back, Playwright Edge with the production bundle",
+      "outcome": "passed",
+      "result": "Typecheck, focused ESLint, 20 frontend tests, the library isolation and restart-selection unit test, five filtered IPC tests, and an Edge production-bundle check with mocked native IPC passed. Verified code-only recovery, one-time use, browser exclusion, legacy username-based recovery, sign-out required before switching, independent database paths and external backup folders, and original-library preservation. The first Edge run had an ambiguous test selector and the first staff-administration filter matched zero tests. Both were corrected and rerun. Windows x64 packaging is in progress. An installed Windows walkthrough remains open."
+    },
+    {
+      "id": "desktop-recovery-initial-checks",
+      "title": "Desktop recovery and separate library controls implemented",
+      "at": "2026-12-22T02:55:56.400Z",
+      "check": "npm run typecheck, focused auth/setup/gate tests, cargo test --lib desktop_libraries::tests",
+      "outcome": "passed",
+      "result": "Added desktop-only code recovery without a username, initial recovery-code enrolment, and local library selection. New libraries use separate databases, assets and backup folders. The user manual and changelog describe recovery and switching. An initial typecheck and 20 focused frontend tests passed. An initial Rust library isolation test passed, with two compiler warnings corrected afterward. Final source checks and Windows packaging are pending. The owner’s original library is still locked without its credentials, an existing code or a second administrator."
+    },
+    {
+      "id": "pinterest-branding-csv-validation",
+      "title": "Pinterest branding import prepared",
+      "at": "2026-12-14T14:41:05Z",
+      "check": "CSV round-trip validation",
+      "outcome": "passed",
+      "result": "Completed and round-trip checked 82 Pins. The first publishes on upload and the rest are dated daily through 5 March 2027. Original destinations, media, boards and keywords are preserved. Submission is pending."
+    },
     {
       "id": "website-gtm-static-head-check",
       "title": "Google Tag Manager snippet added to website",
@@ -6293,7 +6359,49 @@
     }
   ],
   "recentActivity": [
-    {"kind":"progress","at":"2026-12-14T14:41:05Z","title":"Pinterest branding import prepared","detail":"Completed and round-trip checked 82 Pins. The first publishes on upload and the rest are dated daily through 5 March 2027. Original destinations, media, boards and keywords are preserved. Submission is pending."},
+    {
+      "kind": "progress",
+      "at": "2026-12-22T04:35:43.913Z",
+      "title": "Recovery choices and optional second administrator added to setup",
+      "detail": "Desktop setup now asks the first administrator to save their recovery code or confirm skipping it. The school and public profiles then offer an optional second administrator through the existing staff-account form. Other profiles finish after recovery. Typecheck, targeted ESLint and 22 focused frontend tests passed. Next: include the setup changes in the next Windows build and confirm the installed flow.",
+      "taskId": "ADM-STAFF"
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T04:27:21.547Z",
+      "title": "DDC sidebar link updated",
+      "detail": "Changed the DDC Number List to https://ddcfinder.melvinvarghese.in/?utm_source=melvinvarghese.in and added its host to the desktop opener permissions. Six OnlineToolsMenu tests passed. Live destination verification was unavailable. The update is ready for the next desktop build."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T03:04:21.581Z",
+      "title": "Windows desktop recovery candidate built",
+      "detail": "Built the unsigned Windows x64 recovery candidate at src-tauri/target/recovery-candidate/Pusthakam_1.0.0_x64-setup.exe. Verified product version 1.0.0 and SHA-256 D14A1024879170558D11152F335F23D20F91C56541D405E519331B54D1E56B5E against its sidecar. The previous installer was restored to its original bundle path. Automated recovery, backup and isolation checks passed. A native installed walkthrough is pending. Next: install the candidate and open Create or switch library, then use a disposable second library to verify switching back and test recovery with a saved code."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T03:01:39.467Z",
+      "title": "Desktop recovery and library isolation checks passed",
+      "detail": "Typecheck, focused ESLint, 20 frontend tests, the library isolation and restart-selection unit test, five filtered IPC tests, and an Edge production-bundle check with mocked native IPC passed. Verified code-only recovery, one-time use, browser exclusion, legacy username-based recovery, sign-out required before switching, independent database paths and external backup folders, and original-library preservation. The first Edge run had an ambiguous test selector and the first staff-administration filter matched zero tests. Both were corrected and rerun. Windows x64 packaging is in progress. An installed Windows walkthrough remains open."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T02:55:56.400Z",
+      "title": "Desktop recovery and separate library controls implemented",
+      "detail": "Added desktop-only code recovery without a username, initial recovery-code enrolment, and local library selection. New libraries use separate databases, assets and backup folders. The user manual and changelog describe recovery and switching. An initial typecheck and 20 focused frontend tests passed. An initial Rust library isolation test passed, with two compiler warnings corrected afterward. Final source checks and Windows packaging are pending. The owner’s original library is still locked without its credentials, an existing code or a second administrator."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-22T02:48:07.381Z",
+      "title": "Desktop sign-in recovery after reinstall",
+      "detail": "Owner reported reinstall opens the existing library sign-in and both username and recovery code were forgotten. Working on desktop recovery with an existing code without requiring a username, earlier recovery-code enrolment, and desktop creation of a separate library while retaining the original. Existing credentials and library data have not been modified. No vendor-wide or on-demand code is planned."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-14T14:41:05Z",
+      "title": "Pinterest branding import prepared",
+      "detail": "Completed and round-trip checked 82 Pins. The first publishes on upload and the rest are dated daily through 5 March 2027. Original destinations, media, boards and keywords are preserved. Submission is pending."
+    },
     {
       "kind": "progress",
       "at": "2026-12-14T14:26:37.117Z",

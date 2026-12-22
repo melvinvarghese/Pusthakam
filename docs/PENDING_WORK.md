@@ -41,6 +41,8 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 - **LAN staff:** Basic same-Wi-Fi reachability was confirmed earlier. Staff sign-in protection, concurrent use, Wi-Fi loss and real phone usability still need work.
 - **Installed Windows acceptance:** Recheck USB backup folder behavior, native Save As, and physical labels, cards, slips, and USB scanning.
 - **Development backlog:** Progress the staff/OPAC demo and recovery documentation, and keep advanced catalogue and periodical enhancements on the roadmap.
+
+- [x] Add desktop recovery without a username and a separate-library option at sign-in. Done 22 December 2026. Focused frontend, Rust IPC, database isolation and Edge checks passed. See SESSION_HANDOFF.
 - **Release:** Ubuntu desktop acceptance and AppImage, full CI, dependency audits, installer signing, and pilot and software licence decisions remain open.
 
 ## Original-phase follow-ups

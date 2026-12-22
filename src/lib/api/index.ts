@@ -137,6 +137,7 @@ export const staffApi = {
   changePassword: (currentPassword: string, newPassword: string) => call<void>("staff_change_password", { currentPassword, newPassword }),
   generateRecoveryCode: (currentPassword: string) => call<string>("staff_generate_recovery_code", { currentPassword }),
   recover: (username: string, code: string, newPassword: string) => call<void>("staff_recover", { username, code, newPassword }),
+  recoverWithCode: (code: string, newPassword: string) => call<string>("staff_recover_with_code", { code, newPassword }),
 };
 
 export const inventoryApi = {
@@ -158,6 +159,11 @@ export const authApi = {
   currentSession: () => call<Session | null>("current_session"),
 };
 
+export const desktopLibrariesApi = {
+  list: () => call<{ id: string; name: string; current: boolean }[]>("desktop_library_list"),
+  open: (libraryId: string | null) => call<void>("desktop_library_open", { libraryId }),
+};
+
 export const catalogueApi = {
   saveExport: (fileName: string, dataBase64: string) => call<{ native: boolean; path: string | null }>("catalogue_save_export", { fileName, dataBase64 }),
   exportRecords: (ids: number[], format: CatalogueExportFormat) => call<CatalogueExportFile>("catalogue_export_records", { ids, format }),
@@ -173,6 +179,8 @@ export const catalogueApi = {
   archiveRecords: (ids: number[]) => call<void>("catalogue_archive_records", { ids }),
   addCopies: (recordId: number, input: CopyBatchInput) => call<CopyRecord[]>("catalogue_add_copies", { recordId, input }),
   updateCopy: (id: number, input: CopyUpdateInput) => call<void>("catalogue_update_copy", { id, input }),
+  previewBulkCopyEdit: (input: import("./types").BulkCopyEdit) => call<import("./types").CopyPlacementChange[]>("catalogue_preview_bulk_copy_edit", { input }),
+  applyBulkCopyEdit: (input: import("./types").BulkCopyEdit, reviewed: import("./types").CopyPlacementChange[]) => call<number>("catalogue_apply_bulk_copy_edit", { input, reviewed }),
   setCopyStatus: (id: number, status: CopyStatus, note: string | null) =>
     call<void>("catalogue_set_copy_status", { id, status, note }),
   listCopies: (query: CopyQuery) => call<CopyPage>("catalogue_list_copies", { query }),

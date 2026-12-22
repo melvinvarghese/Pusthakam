@@ -19,7 +19,7 @@ export const ONLINE_TOOLS: OnlineTool[] = [
     id: "ddc-list",
     name: "DDC Number List",
     description: "Look up Dewey Decimal Classification numbers.",
-    url: "https://melvinvarghese.in/dewey-decimal-classification-list-ddc-codes/",
+    url: "https://ddcfinder.melvinvarghese.in/",
   },
   {
     id: "library-toolkit",

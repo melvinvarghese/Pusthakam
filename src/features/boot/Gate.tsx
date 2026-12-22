@@ -62,7 +62,11 @@ export function Gate({ children, minSplashDurationMs }: GateProps) {
   }, [splashDuration]);
 
   // In development, `?preview` runs the same gate against synthetic data (see src/lib/preview.ts).
-  const status = useQuery({ queryKey: ["setup-status"], queryFn: authApi.setupStatus, retry: false });
+  const status = useQuery({
+    queryKey: ["setup-status"], queryFn: authApi.setupStatus, retry: false,
+    // The desktop wizard invalidates this after the administrator saves the recovery code.
+    staleTime: browserStaff ? 0 : Infinity,
+  });
   const configured = status.data?.configured === true;
   const session = useQuery({ queryKey: ["session"], queryFn: authApi.currentSession, retry: false, enabled: configured, refetchInterval: browserStaff ? 60_000 : false });
 

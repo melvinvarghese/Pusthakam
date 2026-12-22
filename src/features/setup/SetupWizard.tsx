@@ -3,9 +3,13 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { BrandMark } from "@/components/BrandMark";
 import { Button } from "@/components/ui/Button";
 import { CheckField, SelectField, TextField } from "@/components/ui/Field";
-import { ApiError, authApi, backupApi } from "@/lib/api";
+import { Modal } from "@/components/ui/Modal";
+import { DesktopLibraryPicker } from "@/features/auth/DesktopLibraryPicker";
+import { RecoveryCodeDetails } from "@/features/staff/RecoveryCodeDialog";
+import { StaffDialog } from "@/features/staff/StaffPage";
+import { ApiError, authApi, backupApi, isDesktop, staffApi } from "@/lib/api";
 import { staffHttpConfig } from "@/lib/api/staffHttp";
-import type { ProfileCode, SetupInput } from "@/lib/api/types";
+import type { ProfileCode, Session, SetupInput } from "@/lib/api/types";
 import { parseMinor } from "@/lib/money";
 import { useTranslation } from "@/lib/translations";
 import { cn } from "@/lib/utils";
@@ -72,11 +76,19 @@ export function SetupWizard() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Form>(INITIAL);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
+  const [created, setCreated] = useState<{ session: Session; code: string; offerSecondAdmin: boolean }>();
+  const [recoveryStep, setRecoveryStep] = useState<"save" | "skip" | "second-admin" | "add-admin">("save");
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
   const personal = form.profile === "private";
 
+  const finish = async (session: Session) => {
+    setCreated(undefined);
+    qc.setQueryData(["session"], session);
+    await qc.invalidateQueries({ queryKey: ["setup-status"] });
+  };
   const create = useMutation({
-    mutationFn: () => {
+    gcTime: 0,
+    mutationFn: async () => {
       const input: SetupInput = {
         library: {
           name: form.name, profile: form.profile, address: form.address || null, contact: null,
@@ -87,13 +99,33 @@ export function SetupWizard() {
         finePerDayMinor: personal ? 0 : (parseMinor(form.fine) ?? 0),
         ...(form.backupFolder.trim() ? { backupFolder: form.backupFolder.trim() } : {}),
       };
-      return authApi.completeSetup(input);
+      const session = await authApi.completeSetup(input);
+      if (!isDesktop()) return { session };
+      const offerSecondAdmin = input.library.profile === "school" || input.library.profile === "public";
+      try {
+        const code = await staffApi.generateRecoveryCode(input.admin.password);
+        return { session, code, offerSecondAdmin };
+      } catch {
+        // Setup has already committed. Let the administrator create a code from Staff & Permissions.
+        return { session, code: "", offerSecondAdmin };
+      }
     },
-    onSuccess: async (session) => {
-      qc.setQueryData(["session"], session);
-      await qc.invalidateQueries({ queryKey: ["setup-status"] });
+    onSuccess: async ({ session, code, offerSecondAdmin }) => {
+      setForm((value) => ({ ...value, password: "", confirm: "" }));
+      if (code === undefined) await finish(session);
+      else setCreated({ session, code, offerSecondAdmin });
     },
   });
+  const finishRecovery = () => {
+    if (!created) return;
+    create.reset();
+    if (created.offerSecondAdmin) {
+      setCreated({ ...created, code: "" });
+      setRecoveryStep("second-admin");
+    } else {
+      void finish(created.session);
+    }
+  };
   // The folder dialog opens on the computer running Pusthakam, so a browser gets no Browse button.
   const canBrowse = staffHttpConfig() === null;
   const browse = useMutation({
@@ -107,7 +139,7 @@ export function SetupWizard() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     if (step < STEPS.length - 1) setStep(personal && step === 0 ? 2 : step + 1);
-    else create.mutate();
+    else if (!create.isPending && !created) create.mutate();
   };
 
   const profile = PROFILES.find((p) => p.code === form.profile);
@@ -212,6 +244,7 @@ export function SetupWizard() {
           {step === ADMIN_STEP && (
             <>
               <p className="text-muted">{t("You will use this account to sign in. It has full access to everything.")}</p>
+              <p className="text-sm text-muted">Save your username and password somewhere private, such as your password manager.</p>
               <TextField label={t("Your name")} value={form.displayName} onChange={(e) => set("displayName", e.target.value)} error={translatedError(errors.displayName)} autoFocus />
               <TextField label={t("Username")} value={form.username} onChange={(e) => set("username", e.target.value)} error={translatedError(errors.username)} autoComplete="username" />
               <TextField
@@ -234,15 +267,52 @@ export function SetupWizard() {
           )}
 
           <div className="flex justify-between pt-2">
-            <Button variant="secondary" size="lg" disabled={step === 0 || create.isPending} onClick={() => { setErrors({}); setStep(personal && step === 2 ? 0 : step - 1); }}>
+            {step === 0 && isDesktop() ? <div><DesktopLibraryPicker setup /></div> : <Button variant="secondary" size="lg" disabled={step === 0 || create.isPending} onClick={() => { setErrors({}); setStep(personal && step === 2 ? 0 : step - 1); }}>
               {t("Back")}
-            </Button>
+            </Button>}
             <Button type="submit" variant="primary" size="lg" disabled={create.isPending}>
               {t(step < STEPS.length - 1 ? "Continue" : create.isPending ? "Creating." : "Create library")}
             </Button>
           </div>
         </form>
       </main>
+      {created && recoveryStep === "save" && (
+        <Modal title="Save your administrator recovery code" onClose={() => undefined}>
+          {created.code
+            ? <RecoveryCodeDetails code={created.code} username={created.session.username} />
+            : <p role="alert">Your library is ready. A recovery code could not be generated during setup. Create one in Staff &amp; Permissions before signing out.</p>}
+          <div className="flex flex-wrap justify-end gap-2">
+            {created.code ? <>
+              <Button onClick={() => setRecoveryStep("skip")}>Continue without recovery</Button>
+              <Button variant="primary" onClick={finishRecovery}>I saved the code</Button>
+            </> : <Button variant="primary" onClick={finishRecovery}>Continue setup</Button>}
+          </div>
+        </Modal>
+      )}
+      {created && recoveryStep === "skip" && (
+        <Modal title="Continue without saving recovery?" onClose={() => setRecoveryStep("save")}>
+          <p className="text-sm">If you lose your password and this code, another administrator would need to reset your password. If you are the only administrator, you could lose access to this library.</p>
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button onClick={finishRecovery}>Continue without saving</Button>
+            <Button variant="primary" onClick={() => setRecoveryStep("save")}>Back to recovery code</Button>
+          </div>
+        </Modal>
+      )}
+      {created && recoveryStep === "second-admin" && (
+        <Modal title="Add a second administrator?" onClose={() => undefined}>
+          <p className="text-sm">A second administrator can help recover access if you lose your credentials. Only give this role to someone you trust with full access to the library.</p>
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button onClick={() => void finish(created.session)}>Skip for now</Button>
+            <Button variant="primary" onClick={() => setRecoveryStep("add-admin")}>Add second administrator</Button>
+          </div>
+        </Modal>
+      )}
+      {created && recoveryStep === "add-admin" && (
+        <StaffDialog selection={{ kind: "create" }}
+          roles={[{ code: "administrator", name: "Administrator" }]}
+          onClose={() => setRecoveryStep("second-admin")}
+          onSaved={() => finish(created.session)} />
+      )}
     </div>
   );
 }

@@ -5,7 +5,7 @@ use crate::services::{
     auth::{self, Session},
 };
 use rand_core::{OsRng, RngCore};
-use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
+use rusqlite::{params, Connection, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize)]
@@ -290,27 +290,46 @@ pub fn generate_recovery_code(
 
 pub fn recover(
     conn: &mut Connection,
-    username: &str,
+    username: Option<&str>,
     code: &str,
     replacement: &str,
-) -> AppResult<()> {
-    let bad = || AppError::Auth("The username or recovery code is incorrect.".into());
+) -> AppResult<String> {
+    let bad = || {
+        AppError::Auth(if username.is_some() {
+            "The username or recovery code is incorrect.".into()
+        } else {
+            "This recovery code is invalid or has already been used.".into()
+        })
+    };
     let code = code.trim().to_ascii_lowercase();
     if code.len() != 64 || !code.bytes().all(|byte| byte.is_ascii_hexdigit()) {
         return Err(bad());
     }
     let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-    let account: Option<(i64, String)> = tx.query_row(
-        "SELECT u.id, c.code_hash FROM staff_users u JOIN roles r ON r.id = u.role_id
-         JOIN staff_recovery_codes c ON c.staff_user_id = u.id WHERE u.username = ?1 AND r.code = 'administrator' AND u.active = 1",
-        [username.trim()], |row| Ok((row.get(0)?, row.get(1)?)),
-    ).optional()?;
-    let hash = account
-        .as_ref()
-        .map(|(_, hash)| hash.as_str())
-        .unwrap_or_else(|| auth::dummy_hash());
-    let valid = auth::verify_password(hash, &code);
-    let (id, _) = account.filter(|_| valid).ok_or_else(bad)?;
+    let (id, recovered_username) = {
+        let mut stmt = tx.prepare(
+            "SELECT u.id, u.username, c.code_hash FROM staff_users u
+             JOIN roles r ON r.id = u.role_id
+             JOIN staff_recovery_codes c ON c.staff_user_id = u.id
+             WHERE (?1 IS NULL OR u.username = ?1) AND r.code = 'administrator' AND u.active = 1",
+        )?;
+        let mut rows = stmt.query([username.map(str::trim)])?;
+        let mut matched = None;
+        while let Some(row) = rows.next()? {
+            let hash: String = row.get(2)?;
+            if auth::verify_password(&hash, &code) {
+                matched = Some((row.get::<_, i64>(0)?, row.get::<_, String>(1)?));
+                break;
+            }
+            if username.is_some() {
+                return Err(bad());
+            }
+        }
+        if matched.is_none() && username.is_some() {
+            auth::verify_password(auth::dummy_hash(), &code);
+        }
+        matched.ok_or_else(bad)?
+    };
     replace_password(&tx, id, replacement)?;
     audit::record(
         &tx,
@@ -321,5 +340,5 @@ pub fn recover(
         "Used a recovery code to reset the password",
     )?;
     tx.commit()?;
-    Ok(())
+    Ok(recovered_username)
 }

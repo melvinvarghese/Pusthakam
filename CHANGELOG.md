@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Desktop administrators can reset their password with a saved recovery code and get their username back. Desktop setup asks the first administrator to save a recovery code or confirm skipping it. Schools and public libraries can optionally add a second administrator.
+- The desktop sign-in screen can create or switch to a separate library while preserving the existing library.
+
 ## [1.0.0]
 ### Fixed
 - Updated audited Rust and npm dependencies. Updated XLSX import for the new ZIP reader and verified import and export regressions.

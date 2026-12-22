@@ -180,8 +180,7 @@ pub fn check_daily_folder(paths: &AppPaths, folder: &str) -> AppResult<bool> {
         ));
     }
     let canonical = path.canonicalize()?;
-    let data_dir = paths.data_dir.canonicalize()?;
-    if canonical.starts_with(&data_dir) {
+    if canonical.starts_with(paths.desktop_root.canonicalize()?) {
         if canonical == paths.backups.canonicalize()? {
             return Ok(false);
         }
@@ -206,8 +205,21 @@ pub fn set_daily_folder(paths: &AppPaths, folder: &str) -> AppResult<Option<Stri
         }
         return Ok(None);
     }
-    write_daily_folder(paths, Path::new(folder))?;
-    Ok(Some(folder.to_owned()))
+    let mut folder = PathBuf::from(folder);
+    // Dated backup filenames repeat across libraries. Give additional libraries
+    // their own subfolder so rotation and restore cannot pick up another library's files.
+    if paths.desktop_root != paths.data_dir {
+        let namespace = format!(
+            "Pusthakam-{}",
+            paths.data_dir.file_name().unwrap_or_default().to_string_lossy()
+        );
+        if !folder.ends_with(&namespace) {
+            folder.push(namespace);
+            fs::create_dir_all(&folder)?;
+        }
+    }
+    write_daily_folder(paths, &folder)?;
+    Ok(Some(folder.to_string_lossy().into_owned()))
 }
 
 /// Where a listed backup lives: the daily folder when it holds the file, else the data folder.

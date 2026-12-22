@@ -39,8 +39,10 @@ impl Harness {
         let paths = AppPaths::ensure(&dir.path().join("data")).unwrap();
         let conn = db::open(&paths.database).unwrap();
         let guard = logging::init(&paths.logs);
+        let libraries = pusthakam_lib::services::desktop_libraries::DesktopLibraries::load(&paths.data_dir).unwrap();
         let app = mock_builder()
             .invoke_handler(pusthakam_lib::app_handlers!())
+            .manage(libraries)
             .manage(AppState {
                 paths,
                 db: std::sync::Arc::new(Mutex::new(conn)),
@@ -726,6 +728,42 @@ fn staff_roles_passwords_and_administrator_recovery_take_effect_without_touching
         )["total"],
         1
     );
+}
+
+#[test]
+fn desktop_recovery_finds_the_account_without_a_username() {
+    let h = Harness::with_http(false);
+    h.ok("complete_setup", setup_body());
+    let code = h.ok("staff_generate_recovery_code", json!({ "currentPassword": "a long passphrase" }));
+    let recovery = json!({ "code": code, "newPassword": "a replacement passphrase" });
+    {
+        let state = h.webview.state::<AppState>();
+        assert!(pusthakam_lib::services::staff_dispatch::dispatch(
+            &state, "staff_recover_with_code", recovery.clone(), false
+        ).is_err());
+    }
+    h.ok("logout", json!({}));
+    assert_eq!(h.code("staff_recover_with_code", json!({ "code": "0".repeat(64), "newPassword": "a replacement passphrase" })), "AUTH_FAILED");
+    assert_eq!(h.ok("staff_recover_with_code", recovery.clone()), "admin");
+    assert_eq!(h.code("staff_recover_with_code", recovery), "AUTH_FAILED");
+    h.ok("login", json!({ "username": "admin", "password": "a replacement passphrase" }));
+    assert_eq!(h.ok("config_overview", json!({}))["library"]["name"], "Demo Library");
+}
+
+#[test]
+fn desktop_library_commands_list_current_library_and_require_signing_out_to_switch() {
+    let h = Harness::with_http(false);
+    h.ok("complete_setup", setup_body());
+    assert_eq!(h.ok("desktop_library_list", json!({})), json!([
+        { "id": "original", "name": "Demo Library", "current": true }
+    ]));
+    assert_eq!(h.code("desktop_library_open", json!({ "libraryId": null })), "CONFLICT");
+    let state = h.webview.state::<AppState>();
+    for command in ["desktop_library_list", "desktop_library_open"] {
+        assert!(pusthakam_lib::services::staff_dispatch::dispatch(
+            &state, command, json!({ "libraryId": null }), false
+        ).is_err());
+    }
 }
 
 #[test]
