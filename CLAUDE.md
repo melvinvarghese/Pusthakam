@@ -46,3 +46,8 @@ Statuses: NOT STARTED · IN PROGRESS · IMPLEMENTED · VERIFIED · BLOCKED.
 ## Environment notes
 Developer machine is Windows 10. `git` is not on PATH; GitHub Desktop's bundled git is at
 `%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`. Do not push, release, or force-anything without approval.
+
+## Website / Blog
+- When creating new blog posts under `website/blog/<slug>/index.html`, always include the AdSense Auto ads script right before `</head>`:
+  `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9405350258891799" crossorigin="anonymous"></script>`
+- Do **not** add the AdSense script to non-blog-post pages (`website/index.html`, `website/blog/index.html`, `features/`, `download/`, `faq/`, `about/`, etc.).

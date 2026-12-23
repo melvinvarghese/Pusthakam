@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "website/blog/best-books-of-2026-cross-list-picks/index.html"
+        ],
+        "createdAt": "2026-12-23T06:12:44.188Z",
+        "reason": "Pusthakam owner-chosen Spine Label signature component (.label.c000 in website/css/site.css) per CLAUDE.md"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "website/blog/best-books-of-2026-cross-list-picks/index.html"
+        ],
+        "createdAt": "2026-12-23T06:12:44.253Z",
+        "reason": "Pusthakam owner-chosen Spine Label signature component (.label.c000 in website/css/site.css) per CLAUDE.md"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "website/blog/award-winning-fiction-and-nonfiction-2026/index.html"
+        ],
+        "createdAt": "2026-12-23T06:12:44.309Z",
+        "reason": "Pusthakam owner-chosen Spine Label signature component (.label.c000 in website/css/site.css) per CLAUDE.md"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "website/blog/award-winning-fiction-and-nonfiction-2026/index.html"
+        ],
+        "createdAt": "2026-12-23T06:12:44.365Z",
+        "reason": "Pusthakam owner-chosen Spine Label signature component (.label.c000 in website/css/site.css) per CLAUDE.md"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "website/blog/translated-fiction-and-global-voices-2026/index.html"
+        ],
+        "createdAt": "2026-12-23T06:12:44.422Z",
+        "reason": "Pusthakam owner-chosen Spine Label signature component (.label.c000 in website/css/site.css) per CLAUDE.md"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "website/blog/translated-fiction-and-global-voices-2026/index.html"
+        ],
+        "createdAt": "2026-12-23T06:12:44.485Z",
+        "reason": "Pusthakam owner-chosen Spine Label signature component (.label.c000 in website/css/site.css) per CLAUDE.md"
+      }
+    ]
+  }
+}
