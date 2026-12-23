@@ -1,6 +1,30 @@
 # Development handoff
 
 
+## GitHub 1.0.0 release notes updated
+
+2026-12-23T02:51:45.352Z
+
+Published notes for course reserves, advance bookings, and custom report filtering, grouping and exports on the existing v1.0.0 release. Verified the public release API retained the same tag, title and asset metadata. The original installer URL returned HTTP 200. Next action remains the owner's in-place Windows feature walkthrough.
+
+## Website feature update live
+
+2026-12-23T02:50:14.585Z
+
+GitHub Pages deployed website-only commit ec7238d in run 51231704099. Live homepage and Features page returned HTTP 200 and showed course reserves, advance bookings, and custom report filters, grouped counts and CSV/Excel exports. The live download page still showed 1.0.0 and used the original GitHub installer URL. Next action remains the owner’s in-place Windows feature walkthrough.
+
+## Website feature update deployed to GitHub Pages workflow
+
+2026-12-23T02:49:24.218Z
+
+Updated the homepage and Features page with course reserves, advance bookings and custom report filters, grouping and exports. Local copy and original v1.0.0 download link checks passed. Pushed website-only commit ec7238d. Next action is to verify the public pages after the deployment completes.
+
+## GitHub Windows checksum filename corrected
+
+2026-12-23T02:46:45.338Z
+
+Replaced only the SHA-256 asset on GitHub v1.0.0. The original public URL returned HTTP 200 with the correct installer filename and matching SHA-256 after an initial stale response. The installer asset ID and digest were verified unchanged. Installed workflow acceptance remains pending.
+
 ## Windows 1.0.0 installer verified with all three features
 
 2026-12-22T15:45:15.363Z

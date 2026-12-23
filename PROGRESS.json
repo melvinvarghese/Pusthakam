@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-22T15:45:15.363Z",
+  "lastUpdated": "2026-12-23T02:51:45.352Z",
   "currentPhase": "8",
   "currentTask": {
-    "title": "Windows 1.0.0 installer verified with all three features",
+    "title": "GitHub 1.0.0 release notes updated",
     "status": "verified",
-    "detail": "Built the unsigned Windows x64 installer at src-tauri/target/three-features-candidate/Pusthakam_1.0.0_x64_courses-bookings-reports-setup.exe. The version is 1.0.0. NSIS integrity, x64 executables and expected payloads passed inspection. The packaged server upgraded a disposable v37 library to v38, preserved its records and open loan, created an intact v37 backup, and passed smoke commands for all three features. All 328 frontend and 56 native IPC tests passed. Next action is the owner's in-place Add/Reinstall components walkthrough."
+    "detail": "Published notes for course reserves, advance bookings, and custom report filtering, grouping and exports on the existing v1.0.0 release. Verified the public release API retained the same tag, title and asset metadata. The original installer URL returned HTTP 200. Next action remains the owner's in-place Windows feature walkthrough."
   },
   "nextMilestone": {
     "title": "Windows public distribution preparation",
-    "detail": "Verify the public GitHub installer checksum, then deploy the website and verify the live download page.",
+    "detail": "Public checksum and live download link verified. Record the owner's in-place Windows acceptance of the three-feature installer.",
     "nextTaskId": "REL-DOCS"
   },
   "totals": {
@@ -1827,6 +1827,38 @@
     }
   ],
   "verificationRuns": [
+    {
+      "id": "v1-release-notes-three-features",
+      "title": "GitHub 1.0.0 release notes updated",
+      "at": "2026-12-23T02:51:45.352Z",
+      "check": "GitHub release API PATCH body, public release GET, and original installer HEAD",
+      "outcome": "passed",
+      "result": "Published notes for course reserves, advance bookings, and custom report filtering, grouping and exports on the existing v1.0.0 release. Verified the public release API retained the same tag, title and asset metadata. The original installer URL returned HTTP 200. Next action remains the owner's in-place Windows feature walkthrough."
+    },
+    {
+      "id": "website-three-features-live",
+      "title": "Website feature update live",
+      "at": "2026-12-23T02:50:14.585Z",
+      "check": "GitHub Pages run 51231704099 and HTTPS GET of /, /features/, and /download/",
+      "outcome": "passed",
+      "result": "GitHub Pages deployed website-only commit ec7238d in run 51231704099. Live homepage and Features page returned HTTP 200 and showed course reserves, advance bookings, and custom report filters, grouped counts and CSV/Excel exports. The live download page still showed 1.0.0 and used the original GitHub installer URL. Next action remains the owner’s in-place Windows feature walkthrough."
+    },
+    {
+      "id": "v1-windows-checksum-filename-replacement",
+      "title": "GitHub Windows checksum filename corrected",
+      "at": "2026-12-23T02:46:45.338Z",
+      "check": "GitHub release asset API and public checksum GET at the original URL",
+      "outcome": "passed",
+      "result": "Replaced only the SHA-256 asset on GitHub v1.0.0. The original public URL returned HTTP 200 with the correct installer filename and matching SHA-256 after an initial stale response. The installer asset ID and digest were verified unchanged. Installed workflow acceptance remains pending."
+    },
+    {
+      "id": "v1-windows-checksum-first-public-fetch",
+      "title": "Initial public checksum response",
+      "at": "2026-12-23T02:46:45.338Z",
+      "check": "Public checksum GET immediately after asset replacement",
+      "outcome": "failed",
+      "result": "Initial response still contained the old internal filename. A later fetch at the original URL and a cache-busted fetch both returned the corrected file."
+    },
     {
       "id": "three-features-windows-package",
       "title": "Windows 1.0.0 installer verified with all three features",
@@ -6474,6 +6506,30 @@
     }
   ],
   "recentActivity": [
+    {
+      "kind": "progress",
+      "at": "2026-12-23T02:51:45.352Z",
+      "title": "GitHub 1.0.0 release notes updated",
+      "detail": "Published notes for course reserves, advance bookings, and custom report filtering, grouping and exports on the existing v1.0.0 release. Verified the public release API retained the same tag, title and asset metadata. The original installer URL returned HTTP 200. Next action remains the owner's in-place Windows feature walkthrough."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-23T02:50:14.585Z",
+      "title": "Website feature update live",
+      "detail": "GitHub Pages deployed website-only commit ec7238d in run 51231704099. Live homepage and Features page returned HTTP 200 and showed course reserves, advance bookings, and custom report filters, grouped counts and CSV/Excel exports. The live download page still showed 1.0.0 and used the original GitHub installer URL. Next action remains the owner’s in-place Windows feature walkthrough."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-23T02:49:24.218Z",
+      "title": "Website feature update deployed to GitHub Pages workflow",
+      "detail": "Updated the homepage and Features page with course reserves, advance bookings and custom report filters, grouping and exports. Local copy and original v1.0.0 download link checks passed. Pushed website-only commit ec7238d. Next action is to verify the public pages after the deployment completes."
+    },
+    {
+      "kind": "progress",
+      "at": "2026-12-23T02:46:45.338Z",
+      "title": "GitHub Windows checksum filename corrected",
+      "detail": "Replaced only the SHA-256 asset on GitHub v1.0.0. The original public URL returned HTTP 200 with the correct installer filename and matching SHA-256 after an initial stale response. The installer asset ID and digest were verified unchanged. Installed workflow acceptance remains pending."
+    },
     {
       "kind": "progress",
       "at": "2026-12-22T15:45:15.363Z",

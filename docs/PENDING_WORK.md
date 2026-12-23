@@ -57,6 +57,10 @@ Ubuntu packaging and desktop acceptance are paused until the owner resumes them.
 - [x] Build the Windows 1.0.0 installer with course reserves, advance bookings, and report grouping. Done 2026-12-22. Package and v37-to-v38 upgrade checks passed. See SESSION_HANDOFF.
 - [ ] **[owner]** Install the three-feature Windows candidate over the existing app and verify the installed workflows. Source: SESSION_HANDOFF.
 
+- [x] Publish course reserves, advance bookings, and custom report improvements on the website. Done 2026-12-23. Live homepage, Features, and original 1.0.0 download link verified. See SESSION_HANDOFF.
+
+- [x] Publish the three feature additions in the GitHub v1.0.0 release notes. Done 2026-12-23. Public notes and original installer URL verified. See SESSION_HANDOFF.
+
 ## Original-phase follow-ups
 
 - [x] Correct Optional modules text so Acquisitions and Periodicals are described as available. Done 2 December 2026. Settings tests and production build passed.
