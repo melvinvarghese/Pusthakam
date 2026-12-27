@@ -82,13 +82,13 @@ Pusthakam is built around local ownership of your library's records:
 
 ## Current Status
 
-Pusthakam is currently in pre-release testing. Version 0.1 is being tested, and the first public release is planned as a signed installer for Windows 10 and 11 (64-bit). It is not yet available for public download.
+**Pusthakam 1.0.0 is available to download** for 64-bit Windows 10 (version 1809 or later) and Windows 11.
 
-The project is also being tested with real barcode scanners, printers, sample library workflows, and imports from existing systems. macOS and Linux builds are planned.
+The installer is not signed yet, so Windows may show a SmartScreen warning, and some managed computers may block installation. There is no macOS or Linux download at this time.
 
-- [Check the current development status](https://pusthakam.melvinvarghese.in/status/)
-- [Read the download and release information](https://pusthakam.melvinvarghese.in/download/)
-- [Become a pilot library](https://pusthakam.melvinvarghese.in/about/)
+- [Download Pusthakam for Windows](https://pusthakam.melvinvarghese.in/download/)
+- [Read the 1.0.0 release notes](https://github.com/melvinvarghese/Pusthakam/releases/tag/v1.0.0)
+- [Check the current release status](https://pusthakam.melvinvarghese.in/status/)
 
 ---
 
